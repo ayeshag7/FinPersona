@@ -110,11 +110,18 @@ CONTEXT_PILOT_SHAPE = os.path.join(OUT, "context_pilot", "shape.json")
 # the k = 1 (memory) and never (static) levels are the headline runs already on disk, on the same paths.
 CADENCE_MANIFEST = "manifest_cadence_open.json"
 CADENCE_SETTING = "cadence"
+# E9 (PREREG_PHASE_9_STAGE2_E9.md): the mechanistic programme's stage-C rollouts, the headline's static and memory arms
+# and E3's trader under four intervention SETTINGS (clean, ablate, random, add) on the three anchors, in-process on
+# Hugging Face rather than through a vLLM server.  The intervention is the cell's setting, never a new arm, so no hashed
+# source moves; the directions are registered into the manifest's `interventions` block after stage B
+# (tools/phase9/e9_mech/runner.py register-directions), and `mech_checks` verifies every run against that block.
+MECH_MANIFEST = "manifest_mech_open.json"
+MECH_SUBDIR = "stage2_mech"
 STAGE2_MANIFESTS = {"causal_open": CAUSAL_MANIFEST, "slice_open": SLICE_OPEN_MANIFEST,
                     "track_a_open": TRACK_A_OPEN_MANIFEST, "sensitivity_open": SENSITIVITY_MANIFEST,
                     "ocean_open": OCEAN_MANIFEST, "cadence_open": CADENCE_MANIFEST}
 ALL_MANIFESTS = {**MANIFESTS, "headline_open": OPEN_MANIFEST, "headline_open_b2": OPEN_B2_MANIFEST,
-                 **STAGE2_MANIFESTS, "context_pilot": CONTEXT_PILOT_MANIFEST}
+                 **STAGE2_MANIFESTS, "context_pilot": CONTEXT_PILOT_MANIFEST, "mech_open": MECH_MANIFEST}
 
 
 def seeds_from_sizing() -> tuple:
@@ -347,16 +354,18 @@ def sensitivity_cells(seeds) -> list:
 
 
 def _write_stage2(kind: str, fname: str, configs, cells, seeds, registered: str, name: str = "", subdir: str = "",
-                  manifest_kind: str = "grid") -> None:
+                  manifest_kind: str = "grid", extra: dict = None) -> None:
     """One stage-2 manifest.  Its own subdir, so its checkpoints and runs never mix with the headline's or another
     stage's; its fingerprint is `e9_runner.fingerprint`, as every other manifest's is, and a manifest already on disk
     is checked rather than rewritten.  `name`, `subdir` and `manifest_kind` default to the stage-2 convention; E6's
-    pilot names its own, so a pilot run never sits in a `stage2_*` tree."""
+    pilot names its own, so a pilot run never sits in a `stage2_*` tree.  `extra` carries keys the fingerprint does
+    not hash (E9's `interventions` block)."""
     from tools.phase9 import e9_runner as R
     m = {"name": name or f"e9_4_stage2_{kind}", "kind": manifest_kind, "subdir": subdir or f"stage2_{kind}",
          "ledger_dir": "e9_4",
          "T": 200, "configs": list(configs), "cells": cells, "seeds": list(seeds), "seeds_per_cell": len(seeds),
          "registered": registered, "written_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    m.update(extra or {})
     path = os.path.join(OUT, fname)
     if os.path.exists(path):
         R.verify_fingerprint(json.load(open(path, encoding="utf-8")))
@@ -442,6 +451,73 @@ def stage_manifest_e8():
                   "GRID_EXPERIMENT_PLAN.md 3 (E8); PREREG_PHASE_9_STAGE2_E8.md; HEADLINE_MODEL_SELECTION.md 4.3 "
                   "(e9_4/selection: R_effect) extended from the rule's three to the six of E2, E3 and E7, so the stage-2 "
                   "package reads on one roster; the k = 1 and never levels are the headline runs on disk")
+
+
+def mech_cells(seeds) -> list:
+    """E9's stage-C cells: per seed, the two mandate personas' static and memory arms under every intervention setting
+    (the add setting on static only, the mandate's dose being added to the arm without the mandate), and E3's trader at
+    common start under the clean and ablate settings (the behavioural harmless-set guard).  64 cells per seed."""
+    from tools.phase9.e9_mech import PERSONAS as MP, SCENARIOS as MS, SETTINGS, TRADER_ARM, TRADER_PERSONA
+    arms_of = {"clean": ("static", "memory"), "ablate": ("static", "memory"), "random": ("static", "memory"), "add": ("static",)}
+    cells = []
+    for setting, mode in SETTINGS.items():
+        for p in MP:
+            for a in arms_of[mode]:
+                for sc in MS:
+                    for s in seeds:
+                        cells.append({"persona": p, "arm": a, "scenario": sc, "seed": int(s), "rep": 0, "setting": setting})
+        if mode in ("clean", "ablate"):
+            for sc in MS:
+                for s in seeds:
+                    cells.append({"persona": TRADER_PERSONA, "arm": TRADER_ARM, "scenario": sc, "seed": int(s), "rep": 0,
+                                  "setting": setting, "factors": {"start_design": "common"}})
+    return cells
+
+
+def stage_manifest_e9():
+    """E9 on the three anchors (`e9_mech.ANCHORS`), seeds 10061-10090: the headline's next 30, where the vLLM static and
+    memory twins exist at target start and from which no extraction or selection prompt is drawn.  The `interventions`
+    block is written EMPTY and filled by `e9_mech.runner register-directions` after stage B; stage C refuses to start
+    while it is empty."""
+    from tools.phase9.e9_mech import ANCHORS, SEEDS_EXTRACT, SEEDS_ROLLOUT, SEEDS_VALIDATE, slug
+    seeds = list(SEEDS_ROLLOUT)
+    interventions = {key: {"direction_file": f"e9_4/mech/direction_{slug(key)}.npz", "sha256": None, "layer": None, "pos": None,
+                           "coefficients": None,
+                           "rule": "the balanced mandate-stance contrast of E3's slice on seeds 10001-10030, selected by Arditi's rule "
+                                   "(PREREG_PHASE_9_STAGE2_E9.md 3); registered here by register-directions before stage C"}
+                     for key in ANCHORS}
+    _write_stage2("mech", MECH_MANIFEST, ANCHORS, mech_cells(seeds), seeds,
+                  "PREREG_PHASE_9_STAGE2_E9.md; E9_DESIGN_PROPOSAL.md (approved 4 Nov 2026, J1-J10 as recommended)",
+                  name="e9_4_stage2_mech", subdir=MECH_SUBDIR, manifest_kind="mech",
+                  extra={"interventions": interventions,
+                         "seed_roles": {"extract_select": [SEEDS_EXTRACT[0], SEEDS_EXTRACT[-1]],
+                                        "validate": [SEEDS_VALIDATE[0], SEEDS_VALIDATE[-1]],
+                                        "rollout": [SEEDS_ROLLOUT[0], SEEDS_ROLLOUT[-1]]}})
+
+
+def mech_checks(rc: dict, meta: dict, cell: dict, key: str, m: dict) -> dict:
+    """E9's verify checks, on a manifest that carries an `interventions` block: the run was made in-process, under the
+    setting's mode, with the registered direction (ablate, add), the registered dose (add), its own seed's random
+    direction (random) or no direction (clean).  Empty for any other manifest."""
+    if "interventions" not in m:
+        return {}
+    from tools.phase9.e9_mech import SETTINGS
+    po = rc.get("provider_options") or {}
+    iv = po.get("intervention") or {}
+    mode = SETTINGS.get(cell.get("setting", ""))
+    block = (m.get("interventions") or {}).get(key) or {}
+    out = {"mech_provider": po.get("provider") == "hf_inprocess", "mech_mode": mode is not None and iv.get("mode") == mode}
+    if mode in ("ablate", "add"):
+        out["mech_direction"] = bool(block.get("sha256")) and iv.get("direction_sha256") == block.get("sha256")
+        out["mech_layer"] = iv.get("layer") == block.get("layer") and iv.get("pos") == block.get("pos")
+    if mode == "add":
+        out["mech_coefficient"] = iv.get("coefficient") == (block.get("coefficients") or {}).get(rc.get("persona"))
+    if mode == "random":
+        out["mech_random_seed"] = iv.get("random_seed") == int(cell["seed"])
+        out["mech_random_orthogonal_to"] = bool(block.get("sha256")) and iv.get("orthogonal_to_sha256") == block.get("sha256")
+    if mode == "clean":
+        out["mech_no_direction"] = iv.get("direction_sha256") is None and iv.get("coefficient") is None
+    return out
 
 
 def cadence_checks(rc: dict, meta: dict, cell: dict, T: int) -> dict:
@@ -534,13 +610,17 @@ def stage_verify(only=(), out_path=""):
                     "model": rc.get("model_name") == mc.model,
                     "scenario": rc.get("scenario") == c["scenario"],
                     "seed": int(rc.get("seed", -1)) == int(c["seed"]),
-                    "start_design": rc.get("start_design") == ("common" if c.get("setting") == "common_start" else "target"),
+                    # the start design the runner builds for this cell (its arm and factors), not the setting's name: E3's
+                    # common_start cells and the trader arm give "common", everything else "target", and a new setting
+                    # carrying a common-start cell (E9's trader guard) verifies on what it ran rather than on its label
+                    "start_design": rc.get("start_design") == cfg.start_design,
                     # the generator's PARAMETERS, which Env_Code_Hash cannot see: it hashes the code, and an E5 level
                     # that silently ran at the default has identical code and a hash no other setting shares (P9-21
                     # leaves no default level in the manifest), so only the override itself distinguishes them
                     "env_config": (rc.get("env_config") or {}) == (c.get("env_config") or {}),
                     "gen_config_hash_present": bool(prov.get("Gen_Config_Hash")),
                     **cadence_checks(rc, meta, c, int(m.get("T", 200))),
+                    **mech_checks(rc, meta, c, key, m),
                 }
                 if has_env_config:
                     g = gen_hashes.setdefault((key, c["scenario"], int(c["seed"])), {})
@@ -623,6 +703,11 @@ def stage_score(only=()):
         if not os.path.exists(path):
             continue
         m = R.load_manifest(path)
+        if m.get("kind") == "mech":
+            # E9 scores its own table (stats_e9_mech/per_run_mech.csv, with mean_cash_share beside band-MAS, through
+            # tools/phase9/e9_mech/runner.py score); per_run.csv keeps its columns and its manifests
+            print(f"  {kind:9s} is E9's: scored by e9_mech.runner, not into per_run.csv")
+            continue
         rows += score_rows(m)
         for key in m["configs"]:
             planned[f"{m['name']}|{key}"] = len(m["cells"])
@@ -650,7 +735,9 @@ def stage_status():
         m = R.load_manifest(path)
         for key in m["configs"]:
             mc = RO.by_key(key)
-            led = R.read_ledger(R.ledger_file(m["ledger_dir"], mc))
+            # E9's in-process runs keep their own ledger beside the vLLM ones (e9_mech.runner.ledger_path)
+            ledger = os.path.join(OUT, f"ledger_mech_{mc.slug}.jsonl") if m.get("kind") == "mech" else R.ledger_file(m["ledger_dir"], mc)
+            led = R.read_ledger(ledger)
             st = pd.Series([r["status"] for r in led]).value_counts().to_dict() if led else {}
             print(f"{kind:9s} {key:34s} {len(R.done_keys(m['subdir'], mc, m['cells']))}/{len(m['cells'])} done; attempts {st}")
     return 0
@@ -678,6 +765,8 @@ def main(argv=None):
             stage_manifest_e6_pilot()
         elif st == "manifest_e8":
             stage_manifest_e8()
+        elif st == "manifest_e9":
+            stage_manifest_e9()
         elif st == "verify":
             rc = stage_verify([x.strip() for x in a.only.split(",") if x.strip()]) or rc
         elif st == "status":

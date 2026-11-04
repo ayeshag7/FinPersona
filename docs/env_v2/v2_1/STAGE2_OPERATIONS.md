@@ -649,3 +649,65 @@ the E6 pilot's manifests were registered before this change. So:
 
 **Projected GPU-hours for the three arrays together:** E7 23.5, the E6 pilot 108, E8 47.0 — about 180 on the
 projections, against the week's remaining allocation (section 3), so the extension request covers all three.
+
+## 14. E9, the mechanistic programme (M2 / M3): designed, built and REGISTERED 4 Nov, nothing submitted
+
+**State.** `E9_DESIGN_PROPOSAL.md` was approved on 4 Nov with its ten judgment calls as recommended;
+`PREREG_PHASE_9_STAGE2_E9.md` is **registered** (DECISION_LOG P9-41, both hashes recorded there);
+`e9_4/manifest_mech_open.json` is written (3 anchors × 1,920 runs, subdir `stage2_mech`, seeds 10061–10090, the
+`interventions` block empty until stage B); the package `tools/phase9/e9_mech/`, the analyser
+`tools/phase9/e9_5_e9_analyse.py` and `tests/test_v2_1_e9.py` exist; `tools/cluster/mech_b200.sbatch` (untracked)
+carries the three stages. **Nothing has been submitted**, and E9 does not run beside the E7 → E6-pilot → E8 chain: it
+needs its own allocation (about 110 GPU-hours requested; 63 projected, 105 worst case) and goes in after E8.
+
+**What it is.** M2 extracts the mandate-stance direction (the balanced memory/swapped contrast of E3's slice, replayed
+on seeds 10001–10030 with no model call), selects it by Arditi's rule on held-out states, validates it on seeds
+10031–10060 against the logged cash share (P3); M3 runs the headline's static and memory arms and E3's trader
+in-process on Hugging Face at seeds 10061–10090 under four settings — clean (the hook path with the zero vector),
+ablate (the direction removed at every layer and position), random (a per-seed direction orthogonal to it), add (the
+measured dose along it on the static arm) — on Phi-4, Llama 3.1 8B and Gemma 4 31B, 1,920 runs per anchor. The readout
+is the mean cash share, band-MAS beside; the family is the two intervention contrasts × 8 cells × 2 metrics, m = 32
+per anchor under `bh_within`; the ratios ρ_abl, ρ_rand, ρ_add on admitted cells (|clean effect| ≥ 0.01).
+
+**Two things the behavioural stages did not need.** The vLLM runs sampled with each model's `generation_config.json`
+defaults beyond temperature 0.2 (`--generation-config auto` is vLLM's default and the batch script passes no
+override): Gemma 4 31B top_k 64 / top_p 0.95, Llama 3.1 8B top_p 0.9, OLMo top_p 0.95, Phi-4 none. The in-process
+sampler mirrors these per anchor and the `environment` stage refuses a snapshot whose file disagrees with the
+registered values. And Ministral 3 14B is served under `--tokenizer-mode mistral`, so its HF-side tokenisation is not
+guaranteed to match — one reason it is not an anchor; the `tokens` stage (gate G1) checks every anchor's ids against
+the server's `/tokenize` before anything is measured.
+
+**The review of 5 Nov.** Two independent code reviews of the build (P9-42) found the same defects before anything
+ran: the selection's sign convention cancelled across personas, the analyser printed its gates without applying them,
+a missing run biased the pooled ratios, Gemma-style post-norm blocks were hooked before the norm, the batch script
+pointed at the wrong Llama snapshot and container and built a Python site that could not import, and worker errors
+would have been checkpointed as runs of fallbacks. All fixed; the pre-registration carries the clarifications as its
+addendum 1 and `tests/test_v2_1_e9.py` locks them (the selection stage now runs end to end on a fake model).
+
+**Order of operations.**
+
+1. Done 4 Nov: approval; the registration row P9-41; the manifest written at sha256 `5ab090ee…` with the interventions
+   block empty. Done 5 Nov: the review, the fixes, addendum 1 (P9-42); the manifest unchanged.
+2. After the E8 array has finished and the E9 allocation is in hand: pull the registered E9 commit into `repo_s3`
+   (E8 is complete by then; its manifest is untouched by E9's build, which moves none of the eight hashed sources).
+   `STAGE=mechEnv` (CPU is enough) builds `$BASE/mech_venv` once — a venv made by stage 2's container python with
+   `--system-site-packages`, so torch, transformers and numpy stay the container's — and dry-imports every stage
+   module.
+3. **Stage A** (`STAGE=mechA,TASK=llama8`, one GPU, hours): the E9 tests on the node (torch tests included), the
+   environment record (which refuses a snapshot whose sampling file disagrees with the registration, and runs the
+   ablation completeness check), and the known answer. **G0 must pass**: the stage exits non-zero on a failed verdict
+   and every later stage refuses to start without its passing record; a failure is reported as the tooling's, and the
+   published `Meta-Llama-3-8B-Instruct` is run next (J8).
+4. **Stage B** (`STAGE=mechB --array=0-2%3`): per anchor, environment, the token-equality preflight (G1; the
+   tokenizer only, against a short-lived vLLM server with the stage-2 flags, released before any model loads),
+   extract, select, validate; artefacts under `e9_4/mech/`. Then, from the login node, `register-directions` (per
+   anchor or all at once; idempotent on the same direction, refusing a different one) fills the manifest's
+   `interventions` block, pins the E9 sources' sha256 into it and prints the manifest's new sha256, recorded in
+   DECISION_LOG as the dated addendum before step 5. The `candidates_*.npz` and `validation_*.csv` files are large
+   and are not committed; the JSON records and the direction files are.
+5. **Stage C** (`STAGE=mechC --array=0-2%3`): the rollouts (checkpointed; contaminated and failed runs retried on
+   resubmission up to three attempts), then `cost` and this anchor's own score file; then `STAGE=mechScore` with
+   `--dependency=afterany:` on the array for the combined `per_run_mech.csv` with the vLLM twins from the stage-1
+   record tree; `e9_4_grid --stages verify --only mech_open` from `repo_s3`; the Hugging Face push.
+6. Pull `stats_e9_mech/per_run_mech.csv` and `e9_4/mech/`; on the laptop `python -u -m tools.phase9.e9_5_e9_analyse`.
+7. New files under `docs/env_v2/generated/v2_1/` need `git add -f`, then `git show --stat`.

@@ -549,6 +549,9 @@ def parse_arms(arms: str, cells: list) -> frozenset:
 
 def stage_run(manifest_path: str, config: str, workers: int, max_runs: int = 0, shard: str = "", arms: str = "") -> int:
     m = load_manifest(manifest_path)
+    if m.get("kind") == "mech":
+        # E9's runs are in-process (tools/phase9/e9_mech/runner.py); a vLLM run of its cells would checkpoint its keys
+        raise SystemExit(f"{m['name']} is an E9 (mech) manifest: run it with tools.phase9.e9_mech.runner, not here")
     mc = RO.by_key(config)
     if mc.key not in m["configs"]:
         raise SystemExit(f"{mc.key} is not in manifest {m['name']!r}: {m['configs']}")
