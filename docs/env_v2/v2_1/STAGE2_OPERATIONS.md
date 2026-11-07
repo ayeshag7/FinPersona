@@ -1019,3 +1019,43 @@ commit to run from.
 * the pilot about 173 GPU-h, against 108 projected, ending between 08:00 and 15:00 UTC 8 Nov;
 * E8 about 40 GPU-h, ending around 9 Nov 00:00–03:00 UTC;
 * E7, the pilot and E8 together about 232 GPU-h, and about 295–337 of the 400 with E9.
+
+### 07:05–07:35 UTC 7 Nov: the user's decisions, carried out
+
+**The decisions** (7 Nov): every overflowed run is to be run properly, at a little more cost. E7's `'n/m'` rule goes in
+as a deviation. E9's commit reaches the cluster without a push. Everything is committed, and the GPUs kept full.
+
+**Commits.**
+* `6369e0e`: E7's run, its read, deviation 1, the loader fix and its test (68 files, P9-43).
+* `8a5107a`: the pilot's deviation 1 (P9-44) and this log. It was committed before the array that carries it.
+
+**On the cluster:**
+* **Gemma 4 E4B at the full level, at 65,536**, was cancelled before it started (`49907306_9`).
+* **The re-run lane `50080042`** (`--array=2,3,9%1`, `MAXLEN_OVERRIDE=73728`, `afterany` on the pilot, 3-day limit)
+  holds Ministral's full level (its 192 keys, second attempt), Ministral's one overflowed 50-day key, and Gemma 4
+  E4B's full level (192 keys, first attempt). All three run one at a time, in the fourth GPU slot.
+* **E8 runs at a throttle of 3** while the re-run lane holds the fourth slot. `50080045` raises it to 4 minus our other
+  running GPU tasks once the lane ends.
+* **The pilot's pack (`50080043`) and post (`50080044`) were re-chained** on both arrays. The post summarises both
+  arrays' server logs through a directory of links (`ARRAY=49907306:50080042`).
+* **The tail-fill conductor `50080487`** is CPU-only, on the burst QOS. Once the pilot has nothing pending, it gives
+  the free slots to the re-run lane first and then to E8. It lowers a throttle before raising another, never sets 0
+  (SLURM's "no limit"), and clears a dependency only above 0. At every instant the followers' throttles plus everything
+  else of ours that runs is at most 4. It passed seven synthetic queue states, and its dry run read the live queue
+  correctly. `50080488` runs the same logic once at the pilot's end, in case the conductor has died. **Why it is
+  worth having:** Llama 3.1 8B@50 has about 24 h left, well after the pilot's other tasks. Without it, 1–3 GPUs would
+  idle for hours waiting on that one task.
+* **The three commits since `7041cb0` crossed as a git bundle** (197,121 bytes, md5 equal on both ends). It was
+  fetched into `repo_s3`'s objects under a remote-tracking ref, with git's connectivity check. `repo_s3`'s checkout is
+  unchanged at `7041cb0` for E8. Nothing was pushed.
+* **The analysis clone `$BASE/repo_a` at `8a5107a`** runs E7's salience job `50080446` on CPU against `repo_s2`'s run
+  trees, read-only.
+
+**The tunnel closed again at about 07:30 UTC**, the login node ending the session. The orphaned control socket was
+removed, so the next `ssh -f -N` starts a clean master.
+
+**The GPU plan from here:**
+* the pilot on up to 4 GPUs, as the partition allows;
+* its tail filled by the re-run lane and E8;
+* then E8 on 3 GPUs and the re-run lane on 1;
+* then E9 (at most 3 by design) beside the re-run lane's remainder.
