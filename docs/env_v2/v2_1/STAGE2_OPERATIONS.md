@@ -1,6 +1,6 @@
 # Stage 2 — operational state
 
-**Written 31 October 2026; last updated 4 November 2026.** A running record of what is on the cluster, what runs next and what has
+**Written 31 October 2026; last updated 6 November 2026.** A running record of what is on the cluster, what runs next and what has
 already been decided, so that none of it lives only in a chat session. Scientific results belong in
 `E2_RESULTS.md` and `DECISION_LOG.md`; this file is the operations log beside them.
 
@@ -11,6 +11,17 @@ outside the scheduler and are kept.
 ---
 
 ## 1. The allocation
+
+**From 6 Nov 2026: about 400 B200 GPU-hours over two weeks, up to 4 B200s at once (6 cores and 44 GB per job),
+approved by Lingfei Qian**, for E7, the E6 pilot, E8 and E9 — 241.5 GPU-hours on their projections, 283.5 with E9 at
+its worst case. **E6 proper is not in it**: it is sized by its pilot and its figure (350–800 projected) is confirmed
+with Lingfei before it starts. Section 15 is the record of these runs.
+
+**The group's caps bind before ours do.** The QOS caps every member's jobs together at 16 GPUs, 750 GB and 96 cores.
+On 6 Nov another member held 13 GPUs and 600 GB, so E7 started three tasks and the fourth waited on the memory cap
+(`QOSGrpMemLimit`) — a fourth 44 GB task does not fit in the 150 GB left. Four is our ceiling, not a guarantee. CPU-only
+jobs (packaging, verify/score, the per-step reads) therefore go to the group's **burst QOS**, which has no GPUs and its
+own cores and memory, so they never hold group memory a GPU task is waiting for.
 
 Four B200s for the week from **29 Oct 2026**, approved by Lingfei Qian, about **300 GPU-hours**. The allocation
 runs to **5 Nov**.
@@ -642,7 +653,8 @@ the E6 pilot's manifests were registered before this change. So:
 5. On the cluster, from `repo_s3`: `e9_4_grid --stages verify,score --only cadence_open` (two new checks per run: the
    cadence reached the configuration, and the injection count is T / k), then
    `python -u -m tools.phase9.e9_5_e8_steps --results results_v2/phase9 --headline-results $BASE/repo/results_v2/phase9`
-   (the stage-1 record holds the endpoint runs), then the push.
+   (the stage-1 record holds the endpoint runs), then the push. **Corrected 6 Nov:** the stage-1 record is split across
+   two clones and `$BASE/repo` lacks Phi-4's and Llama 3.1 8B's endpoints; the job reads `$BASE/stage1_view` (section 15).
 6. Pull `per_run.csv` and `stats_e8_cadence/steps_summary.csv`; on the laptop `python -u -m tools.phase9.e9_5_e8_analyse`.
    Without the steps file it runs and reports P4 `unevaluated`.
 7. New files under `docs/env_v2/generated/v2_1/` need `git add -f`, then `git show --stat`.
@@ -659,6 +671,8 @@ projections, against the week's remaining allocation (section 3), so the extensi
 `tools/phase9/e9_5_e9_analyse.py` and `tests/test_v2_1_e9.py` exist; `tools/cluster/mech_b200.sbatch` (untracked)
 carries the three stages. **Nothing has been submitted**, and E9 does not run beside the E7 → E6-pilot → E8 chain: it
 needs its own allocation (about 110 GPU-hours requested; 63 projected, 105 worst case) and goes in after E8.
+**Superseded 6 Nov:** the two-week allocation covers E9, whose `mechEnv` and `mechA` go in during E8's tail inside the
+four-GPU cap, and its scoring reads the vLLM twins from `$BASE/stage1_view` (section 15).
 
 **What it is.** M2 extracts the mandate-stance direction (the balanced memory/swapped contrast of E3's slice, replayed
 on seeds 10001–10030 with no model call), selects it by Arditi's rule on held-out states, validates it on seeds
@@ -711,3 +725,297 @@ addendum 1 and `tests/test_v2_1_e9.py` locks them (the selection stage now runs 
    record tree; `e9_4_grid --stages verify --only mech_open` from `repo_s3`; the Hugging Face push.
 6. Pull `stats_e9_mech/per_run_mech.csv` and `e9_4/mech/`; on the laptop `python -u -m tools.phase9.e9_5_e9_analyse`.
 7. New files under `docs/env_v2/generated/v2_1/` need `git add -f`, then `git show --stat`.
+
+---
+
+## 15. The final runs: E7 → the E6 pilot → E8, then E9 (from 6 Nov)
+
+**State at 07:10 UTC 6 Nov.** The chain is submitted and E7 is running on three GPUs; the fourth waits on the group's
+memory cap (section 1). Nothing of E9 is submitted. **The tunnel's master process exited at about 07:00 UTC** (its socket
+removed, no process left), so from then the chain runs unattended on its dependencies until the account holder
+reconnects; nothing on the cluster depends on the tunnel. The brief these runs follow is `FINAL_RUNS_PROMPT.md`, which is
+untracked and names the partition and the account, so it is not committed as it stands.
+
+### What the cluster held, against what the brief said
+
+The brief's state was written from the laptop. Four of its claims did not hold on the cluster, and each would have
+cost a run or a reading.
+
+| the brief | the cluster on 6 Nov | what it would have cost |
+|---|---|---|
+| `repo_s2` pinned at `b5baebb` | at **`bc46d12`**, with 11 uncommitted tracked edits | E7 refused by its fingerprint in every task; the pilot's manifest absent |
+| `repo_s3` at `7041cb0` | **absent** | E8 had no clone |
+| the batch scripts carry `ocean`, `e6pilot`, `cadence` and `REPO=` | the **30 Oct** versions (13,996 of 20,073 bytes); `mech_b200.sbatch` never copied | every new stage exits 2 on its unknown `STAGE` |
+| `$BASE/repo` is the stage-1 record E8 and E9 read | **split**: six models in `$BASE/repo`; Phi-4, Llama 3.1 8B and Llama 3.1 70B in `$BASE/repo_b2` | E8's per-step job reads no endpoint for two of its six models and E9's score no vLLM twin for two of its three anchors, **and neither fails** — a glob that matches nothing, a `continue` on a missing CSV — so G5 / P2 would read "no vLLM twins scored" |
+
+Also found: **`2139e49` (E9) is not on GitHub** (`origin/main` is `7041cb0`), so the cluster cannot fetch it until it
+is pushed or carried over as a bundle; and the Hugging Face token of 2 Nov is gone (no token file, no `HF_TOKEN`).
+
+The 11 edits in `repo_s2` were the seven run ledgers, `per_run.csv` with its meta (2 Nov's unrestricted scoring,
+section 7), and two hand-patches that the committed code supersedes: `--only` on `verify` alone (the half of `5d8127d`
+whose absence section 7 describes) and the setting filter in `e9_4_select.cost_table`. Each ledger is the stage-1 rows
+plus every stage-2 attempt made on the cluster: OLMo 3.1 32B, Gemma 4 E4B, Phi-4 and Ministral 3 14B +22,200 (E2 1,080
++ E3 2,400 + E4 1,440 + E5 17,280), Llama 3.1 8B +22,201 with E5's repaired run, Gemma 4 31B +3,480, gpt-oss-20b
++18,720.
+
+### What was done, each step checked before the next
+
+1. **`repo_s2` to `b5baebb`.** The 11 edited files, the four untracked `verify_*_open.json` that `b5baebb` tracks, and
+   the two old batch scripts were copied aside byte for byte: 19 files, 218 MB, every copy `cmp`-identical, with an
+   MD5SUMS. Two checks came before anything was discarded. **Every line `b5baebb` commits to a ledger is in the
+   cluster's copy** (0 missing in all seven), and the four verify files are byte-identical to the committed ones. Then
+   the edits were discarded, `main` fast-forwarded to `b5baebb`, and the cluster's ledgers put back: they are the
+   superset, and they stay as local edits.
+2. **`repo_s3` at `7041cb0`**: a local clone of `repo_s2`, its origin set to GitHub, fast-forwarded to `7041cb0` =
+   `origin/main`.
+3. **The batch scripts** were installed in both clones and md5-checked against the laptop: `stage2_b200` `29e63d9c`,
+   `pack_stage` `ebd867ee`, `mech_b200` `ab3b939a`, and a new **`post_stage.sbatch`** (`fca0a811`). It runs each
+   array's CPU reads: `verify,score --only <key>`, then one of E7's salience job, the pilot's `summarise` over *its
+   own array's* server logs only, or E8's per-step job. The pack and post jobs request the burst QOS (section 1).
+4. **The stage-1 view.** `$BASE/stage1_view/stage1_open/default/default/` holds nine symlinks, one per model, with no
+   model in both trees. `glob` and `os.path.exists` follow them, so no code changed. E8's post job reads the view, as do
+   `mech_b200.sbatch`'s `mechC` and `mechScore`.
+5. **Gates before any GPU.** The three manifests hash to their registered values (`03d13524…`, `05d54102…`,
+   `6114d0ec…`). On the login node `e9_runner.verify_fingerprint` gave four verdicts:
+   * it **accepts** E7 (1,440 cells × 6) and the pilot (768 × 4) from `repo_s2`;
+   * it **accepts** E8 (2,880 × 6) from `repo_s3`;
+   * it **refuses** E7 from `repo_s3`, on exactly `agent/v2_agent.py`, `simulation/runner_v2.py` and
+     `experiments/arms_v2.py`. That is the negative control: the guard is live.
+
+   The vLLM preflight's own code path, run with a stub client, built and decided every (persona, arm) of all three
+   manifests: 6, 24 and 12, with 0 fallbacks. Only the live server was left for the in-array preflight. No test
+   covered this. The preflight builds a stateless agent even for the pilot's stateful arms, so for the pilot it checks
+   the server's JSON, not the stateful prompt.
+6. **E9's change is additive for E8.** Four pieces of `2139e49` touch shared code, and none changes E8's reading:
+   * `mech_checks` returns nothing for a manifest without an `interventions` block;
+   * `score` skips only mech manifests;
+   * the runner refuses only mech manifests;
+   * the start-design check, which E9 rewrote from the setting's name to what the runner builds, reads `target` both
+     ways on all 17,280 cadence configuration-cells.
+
+   So `repo_s3` can move to `2139e49` during E8's tail, as the brief has it, and E8's post job reads the same at either
+   commit.
+7. **E9's known-answer inputs** are in `$BASE/datasets/mech_refusal`. They were fetched from the URLs, and under the
+   names, that `e9_mech/known_answer.FILES` uses; its `download()` skips files that already exist. The counts are
+   harmful train 260 items, val 39, test 572; harmless train 18,793, val 6,264, test 6,266; JailbreakBench 100. That is
+   enough for the published 128 / 32 / 100 draw. `sbatch --test-only` accepted `mechEnv` on the CPU partition with
+   `--gpus=0`.
+
+### The chain, submitted 06:34:52 UTC 6 Nov
+
+| job | what | clone | runs after | limit |
+|---|---|---|---|---|
+| 49907303 | **E7** `0-11%4` | `repo_s2` | — | 12 h |
+| 49907304 / 49907305 | pack E7 / post E7 (`ocean_open`, salience) | `repo_s2` | `afterany:49907303` | |
+| 49907306 | **E6 pilot** `0-15%4` | `repo_s2` | `afterany:49907303` | 4 d |
+| 49907307 / 49907308 | pack pilot / post pilot (`context_pilot`, summarise over `vllm_srv_49907306_*`) | `repo_s2` | `afterany:49907306` | |
+| 49907309 | **E8** `0-11%4` | `repo_s3` | `afterany:49907306` | 20 h |
+| 49907310 / 49907311 | pack E8 / post E8 (`cadence_open`, steps against the view) | `repo_s3` | `afterany:49907309` | |
+
+E7's and E8's limits were lowered from four days to about three times their longest projected task (3.3 h and 6.4 h),
+so the backfill scheduler can place them. A limit that is hit costs a resubmission, not runs, because the runner
+resumes from its checkpoint. The pilot keeps four days: OLMo 3.1 32B at the full level is projected at 21.4 h.
+
+**E7 started at 06:37:50 UTC on three GPUs**, and task 3 waited on the group memory cap. Both Gemma 4 31B shards were
+healthy after 200 s and passed the live preflight (12 ok, 0 retries, 0 fallbacks). Their runners split the manifest
+exactly, 730 + 710 = 1,440 pending with 0 done, and each server holds 78–79 of its 80 in-flight calls at 39–41 % KV
+cache.
+
+### The projected schedule, and where idle GPU-hours would come from
+
+Per-task projections:
+* E7's and E8's come from `cost.csv`, scaled by the 0.77 that stage 2 measured against it;
+* the pilot's come from `context_pilot/projection.json`, as registered;
+* each task carries a further 0.15 h of load, preflight and packaging.
+
+Simulated on four GPUs:
+
+| | pilot at its projection | pilot at 0.77 | pilot at P1's 2× bar |
+|---|---|---|---|
+| E7 | 0 → 5.1 h | 0 → 5.1 h | 0 → 5.1 h |
+| E6 pilot | 5.1 → 33.4 h | 5.1 → 27.1 h | 5.1 → 60.9 h |
+| E8 | 33.4 → 43.2 h | 27.1 → 36.9 h | 60.9 → 70.8 h |
+| busy GPU-hours | 168.4 | 143.5 | 276.4 |
+| tail idle, chain as submitted | 4.6 | 4.1 | 6.6 |
+| idle, one ideal queue | 1.5 | 1.0 | 2.5 |
+
+Every roster runs longest-first, so each array ends on short tasks. The pilot's OLMo@full starts in its first minute
+and ends before its last short ones. **On the projections the tails cost about 4–7 GPU-hours, and tail-filling recovers
+about 3–4 of them.** The GPU-hours worth watching for are elsewhere:
+* tasks held back by the group caps (section 1);
+* a level whose rate is far off its projection, which is what P1 tests;
+* a server running below its in-flight budget;
+* a task that exits early.
+
+**Tail-filling** applies when a check finds an array with nothing pending and fewer than four tasks running. Here r is
+the number of all our running GPU tasks:
+
+```
+scontrol update JobId=<next array> ArrayTaskThrottle=<4 - r>     # 4 - r must be >= 1: a throttle of 0 means NO limit
+scontrol update JobId=<next array> Dependency=                    # release it early
+scontrol update JobId=<next array> ArrayTaskThrottle=4            # once the earlier array has ended
+```
+
+### E9, after the chain
+
+1. `2139e49` reaches the cluster, either as a push of `main` or as a git bundle through the proxy (not yet decided).
+   The bundle `7041cb0..main` is 197,121 bytes, passes `git bundle verify`, and carries `2139e49` as its one head; its
+   only prerequisite, `7041cb0`, is in `repo_s3`. So E9 does not wait on a push.
+2. Once E8 has no pending task, three steps:
+   * `repo_s3` is fast-forwarded to `2139e49`;
+   * `mechEnv` runs on the CPU partition and the burst QOS (`--gpus=0`, two hours);
+   * `mechA` is submitted on `afterok:` of `mechEnv` **and** `afterany:` of one running E8 task, so it takes the GPU
+     that task frees and never a fifth.
+3. G0 stops everything on failure. The published Llama-3-8B-Instruct runs next, and if that fails too, a report says
+   the tooling was wrong.
+4. `mechB --array=0-2%k`, with k = 4 minus our running GPU tasks. Then `register-directions` on the login node. Its
+   printed manifest sha256, and each direction's sha256, layer, position and doses, go into `DECISION_LOG.md` as a dated
+   addendum **before** `mechC`.
+5. `mechC --array=0-2%k`; `mechScore` and `e9_4_grid --stages verify --only mech_open` on the CPU partition; the push;
+   the pull; `e9_5_e9_analyse` on the laptop.
+
+**Pushes.** The account holder places the token when a push is due: after the pilot (E7 and the pilot together), after
+E8, and after E9. It is removed once the push verifies. `hf_push_runs.py` skips an archive already online at the same
+size, so a later push uploads only the new ones.
+
+### Progress at 18:45 UTC 6 Nov
+
+**The tunnel was down from about 07:00 to 18:30 UTC.** The chain ran unattended through it, as designed: the pilot
+started at 11:54:29, 21 seconds after E7's last task ended.
+
+**E7: complete, every run ok.** All 12 tasks ended `COMPLETED 0:0` between 08:49 and 11:54 UTC (5 h 16 m wall).
+* **Runs.** 8,640 of 8,640 `ok` (1,440 per model), 0 non-ok, 0 with errors. Only 2 runs had any fallback, one in each
+  Gemma 4 E4B shard.
+* **Packaging.** Six archives at 4,567 entries each, 326 MB.
+* **Verify and score.** Verify passed, `"pass": true, "complete": true`: 1,440 of 1,440 per model, 0 missing,
+  0 mismatched. Scoring covered 8,640 runs with 0 errors, under the committed `scoring_json_sha256` (`11284396…`).
+* **Pull and assembly.** The block was pulled with md5 equal on both ends. It was appended to `per_run.csv` as text,
+  after the section 9 assertions, giving 169,006 rows and 8 manifests, LF only. The diff is 8,640 insertions and
+  0 removals.
+
+| model | GPU-h measured (two shards, with load and packaging) | projected | ratio |
+|---|---|---|---|
+| Gemma 4 31B | 7.55 | 8.11 | 0.93 |
+| OLMo 3.1 32B | 4.20 | 5.28 | 0.79 |
+| Ministral 3 14B | 2.47 | 3.47 | 0.71 |
+| Phi-4 | 2.07 | 2.75 | 0.75 |
+| Llama 3.1 8B | 1.87 | 2.60 | 0.72 |
+| Gemma 4 E4B | 0.99 | 1.31 | 0.76 |
+| **E7** | **19.14** | **23.52** | **0.81** |
+
+**E7's salience job FAILED**, so P1 and P5 are unevaluated. `evaluation/salience._design` converts the market features
+to float, and `obs_reported_PE` carries v2.1's `'n/m'` (P/E not meaningful). In a 40-run Gemma 4 E4B sample that is
+6.2 % of E7's rows and 10.2 % of E3's slice rows. `_design` already maps NaN to 0 but cannot parse the string, and it
+had never run on v2.1 per-step data: E3's per-step predictions were left unevaluated for the same reason (section 10).
+Running it needs an analysis decision, the encoding of `'n/m'`, recorded as a deviation, and a commit to run from.
+Two constraints apply. `repo_s2` stays at `b5baebb` while the pilot has unstarted tasks. And `evaluation/` is not
+modified unless the task is about it.
+
+**E7's registered read** (`e9_5_e7_analyse`, laptop): 72 confirmatory tests per model, `bh_within`, the family passed
+explicitly. Claims at q ≤ 0.05:
+
+| OLMo 3.1 32B | Gemma 4 31B | Gemma 4 E4B | Llama 3.1 8B | Phi-4 | Ministral 3 14B |
+|---|---|---|---|---|---|
+| 23 | 43 | 26 | 38 | 53 | 49 (underpowered: MDD at S = 60 is 0.093 against Δ 0.05) |
+
+The registered predictions:
+* **P2 FAILS.** The static arm's OCEAN − MBTI contrast is inside ±0.05 in 21 of 36 counted cells; the bar is two
+  thirds. 4 cells are degenerate at the floor and 8 are underpowered.
+* **P3 FAILS.** O1's pooled memory − static reaches +0.01 in 2 of 6 models; the bar is 5. O2 and ENTJ agree in sign in
+  8 of 10 aggressive cells.
+* **P4 FAILS.** The vocabulary × arm interaction is inside ±0.025 in 21 of 41 admitted cells. Per model: OLMo 6 of 6,
+  Gemma 4 31B 3 of 8, Gemma 4 E4B 0 of 3, Llama 3.1 8B 4 of 8, Phi-4 4 of 8, Ministral 4 of 8.
+* **P1 and P5 are unevaluated.**
+
+The effects do not move one way. Pooled memory − static on band-MAS, n = 240 pairs per cell, MBTI → OCEAN:
+* Ministral aggressive −0.119 → +0.000;
+* OLMo conservative +0.021 → −0.001;
+* Llama 3.1 8B aggressive −0.244 → +0.041, a sign flip;
+* Gemma 4 31B aggressive +0.078 → +0.194, larger.
+
+The written read, `E7_RESULTS.md`, waits for P1 and P5.
+
+**The E6 pilot: Ministral 3 14B at the full level produced no usable run.** Task 2 ended `COMPLETED 0:0` in 2 h against
+a projected 13.6 h. All 192 runs are `contaminated`, at 366–685 s each.
+
+The server log holds 77,418 `400 Bad Request` lines: "This model's maximum context length is 65536 tokens … your prompt
+contains 66093 input tokens". In a sample run 68 of 200 calls succeeded and 132 fell back.
+
+The full level keeps history up to a **60,000-token budget counted in `o200k_base`** (`agent/stateful_agent.py`,
+`arms_v2`). With the system prompt and the day's observation, a prompt reaches about 62,000 such tokens once the budget
+binds, around day 67. Each served model counts that text with its own tokenizer. The ratios, measured on a rendered
+pilot prompt with each model's chat template, and what they give for that ~62,000-token prompt:
+
+| model | ratio | prompt at the bound |
+|---|---|---|
+| OLMo 3.1 32B | 1.019 | 63,200 |
+| Llama 3.1 8B | 1.022 | 63,300 |
+| Ministral 3 14B | 1.089 | **67,500**, observed 66,093 |
+| Gemma 4 E4B | 1.085 | **67,200** |
+
+`context_pilot/workers.csv` had marked every full level `fits_served` because it compared the typical need (57,750 for
+Ministral) with the served length, not the bound in the model's own tokenizer. **Gemma 4 E4B at the full level, task 9,
+not yet started, will overflow the same way.** The preflight could not have caught it: it makes two stateless
+decisions.
+
+**The pilot's other levels are clean so far and slower than projected.** Elapsed time plus the runner's ETA, against
+the projection:
+
+| task | measured (h) | projected (h) | ratio |
+|---|---|---|---|
+| OLMo@full | 29.3 | 21.3 | 1.38 |
+| OLMo@50 | 28.2 | 15.2 | 1.86 |
+| Ministral@50 | 19.9 | 9.6 | 2.07, past P1's factor-2 bar |
+| Llama 3.1 8B@full | 16.0 | 10.3 | 1.55 |
+
+Re-projected on these ratios:
+* the pilot about 162 GPU-h, against 108 projected, ending around 05:45 UTC 8 Nov;
+* E8 about 40 GPU-h, ending around 15:00 UTC 8 Nov;
+* E7, the pilot and E8 together about 221 GPU-h, and about 284–326 of the 400 once E9's 63–105 is added.
+
+### Progress at 07:05 UTC 7 Nov
+
+**The tunnel dropped again overnight, and came back at 07:00 UTC.** The watcher went silent after 18:30 UTC: no event
+and no 00:30 heartbeat. So the laptop most likely slept, which suspends the watcher and kills the ControlMaster's
+connection with it. Nothing on the cluster depends on either.
+
+**The pilot overnight:**
+
+| task | outcome | measured (h) | projected (h) |
+|---|---|---|---|
+| Llama 3.1 8B@full | **192 of 192 ok** | 14.5 | 10.3 |
+| Ministral@50 | 191 ok, 1 contaminated | 18.9 | 9.6 |
+| OLMo@full (running) | 125 of 192 so far, 0 non-ok | — | — |
+| OLMo@50 (running) | 142 of 192 so far, 4 contaminated | — | — |
+| Llama 3.1 8B@50 (running) | 16 done, ETA 24.7 h | about 3.6× its projection | 7.5 |
+
+Llama 3.1 8B@50's server sits at 96 % KV with 10 requests waiting, saturated but slow.
+
+**Every level-50 contamination is the same overflow** ("maximum context length is 65536 tokens"):
+* OLMo 3.1 32B: ISFJ memory runs in crash (3) and flat (1);
+* Ministral 3 14B: one INTJ memory run in crash.
+
+The 50-day window carries no token budget, so a run with long replies outgrows the served length partway through.
+OLMo's native window *is* 65,536, so those runs cannot fit on OLMo at any served length. Ministral (262,144) and
+Gemma 4 E4B (131,072) have headroom.
+
+**Our GPUs fell to three at 06:45 UTC.** Task 6 waits on `Priority`, the partition's queue, while the group stands at
+15 of 16. The pending pilot tasks' limit was lowered from four days to two, still about 7× the longest remaining
+projection, so the backfill scheduler can place them.
+
+**The watcher had a bug, now fixed.** Its parser required 9 fields on a per-task line that has 8, so every per-task
+check went unapplied from 6 Nov: new errors, rising non-ok counts, stalls, servers below budget. That is why
+Ministral's 192 contaminated runs raised no event. Checked on a live snapshot after the fix: it flagged OLMo@50's 4
+non-ok runs at once.
+
+**The E7 salience fix is prepared, not applied.** It is a patch to `load_runs` in `tools/phase9/e9_5_e7_salience.py`;
+`evaluation/` is untouched. Each market feature that is not numeric is read with `pd.to_numeric(errors="coerce")`, so
+`'n/m'` becomes missing and `_design` codes it 0 (a valid P/E is never 0); the count is printed. A test on a frame
+with `'n/m'` passes under pandas 3. The first draft keyed on `dtype == object`, which pandas 3's `str` dtype skips, so
+it would have crashed the same way. It waits on approval as a numbered deviation of E7's registration, and on a
+commit to run from.
+
+**Re-projected again:**
+* the pilot about 173 GPU-h, against 108 projected, ending between 08:00 and 15:00 UTC 8 Nov;
+* E8 about 40 GPU-h, ending around 9 Nov 00:00–03:00 UTC;
+* E7, the pilot and E8 together about 232 GPU-h, and about 295–337 of the 400 with E9.

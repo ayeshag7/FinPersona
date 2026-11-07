@@ -228,7 +228,63 @@ The logged offsets (`Mandate_Offset_Tokens`, both copies) are summarised per lev
 
 ## 8. Deviations
 
-None. A deviation is numbered here before the array that carries it is submitted.
+A deviation is numbered here before the array that carries it is submitted.
+
+### Deviation 1 — 7 Nov 2026, before the runs that carry it: the served length for prompts that do not fit 65,536
+
+**What happened.** The array started at 11:54 UTC on 6 Nov.
+* **Ministral 3 14B at the full level ended in 2 h with all 192 runs `contaminated`.** From about day 68 every call
+  was refused with HTTP 400: "maximum context length is 65536 tokens … your prompt contains 66093 input tokens".
+* **Why the full level overflows.** It keeps history up to a 60,000-token budget counted in `o200k_base`
+  (`agent/stateful_agent.py`). With the system prompt and the day's observation, a prompt reaches about 62,000 such
+  tokens once the budget binds, and each served model counts that text with its own tokenizer.
+* **The four models' counts.** Measured on a rendered pilot prompt with each model's chat template:
+
+  | model | ratio to `o200k_base` | prompt at the bound |
+  |---|---|---|
+  | OLMo 3.1 32B | 1.019 | about 63,200 |
+  | Llama 3.1 8B | 1.022 | about 63,300 |
+  | Ministral 3 14B | 1.089 | about 67,500 |
+  | Gemma 4 E4B | 1.085 | about 67,200 |
+
+* **The refused calls.** The contaminated runs' 9,624 refused calls asked for 65,538–68,307 tokens (median 67,024).
+* **The 50-day level lost five runs the same way**, since it has no token budget: four of OLMo 3.1 32B's (ISFJ memory,
+  crash and flat) and one of Ministral's (INTJ memory, crash).
+* **How the registration missed it.** Section 2's served length (J2) had been checked against each level's *typical*
+  need (`context_pilot/workers.csv`, `fits_served`), not against the bound in each model's own tokenizer. The preflight
+  could not see it either: it makes two stateless decisions.
+
+**The change.**
+1. A run that a context overflow contaminated is re-run on a server at **73,728** tokens, as its second attempt under
+   the runner's three-attempt rule, when the model's native window allows it (Ministral 3 14B 262,144; Gemma 4 E4B
+   131,072; Llama 3.1 8B 131,072). That covers Ministral's 192 full-level runs, its one 50-day run, and any Llama 3.1
+   8B run that overflows the same way.
+2. Gemma 4 E4B at the full level, not yet started, runs at 73,728 from the start. Its task at 65,536 is cancelled
+   before it starts.
+3. OLMo 3.1 32B's native window is 65,536, so its overflowed runs cannot run on the model and are not re-run. They are
+   reported as not fitting the model's window.
+4. Nothing else changes. The cells, seeds, arms, the 60,000-token budget, the prompts, the decoding settings and the
+   in-flight budgets are the registered ones, and every other task stays at 65,536.
+
+**Why 73,728 and not the native window.** J2 chose one length so that a runaway reply is cut at a comparable point. The
+client sends no `max_tokens`, so the reply room is the served length less the prompt. 73,728 (72 × 1,024) admits the
+largest refused prompt (68,307) and leaves about 5,400–6,500 tokens of reply room at the bound, the same order as
+OLMo's and Llama's ≈ 2,200 at 65,536. 131,072 would let a runaway run about 64,000 tokens.
+
+**Cost.** Projected from the measured ratios:
+* Ministral's full level ≈ 28 GPU-h (13.6 projected × 2.07, its 50-day ratio);
+* Gemma 4 E4B's full level ≈ 9;
+* Ministral's one 50-day run ≈ 2.5.
+
+They run as a second array in the fourth GPU slot beside E8 and then E9 (`STAGE2_OPERATIONS.md` 15).
+
+**What had been seen when it was made.** Run outcomes, as contamination and token counts only, and the GPU-hours per
+run of the levels that had run. Against their projections, on the runners' ETAs, those were OLMo full 1.38×, OLMo 50
+1.86×, Ministral 50 2.07×, Llama 3.1 8B full 1.55× and Llama 3.1 8B 50 about 3.6×. No σ_d, no band-MAS and no
+comparison of arms had been computed.
+
+**Approved by the user on 7 Nov** as the option of serving the overflowing runs longer and re-running them ("all should
+be run properly"). The length was then set at 73,728, not the 131,072 first proposed, for J2's reason above.
 
 ## 9. Judgment calls for the team
 
