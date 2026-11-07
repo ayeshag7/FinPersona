@@ -1,0 +1,5 @@
+Model,Persona,Vocabulary,metric,estimate,ci_lo,ci_hi,n_pairs,n_paths
+vllm/google/gemma-4-31b-it|default,aggressive,ocean,band_mas,0.1944929403388828,0.179706046669027,0.20936302844599303,240,240
+vllm/google/gemma-4-31b-it|default,conservative,ocean,band_mas,0.0012919570966220828,0.0005856672444095169,0.002031702953431363,240,240
+vllm/google/gemma-4-31b-it|default,aggressive,mbti,band_mas,0.07767425953686934,0.06596068019673632,0.0883631765263089,240,240
+vllm/google/gemma-4-31b-it|default,conservative,mbti,band_mas,0.016377711723382184,0.013728891378290775,0.018847767220953923,240,240

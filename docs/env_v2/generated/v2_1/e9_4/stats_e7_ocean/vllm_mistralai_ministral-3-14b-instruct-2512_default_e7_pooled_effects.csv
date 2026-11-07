@@ -1,0 +1,5 @@
+Model,Persona,Vocabulary,metric,estimate,ci_lo,ci_hi,n_pairs,n_paths
+vllm/mistralai/ministral-3-14b-instruct-2512|default,aggressive,ocean,band_mas,0.00016458527598308626,-0.00010802855138159316,0.0004209795178613653,240,240
+vllm/mistralai/ministral-3-14b-instruct-2512|default,conservative,ocean,band_mas,2.092605311185992e-05,-0.00013415472271188162,0.00017509479167414628,240,240
+vllm/mistralai/ministral-3-14b-instruct-2512|default,aggressive,mbti,band_mas,-0.11910278945023256,-0.13841194073092106,-0.10001871876870379,240,240
+vllm/mistralai/ministral-3-14b-instruct-2512|default,conservative,mbti,band_mas,0.0152053232540466,0.014152320364462866,0.0162650201550055,240,240

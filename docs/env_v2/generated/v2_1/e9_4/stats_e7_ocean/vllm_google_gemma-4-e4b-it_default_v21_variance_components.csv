@@ -1,0 +1,4 @@
+metric,vc_path,residual,converged,at_boundary,optimizer,reml_llf,role,error
+band_mas,0.00020904470082880758,0.003459201357364026,True,,best,3843.024877066997,descriptive (P8-17),
+v21_mcr_D_0.05,2.6973553042647386e-13,0.0026508534900847483,True,path,best,4284.250848983718,descriptive (P8-17),
+v21_mcr_D_0.002,1.3084320078147313e-13,0.0012687539834089388,True,path,best,5327.625289698774,descriptive (P8-17),

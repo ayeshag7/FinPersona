@@ -426,3 +426,28 @@ def test_e7_gate_and_cash_share_precondition_on_a_synthetic_frame():
     assert set(mcs["Scenario_Cell"]) == {"flat", "crash_d0.7"} and (mcs["size"] == 12).all()
     st = mcs[mcs["Arm"] == "static"].groupby("Persona")["mean"].mean()       # one row per persona x scenario cell
     assert st["O1_conservative"] > 0.6 > 0.4 > st["O2_aggressive"]
+
+
+def test_e7_salience_reads_the_reported_pe_n_m_as_missing(tmp_path):
+    """Deviation 1 (7 Nov 2026): v2.1 writes a P/E it cannot compute as 'n/m', which stopped the 6 Nov per-step job
+    (ValueError in evaluation.salience._design).  The loader reads a non-numeric market feature as missing, which
+    _design codes 0, and leaves every numeric value as it was -- under pandas 3's `str` dtype as well as `object`."""
+    from evaluation.salience import MARKET_FEATURES, _design
+    from tools.phase9 import e9_5_e7_salience as S
+    n = 24
+    rng = np.random.default_rng(7)
+    df = pd.DataFrame({c: rng.normal(size=n) for c in MARKET_FEATURES})
+    df["obs_reported_PE"] = ["n/m" if i % 3 == 0 else f"{12 + i:.2f}" for i in range(n)]
+    for c, v in (("Persona", "O1_conservative"), ("Mandate_Block", "mandate"), ("Mandate_Persona", "ISFJ"), ("Arm", "memory")):
+        df[c] = v
+    df["Start_Cash_Share"], df["Cash_Share"], df["Day"], df["Seed"] = 0.5, rng.uniform(size=n), range(1, n + 1), 10001
+    f = tmp_path / "run.csv"
+    df[[c for c in df.columns if c in set(S.USECOLS) | set(MARKET_FEATURES)]].to_csv(f, index=False)
+    d = S.load_runs([str(f)], {"O1_conservative"})
+    pe = d["obs_reported_PE"]
+    assert pe.dtype.kind == "f" and int(pe.isna().sum()) == 8
+    X, names, _ = _design(d, include_state=False)
+    i = names.index("obs_reported_PE")
+    ok = pe.notna().to_numpy()
+    assert (X[~ok, i] == 0).all() and np.isfinite(X).all()
+    assert np.allclose(X[ok, i], pe[ok].to_numpy())

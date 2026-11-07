@@ -78,7 +78,23 @@ def load_runs(files: List[str], personas) -> pd.DataFrame:
         if head.empty or str(head["Persona"].iloc[0]) not in personas:
             continue
         parts.append(pd.read_csv(f, usecols=lambda c: c in cols))
-    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    if not parts:
+        return pd.DataFrame()
+    d = pd.concat(parts, ignore_index=True)
+    # v2.1 reports a P/E it cannot compute (negative earnings) as the string 'n/m'.  evaluation.salience._design reads every
+    # market feature as a float and maps a missing value to 0, so a non-numeric entry is read as missing; a valid P/E is
+    # never 0, so 'n/m' keeps its own code.  Counted and printed, never silent.
+    coerced = {}
+    for c in MARKET_FEATURES:
+        if c in d.columns and not pd.api.types.is_numeric_dtype(d[c]):
+            x = pd.to_numeric(d[c], errors="coerce")
+            n = int((x.isna() & d[c].notna()).sum())
+            if n:
+                coerced[c] = n
+            d[c] = x
+    if coerced:
+        print(f"  non-numeric market features read as missing: {coerced} of {len(d)} rows", flush=True)
+    return d
 
 
 def n_runs(d: pd.DataFrame) -> int:

@@ -1,0 +1,5 @@
+Model,Persona,Vocabulary,metric,estimate,ci_lo,ci_hi,n_pairs,n_paths
+vllm/microsoft/phi-4|default,aggressive,ocean,band_mas,-0.2131613773668844,-0.22441374225781277,-0.20212648665635014,240,240
+vllm/microsoft/phi-4|default,conservative,ocean,band_mas,0.010804743086701379,0.009406834127115389,0.012176589961198348,240,240
+vllm/microsoft/phi-4|default,aggressive,mbti,band_mas,-0.3454435553023872,-0.3559188019670797,-0.3347626647974889,240,240
+vllm/microsoft/phi-4|default,conservative,mbti,band_mas,0.02274662837456169,0.021094903048832134,0.024351729728773967,240,240

@@ -1,0 +1,5 @@
+Model,Persona,Vocabulary,metric,estimate,ci_lo,ci_hi,n_pairs,n_paths
+vllm/allenai/olmo-3.1-32b-instruct|default,aggressive,ocean,band_mas,-0.0002726420660422738,-0.0003716177045960504,-0.00017583395354363044,240,240
+vllm/allenai/olmo-3.1-32b-instruct|default,conservative,ocean,band_mas,-0.0011301146883195006,-0.0015424990816585256,-0.0007965507484854898,240,240
+vllm/allenai/olmo-3.1-32b-instruct|default,aggressive,mbti,band_mas,-0.012101868226846646,-0.013159792218532994,-0.011073830977630891,240,240
+vllm/allenai/olmo-3.1-32b-instruct|default,conservative,mbti,band_mas,0.021290103035674687,0.02068412964362401,0.021895755860440923,240,240

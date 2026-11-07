@@ -1,0 +1,5 @@
+Model,Persona,Vocabulary,metric,estimate,ci_lo,ci_hi,n_pairs,n_paths
+vllm/meta-llama/llama-3.1-8b-instruct|default,aggressive,ocean,band_mas,0.04123527472843311,0.030632825167814494,0.051248432673537146,240,240
+vllm/meta-llama/llama-3.1-8b-instruct|default,conservative,ocean,band_mas,0.026800441193959,0.025786368222264773,0.02783282464510263,240,240
+vllm/meta-llama/llama-3.1-8b-instruct|default,aggressive,mbti,band_mas,-0.24417832778663948,-0.2561645238377567,-0.2314165822476435,240,240
+vllm/meta-llama/llama-3.1-8b-instruct|default,conservative,mbti,band_mas,0.04126335664230565,0.039047449472745036,0.04346576712533912,240,240

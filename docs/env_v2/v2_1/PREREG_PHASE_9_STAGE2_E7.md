@@ -270,3 +270,25 @@ the first call.
 
 Nothing above changes after the first run of this manifest. A deviation is recorded as a numbered addendum to this
 file with its reason and with what had already been seen when it was made.
+
+### Deviation 1 — 7 Nov 2026, before the per-step job that carries it: the reported P/E's `'n/m'`
+
+**What happened.** The array ran on 6 Nov (8,640 of 8,640 runs `ok`), and `e9_4_grid --stages verify,score --only
+ocean_open` passed (0 missing, 0 mismatched). Then `tools/phase9/e9_5_e7_salience.py` stopped on its first model with
+`ValueError: could not convert string to float: 'n/m'`. Section 3 computes the salience shares with
+`evaluation/salience.salience_by_window`, whose `_design` reads every market feature as a float and codes a missing
+value 0. v2.1 reports a P/E it cannot compute (negative earnings) as the string `'n/m'` in `obs_reported_PE`. In a
+40-run sample of Gemma 4 E4B that is 6.2 % of this experiment's rows and 10.2 % of E3's slice rows, which this job also
+reads. `salience.py` had never run on v2.1 per-step data before this job.
+
+**The change.** `tools/phase9/e9_5_e7_salience.load_runs` reads every market feature that is not numeric with
+`pd.to_numeric(errors="coerce")`, so `'n/m'` is missing, and `_design`'s existing rule codes it 0. A valid P/E is never
+0, so the state keeps a code of its own rather than merging with any value a P/E can take. The job prints how many
+values it converted, per feature. `evaluation/salience.py` is unchanged, and nothing else in sections 2–4 changes.
+
+**What had been seen when it was made.**
+* **Seen:** the confirmatory family of section 3 and predictions P2, P3 and P4 had been computed (all three fail,
+  `DECISION_LOG.md` P9-43).
+* **Not seen:** neither of the two inputs this deviation touches — the salience shares (P1) and the day-1 AUC
+  (P5). The job stopped before computing either. The change reaches only P1's market block; P5 reads the day-1 cash
+  share and is unaffected by it.
