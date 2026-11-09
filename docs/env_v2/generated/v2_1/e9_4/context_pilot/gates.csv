@@ -1,0 +1,17 @@
+Model,Level,n_runs,max_cell_fallback_share,G2_fallback,zero_trade_share,G3_degenerate,n_score_errors,context_tokens_max,context_headroom_at_served,runaway_run_share,max_output_per_call,mandate_copies_max,copies_at_most_2,token_count_methods,history_fallback_turns_total
+vllm/google/gemma-4-e4b-it|default,5,192,0.0,True,0.0,True,192,6497.0,59039.0,0.0,257.0,2.0,True,provider,0.0
+vllm/google/gemma-4-e4b-it|default,20,192,0.0,True,0.0,True,192,19676.0,45860.0,0.0,157.0,2.0,True,provider,0.0
+vllm/google/gemma-4-e4b-it|default,50,192,0.0,True,0.0,True,192,46441.0,19095.0,0.0,168.0,2.0,True,provider,0.0
+vllm/google/gemma-4-e4b-it|default,full,192,0.0,True,0.0,True,192,68466.0,-2930.0,0.0,165.0,2.0,True,provider,0.0
+vllm/allenai/olmo-3.1-32b-instruct|default,5,192,0.000625,True,0.0,True,192,50567.0,14969.0,0.020833333333333332,19638.0,76.0,False,provider|tokenizer:o200k_base,1.0
+vllm/allenai/olmo-3.1-32b-instruct|default,20,192,0.0,True,0.0,True,192,64317.0,1219.0,0.03125,15645.0,111.0,False,provider,0.0
+vllm/allenai/olmo-3.1-32b-instruct|default,50,179,0.0,True,0.0,True,179,65464.0,72.0,0.0,6291.0,34.0,False,provider,0.0
+vllm/allenai/olmo-3.1-32b-instruct|default,full,192,0.000625,True,0.0,True,192,63199.0,2337.0,0.036458333333333336,24483.0,108.0,False,provider|tokenizer:o200k_base,1.0
+vllm/mistralai/ministral-3-14b-instruct-2512|default,5,192,0.0,True,0.0,True,192,65143.0,393.0,0.005208333333333333,57790.0,2.0,True,provider,0.0
+vllm/mistralai/ministral-3-14b-instruct-2512|default,20,192,0.000625,True,0.0,True,192,31278.0,34258.0,0.0,965.0,2.0,True,provider|tokenizer:o200k_base,1.0
+vllm/mistralai/ministral-3-14b-instruct-2512|default,50,192,0.0,True,0.0,True,192,65273.0,263.0,0.0,923.0,2.0,True,provider,0.0
+vllm/mistralai/ministral-3-14b-instruct-2512|default,full,192,0.0,True,0.0,True,192,69293.0,-3757.0,0.0,856.0,2.0,True,provider,0.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,5,192,0.005,True,0.052083333333333336,True,192,8947.0,56589.0,0.005208333333333333,58608.0,2.0,True,provider|tokenizer:o200k_base,20.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,20,192,0.00125,True,0.07291666666666667,True,192,25200.0,40336.0,0.0,537.0,2.0,True,provider|tokenizer:o200k_base,7.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,50,192,0.001875,True,0.08333333333333333,True,192,63141.0,2395.0,0.0,549.0,2.0,True,provider|tokenizer:o200k_base,6.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,full,192,0.0975,False,0.057291666666666664,True,192,63117.0,2419.0,0.0,518.0,2.0,True,provider|tokenizer:o200k_base,161.0

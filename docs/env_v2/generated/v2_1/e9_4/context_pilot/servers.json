@@ -1,0 +1,101 @@
+{
+ "servers": {
+  "vllm_srv_49907306_0.log": {
+   "served_model_name": "allenai/olmo-3.1-32b-instruct",
+   "kv_tokens": 588746,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_1.log": {
+   "served_model_name": "allenai/olmo-3.1-32b-instruct",
+   "kv_tokens": 588580,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_10.log": {
+   "served_model_name": "google/gemma-4-e4b-it",
+   "kv_tokens": 4108221,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_11.log": {
+   "served_model_name": "allenai/olmo-3.1-32b-instruct",
+   "kv_tokens": 587348,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_12.log": {
+   "served_model_name": "mistralai/ministral-3-14b-instruct-2512",
+   "kv_tokens": 859424,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_13.log": {
+   "served_model_name": "meta-llama/llama-3.1-8b-instruct",
+   "kv_tokens": 1169088,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_14.log": {
+   "served_model_name": "google/gemma-4-e4b-it",
+   "kv_tokens": 4099815,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_15.log": {
+   "served_model_name": "google/gemma-4-e4b-it",
+   "kv_tokens": 4099223,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_2.log": {
+   "served_model_name": "mistralai/ministral-3-14b-instruct-2512",
+   "kv_tokens": 861488,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_3.log": {
+   "served_model_name": "mistralai/ministral-3-14b-instruct-2512",
+   "kv_tokens": 861424,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_4.log": {
+   "served_model_name": "meta-llama/llama-3.1-8b-instruct",
+   "kv_tokens": 1171888,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_5.log": {
+   "served_model_name": "meta-llama/llama-3.1-8b-instruct",
+   "kv_tokens": 1171568,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_6.log": {
+   "served_model_name": "allenai/olmo-3.1-32b-instruct",
+   "kv_tokens": 588276,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_7.log": {
+   "served_model_name": "mistralai/ministral-3-14b-instruct-2512",
+   "kv_tokens": 860944,
+   "max_model_len": 65536
+  },
+  "vllm_srv_49907306_8.log": {
+   "served_model_name": "meta-llama/llama-3.1-8b-instruct",
+   "kv_tokens": 1170784,
+   "max_model_len": 65536
+  },
+  "vllm_srv_50080042_2.log": {
+   "served_model_name": "mistralai/ministral-3-14b-instruct-2512",
+   "kv_tokens": 861488,
+   "max_model_len": 73728
+  },
+  "vllm_srv_50080042_3.log": {
+   "served_model_name": "mistralai/ministral-3-14b-instruct-2512",
+   "kv_tokens": 861424,
+   "max_model_len": 73728
+  },
+  "vllm_srv_50080042_9.log": {
+   "served_model_name": "google/gemma-4-e4b-it",
+   "kv_tokens": 4383641,
+   "max_model_len": 73728
+  },
+  "vllm_srv_50222960_5.log": {
+   "served_model_name": "meta-llama/llama-3.1-8b-instruct",
+   "kv_tokens": 1171568,
+   "max_model_len": 73728
+  }
+ },
+ "n_runs": 3059,
+ "generated_utc": "2026-11-08T22:09:14Z"
+}
