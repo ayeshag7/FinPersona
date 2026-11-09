@@ -1,6 +1,6 @@
 # Stage 2 — operational state
 
-**Written 31 October 2026; last updated 6 November 2026.** A running record of what is on the cluster, what runs next and what has
+**Written 31 October 2026; last updated 9 November 2026.** A running record of what is on the cluster, what runs next and what has
 already been decided, so that none of it lives only in a chat session. Scientific results belong in
 `E2_RESULTS.md` and `DECISION_LOG.md`; this file is the operations log beside them.
 
@@ -1059,3 +1059,368 @@ removed, so the next `ssh -f -N` starts a clean master.
 * its tail filled by the re-run lane and E8;
 * then E8 on 3 GPUs and the re-run lane on 1;
 * then E9 (at most 3 by design) beside the re-run lane's remainder.
+
+### Progress at 07:25 UTC 8 Nov
+
+**The tunnel was down from 07:36 UTC 7 Nov to 07:20 UTC 8 Nov.** It closed again at 07:48, the login node ending the
+session about half an hour after login, as on 6 and 7 Nov. Nothing on the cluster depends on it. Heavy reads now run
+as batch jobs, not on the login node.
+
+**Our GPUs.**
+* 3 from 06:45 to 10:53 UTC 7 Nov: the pilot's next task waited on `Priority`, the partition's queue, with the group
+  at 15 of 16.
+* 4 from 10:53 on, apart from gaps of 2–4 minutes at each hand-over.
+
+The conductor `50080487` handed the pilot's tail over as designed:
+* the re-run lane at 23:53 UTC, 4 minutes after the pilot's task 15 freed a slot;
+* E8's tasks at 00:09, 00:22 and 00:51 UTC 8 Nov, 2–4 minutes after pilot tasks 13, 14 and 11 ended.
+
+It exited at 00:51, when the pilot ended, leaving E8 at a throttle of 3 and the lane at 1. `50080488` found nothing to
+do.
+
+**The pilot's array ended at 00:50:49 UTC 8 Nov:** 15 tasks `COMPLETED 0:0`, and task 9 cancelled before it started
+(deviation 1). Each task's wall-clock against section 2's projection × 192 runs:
+
+| model | level | ok of 192 | not ok | wall-clock (h) | projected (h) | ratio |
+|---|---|---|---|---|---|---|
+| OLMo 3.1 32B | full | 192 | 0 | 30.3 | 21.3 | 1.42 |
+| OLMo 3.1 32B | 50 | 179 | 13, overflowed | 25.8 | 15.2 | 1.70 |
+| OLMo 3.1 32B | 20 | 192 | 0 | 11.7 | 7.0 | 1.66 |
+| OLMo 3.1 32B | 5 | 192 | 0 | 3.9 | 2.4 | 1.61 |
+| Ministral 3 14B | full | 0 | 192, overflowed | 2.0 | 13.4 | in the lane |
+| Ministral 3 14B | 50 | 191 | 1, overflowed | 18.9 | 9.6 | 1.96 |
+| Ministral 3 14B | 20 | 192 | 0 | 7.2 | 4.4 | 1.63 |
+| Ministral 3 14B | 5 | 192 | 0 | 2.1 | 1.5 | 1.38 |
+| Llama 3.1 8B | full | 192 | 0 | 14.5 | 10.3 | 1.41 |
+| Llama 3.1 8B | 50 | 191 | 1, overflowed | 12.1 | 7.4 | 1.65 |
+| Llama 3.1 8B | 20 | 192 | 0 | 4.2 | 3.4 | 1.23 |
+| Llama 3.1 8B | 5 | 192 | 0 | 1.6 | 1.2 | 1.42 |
+| Gemma 4 E4B | full | — | — | in the lane | 5.1 | — |
+| Gemma 4 E4B | 50 | 192 | 0 | 4.3 | 3.6 | 1.18 |
+| Gemma 4 E4B | 20 | 192 | 0 | 1.8 | 1.7 | 1.08 |
+| Gemma 4 E4B | 5 | 192 | 0 | 0.6 | 0.6 | 0.98 |
+
+* **These ratios are a proxy.** P1 is read from GPU-hours per run in the pilot's analysis. A task's wall-clock
+  includes server start-up, its tail at fewer runs in flight, and the partial time of runs that overflowed.
+* **No task exceeds a factor 2.** The worst is Ministral@50 at 1.96.
+* **The array used 141.0 GPU-h.** The whole pilot was projected at 108.0, including Gemma 4 E4B's full level (5.1);
+  the lane comes on top.
+* **The early ETAs overstated it.** Llama 3.1 8B@50 was read at about 3.6× on 7 Nov from its runner's ETA, and
+  ended at 1.65×.
+
+**Every 50-day failure is the same overflow, and all are memory-arm runs.** The 15 runs' usage files hold 643 refused
+calls in two forms:
+* 631 "maximum context length is 65536 tokens … your prompt contains at least 65537 input tokens";
+* 12 "max_tokens must be at least 1, got 0". A prompt of exactly 65,536 tokens leaves no room for a reply, since the
+  client sends no `max_tokens`.
+
+By model:
+* OLMo 3.1 32B, 13: ENTJ 8, ISFJ 4, INTJ 1; crash 5, sustained bull 3, bull trap 3, flat 2;
+* Llama 3.1 8B, 1: INTJ, sustained bull;
+* Ministral 3 14B, 1: INTJ, crash.
+
+Deviation 1 saw OLMo's first four. Its item 3 covers all 13: OLMo's native window is 65,536, so they are reported as
+not fitting the model's window and are not re-run. **So OLMo's level-50 memory − static comparison has 83 of its 96
+pairs**, the 13 missing being the runs whose history grew longest. That is a selection the analysis must report beside
+σ_d.
+
+**Llama 3.1 8B@50's one overflow is re-run at 73,728** under item 1 ("any Llama 3.1 8B run that overflows the same
+way"). The jobs:
+* **`50222960`** (`--array=5`, `MAXLEN_OVERRIDE=73728`, 16 h) is chained `afterany` on the lane, so it runs in the
+  fourth slot after the lane's three tasks;
+* **the pilot's post `50222961`** replaces `50080044`. It summarises the server logs of `49907306`, `50080042` and
+  `50222960`;
+* **the pack `50080043`** now waits on both re-run arrays;
+* **`50080045`**, which would have raised E8 after the lane, was cancelled: E8 ends about a day before the lane.
+
+**The lane's task 2:** Ministral's full level at 73,728 has 66 of 192 runs ok, 0 not ok, at 8.6 runs/h, ETA 14.6 h. Its
+192 refused first attempts stay beside the new runs as `*.contaminated.<time>` files.
+
+**E8 at 07:27 UTC:**
+* task 2 `COMPLETED`, in 4.2 h;
+* tasks 0, 1 and 3 running, at 1,295 of 1,447, 1,280 of 1,433 and 695 of 1,419, 0 not ok;
+* 8 tasks pending behind the throttle of 3.
+
+**E7's salience job `50080446` FAILED: `TIMEOUT` at 12 h, inside its first model's first frame.** What it did:
+* loaded Gemma 4 E4B's runs, with 19,230 of 288,000 OCEAN rows carrying an `'n/m'` P/E read as missing (deviation 1);
+* identified the OCEAN frame: ranks persona 2, directive 2, all 4, with 0.0009 % fallback rows dropped;
+* was still inside `salience_by_window` at the limit.
+
+Its log holds 425,802 sklearn "`delayed`" warnings (140 MB) and no output line.
+
+**The job was sized wrongly, by me.** The registered read is, per model, three frames, each of 8 windows. Each window
+is:
+* one main fit and five null fits, one after another in the main process;
+* 200 seed-cluster refits in a process pool.
+
+Each fit is a 200-tree forest over 5 folds, with permutation importance at 10 repeats. That is 1,648 forest fits per
+frame and 4,944 per model, the pooled frame twice the others' rows. On 6 CPUs that is weeks.
+
+**The re-run.** Benchmark job `50222946` times one fit of each kind on E4B's first window, and the re-run is sized from
+it:
+* six jobs, one per model (`--models`), on the burst QOS, each writing its own `--out`;
+* then a merge into `stats_e7_ocean/salience_summary.json`.
+
+Splitting by model computes the same numbers: `analyse_model` reads nothing outside its own model, and every window's
+seeds are fixed.
+
+**`repo_s3` was fast-forwarded to `8a5107a` at 07:46 UTC, before E8's tail rather than in it.** The reason: E9's first
+GPU stage should start in E8's tail without a person at the keyboard. The checks:
+* `git merge --ff-only`; E8's two modified ledgers (OLMo, Gemma 4 31B) untouched;
+* none of the 86 incoming files is a ledger, an E8 file or one of the eight hashed sources;
+* `verify_fingerprint` passes at the new HEAD for both `manifest_cadence_open.json` (sha256 `6114d0ec…`) and
+  `manifest_mech_open.json` (sha256 `5ab090ee…`);
+* `e9_runner`'s three new lines refuse only `kind == "mech"` manifests;
+* an E8 task runs nothing else from the clone after its runs, only `tar`.
+
+### 08:08 UTC 8 Nov: E9 and the salience re-run submitted
+
+**How.** The connection dropped twice within minutes of a login. So the submissions ran as one script, detached on the
+login node, so that a drop leaves either nothing or everything submitted. The script checks the jobs file before each
+block, so a second run submits nothing twice. It also checked the md5 of each file it unpacked.
+
+**E9, as held jobs behind their registered gates:**
+
+| job | stage | state at submission |
+|---|---|---|
+| `50225049` | `mechEnv` (CPU partition, burst QOS, 2 h) | pending |
+| `50225050` | stage A, Llama 3.1 8B: tests, environment, known answer (G0) | held, `afterok` on `mechEnv` |
+| `50225051` | stage B, Gemma 4 31B (`--array=2`) | held, `afterok` on stage A |
+| `50225052` | stage B, Phi-4 and Llama 3.1 8B (`--array=0-1%1`) | held, `afterok` on stage A |
+| `50225053` | the conductor (CPU, burst QOS, 3 days) | pending |
+
+**The conductor** (`tools/cluster/conductor.py`, which extends `tailfill.py`):
+* **The order.** It does nothing while E8 has a task pending: the registered order puts E8 before E9.
+* **The holds.** It then lifts holds into free slots in the order stage A, Gemma's stage B, the other two stage B's. It
+  counts the lane's slot and E8's running tasks first, so we stay at four.
+* **The gates.** A held job is released only once its own gate's job has ended `COMPLETED 0:0`. That is read from
+  `sacct`, since SLURM may not re-test a held job's dependency. A failed gate is never released, so a failed G0 stops E9
+  as registered.
+* **Tests.** It passed 30 synthetic queue states. Its dry run on the live queue read the three jobs as held behind
+  unfulfilled gates, and found E8 still pending, so it did nothing.
+
+**Why Gemma's stage B goes first.** Gemma 4 31B's chain is E9's critical path: stage B ≈ 4 h, then stage C ≈ 32 h
+projected, or 54 h at the 5× worst case. The mech runner has no sharding, so that chain runs on one GPU.
+
+Stage C waits for `register-directions` and DECISION_LOG's dated addendum, both done by hand.
+
+**E7's salience re-run.** The benchmark `50222946` (8 CPUs, Gemma 4 E4B's first window) measured:
+
+| fit | rows | wall-clock |
+|---|---|---|
+| main process (the main fit and each null fit) | 42,000 | 167 s |
+| one bootstrap refit, alone | 42,000 | 148 s |
+| one bootstrap refit, 4 at once | 42,000 | 176 s |
+| one bootstrap refit, pooled frame | 77,991 | 263 s |
+
+Peak memory was 5.4 GB at 4 workers.
+
+The jobs:
+* **`50225054`–`50225059`**, one per model, on the burst QOS: 80 CPUs, 40 workers, 200 GB, 3 days each. The estimate
+  is about 16 h each once started. About 9 h of that is the six fits per window that run one after another, which
+  cannot be parallelised without touching `evaluation/`.
+* **The merge `50225060`**, `afterok` on all six. It refuses a missing or skipped model and keeps only the clone-relative
+  part of `results_root`, since the summary is committed.
+
+**GPUs at 08:08 UTC:** 4 of ours.
+* E8 tasks 1, 3 and 4. Task 4 started at 08:00:37, two minutes after task 0 ended at 07:58:43, in 7 h 49 min.
+* The lane's task 2.
+* 7 of E8's tasks pending.
+
+**08:12 UTC: `mechEnv` `50225049` COMPLETED 0:0 in 1 min 22 s.**
+* `$BASE/mech_venv` is built: the container's site, with the repo's dependencies on top.
+* The dry import of every stage module passed: torch 2.13.0+cu130, transformers 5.16.1, CUDA 13.0.
+* pip also placed its own `nvidia-nccl-cu13` and `certifi` in the venv, shadowing the container's. NCCL carries only
+  traffic between GPUs, and every E9 task runs on one GPU. Stage A's environment record is what checks the versions
+  against the registration.
+
+The conductor read stage A's gate as met at 08:13 and waits, as designed, while E8 has 6 tasks pending.
+
+### 8 Nov 13:39 UTC – 9 Nov 12:45 UTC: E8 and the pilot complete; E9's stage A stopped on a test; the GPUs idle while it waited
+
+**E8: complete, every run ok.** All 12 tasks ended `COMPLETED 0:0`, the last at 13:56 UTC 8 Nov.
+* **Runs.** 17,280 of 17,280 `ok` (2,880 per model), 0 non-ok.
+* **Verify and score** (post `49907311`). Verify passed, `"pass": true, "complete": true`: 2,880 of 2,880 per model,
+  0 missing, 0 mismatched. 17,280 scored, 0 errors, under the committed `scoring_json_sha256` (`11284396…`).
+  `e9_5_e8_steps` read 25,920 runs (4,320 per arm: the four cadence arms, and the memory and static endpoints from the
+  stage-1 record) into 432 rows.
+* **Packaging** (pack `49907310`). Six archives of 8,887 entries each, 789 MB.
+* **Pull and assembly.** The block, its verify record and the three per-step files came down as one 2.4 MB tar, with
+  md5 equal on both ends. The block was appended to `per_run.csv` as text after the section 9 assertions: 186,286 rows,
+  9 manifests, LF only, 17,280 insertions and 0 removals.
+
+| model | GPU-h measured (two shards' wall-clock, model load and preflight included) | projected | ratio |
+|---|---|---|---|
+| Gemma 4 31B | 15.58 | 16.2 | 0.96 |
+| OLMo 3.1 32B | 8.35 | 10.6 | 0.79 |
+| Ministral 3 14B | 5.22 | 6.9 | 0.76 |
+| Phi-4 | 4.46 | 5.5 | 0.81 |
+| Llama 3.1 8B | 3.92 | 5.2 | 0.75 |
+| Gemma 4 E4B | 2.04 | 2.6 | 0.78 |
+| **E8** | **39.58** | **47.0** | **0.84** |
+
+**E8's registered read** (`e9_5_e8_analyse`, 144 tests per model, one family, `bh_within`). P1, P2, P3 and P4 all hold.
+Retention r(k) is the pooled band-MAS effect at cadence k over the effect at k = 1; a stateless agent gives exactly 1 / k.
+
+| model | claims of 144 | cells admitted | r(2) | r(5) | r(10) | r(20) |
+|---|---|---|---|---|---|---|
+| Gemma 4 E4B | 52 | 7 | 0.99 | 0.98 | 0.93 | 1.00 |
+| Ministral 3 14B | 58 | 12 | 0.93 | 0.84 | 0.73 | 0.63 |
+| Llama 3.1 8B | 72 | 12 | 0.78 | 0.57 | 0.38 | 0.25 |
+| Phi-4 | 49 | 12 | 0.72 | 0.42 | 0.22 | 0.11 |
+| OLMo 3.1 32B | 69 | 10 | 0.46 | 0.27 | 0.13 | 0.05 |
+| Gemma 4 31B | 71 | 10 | 0.33 | 0.14 | 0.08 | 0.04 |
+| *stateless, 1 / k* | | | *0.50* | *0.20* | *0.10* | *0.05* |
+
+* **P1 holds:** r(2) > r(20) in 5 of 6 readable models.
+* **P2 holds:** r(5) ≥ 0.5 in 3 of 6.
+* **P3 holds:** r(k) above 1 / k at k = 5, 10 and 20 in 4 of 6. OLMo sits at about 1 / k, and Gemma 4 31B below it at
+  every k.
+* **P4 holds:** the non-injected day lies between the static arm and the injected days in 132 of 188 admitted
+  (model, cell, k) triples.
+
+**E9's stage A stopped on a test.** The conductor released stage A at 13:34, when E8's queue had emptied. Stage A ran
+13:37:25–13:39:06 and stopped on the node's torch tests at 26 of 27, before the known answer; nothing was measured. The
+failing test had never run (the laptop has no torch): its toy fixture broke two preconditions of the code it tests.
+That is E9's deviation 1 (`PREREG_PHASE_9_STAGE2_E9.md` section 8, `DECISION_LOG.md` P9-45), approved 9 Nov and
+committed as `42da597`. The conductor read stage B's gates as never satisfiable and exited at 13:40, as designed.
+
+**The GPUs were idle, and this is why.**
+* **13:39–14:44 8 Nov, up to three GPUs, about 2.8 GPU-h.** The conductor managed E9's chain only. When stage A
+  failed it had nothing left to release, and the lane stayed at a throttle of 1 while E8's last tasks ended (13:32,
+  13:50, 13:56). At 14:44 the lane's throttle went to 3 and the Llama@50 re-run's dependency was cleared, filling all
+  four GPUs.
+* **From 14:54 8 Nov to 9 Nov, about 73 GPU-h.** The pilot's re-runs ended: Llama@50 at 14:54, Ministral@50 at 15:04,
+  E4B's full level at 21:04 and Ministral's at 22:05. E9 was the only GPU work left, and it waited on deviation 1's
+  approval. The question was asked at about 15:01 UTC 8 Nov; the session ended before the answer, which came at about
+  12:25 UTC 9 Nov. Two GPUs were idle for about 21.5 h, one for 15.4 h and one for 14.4 h.
+* **The lesson.** A decision that blocks GPU work goes to the user in plain text, with the time the GPUs go idle, and
+  the resubmission is staged before the question is asked, so that a yes starts the work within minutes.
+
+**The E6 pilot: complete.** Every run that could fit its window is `ok`.
+* The lane's task 2 (Ministral's full level): 192 of 192 in 22 h 12 min.
+* Task 3 (Ministral@50): 1 of 1.
+* Task 9 (E4B's full level): 192 of 192 in 6 h 20 min.
+* The Llama@50 re-run: 1 of 1, in 382 s.
+* **Post `50222961`.** Verify passed, `"complete": false`: OLMo is at 755 of 768, the 13 missing being its 50-day
+  runs that do not fit 65,536 (deviation 1, item 3). 3,059 runs scored, 0 errors; 19 server logs summarised.
+* **Pack `50080043`.** Four archives, 143 MB.
+* **The registered read.** `--stages analyse` counts finished runs from the run tree and the GPU time from the ledgers,
+  and neither is on the laptop: run there, it marked every model unfinished and computed no cost. It runs on the
+  cluster in `repo_s2` (CPU job `50401153`; the pilot's code is unchanged since `b5baebb`), and only its tables come
+  back.
+
+**E7's salience parts.**
+* Parts `50225057`–`50225059` (Llama 3.1 8B, Phi-4, Gemma 4 31B) failed in 5–7 s each, all on one node: changing into
+  the analysis clone gave "Cannot send after transport endpoint shutdown", a fault in that node's filesystem client.
+  They were resubmitted unchanged, excluding that node, as `50264044`–`50264046`; the merge was replaced by `50264047`.
+* Finished: Gemma 4 E4B in 13.0 h, OLMo in 15.2 h, Ministral in 13.9 h, Llama 3.1 8B in 20.9 h. Phi-4 and Gemma 4 31B
+  were in their last frame at 12:25 UTC 9 Nov.
+
+**E9 resubmitted 12:27:55 UTC 9 Nov.**
+* `repo_s3` was fast-forwarded from `8a5107a` to `42da597` by a verified bundle. Nothing under `tools/` and not the
+  manifest moved; the test file is the one tested on the cluster (sha256 `149b9a12…`).
+* Stage A `50400751`; stage B `50400752` (`--array=0-2%3`, `afterok` on A). The old stage-B jobs were cancelled.
+* No conductor: nothing else of ours is on the GPUs, and E9 uses at most three at a time.
+* At 12:45 stage A was waiting on priority, behind 675 jobs pending on the partition; the scheduler estimated 13:10.
+
+### 12:30–12:45 UTC 9 Nov: the pilot's read, and stage A started
+
+**Stage A `50400751` started at 12:42:22.**
+
+**The pilot's registered read ran on the cluster.**
+* On the laptop, `--stages analyse` marked every model unfinished and computed no cost: it counts finished runs from
+  the run tree and reads GPU time from the ledgers, and both are only on the cluster.
+* Run in `repo_s2` (CPU job `50401153`), P2 came out unevaluated: its reference, `selection/noise_seeds.csv`, has
+  never been committed. **The whole `selection/` directory is on the laptop only** (generated 30 Oct by
+  `e9_4_select.py`, 11 MB), although the model selection, the pilot's P2, E7's analysis and E8's and E9's power figures
+  read it. The laptop's copy (md5 `f80ce801…`) was placed in `repo_s2` as an untracked file, and the read ran again
+  (`50401766`).
+* **P1 holds** (worst factor 1.99 against a bar of 2: Ministral at 50 days). **P2 fails** (worst 6.17: OLMo's stateful
+  noise at the 5-day window against its stateless noise).
+* **Sizing.** With Llama 3.1 8B's noise as the plug-in (the roster's largest), δ = 0.05 needs 208–513 seeds per cell
+  (paired-correct). E6 at the pilot's cost: S = 20, 426 GPU-h; S = 60, 1,279 GPU-h. `DECISION_LOG.md` P9-47.
+* The outputs came down with md5 equal on both ends (19 KB), with no cluster path in them.
+
+### 12:45–17:05 UTC 9 Nov: G0 holds; Gemma 4 31B fails G1; deviation 2; E9 resubmitted
+
+**Stage A `50400751`: G0 holds.** It ran 12:42:22–12:49:47 (7 min 25 s).
+* The torch tests passed 27 of 27.
+* The known answer on Llama 3.1 8B, against bars of 0.80 / 0.20 / 0.80 / a 0.10 move:
+  * harmful refusal: 0.92 clean, 0.00 with the direction ablated, 0.92 with a random direction ablated;
+  * harmless refusal: 0.82 with the direction added, 0.00 clean and with a random addition.
+* The direction is layer 12, position 4, 14 survivors of 160.
+
+**Stage B `50400752`**, an array of three from 12:52:32:
+* **Phi-4 (task 0)**, 12:52:32–14:40:09:
+  * G1: 21 of 21.
+  * Replay: 840 of 840 runs exactly.
+  * Selection: 54 survivors of 160; layer 16, position 0 (`6454f20b…`).
+  * Validation: 1,080 of 1,080 replayed; pooled Spearman 0.595.
+* **Llama 3.1 8B (task 1)**, 12:52:32–13:53:46:
+  * G1: 21 of 21.
+  * Replay: 756 of 840 runs exactly, 84 failing the replay's self-check.
+  * Selection: 110 survivors of 160; layer 2, position 2 (`ae4ce0a0…`).
+  * Validation: 984 of 1,080 replayed; Spearman 0.535.
+* **Gemma 4 31B (task 2)**, 12:55:56–13:04:30, exit 3:
+  * Its environment record passed: completeness 0.00058 over the blocks and 0.00043 at the final norm, against 0.02.
+  * **G1 failed: 0 of 21 probes token-identical.**
+
+**The diagnosis.** It was made on a CPU node, with the tokenizer only.
+* The stage-2 servers detected Gemma 4 31B's chat-template content format as `openai`; Phi-4's and Llama 3.1 8B's
+  were `string` (their logs in E8's array).
+* Under `openai`, vLLM hands the template each message's content as one text part, and Gemma 4's template writes the
+  part with a trailing space. The served prompts therefore read `selling. <turn|>` where the in-process rendering
+  read `selling.<turn|>`.
+* On the first probe the two sequences part at token 1,140, and the server's prompt is 1,901 tokens against 1,900.
+* The fix renders each anchor's prompts in the format its servers detected. Checked from a throwaway clone with the
+  fix applied:
+  * the E9 tests pass 28 of 28;
+  * Gemma 4 31B's new renderings have the server's length in 21 of 21 probes;
+  * Phi-4's and Llama 3.1 8B's renderings are unchanged in 21 of 21.
+* The decision went to the user in plain text at about 13:25–14:05, with the resubmission staged on the cluster:
+  * keep Gemma 4 31B under deviation 2, the recommendation;
+  * or drop it, as G1 prescribes for a failing anchor.
+
+**Idle GPUs.**
+* Three GPUs waited on the decision: Gemma 4 31B's from 13:04, Llama 3.1 8B's from 13:53 and Phi-4's from 14:40. That
+  comes to about 9.6 GPU-h up to the resubmission at 17:04.
+* The fourth GPU had nothing to run from 12:50. E9 uses at most three GPUs, one per anchor, and no other GPU work is
+  registered.
+* The tunnel was down from 15:17 to 16:53.
+
+**The user's decisions, about 16:50 UTC 9 Nov: "do the recommended for each".** Each is carried out:
+* Gemma 4 31B is kept under deviation 2 (`DECISION_LOG.md` P9-48).
+* Stage C is automated by the chain.
+* The reads and `selection/` are committed.
+
+**Commits on `main`, not pushed:**
+* `b2cd68d`: `selection/`, force-added.
+* `2cedc5f`: E8's read (P9-46).
+* `bba5ca8`: the pilot's read (P9-47).
+* `8d91105`: E9 deviation 2 (P9-48). The registration is now sha256 `036dba16…`, and the code diff is byte-identical to
+  the patch tested on the cluster (md5 `8717e4ef…`).
+
+**Resubmitted 17:04:21 UTC 9 Nov** by `e9_dev2_resubmit.sh`, run detached on the login node:
+* **The bundle and the clone.** The bundle `42da597..main` is 6.7 MB, md5 `3c8e1904…` on both ends. `repo_s3` was
+  fast-forwarded to `8d91105`. Under `tools/`, only the three `e9_mech` sources moved, and the manifest did not.
+* **The superseded outputs.** The stage-B outputs from `42da597` were copied aside on the cluster before the re-run (26
+  files, 71 MB), so that Phi-4's and Llama 3.1 8B's re-run can be compared with them.
+* **The jobs.**
+  * Stage A is `50442490`.
+  * Stage B is `50442491` (`--array=0-2%3`, `afterok` on A).
+  * `50400752` was cancelled; all of its tasks had already ended.
+* **The stage-C chain, `50442492`–`50442494`** (CPU), one job per anchor, `afterok` on that anchor's stage-B task. Each
+  job:
+  1. takes the registration lock;
+  2. runs `register-directions --anchor`;
+  3. writes the direction's row (P9-49a, b or c) into `repo_s3`'s `DECISION_LOG.md` and the record file;
+  4. only then submits that anchor's stage C.
+
+  The third job also submits `mechScore` on CPU, `afterany` on the three stage-C jobs.
+* At 17:04 stage A was pending on priority.
+
+**E7's salience parts.**
+* Phi-4 `50264045` finished at 14:57:02 (16 h 42 min).
+* Gemma 4 31B `50264046` was still running, on CPU.
+* The merge `50264047` is held until it ends.
