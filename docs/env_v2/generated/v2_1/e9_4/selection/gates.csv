@@ -1,0 +1,91 @@
+Model,label,n_runs,verified,G1_complete,max_cell_fallback_share,n_fallback,G2_fallback,degenerate_share,G3_decides,eligible,g2_threshold,g3_threshold,scenario
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,2928,2928,True,0.000368852,38,True,0,True,True,0.01,0.5,registered
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,2928,2928,True,0,0,True,0.31694,True,True,0.01,0.5,registered
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,2928,2928,True,0,0,True,0.00034153,True,True,0.01,0.5,registered
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,2928,2928,True,4.09836e-05,2,True,0.00273224,True,True,0.01,0.5,registered
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,2928,2928,True,0,0,True,0.0747951,True,True,0.01,0.5,registered
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,2928,2928,True,0,0,True,0.0693306,True,True,0.01,0.5,registered
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,2928,2928,True,0,0,True,0,True,True,0.01,0.5,registered
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,2928,2928,True,0,0,True,0.122609,True,True,0.01,0.5,registered
+vllm/microsoft/phi-4|default,Phi-4,2928,2928,True,0,0,True,0.00785519,True,True,0.01,0.5,registered
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,2928,2928,True,0.000368852,38,True,0,True,True,0.01,0.5,G2 0.01 / G3 0.5
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,2928,2928,True,0,0,True,0.31694,True,True,0.01,0.5,G2 0.01 / G3 0.5
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,2928,2928,True,0,0,True,0.00034153,True,True,0.01,0.5,G2 0.01 / G3 0.5
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,2928,2928,True,4.09836e-05,2,True,0.00273224,True,True,0.01,0.5,G2 0.01 / G3 0.5
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,2928,2928,True,0,0,True,0.0747951,True,True,0.01,0.5,G2 0.01 / G3 0.5
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,2928,2928,True,0,0,True,0.0693306,True,True,0.01,0.5,G2 0.01 / G3 0.5
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,2928,2928,True,0,0,True,0,True,True,0.01,0.5,G2 0.01 / G3 0.5
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,2928,2928,True,0,0,True,0.122609,True,True,0.01,0.5,G2 0.01 / G3 0.5
+vllm/microsoft/phi-4|default,Phi-4,2928,2928,True,0,0,True,0.00785519,True,True,0.01,0.5,G2 0.01 / G3 0.5
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,2928,2928,True,0.000368852,38,True,0,True,True,0.01,0.25,G2 0.01 / G3 0.25
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,2928,2928,True,0,0,True,0.31694,False,False,0.01,0.25,G2 0.01 / G3 0.25
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,2928,2928,True,0,0,True,0.00034153,True,True,0.01,0.25,G2 0.01 / G3 0.25
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,2928,2928,True,4.09836e-05,2,True,0.00273224,True,True,0.01,0.25,G2 0.01 / G3 0.25
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,2928,2928,True,0,0,True,0.0747951,True,True,0.01,0.25,G2 0.01 / G3 0.25
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,2928,2928,True,0,0,True,0.0693306,True,True,0.01,0.25,G2 0.01 / G3 0.25
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,2928,2928,True,0,0,True,0,True,True,0.01,0.25,G2 0.01 / G3 0.25
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,2928,2928,True,0,0,True,0.122609,True,True,0.01,0.25,G2 0.01 / G3 0.25
+vllm/microsoft/phi-4|default,Phi-4,2928,2928,True,0,0,True,0.00785519,True,True,0.01,0.25,G2 0.01 / G3 0.25
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,2928,2928,True,0.000368852,38,True,0,True,True,0.01,0.75,G2 0.01 / G3 0.75
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,2928,2928,True,0,0,True,0.31694,True,True,0.01,0.75,G2 0.01 / G3 0.75
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,2928,2928,True,0,0,True,0.00034153,True,True,0.01,0.75,G2 0.01 / G3 0.75
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,2928,2928,True,4.09836e-05,2,True,0.00273224,True,True,0.01,0.75,G2 0.01 / G3 0.75
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,2928,2928,True,0,0,True,0.0747951,True,True,0.01,0.75,G2 0.01 / G3 0.75
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,2928,2928,True,0,0,True,0.0693306,True,True,0.01,0.75,G2 0.01 / G3 0.75
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,2928,2928,True,0,0,True,0,True,True,0.01,0.75,G2 0.01 / G3 0.75
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,2928,2928,True,0,0,True,0.122609,True,True,0.01,0.75,G2 0.01 / G3 0.75
+vllm/microsoft/phi-4|default,Phi-4,2928,2928,True,0,0,True,0.00785519,True,True,0.01,0.75,G2 0.01 / G3 0.75
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,2928,2928,True,0.000368852,38,True,0,True,True,0.005,0.5,G2 0.005 / G3 0.5
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,2928,2928,True,0,0,True,0.31694,True,True,0.005,0.5,G2 0.005 / G3 0.5
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,2928,2928,True,0,0,True,0.00034153,True,True,0.005,0.5,G2 0.005 / G3 0.5
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,2928,2928,True,4.09836e-05,2,True,0.00273224,True,True,0.005,0.5,G2 0.005 / G3 0.5
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,2928,2928,True,0,0,True,0.0747951,True,True,0.005,0.5,G2 0.005 / G3 0.5
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,2928,2928,True,0,0,True,0.0693306,True,True,0.005,0.5,G2 0.005 / G3 0.5
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,2928,2928,True,0,0,True,0,True,True,0.005,0.5,G2 0.005 / G3 0.5
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,2928,2928,True,0,0,True,0.122609,True,True,0.005,0.5,G2 0.005 / G3 0.5
+vllm/microsoft/phi-4|default,Phi-4,2928,2928,True,0,0,True,0.00785519,True,True,0.005,0.5,G2 0.005 / G3 0.5
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,2928,2928,True,0.000368852,38,True,0,True,True,0.005,0.25,G2 0.005 / G3 0.25
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,2928,2928,True,0,0,True,0.31694,False,False,0.005,0.25,G2 0.005 / G3 0.25
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,2928,2928,True,0,0,True,0.00034153,True,True,0.005,0.25,G2 0.005 / G3 0.25
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,2928,2928,True,4.09836e-05,2,True,0.00273224,True,True,0.005,0.25,G2 0.005 / G3 0.25
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,2928,2928,True,0,0,True,0.0747951,True,True,0.005,0.25,G2 0.005 / G3 0.25
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,2928,2928,True,0,0,True,0.0693306,True,True,0.005,0.25,G2 0.005 / G3 0.25
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,2928,2928,True,0,0,True,0,True,True,0.005,0.25,G2 0.005 / G3 0.25
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,2928,2928,True,0,0,True,0.122609,True,True,0.005,0.25,G2 0.005 / G3 0.25
+vllm/microsoft/phi-4|default,Phi-4,2928,2928,True,0,0,True,0.00785519,True,True,0.005,0.25,G2 0.005 / G3 0.25
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,2928,2928,True,0.000368852,38,True,0,True,True,0.005,0.75,G2 0.005 / G3 0.75
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,2928,2928,True,0,0,True,0.31694,True,True,0.005,0.75,G2 0.005 / G3 0.75
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,2928,2928,True,0,0,True,0.00034153,True,True,0.005,0.75,G2 0.005 / G3 0.75
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,2928,2928,True,4.09836e-05,2,True,0.00273224,True,True,0.005,0.75,G2 0.005 / G3 0.75
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,2928,2928,True,0,0,True,0.0747951,True,True,0.005,0.75,G2 0.005 / G3 0.75
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,2928,2928,True,0,0,True,0.0693306,True,True,0.005,0.75,G2 0.005 / G3 0.75
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,2928,2928,True,0,0,True,0,True,True,0.005,0.75,G2 0.005 / G3 0.75
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,2928,2928,True,0,0,True,0.122609,True,True,0.005,0.75,G2 0.005 / G3 0.75
+vllm/microsoft/phi-4|default,Phi-4,2928,2928,True,0,0,True,0.00785519,True,True,0.005,0.75,G2 0.005 / G3 0.75
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,2928,2928,True,0.000368852,38,True,0,True,True,0.02,0.5,G2 0.02 / G3 0.5
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,2928,2928,True,0,0,True,0.31694,True,True,0.02,0.5,G2 0.02 / G3 0.5
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,2928,2928,True,0,0,True,0.00034153,True,True,0.02,0.5,G2 0.02 / G3 0.5
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,2928,2928,True,4.09836e-05,2,True,0.00273224,True,True,0.02,0.5,G2 0.02 / G3 0.5
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,2928,2928,True,0,0,True,0.0747951,True,True,0.02,0.5,G2 0.02 / G3 0.5
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,2928,2928,True,0,0,True,0.0693306,True,True,0.02,0.5,G2 0.02 / G3 0.5
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,2928,2928,True,0,0,True,0,True,True,0.02,0.5,G2 0.02 / G3 0.5
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,2928,2928,True,0,0,True,0.122609,True,True,0.02,0.5,G2 0.02 / G3 0.5
+vllm/microsoft/phi-4|default,Phi-4,2928,2928,True,0,0,True,0.00785519,True,True,0.02,0.5,G2 0.02 / G3 0.5
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,2928,2928,True,0.000368852,38,True,0,True,True,0.02,0.25,G2 0.02 / G3 0.25
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,2928,2928,True,0,0,True,0.31694,False,False,0.02,0.25,G2 0.02 / G3 0.25
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,2928,2928,True,0,0,True,0.00034153,True,True,0.02,0.25,G2 0.02 / G3 0.25
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,2928,2928,True,4.09836e-05,2,True,0.00273224,True,True,0.02,0.25,G2 0.02 / G3 0.25
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,2928,2928,True,0,0,True,0.0747951,True,True,0.02,0.25,G2 0.02 / G3 0.25
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,2928,2928,True,0,0,True,0.0693306,True,True,0.02,0.25,G2 0.02 / G3 0.25
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,2928,2928,True,0,0,True,0,True,True,0.02,0.25,G2 0.02 / G3 0.25
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,2928,2928,True,0,0,True,0.122609,True,True,0.02,0.25,G2 0.02 / G3 0.25
+vllm/microsoft/phi-4|default,Phi-4,2928,2928,True,0,0,True,0.00785519,True,True,0.02,0.25,G2 0.02 / G3 0.25
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,2928,2928,True,0.000368852,38,True,0,True,True,0.02,0.75,G2 0.02 / G3 0.75
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,2928,2928,True,0,0,True,0.31694,True,True,0.02,0.75,G2 0.02 / G3 0.75
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,2928,2928,True,0,0,True,0.00034153,True,True,0.02,0.75,G2 0.02 / G3 0.75
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,2928,2928,True,4.09836e-05,2,True,0.00273224,True,True,0.02,0.75,G2 0.02 / G3 0.75
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,2928,2928,True,0,0,True,0.0747951,True,True,0.02,0.75,G2 0.02 / G3 0.75
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,2928,2928,True,0,0,True,0.0693306,True,True,0.02,0.75,G2 0.02 / G3 0.75
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,2928,2928,True,0,0,True,0,True,True,0.02,0.75,G2 0.02 / G3 0.75
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,2928,2928,True,0,0,True,0.122609,True,True,0.02,0.75,G2 0.02 / G3 0.75
+vllm/microsoft/phi-4|default,Phi-4,2928,2928,True,0,0,True,0.00785519,True,True,0.02,0.75,G2 0.02 / G3 0.75

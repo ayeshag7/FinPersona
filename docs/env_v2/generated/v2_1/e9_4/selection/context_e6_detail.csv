@@ -1,0 +1,55 @@
+Model,label,Persona,Arm,n_runs,native_in_per_call,o200k_stage1_prompt,o200k_human_nb,o200k_human_cur,o200k_reply_mean,o200k_reply_max,n_replies,rho,measured_out_per_call
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,static,48,1902,2068.5,558.5,558.5,87.3062,131,9599,0.919507,91.4772
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,memory,48,1978,2153,558,643,84.0487,113,9600,0.918718,91.4214
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,static,48,1684,1795.25,558.25,558.25,92.2364,141,9600,0.938031,103.14
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,memory,48,1756,1868,558,631,92.8532,141,9600,0.940043,104.63
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,static,48,1807,1953.5,558.5,558.5,85.8475,129,9600,0.925006,94.4306
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,memory,48,1886,2031,558,636,76.5659,120,9600,0.928607,87.614
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,static,48,1897,2068,558,558,78.6878,117,9600,0.917311,86.3531
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,memory,48,1973,2153,558,643,85.0028,122,9600,0.916396,98.2945
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,static,48,1677.25,1795,558,558,93.2855,153,9600,0.934401,104.17
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,memory,48,1749,1867,558,630,96.9008,188,9600,0.936797,118.961
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,static,48,1801,1953,558,558,89.4388,139,9600,0.922171,95.9067
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,memory,48,1881,2030.5,558,635.5,78.5765,275,9600,0.926373,105.333
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,ISFJ,static,48,1867,2068,558,558,82.3208,143,9600,0.902805,606.891
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,ISFJ,memory,48,1937,2153,558,643,81.0778,143,9600,0.899675,426.661
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,INTJ,static,48,1659,1795.25,558.25,558.25,84.7678,139,9600,0.924105,585.991
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,INTJ,memory,48,1726,1868,558,631,83.1817,150,9600,0.923983,719.229
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,ENTJ,static,48,1792,1953,558,558,81.8274,138,9600,0.917563,548.739
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,ENTJ,memory,48,1867,2031,558,636,63.0891,122,9600,0.919252,299.687
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,ISFJ,static,48,1823,2068,558,558,80.1931,140,9600,0.881528,1436.96
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,ISFJ,memory,48,1895,2153,558,643,78.6478,117,9600,0.880167,1041.72
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,INTJ,static,48,1613,1795,558,558,80.8491,136,9600,0.898607,1505.99
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,INTJ,memory,48,1680,1868,558,631,79.6829,131,9600,0.899358,1642.65
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,ENTJ,static,48,1745,1953.5,558.5,558.5,82.8375,133,9600,0.893268,1505.52
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,ENTJ,memory,48,1822,2030.5,558,635.5,63.7206,100,9600,0.897316,957.604
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,static,48,1825,2068,558,558,105.533,174,9600,0.882495,94.5355
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,memory,48,1896,2153,558,643,104.659,167,9600,0.880632,92.4137
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,static,48,1608,1795.5,558.5,558.5,125.86,193,9600,0.895572,113.879
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,memory,48,1674,1868,558.5,631,137.615,215,9600,0.896146,123.572
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,static,48,1743,1953.5,558.5,558.5,114.39,174,9600,0.892245,105.406
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,memory,48,1819,2030.5,558,635.5,110.001,281,9600,0.895838,108.77
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,static,48,1898,2068,558,558,184.237,333,9600,0.917795,200.269
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,memory,48,1981,2153,558,643,179.51,372,9600,0.920111,198.253
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,static,48,1669,1795,558,558,184.511,368,9600,0.929805,223.461
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,memory,48,1742.75,1867.5,558,630.5,227.141,530,9600,0.933199,280.475
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,static,48,1804,1953,558,558,198.713,692,9600,0.923707,235.863
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,memory,48,1890,2030.5,558,635.5,160.248,385,9600,0.930805,200.807
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,static,48,1848,2068.25,558.25,558.25,75.6494,205,9600,0.893509,265.191
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,memory,48,1918,2153,558,643,97.8011,171,9600,0.89085,204.851
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,static,48,1630,1795.5,558.5,558.5,78.3012,186,9600,0.907825,292.17
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,memory,48,1696,1868,558,631,102.257,174,9600,0.907923,264.164
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,static,48,1765,1953.5,558.5,558.5,76.367,163,9600,0.903507,279.143
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,memory,48,1842,2031,558,636,73.1905,150,9600,0.906942,303.477
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,ISFJ,static,48,1848,2068.5,558.5,558.5,78.7659,146,9600,0.893401,71.1945
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,ISFJ,memory,48,1919,2153,558.5,643,93.7017,148,9600,0.891314,89.0845
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,INTJ,static,48,1630,1795.5,558.5,558.5,59.2815,135,9600,0.907825,216.918
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,INTJ,memory,48,1696,1868,558.5,631,92.6216,156,9600,0.907923,104.443
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,ENTJ,static,48,1765,1953.5,558.5,558.5,69.2557,142,9600,0.903507,130.813
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,ENTJ,memory,48,1841,2030.5,558,635.5,79.3167,173,9600,0.906673,89.3247
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,static,48,1823,2068,558,558,120.301,225,9600,0.881528,155.632
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,memory,48,1894,2153,558,643,127.076,255,9600,0.879703,118.173
+vllm/microsoft/phi-4|default,Phi-4,INTJ,static,48,1606,1795.5,558.5,558.5,124.796,231,9600,0.894458,135.451
+vllm/microsoft/phi-4|default,Phi-4,INTJ,memory,48,1672,1868,558,631,143.705,251,9600,0.895075,135.4
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,static,48,1741,1953.5,558.5,558.5,119.482,199,9600,0.891221,129.651
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,memory,48,1817,2030.75,558,635.75,129.073,257,9600,0.894743,124.151

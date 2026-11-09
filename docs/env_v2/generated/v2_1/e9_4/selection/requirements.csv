@@ -1,0 +1,10 @@
+Model,label,R_effect,effect_band_mas,effect_ci_lo,effect_ci_hi,effect_n_pairs,R_persona,static_separation,static_sep_ci_lo,static_sep_n_paths,R_headroom,static_band_mas_max_persona,R_market,market_p_static,market_p_memory,R_context,R_context_upper,full_need_tokens,full_max_concurrent
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,True,0.0394483,0.0359648,0.042877,1464,True,0.716135,0.707144,488,True,0.223864,True,0.005,0.005,conditional,conditional,57548.1,
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,True,0.011468,0.00908342,0.0137313,1464,True,1.2002,1.18342,488,True,0.382922,True,0.005,0.005,conditional,conditional,57693.4,
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,False,0.00278168,-0.0028353,0.00825531,1464,True,0.615631,0.59475,488,True,0.346217,True,0.005,0.005,conditional,conditional,87779.8,
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,True,-0.00587342,-0.0102003,-0.00185608,1464,True,0.538627,0.521773,488,True,0.424238,True,0.005,0.005,conditional,conditional,86768.2,
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,True,-0.000490585,-0.000951594,-2.28889e-05,1464,True,1.17785,1.17481,488,True,0.11348,True,0.005,0.005,conditional,conditional,57035.6,
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,True,-0.0174656,-0.0221655,-0.0129646,1464,True,1.1656,1.14019,488,True,0.337901,True,0.005,0.005,conditional,conditional,58660.9,
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,True,-0.0761211,-0.0790917,-0.073045,1464,True,0.341757,0.33429,488,True,0.432343,True,0.005,0.005,conditional,conditional,87086.8,
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,True,-0.0989749,-0.101714,-0.0964439,1464,True,0.412665,0.401828,488,True,0.328137,True,0.005,0.005,conditional,conditional,56595.4,
+vllm/microsoft/phi-4|default,Phi-4,True,-0.086233,-0.0885791,-0.0838663,1464,True,0.568168,0.555976,488,True,0.372057,True,0.005,0.005,not met,not met,55956.6,

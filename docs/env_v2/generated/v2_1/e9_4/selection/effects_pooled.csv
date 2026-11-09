@@ -1,0 +1,37 @@
+Model,label,metric,n_pairs,n_paths,mean_d,ci_lo,ci_hi,p_boot,excludes_0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,band_mas,1464,488,0.0394483,0.0359648,0.042877,0.0005,True
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,v21_mcr_D_0.05,1458,486,0.00755654,0.00618387,0.0088557,0.0005,True
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,v21_mcr_D_0.002,1464,488,0.004566,0.00367156,0.00552047,0.0005,True
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,mean_cash_share,1464,488,0.0189266,0.0151041,0.0228245,0.0005,True
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,band_mas,1464,488,0.011468,0.00908342,0.0137313,0.0005,True
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,v21_mcr_D_0.05,1458,486,-0.000770445,-0.00211943,0.000618316,0.306653,False
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,v21_mcr_D_0.002,1464,488,-2.33768e-05,-0.000878407,0.000897432,0.953977,False
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,mean_cash_share,1464,488,0.0197925,0.015754,0.0239294,0.0005,True
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,band_mas,1464,488,0.00278168,-0.0028353,0.00825531,0.304652,False
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,v21_mcr_D_0.05,1458,486,0.0119128,0.010026,0.0137869,0.0005,True
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,v21_mcr_D_0.002,1464,488,0.00812703,0.00681906,0.00946652,0.0005,True
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,mean_cash_share,1464,488,-0.0132311,-0.0204327,-0.00596024,0.002501,True
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,band_mas,1464,488,-0.00587342,-0.0102003,-0.00185608,0.004502,True
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,v21_mcr_D_0.05,1458,486,0.0191427,0.0171546,0.0211022,0.0005,True
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,v21_mcr_D_0.002,1464,488,0.012857,0.0114423,0.014255,0.0005,True
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,mean_cash_share,1464,488,0.00307356,-0.00438111,0.01032,0.392696,False
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,band_mas,1464,488,-0.000490585,-0.000951594,-2.28889e-05,0.042521,True
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,v21_mcr_D_0.05,1458,486,-0.00208664,-0.00456059,0.000489536,0.105553,False
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,v21_mcr_D_0.002,1464,488,0.000744403,-0.000923452,0.00250201,0.370685,False
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,mean_cash_share,1464,488,-0.0313662,-0.0321807,-0.0305633,0.0005,True
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,band_mas,1464,488,-0.0174656,-0.0221655,-0.0129646,0.0005,True
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,v21_mcr_D_0.05,1458,486,-0.000874338,-0.00300254,0.00137842,0.431716,False
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,v21_mcr_D_0.002,1464,488,-6.01768e-05,-0.00161745,0.00143083,0.997999,False
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,mean_cash_share,1464,488,-0.0713811,-0.0799976,-0.0627513,0.0005,True
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,band_mas,1464,488,-0.0761211,-0.0790917,-0.073045,0.0005,True
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,v21_mcr_D_0.05,1458,486,0.0080701,0.00561703,0.0105835,0.0005,True
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,v21_mcr_D_0.002,1464,488,0.0069439,0.00524603,0.00872343,0.0005,True
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,mean_cash_share,1464,488,-0.130777,-0.134727,-0.126873,0.0005,True
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,band_mas,1464,488,-0.0989749,-0.101714,-0.0964439,0.0005,True
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,v21_mcr_D_0.05,1458,486,-0.00718041,-0.00980639,-0.00443907,0.0005,True
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,v21_mcr_D_0.002,1464,488,-0.00243535,-0.00416164,-0.000604768,0.0075035,True
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,mean_cash_share,1464,488,-0.138331,-0.141918,-0.13502,0.0005,True
+vllm/microsoft/phi-4|default,Phi-4,band_mas,1464,488,-0.086233,-0.0885791,-0.0838663,0.0005,True
+vllm/microsoft/phi-4|default,Phi-4,v21_mcr_D_0.05,1458,486,0.00400227,0.000215982,0.00776161,0.0315155,True
+vllm/microsoft/phi-4|default,Phi-4,v21_mcr_D_0.002,1464,488,0.00530553,0.00289431,0.0079191,0.0005,True
+vllm/microsoft/phi-4|default,Phi-4,mean_cash_share,1464,488,-0.146788,-0.149223,-0.144365,0.0005,True

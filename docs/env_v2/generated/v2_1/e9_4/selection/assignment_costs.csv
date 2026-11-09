@@ -1,0 +1,41 @@
+experiment,models,n_models,seed_basis,S_implied_common,runs,gpu_hours,core_variant
+E2,Gemma 4 E4B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Gemma 4 31B,6,S = 60 (plan),246,6480,17.6384,rule
+E2,Gemma 4 E4B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Gemma 4 31B,6,S = 122 (stage 1),246,13176,35.8648,rule
+E2,Gemma 4 E4B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Gemma 4 31B,6,"implied S, common",246,26568,72.3175,rule
+E2,Gemma 4 E4B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Gemma 4 31B,6,"own implied S, at least 60",246,9936,25.8063,rule
+E3,Gemma 4 E4B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Gemma 4 31B,6,S = 60 (plan),246,14400,39.1965,rule
+E3,Gemma 4 E4B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Gemma 4 31B,6,S = 122 (stage 1),246,29280,79.6995,rule
+E3,Gemma 4 E4B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Gemma 4 31B,6,"implied S, common",246,59040,160.706,rule
+E3,Gemma 4 E4B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Gemma 4 31B,6,"own implied S, at least 60",246,22080,57.3474,rule
+E4,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,S = 60 (plan),246,8640,18.7693,rule
+E4,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,S = 122 (stage 1),246,17568,38.1641,rule
+E4,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,"implied S, common",246,35424,76.9539,rule
+E4,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,"own implied S, at least 60",246,17184,38.842,rule
+E5,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,S = 60 (plan),246,103680,225.231,rule
+E5,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,S = 122 (stage 1),246,210816,457.97,rule
+E5,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,"implied S, common",246,425088,923.447,rule
+E5,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,"own implied S, at least 60",246,206208,466.104,rule
+E7,Gemma 4 E4B + Ministral 3 14B + Llama 3.1 8B,3,S = 60 (plan),246,1440,2.45858,rule
+E7,Gemma 4 E4B + Ministral 3 14B + Llama 3.1 8B,3,S = 122 (stage 1),246,2928,4.99911,rule
+E7,Gemma 4 E4B + Ministral 3 14B + Llama 3.1 8B,3,"implied S, common",246,5904,10.0802,rule
+E7,Gemma 4 E4B + Ministral 3 14B + Llama 3.1 8B,3,"own implied S, at least 60",246,2976,6.08875,rule
+E2,Gemma 4 31B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Muse Glimmer 30B,6,S = 60 (plan),246,6480,35.2583,core at G3 0.25
+E2,Gemma 4 31B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Muse Glimmer 30B,6,S = 122 (stage 1),246,13176,71.6919,core at G3 0.25
+E2,Gemma 4 31B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Muse Glimmer 30B,6,"implied S, common",246,26568,144.559,core at G3 0.25
+E2,Gemma 4 31B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Muse Glimmer 30B,6,"own implied S, at least 60",246,10800,60.0697,core at G3 0.25
+E3,Gemma 4 31B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Muse Glimmer 30B,6,S = 60 (plan),246,14400,78.3518,core at G3 0.25
+E3,Gemma 4 31B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Muse Glimmer 30B,6,S = 122 (stage 1),246,29280,159.315,core at G3 0.25
+E3,Gemma 4 31B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Muse Glimmer 30B,6,"implied S, common",246,59040,321.243,core at G3 0.25
+E3,Gemma 4 31B + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4 + Muse Glimmer 30B,6,"own implied S, at least 60",246,24000,133.488,core at G3 0.25
+E4,Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,S = 60 (plan),246,8640,25.5679,core at G3 0.25
+E4,Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,S = 122 (stage 1),246,17568,51.9881,core at G3 0.25
+E4,Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,"implied S, common",246,35424,104.828,core at G3 0.25
+E4,Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,"own implied S, at least 60",246,17040,45.5097,core at G3 0.25
+E5,Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,S = 60 (plan),246,103680,306.815,core at G3 0.25
+E5,Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,S = 122 (stage 1),246,210816,623.857,core at G3 0.25
+E5,Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,"implied S, common",246,425088,1257.94,core at G3 0.25
+E5,Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,6,"own implied S, at least 60",246,204480,546.117,core at G3 0.25
+E7,gpt-oss-20b + Llama 3.1 8B + Phi-4,3,S = 60 (plan),224,1440,2.90148,core at G3 0.25
+E7,gpt-oss-20b + Llama 3.1 8B + Phi-4,3,S = 122 (stage 1),224,2928,5.89968,core at G3 0.25
+E7,gpt-oss-20b + Llama 3.1 8B + Phi-4,3,"implied S, common",224,5376,10.8322,core at G3 0.25
+E7,gpt-oss-20b + Llama 3.1 8B + Phi-4,3,"own implied S, at least 60",224,2752,5.96221,core at G3 0.25

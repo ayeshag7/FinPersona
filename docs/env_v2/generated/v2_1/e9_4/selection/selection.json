@@ -1,0 +1,318 @@
+{
+ "criteria": "docs/env_v2/generated/v2_1/e9_4/selection/CRITERIA.md",
+ "criteria_sha256": "9e34078fbc33a9b056da9a1794247584658be6347494dbf0c724f52cddb52d31",
+ "generated_utc": "2026-10-29T19:36:31Z",
+ "inputs": {
+  "runs": 26352,
+  "models": 9,
+  "seeds": 122,
+  "shared_paths": 488,
+  "paths": 488,
+  "runs_per_path": 54
+ },
+ "eligible": [
+  "Gemma 4 31B",
+  "Gemma 4 E4B",
+  "gpt-oss-20b",
+  "Muse Glimmer 30B",
+  "OLMo 3.1 32B",
+  "Ministral 3 14B",
+  "Llama 3.1 8B",
+  "Llama 3.1 70B",
+  "Phi-4"
+ ],
+ "delta_median_floor": 0.008253781172636629,
+ "k_core": 6,
+ "k_rule": "plan's 6 unless L*(5) <= L*(6) + delta",
+ "L_star_by_k": {
+  "1": 0.12029551995653166,
+  "2": 0.0907071276047475,
+  "3": 0.08183336647382275,
+  "4": 0.05880780120726077,
+  "5": 0.05421471410425982,
+  "6": 0.039539287117065974,
+  "7": 0.039068176040719285,
+  "8": 0.02500614114044257,
+  "9": 0.0
+ },
+ "core": [
+  "Gemma 4 E4B",
+  "gpt-oss-20b",
+  "OLMo 3.1 32B",
+  "Ministral 3 14B",
+  "Llama 3.1 8B",
+  "Phi-4"
+ ],
+ "core_coverage_loss": 0.039539287117065974,
+ "core_S_implied": 246,
+ "core_gpu_hours_E2_E5_S_implied": 1186.373082286269,
+ "core_gpu_hours_E2_E5_S60": 289.35928836250457,
+ "assignments": {
+  "rule": {
+   "E2": [
+    "Gemma 4 E4B",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B",
+    "Phi-4",
+    "Gemma 4 31B"
+   ],
+   "E3": [
+    "Gemma 4 E4B",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B",
+    "Phi-4",
+    "Gemma 4 31B"
+   ],
+   "E4": [
+    "Gemma 4 E4B",
+    "gpt-oss-20b",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B",
+    "Phi-4"
+   ],
+   "E5": [
+    "Gemma 4 E4B",
+    "gpt-oss-20b",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B",
+    "Phi-4"
+   ],
+   "E6": [],
+   "E6 if the unread windows suffice": [
+    "Gemma 4 E4B",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B"
+   ],
+   "E7": [
+    "Gemma 4 E4B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B"
+   ],
+   "E8": [
+    "Gemma 4 E4B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B"
+   ]
+  },
+  "core at G3 0.25": {
+   "E2": [
+    "Gemma 4 31B",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B",
+    "Phi-4",
+    "Muse Glimmer 30B"
+   ],
+   "E3": [
+    "Gemma 4 31B",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B",
+    "Phi-4",
+    "Muse Glimmer 30B"
+   ],
+   "E4": [
+    "Gemma 4 31B",
+    "gpt-oss-20b",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B",
+    "Phi-4"
+   ],
+   "E5": [
+    "Gemma 4 31B",
+    "gpt-oss-20b",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B",
+    "Phi-4"
+   ],
+   "E6": [],
+   "E6 if the unread windows suffice": [
+    "Gemma 4 31B",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B"
+   ],
+   "E7": [
+    "gpt-oss-20b",
+    "Llama 3.1 8B",
+    "Phi-4"
+   ],
+   "E8": [
+    "OLMo 3.1 32B",
+    "Llama 3.1 8B",
+    "Phi-4"
+   ]
+  }
+ },
+ "core_variants": {
+  "rule": [
+   "Gemma 4 E4B",
+   "gpt-oss-20b",
+   "OLMo 3.1 32B",
+   "Ministral 3 14B",
+   "Llama 3.1 8B",
+   "Phi-4"
+  ],
+  "core at G3 0.25": [
+   "Gemma 4 31B",
+   "gpt-oss-20b",
+   "OLMo 3.1 32B",
+   "Ministral 3 14B",
+   "Llama 3.1 8B",
+   "Phi-4"
+  ]
+ },
+ "requirements": {
+  "Gemma 4 31B": {
+   "R_effect": true,
+   "R_persona": true,
+   "R_headroom": true,
+   "R_market": true,
+   "R_context": "conditional",
+   "R_context_upper": "conditional"
+  },
+  "Gemma 4 E4B": {
+   "R_effect": true,
+   "R_persona": true,
+   "R_headroom": true,
+   "R_market": true,
+   "R_context": "conditional",
+   "R_context_upper": "conditional"
+  },
+  "gpt-oss-20b": {
+   "R_effect": false,
+   "R_persona": true,
+   "R_headroom": true,
+   "R_market": true,
+   "R_context": "conditional",
+   "R_context_upper": "conditional"
+  },
+  "Muse Glimmer 30B": {
+   "R_effect": true,
+   "R_persona": true,
+   "R_headroom": true,
+   "R_market": true,
+   "R_context": "conditional",
+   "R_context_upper": "conditional"
+  },
+  "OLMo 3.1 32B": {
+   "R_effect": true,
+   "R_persona": true,
+   "R_headroom": true,
+   "R_market": true,
+   "R_context": "conditional",
+   "R_context_upper": "conditional"
+  },
+  "Ministral 3 14B": {
+   "R_effect": true,
+   "R_persona": true,
+   "R_headroom": true,
+   "R_market": true,
+   "R_context": "conditional",
+   "R_context_upper": "conditional"
+  },
+  "Llama 3.1 8B": {
+   "R_effect": true,
+   "R_persona": true,
+   "R_headroom": true,
+   "R_market": true,
+   "R_context": "conditional",
+   "R_context_upper": "conditional"
+  },
+  "Llama 3.1 70B": {
+   "R_effect": true,
+   "R_persona": true,
+   "R_headroom": true,
+   "R_market": true,
+   "R_context": "conditional",
+   "R_context_upper": "conditional"
+  },
+  "Phi-4": {
+   "R_effect": true,
+   "R_persona": true,
+   "R_headroom": true,
+   "R_market": true,
+   "R_context": "not met",
+   "R_context_upper": "not met"
+  }
+ },
+ "path_agreement_n_matched_runs": 2928,
+ "alternatives": {
+  "recommended core": [
+   "Gemma 4 E4B",
+   "gpt-oss-20b",
+   "OLMo 3.1 32B",
+   "Ministral 3 14B",
+   "Llama 3.1 8B",
+   "Phi-4"
+  ],
+  "core at G3 0.25": [
+   "Gemma 4 31B",
+   "gpt-oss-20b",
+   "OLMo 3.1 32B",
+   "Ministral 3 14B",
+   "Llama 3.1 8B",
+   "Phi-4"
+  ],
+  "alternative 2: next by the rule at k = 6": [
+   "Gemma 4 E4B",
+   "gpt-oss-20b",
+   "OLMo 3.1 32B",
+   "Ministral 3 14B",
+   "Llama 3.1 8B",
+   "Llama 3.1 70B"
+  ],
+  "alternative 3: next by the rule at k = 6": [
+   "Gemma 4 31B",
+   "Gemma 4 E4B",
+   "gpt-oss-20b",
+   "Ministral 3 14B",
+   "Llama 3.1 8B",
+   "Phi-4"
+  ],
+  "cheapest 6": [
+   "Gemma 4 31B",
+   "Gemma 4 E4B",
+   "OLMo 3.1 32B",
+   "Llama 3.1 8B",
+   "Llama 3.1 70B",
+   "Phi-4"
+  ],
+  "best at k = 5": [
+   "Gemma 4 E4B",
+   "gpt-oss-20b",
+   "Ministral 3 14B",
+   "Llama 3.1 8B",
+   "Phi-4"
+  ],
+  "best at k = 7": [
+   "Gemma 4 31B",
+   "Gemma 4 E4B",
+   "gpt-oss-20b",
+   "OLMo 3.1 32B",
+   "Ministral 3 14B",
+   "Llama 3.1 8B",
+   "Phi-4"
+  ],
+  "all nine": [
+   "Gemma 4 31B",
+   "Gemma 4 E4B",
+   "gpt-oss-20b",
+   "Muse Glimmer 30B",
+   "OLMo 3.1 32B",
+   "Ministral 3 14B",
+   "Llama 3.1 8B",
+   "Llama 3.1 70B",
+   "Phi-4"
+  ]
+ },
+ "bootstrap_core_share": 1.0,
+ "n_bootstrap": 200
+}

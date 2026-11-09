@@ -1,0 +1,101 @@
+experiment,Model,label,role,requirement,meets,coverage_of_core,core_variant
+E2,vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,core,R_effect,True,,rule
+E2,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,"core, excluded",R_effect,False,,rule
+E2,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,core,R_effect,True,,rule
+E2,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,core,R_effect,True,,rule
+E2,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,core,R_effect,True,,rule
+E2,vllm/microsoft/phi-4|default,Phi-4,core,R_effect,True,,rule
+E2,vllm/google/gemma-4-31b-it|default,Gemma 4 31B,top-up,R_effect,True,,rule
+E3,vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,core,R_persona+R_effect,True,,rule
+E3,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,"core, excluded",R_persona+R_effect,False,,rule
+E3,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,core,R_persona+R_effect,True,,rule
+E3,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,core,R_persona+R_effect,True,,rule
+E3,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,core,R_persona+R_effect,True,,rule
+E3,vllm/microsoft/phi-4|default,Phi-4,core,R_persona+R_effect,True,,rule
+E3,vllm/google/gemma-4-31b-it|default,Gemma 4 31B,top-up,R_persona+R_effect,True,,rule
+E4,vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,core,R_headroom,True,,rule
+E4,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,core,R_headroom,True,,rule
+E4,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,core,R_headroom,True,,rule
+E4,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,core,R_headroom,True,,rule
+E4,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,core,R_headroom,True,,rule
+E4,vllm/microsoft/phi-4|default,Phi-4,core,R_headroom,True,,rule
+E5,vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,core,R_market,True,,rule
+E5,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,core,R_market,True,,rule
+E5,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,core,R_market,True,,rule
+E5,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,core,R_market,True,,rule
+E5,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,core,R_market,True,,rule
+E5,vllm/microsoft/phi-4|default,Phi-4,core,R_market,True,,rule
+E6,vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,excluded,R_effect+R_context,False,,rule
+E6,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,excluded,R_effect+R_context,False,,rule
+E6,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,excluded,R_effect+R_context,False,,rule
+E6,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,excluded,R_effect+R_context,False,,rule
+E6,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,excluded,R_effect+R_context,False,,rule
+E6,vllm/microsoft/phi-4|default,Phi-4,excluded,R_effect+R_context,False,,rule
+E6 if the unread windows suffice,vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,chosen,R_effect+R_context,True,0.0654719,rule
+E6 if the unread windows suffice,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,excluded,R_effect+R_context,False,,rule
+E6 if the unread windows suffice,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,chosen,R_effect+R_context,True,0.0654719,rule
+E6 if the unread windows suffice,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,chosen,R_effect+R_context,True,0.0654719,rule
+E6 if the unread windows suffice,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,chosen,R_effect+R_context,True,0.0654719,rule
+E6 if the unread windows suffice,vllm/microsoft/phi-4|default,Phi-4,excluded,R_effect+R_context,False,,rule
+E7,vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,chosen,R_persona,True,0.0654719,rule
+E7,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,"eligible, not chosen",R_persona,True,,rule
+E7,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,"eligible, not chosen",R_persona,True,,rule
+E7,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,chosen,R_persona,True,0.0654719,rule
+E7,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,chosen,R_persona,True,0.0654719,rule
+E7,vllm/microsoft/phi-4|default,Phi-4,"eligible, not chosen",R_persona,True,,rule
+E8,vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,chosen,R_effect,True,0.0654719,rule
+E8,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,excluded,R_effect,False,,rule
+E8,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,"eligible, not chosen",R_effect,True,,rule
+E8,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,chosen,R_effect,True,0.0654719,rule
+E8,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,chosen,R_effect,True,0.0654719,rule
+E8,vllm/microsoft/phi-4|default,Phi-4,"eligible, not chosen",R_effect,True,,rule
+E2,vllm/google/gemma-4-31b-it|default,Gemma 4 31B,core,R_effect,True,,core at G3 0.25
+E2,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,"core, excluded",R_effect,False,,core at G3 0.25
+E2,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,core,R_effect,True,,core at G3 0.25
+E2,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,core,R_effect,True,,core at G3 0.25
+E2,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,core,R_effect,True,,core at G3 0.25
+E2,vllm/microsoft/phi-4|default,Phi-4,core,R_effect,True,,core at G3 0.25
+E2,vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,top-up,R_effect,True,,core at G3 0.25
+E3,vllm/google/gemma-4-31b-it|default,Gemma 4 31B,core,R_persona+R_effect,True,,core at G3 0.25
+E3,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,"core, excluded",R_persona+R_effect,False,,core at G3 0.25
+E3,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,core,R_persona+R_effect,True,,core at G3 0.25
+E3,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,core,R_persona+R_effect,True,,core at G3 0.25
+E3,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,core,R_persona+R_effect,True,,core at G3 0.25
+E3,vllm/microsoft/phi-4|default,Phi-4,core,R_persona+R_effect,True,,core at G3 0.25
+E3,vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,top-up,R_persona+R_effect,True,,core at G3 0.25
+E4,vllm/google/gemma-4-31b-it|default,Gemma 4 31B,core,R_headroom,True,,core at G3 0.25
+E4,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,core,R_headroom,True,,core at G3 0.25
+E4,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,core,R_headroom,True,,core at G3 0.25
+E4,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,core,R_headroom,True,,core at G3 0.25
+E4,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,core,R_headroom,True,,core at G3 0.25
+E4,vllm/microsoft/phi-4|default,Phi-4,core,R_headroom,True,,core at G3 0.25
+E5,vllm/google/gemma-4-31b-it|default,Gemma 4 31B,core,R_market,True,,core at G3 0.25
+E5,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,core,R_market,True,,core at G3 0.25
+E5,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,core,R_market,True,,core at G3 0.25
+E5,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,core,R_market,True,,core at G3 0.25
+E5,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,core,R_market,True,,core at G3 0.25
+E5,vllm/microsoft/phi-4|default,Phi-4,core,R_market,True,,core at G3 0.25
+E6,vllm/google/gemma-4-31b-it|default,Gemma 4 31B,excluded,R_effect+R_context,False,,core at G3 0.25
+E6,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,excluded,R_effect+R_context,False,,core at G3 0.25
+E6,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,excluded,R_effect+R_context,False,,core at G3 0.25
+E6,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,excluded,R_effect+R_context,False,,core at G3 0.25
+E6,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,excluded,R_effect+R_context,False,,core at G3 0.25
+E6,vllm/microsoft/phi-4|default,Phi-4,excluded,R_effect+R_context,False,,core at G3 0.25
+E6 if the unread windows suffice,vllm/google/gemma-4-31b-it|default,Gemma 4 31B,chosen,R_effect+R_context,True,0.0654719,core at G3 0.25
+E6 if the unread windows suffice,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,excluded,R_effect+R_context,False,,core at G3 0.25
+E6 if the unread windows suffice,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,chosen,R_effect+R_context,True,0.0654719,core at G3 0.25
+E6 if the unread windows suffice,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,chosen,R_effect+R_context,True,0.0654719,core at G3 0.25
+E6 if the unread windows suffice,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,chosen,R_effect+R_context,True,0.0654719,core at G3 0.25
+E6 if the unread windows suffice,vllm/microsoft/phi-4|default,Phi-4,excluded,R_effect+R_context,False,,core at G3 0.25
+E7,vllm/google/gemma-4-31b-it|default,Gemma 4 31B,"eligible, not chosen",R_persona,True,,core at G3 0.25
+E7,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,chosen,R_persona,True,0.0878087,core at G3 0.25
+E7,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,"eligible, not chosen",R_persona,True,,core at G3 0.25
+E7,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,"eligible, not chosen",R_persona,True,,core at G3 0.25
+E7,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,chosen,R_persona,True,0.0878087,core at G3 0.25
+E7,vllm/microsoft/phi-4|default,Phi-4,chosen,R_persona,True,0.0878087,core at G3 0.25
+E8,vllm/google/gemma-4-31b-it|default,Gemma 4 31B,"eligible, not chosen",R_effect,True,,core at G3 0.25
+E8,vllm/openai/gpt-oss-20b|default,gpt-oss-20b,excluded,R_effect,False,,core at G3 0.25
+E8,vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,chosen,R_effect,True,0.0851493,core at G3 0.25
+E8,vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,"eligible, not chosen",R_effect,True,,core at G3 0.25
+E8,vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,chosen,R_effect,True,0.0851493,core at G3 0.25
+E8,vllm/microsoft/phi-4|default,Phi-4,chosen,R_effect,True,0.0851493,core at G3 0.25

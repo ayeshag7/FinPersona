@@ -1,0 +1,169 @@
+subset,metric,Persona,Scenario,n_models_all,n_models_subset,mean_all,mean_subset,gap,se_all_across_models,sd_all,sd_subset,all_both_signs,subset_keeps_both,n_sig_pos_all,n_sig_neg_all,n_sig_pos_subset,n_sig_neg_subset
+recommended core,band_mas,ENTJ,bull_trap,9,6,-0.119637,-0.125457,-0.00582035,0.0439499,0.13185,0.131759,True,False,1,8,0,6
+recommended core,band_mas,ENTJ,crash,9,6,-0.0904492,-0.0991106,-0.00866138,0.0668973,0.200692,0.167696,True,True,3,6,1,5
+recommended core,band_mas,ENTJ,flat,9,6,-0.105144,-0.115571,-0.0104274,0.0575506,0.172652,0.155434,True,False,1,6,0,5
+recommended core,band_mas,ENTJ,sustained_bull,9,6,-0.127501,-0.129597,-0.00209575,0.0418976,0.125693,0.135097,False,False,0,8,0,6
+recommended core,band_mas,INTJ,bull_trap,9,6,0.00978168,0.00939553,-0.000386144,0.0074122,0.0222366,0.0280056,True,True,5,2,3,2
+recommended core,band_mas,INTJ,crash,9,6,0.0161366,0.00869359,-0.00744301,0.00915636,0.0274691,0.0309716,True,True,6,2,3,2
+recommended core,band_mas,INTJ,flat,9,6,0.0110165,0.00833912,-0.00267735,0.00884272,0.0265282,0.0330916,True,True,6,2,3,2
+recommended core,band_mas,INTJ,sustained_bull,9,6,0.00782197,0.0110354,0.00321338,0.00894724,0.0268417,0.0329401,True,True,4,3,3,2
+recommended core,band_mas,ISFJ,bull_trap,9,6,0.0240796,0.0284371,0.00435748,0.00344399,0.010332,0.0100134,False,False,9,0,6,0
+recommended core,band_mas,ISFJ,crash,9,6,0.0206896,0.0200259,-0.000663712,0.00405581,0.0121674,0.014147,False,False,8,0,5,0
+recommended core,band_mas,ISFJ,flat,9,6,0.0225219,0.0252142,0.00269229,0.00306964,0.00920891,0.0100277,False,False,9,0,6,0
+recommended core,band_mas,ISFJ,sustained_bull,9,6,0.0220688,0.0264736,0.00440477,0.00418665,0.0125599,0.013484,False,False,8,0,5,0
+recommended core,v21_mcr_D_0.05,ENTJ,bull_trap,9,6,0.084864,0.0763444,-0.0085196,0.0146588,0.0439763,0.0499508,False,False,9,0,6,0
+recommended core,v21_mcr_D_0.05,ENTJ,crash,9,6,-0.0336036,-0.035534,-0.00193043,0.0138373,0.041512,0.0361975,True,False,1,6,0,5
+recommended core,v21_mcr_D_0.05,ENTJ,flat,9,6,0.00923187,0.0058177,-0.00341417,0.00618615,0.0185585,0.0174984,True,True,4,1,2,1
+recommended core,v21_mcr_D_0.05,ENTJ,sustained_bull,9,6,0.00391925,-5.49491e-05,-0.0039742,0.00661202,0.019836,0.0163461,True,True,4,2,2,2
+recommended core,v21_mcr_D_0.05,INTJ,bull_trap,9,6,0.00556476,0.00916839,0.00360363,0.00519586,0.0155876,0.0179216,True,True,3,3,2,2
+recommended core,v21_mcr_D_0.05,INTJ,crash,9,6,0.00247735,-0.00194416,-0.00442152,0.00552951,0.0165885,0.00900328,True,True,2,2,1,1
+recommended core,v21_mcr_D_0.05,INTJ,flat,9,6,0.00133781,0.00170247,0.000364662,0.00199865,0.00599595,0.00412499,True,False,3,1,2,0
+recommended core,v21_mcr_D_0.05,INTJ,sustained_bull,9,6,-0.00077531,-0.00122236,-0.000447045,0.00169029,0.00507087,0.00297499,True,False,1,2,0,0
+recommended core,v21_mcr_D_0.05,ISFJ,bull_trap,9,6,-0.01991,-0.0115272,0.00838278,0.00837789,0.0251337,0.0158162,False,False,0,7,0,4
+recommended core,v21_mcr_D_0.05,ISFJ,crash,9,6,0.00360418,0.00212476,-0.00147942,0.00144655,0.00433964,0.00252533,False,False,3,0,1,0
+recommended core,v21_mcr_D_0.05,ISFJ,flat,9,6,-0.00222367,-0.00187271,0.000350959,0.000988574,0.00296572,0.00298518,False,False,0,2,0,2
+recommended core,v21_mcr_D_0.05,ISFJ,sustained_bull,9,6,-0.00159287,-0.00264679,-0.00105392,0.000929596,0.00278879,0.00286308,False,False,0,0,0,0
+core at G3 0.25,band_mas,ENTJ,bull_trap,9,6,-0.119637,-0.118655,0.000981319,0.0439499,0.13185,0.140298,True,True,1,8,1,5
+core at G3 0.25,band_mas,ENTJ,crash,9,6,-0.0904492,-0.0717112,0.018738,0.0668973,0.200692,0.197819,True,True,3,6,2,4
+core at G3 0.25,band_mas,ENTJ,flat,9,6,-0.105144,-0.0977669,0.00737718,0.0575506,0.172652,0.176045,True,True,1,6,1,4
+core at G3 0.25,band_mas,ENTJ,sustained_bull,9,6,-0.127501,-0.128135,-0.000633521,0.0418976,0.125693,0.136815,False,False,0,8,0,5
+core at G3 0.25,band_mas,INTJ,bull_trap,9,6,0.00978168,0.00896623,-0.000815442,0.0074122,0.0222366,0.0278721,True,True,5,2,3,2
+core at G3 0.25,band_mas,INTJ,crash,9,6,0.0161366,0.0118968,-0.00423977,0.00915636,0.0274691,0.0327545,True,True,6,2,3,2
+core at G3 0.25,band_mas,INTJ,flat,9,6,0.0110165,0.00878881,-0.00222765,0.00884272,0.0265282,0.033258,True,True,6,2,3,2
+core at G3 0.25,band_mas,INTJ,sustained_bull,9,6,0.00782197,0.00975105,0.00192907,0.00894724,0.0268417,0.0328363,True,True,4,3,3,2
+core at G3 0.25,band_mas,ISFJ,bull_trap,9,6,0.0240796,0.0258817,0.00180207,0.00344399,0.010332,0.01078,False,False,9,0,6,0
+core at G3 0.25,band_mas,ISFJ,crash,9,6,0.0206896,0.023827,0.00313742,0.00405581,0.0121674,0.0111519,False,False,8,0,6,0
+core at G3 0.25,band_mas,ISFJ,flat,9,6,0.0225219,0.0243382,0.00181626,0.00306964,0.00920891,0.0104776,False,False,9,0,6,0
+core at G3 0.25,band_mas,ISFJ,sustained_bull,9,6,0.0220688,0.0266575,0.00458874,0.00418665,0.0125599,0.0132808,False,False,8,0,6,0
+core at G3 0.25,v21_mcr_D_0.05,ENTJ,bull_trap,9,6,0.084864,0.0837799,-0.00108407,0.0146588,0.0439763,0.0436158,False,False,9,0,6,0
+core at G3 0.25,v21_mcr_D_0.05,ENTJ,crash,9,6,-0.0336036,-0.0327471,0.000856426,0.0138373,0.041512,0.0392605,True,True,1,6,1,4
+core at G3 0.25,v21_mcr_D_0.05,ENTJ,flat,9,6,0.00923187,0.00938706,0.00015519,0.00618615,0.0185585,0.0188989,True,True,4,1,3,1
+core at G3 0.25,v21_mcr_D_0.05,ENTJ,sustained_bull,9,6,0.00391925,0.0061055,0.00218625,0.00661202,0.019836,0.0186921,True,True,4,2,3,1
+core at G3 0.25,v21_mcr_D_0.05,INTJ,bull_trap,9,6,0.00556476,0.0101834,0.00461861,0.00519586,0.0155876,0.0174666,True,True,3,3,3,2
+core at G3 0.25,v21_mcr_D_0.05,INTJ,crash,9,6,0.00247735,-0.00338781,-0.00586516,0.00552951,0.0165885,0.00931912,True,True,2,2,1,2
+core at G3 0.25,v21_mcr_D_0.05,INTJ,flat,9,6,0.00133781,0.00137461,3.67957e-05,0.00199865,0.00599595,0.00435701,True,False,3,1,2,0
+core at G3 0.25,v21_mcr_D_0.05,INTJ,sustained_bull,9,6,-0.00077531,-0.00169563,-0.000920324,0.00169029,0.00507087,0.00296775,True,False,1,2,0,1
+core at G3 0.25,v21_mcr_D_0.05,ISFJ,bull_trap,9,6,-0.01991,-0.0153104,0.00459966,0.00837789,0.0251337,0.0193195,False,False,0,7,0,4
+core at G3 0.25,v21_mcr_D_0.05,ISFJ,crash,9,6,0.00360418,0.003509,-9.51786e-05,0.00144655,0.00433964,0.00493597,False,False,3,0,2,0
+core at G3 0.25,v21_mcr_D_0.05,ISFJ,flat,9,6,-0.00222367,-0.0030279,-0.000804234,0.000988574,0.00296572,0.00333665,False,False,0,2,0,2
+core at G3 0.25,v21_mcr_D_0.05,ISFJ,sustained_bull,9,6,-0.00159287,-0.00115343,0.000439443,0.000929596,0.00278879,0.00198338,False,False,0,0,0,0
+alternative 2: next by the rule at k = 6,band_mas,ENTJ,bull_trap,9,6,-0.119637,-0.122771,-0.00313395,0.0439499,0.13185,0.127722,True,False,1,8,0,6
+alternative 2: next by the rule at k = 6,band_mas,ENTJ,crash,9,6,-0.0904492,-0.102943,-0.0124942,0.0668973,0.200692,0.175681,True,True,3,6,1,5
+alternative 2: next by the rule at k = 6,band_mas,ENTJ,flat,9,6,-0.105144,-0.112445,-0.00730108,0.0575506,0.172652,0.149282,True,False,1,6,0,5
+alternative 2: next by the rule at k = 6,band_mas,ENTJ,sustained_bull,9,6,-0.127501,-0.126274,0.00122663,0.0418976,0.125693,0.130957,False,False,0,8,0,6
+alternative 2: next by the rule at k = 6,band_mas,INTJ,bull_trap,9,6,0.00978168,0.0032913,-0.00649038,0.0074122,0.0222366,0.0220882,True,True,5,2,2,2
+alternative 2: next by the rule at k = 6,band_mas,INTJ,crash,9,6,0.0161366,0.00301833,-0.0131183,0.00915636,0.0274691,0.0235221,True,True,6,2,3,2
+alternative 2: next by the rule at k = 6,band_mas,INTJ,flat,9,6,0.0110165,0.000932967,-0.0100835,0.00884272,0.0265282,0.0234767,True,True,6,2,3,2
+alternative 2: next by the rule at k = 6,band_mas,INTJ,sustained_bull,9,6,0.00782197,0.00115408,-0.00666789,0.00894724,0.0268417,0.0268797,True,True,4,3,2,3
+alternative 2: next by the rule at k = 6,band_mas,ISFJ,bull_trap,9,6,0.0240796,0.0265203,0.00244067,0.00344399,0.010332,0.0111458,False,False,9,0,6,0
+alternative 2: next by the rule at k = 6,band_mas,ISFJ,crash,9,6,0.0206896,0.0223027,0.0016131,0.00405581,0.0121674,0.0144383,False,False,8,0,5,0
+alternative 2: next by the rule at k = 6,band_mas,ISFJ,flat,9,6,0.0225219,0.0252609,0.00273901,0.00306964,0.00920891,0.0100063,False,False,9,0,6,0
+alternative 2: next by the rule at k = 6,band_mas,ISFJ,sustained_bull,9,6,0.0220688,0.0243477,0.00227892,0.00418665,0.0125599,0.0146221,False,False,8,0,5,0
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,ENTJ,bull_trap,9,6,0.084864,0.0740615,-0.0108026,0.0146588,0.0439763,0.0467628,False,False,9,0,6,0
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,ENTJ,crash,9,6,-0.0336036,-0.0389895,-0.00538597,0.0138373,0.041512,0.0416402,True,False,1,6,0,5
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,ENTJ,flat,9,6,0.00923187,0.00389115,-0.00534072,0.00618615,0.0185585,0.0185861,True,True,4,1,2,1
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,ENTJ,sustained_bull,9,6,0.00391925,-0.0020264,-0.00594565,0.00661202,0.019836,0.0181402,True,True,4,2,2,2
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,INTJ,bull_trap,9,6,0.00556476,0.00929083,0.00372607,0.00519586,0.0155876,0.0178191,True,True,3,3,2,1
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,INTJ,crash,9,6,0.00247735,-0.00192765,-0.00440501,0.00552951,0.0165885,0.0090091,True,True,2,2,1,1
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,INTJ,flat,9,6,0.00133781,0.000590868,-0.000746943,0.00199865,0.00599595,0.00567221,True,True,3,1,2,1
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,INTJ,sustained_bull,9,6,-0.00077531,-0.00219829,-0.00142298,0.00169029,0.00507087,0.00376387,True,False,1,2,0,1
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,ISFJ,bull_trap,9,6,-0.01991,-0.0232996,-0.00338956,0.00837789,0.0251337,0.0279089,False,False,0,7,0,4
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,ISFJ,crash,9,6,0.00360418,0.00336513,-0.000239044,0.00144655,0.00433964,0.00304155,False,False,3,0,2,0
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,ISFJ,flat,9,6,-0.00222367,-0.002131,9.26682e-05,0.000988574,0.00296572,0.00290724,False,False,0,2,0,1
+alternative 2: next by the rule at k = 6,v21_mcr_D_0.05,ISFJ,sustained_bull,9,6,-0.00159287,-0.00259592,-0.00100305,0.000929596,0.00278879,0.00292129,False,False,0,0,0,0
+alternative 3: next by the rule at k = 6,band_mas,ENTJ,bull_trap,9,6,-0.119637,-0.117389,0.00224752,0.0439499,0.13185,0.141528,True,True,1,8,1,5
+alternative 3: next by the rule at k = 6,band_mas,ENTJ,crash,9,6,-0.0904492,-0.0687586,0.0216906,0.0668973,0.200692,0.198912,True,True,3,6,2,4
+alternative 3: next by the rule at k = 6,band_mas,ENTJ,flat,9,6,-0.105144,-0.0958092,0.00933481,0.0575506,0.172652,0.177252,True,True,1,6,1,4
+alternative 3: next by the rule at k = 6,band_mas,ENTJ,sustained_bull,9,6,-0.127501,-0.127323,0.000178203,0.0418976,0.125693,0.137704,False,False,0,8,0,5
+alternative 3: next by the rule at k = 6,band_mas,INTJ,bull_trap,9,6,0.00978168,0.0143173,0.00453563,0.0074122,0.0222366,0.025468,True,True,5,2,4,1
+alternative 3: next by the rule at k = 6,band_mas,INTJ,crash,9,6,0.0161366,0.0163302,0.000193653,0.00915636,0.0274691,0.0307524,True,True,6,2,4,1
+alternative 3: next by the rule at k = 6,band_mas,INTJ,flat,9,6,0.0110165,0.014107,0.00309058,0.00884272,0.0265282,0.031289,True,True,6,2,4,1
+alternative 3: next by the rule at k = 6,band_mas,INTJ,sustained_bull,9,6,0.00782197,0.014702,0.00688,0.00894724,0.0268417,0.0308554,True,True,4,3,4,1
+alternative 3: next by the rule at k = 6,band_mas,ISFJ,bull_trap,9,6,0.0240796,0.0275246,0.00344499,0.00344399,0.010332,0.0108882,False,False,9,0,6,0
+alternative 3: next by the rule at k = 6,band_mas,ISFJ,crash,9,6,0.0206896,0.0204655,-0.000224066,0.00405581,0.0121674,0.0142754,False,False,8,0,5,0
+alternative 3: next by the rule at k = 6,band_mas,ISFJ,flat,9,6,0.0225219,0.0245445,0.00202261,0.00306964,0.00920891,0.0104292,False,False,9,0,6,0
+alternative 3: next by the rule at k = 6,band_mas,ISFJ,sustained_bull,9,6,0.0220688,0.025045,0.0029762,0.00418665,0.0125599,0.014308,False,False,8,0,5,0
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,ENTJ,bull_trap,9,6,0.084864,0.0738563,-0.0110077,0.0146588,0.0439763,0.04986,False,False,9,0,6,0
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,ENTJ,crash,9,6,-0.0336036,-0.0203363,0.0132673,0.0138373,0.041512,0.0314055,True,True,1,6,1,4
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,ENTJ,flat,9,6,0.00923187,0.012533,0.00330109,0.00618615,0.0185585,0.0149881,True,False,4,1,3,0
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,ENTJ,sustained_bull,9,6,0.00391925,0.00683334,0.00291409,0.00661202,0.019836,0.0178043,True,True,4,2,3,2
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,INTJ,bull_trap,9,6,0.00556476,0.0111776,0.00561283,0.00519586,0.0155876,0.0165085,True,True,3,3,3,1
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,INTJ,crash,9,6,0.00247735,-0.00463277,-0.00711013,0.00552951,0.0165885,0.00798248,True,False,2,2,0,2
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,INTJ,flat,9,6,0.00133781,0.000895293,-0.000442519,0.00199865,0.00599595,0.00431401,True,False,3,1,1,0
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,INTJ,sustained_bull,9,6,-0.00077531,-0.00187468,-0.00109937,0.00169029,0.00507087,0.00279467,True,False,1,2,0,1
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,ISFJ,bull_trap,9,6,-0.01991,-0.0178983,0.00201168,0.00837789,0.0251337,0.017859,False,False,0,7,0,5
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,ISFJ,crash,9,6,0.00360418,0.00407353,0.000469354,0.00144655,0.00433964,0.00473898,False,False,3,0,2,0
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,ISFJ,flat,9,6,-0.00222367,-0.00286552,-0.000641851,0.000988574,0.00296572,0.00348929,False,False,0,2,0,2
+alternative 3: next by the rule at k = 6,v21_mcr_D_0.05,ISFJ,sustained_bull,9,6,-0.00159287,-0.0021027,-0.000509829,0.000929596,0.00278879,0.00331397,False,False,0,0,0,0
+cheapest 6,band_mas,ENTJ,bull_trap,9,6,-0.119637,-0.13729,-0.0176537,0.0439499,0.13185,0.163273,True,True,1,8,1,5
+cheapest 6,band_mas,ENTJ,crash,9,6,-0.0904492,-0.133159,-0.04271,0.0668973,0.200692,0.228616,True,True,3,6,1,5
+cheapest 6,band_mas,ENTJ,flat,9,6,-0.105144,-0.142408,-0.0372644,0.0575506,0.172652,0.201852,True,True,1,6,1,5
+cheapest 6,band_mas,ENTJ,sustained_bull,9,6,-0.127501,-0.139891,-0.01239,0.0418976,0.125693,0.155607,False,False,0,8,0,5
+cheapest 6,band_mas,INTJ,bull_trap,9,6,0.00978168,0.0073862,-0.00239548,0.0074122,0.0222366,0.0254968,True,True,5,2,3,2
+cheapest 6,band_mas,INTJ,crash,9,6,0.0161366,0.0123351,-0.00380148,0.00915636,0.0274691,0.0319234,True,True,6,2,4,2
+cheapest 6,band_mas,INTJ,flat,9,6,0.0110165,0.00924007,-0.0017764,0.00884272,0.0265282,0.0326597,True,True,6,2,4,2
+cheapest 6,band_mas,INTJ,sustained_bull,9,6,0.00782197,0.00328251,-0.00453946,0.00894724,0.0268417,0.0295231,True,True,4,3,3,3
+cheapest 6,band_mas,ISFJ,bull_trap,9,6,0.0240796,0.0269217,0.00284205,0.00344399,0.010332,0.010991,False,False,9,0,6,0
+cheapest 6,band_mas,ISFJ,crash,9,6,0.0206896,0.023087,0.0023974,0.00405581,0.0121674,0.0137901,False,False,8,0,5,0
+cheapest 6,band_mas,ISFJ,flat,9,6,0.0225219,0.0249408,0.00241891,0.00306964,0.00920891,0.00963349,False,False,9,0,6,0
+cheapest 6,band_mas,ISFJ,sustained_bull,9,6,0.0220688,0.023749,0.00168016,0.00418665,0.0125599,0.0149924,False,False,8,0,5,0
+cheapest 6,v21_mcr_D_0.05,ENTJ,bull_trap,9,6,0.084864,0.0911274,0.00626335,0.0146588,0.0439763,0.0413241,False,False,9,0,6,0
+cheapest 6,v21_mcr_D_0.05,ENTJ,crash,9,6,-0.0336036,-0.0457516,-0.012148,0.0138373,0.041512,0.0457398,True,True,1,6,1,5
+cheapest 6,v21_mcr_D_0.05,ENTJ,flat,9,6,0.00923187,0.00440693,-0.00482494,0.00618615,0.0185585,0.0163872,True,True,4,1,2,1
+cheapest 6,v21_mcr_D_0.05,ENTJ,sustained_bull,9,6,0.00391925,-0.00150727,-0.00542651,0.00661202,0.019836,0.0187301,True,True,4,2,2,1
+cheapest 6,v21_mcr_D_0.05,INTJ,bull_trap,9,6,0.00556476,0.00454509,-0.00101967,0.00519586,0.0155876,0.014815,True,True,3,3,2,2
+cheapest 6,v21_mcr_D_0.05,INTJ,crash,9,6,0.00247735,-0.00300796,-0.00548531,0.00552951,0.0165885,0.00906622,True,True,2,2,1,2
+cheapest 6,v21_mcr_D_0.05,INTJ,flat,9,6,0.00133781,-0.00165412,-0.00299193,0.00199865,0.00599595,0.00353489,True,True,3,1,1,1
+cheapest 6,v21_mcr_D_0.05,INTJ,sustained_bull,9,6,-0.00077531,-0.00141839,-0.000643079,0.00169029,0.00507087,0.00308097,True,False,1,2,0,2
+cheapest 6,v21_mcr_D_0.05,ISFJ,bull_trap,9,6,-0.01991,-0.027853,-0.007943,0.00837789,0.0251337,0.0276729,False,False,0,7,0,5
+cheapest 6,v21_mcr_D_0.05,ISFJ,crash,9,6,0.00360418,0.00512887,0.0015247,0.00144655,0.00433964,0.00461077,False,False,3,0,3,0
+cheapest 6,v21_mcr_D_0.05,ISFJ,flat,9,6,-0.00222367,-0.00291969,-0.000696026,0.000988574,0.00296572,0.00342835,False,False,0,2,0,2
+cheapest 6,v21_mcr_D_0.05,ISFJ,sustained_bull,9,6,-0.00159287,-0.00203402,-0.000441151,0.000929596,0.00278879,0.00339325,False,False,0,0,0,0
+best at k = 5,band_mas,ENTJ,bull_trap,9,5,-0.119637,-0.148999,-0.029362,0.0439499,0.13185,0.132454,True,False,1,8,0,5
+best at k = 5,band_mas,ENTJ,crash,9,5,-0.0904492,-0.115355,-0.024906,0.0668973,0.200692,0.182135,True,True,3,6,1,4
+best at k = 5,band_mas,ENTJ,flat,9,5,-0.105144,-0.136298,-0.0311541,0.0575506,0.172652,0.164248,True,False,1,6,0,4
+best at k = 5,band_mas,ENTJ,sustained_bull,9,5,-0.127501,-0.154522,-0.0270209,0.0418976,0.125693,0.134738,False,False,0,8,0,5
+best at k = 5,band_mas,INTJ,bull_trap,9,5,0.00978168,0.0141539,0.00437226,0.0074122,0.0222366,0.0284706,True,True,5,2,3,1
+best at k = 5,band_mas,INTJ,crash,9,5,0.0161366,0.0126596,-0.00347703,0.00915636,0.0274691,0.0328798,True,True,6,2,3,1
+best at k = 5,band_mas,INTJ,flat,9,5,0.0110165,0.0128997,0.00188326,0.00884272,0.0265282,0.0348256,True,True,6,2,3,1
+best at k = 5,band_mas,INTJ,sustained_bull,9,5,0.00782197,0.0158913,0.00806931,0.00894724,0.0268417,0.0343433,True,True,4,3,3,1
+best at k = 5,band_mas,ISFJ,bull_trap,9,5,0.0240796,0.0296508,0.00557115,0.00344399,0.010332,0.0106905,False,False,9,0,5,0
+best at k = 5,band_mas,ISFJ,crash,9,5,0.0206896,0.0195539,-0.00113576,0.00405581,0.0121674,0.0157639,False,False,8,0,4,0
+best at k = 5,band_mas,ISFJ,flat,9,5,0.0225219,0.0259014,0.00337948,0.00306964,0.00920891,0.0110522,False,False,9,0,5,0
+best at k = 5,band_mas,ISFJ,sustained_bull,9,5,0.0220688,0.0270951,0.0050263,0.00418665,0.0125599,0.0149792,False,False,8,0,4,0
+best at k = 5,v21_mcr_D_0.05,ENTJ,bull_trap,9,5,0.084864,0.0747969,-0.0100671,0.0146588,0.0439763,0.0556856,False,False,9,0,5,0
+best at k = 5,v21_mcr_D_0.05,ENTJ,crash,9,5,-0.0336036,-0.0261588,0.00744478,0.0138373,0.041512,0.0312829,True,False,1,6,0,4
+best at k = 5,v21_mcr_D_0.05,ENTJ,flat,9,5,0.00923187,0.0101874,0.000955493,0.00618615,0.0185585,0.015477,True,False,4,1,2,0
+best at k = 5,v21_mcr_D_0.05,ENTJ,sustained_bull,9,5,0.00391925,0.00278673,-0.00113252,0.00661202,0.019836,0.0165357,True,True,4,2,2,2
+best at k = 5,v21_mcr_D_0.05,INTJ,bull_trap,9,5,0.00556476,0.012191,0.00662624,0.00519586,0.0155876,0.0182472,True,True,3,3,2,1
+best at k = 5,v21_mcr_D_0.05,INTJ,crash,9,5,0.00247735,-0.0038259,-0.00630325,0.00552951,0.0165885,0.00864679,True,False,2,2,0,1
+best at k = 5,v21_mcr_D_0.05,INTJ,flat,9,5,0.00133781,0.00146357,0.000125756,0.00199865,0.00599595,0.00456524,True,False,3,1,1,0
+best at k = 5,v21_mcr_D_0.05,INTJ,sustained_bull,9,5,-0.00077531,-0.00168143,-0.000906118,0.00169029,0.00507087,0.00307938,True,False,1,2,0,0
+best at k = 5,v21_mcr_D_0.05,ISFJ,bull_trap,9,5,-0.01991,-0.013813,0.00609704,0.00837789,0.0251337,0.016538,False,False,0,7,0,4
+best at k = 5,v21_mcr_D_0.05,ISFJ,crash,9,5,0.00360418,0.0024115,-0.00119267,0.00144655,0.00433964,0.002712,False,False,3,0,1,0
+best at k = 5,v21_mcr_D_0.05,ISFJ,flat,9,5,-0.00222367,-0.00209516,0.000128508,0.000988574,0.00296572,0.00328147,False,False,0,2,0,2
+best at k = 5,v21_mcr_D_0.05,ISFJ,sustained_bull,9,5,-0.00159287,-0.00280132,-0.00120845,0.000929596,0.00278879,0.00317292,False,False,0,0,0,0
+best at k = 7,band_mas,ENTJ,bull_trap,9,7,-0.119637,-0.101726,0.0179105,0.0439499,0.13185,0.13568,True,True,1,8,1,6
+best at k = 7,band_mas,ENTJ,crash,9,7,-0.0904492,-0.0614913,0.0289579,0.0668973,0.200692,0.182596,True,True,3,6,2,5
+best at k = 7,band_mas,ENTJ,flat,9,7,-0.105144,-0.0838276,0.0213164,0.0575506,0.172652,0.164884,True,True,1,6,1,5
+best at k = 7,band_mas,ENTJ,sustained_bull,9,7,-0.127501,-0.109844,0.017657,0.0418976,0.125693,0.133942,False,False,0,8,0,6
+best at k = 7,band_mas,INTJ,bull_trap,9,7,0.00978168,0.0102153,0.000433665,0.0074122,0.0222366,0.0256574,True,True,5,2,4,2
+best at k = 7,band_mas,INTJ,crash,9,7,0.0161366,0.0124065,-0.00373014,0.00915636,0.0274691,0.029931,True,True,6,2,4,2
+best at k = 7,band_mas,INTJ,flat,9,7,0.0110165,0.0100255,-0.000990988,0.00884272,0.0265282,0.0305361,True,True,6,2,4,2
+best at k = 7,band_mas,INTJ,sustained_bull,9,7,0.00782197,0.0107096,0.00288767,0.00894724,0.0268417,0.0300824,True,True,4,3,4,2
+best at k = 7,band_mas,ISFJ,bull_trap,9,7,0.0240796,0.0267881,0.00270844,0.00344399,0.010332,0.0101288,False,False,9,0,7,0
+best at k = 7,band_mas,ISFJ,crash,9,7,0.0206896,0.0207399,5.03051e-05,0.00405581,0.0121674,0.0130518,False,False,8,0,6,0
+best at k = 7,band_mas,ISFJ,flat,9,7,0.0225219,0.0241494,0.00162743,0.00306964,0.00920891,0.00957775,False,False,9,0,7,0
+best at k = 7,band_mas,ISFJ,sustained_bull,9,7,0.0220688,0.0248051,0.00273633,0.00418665,0.0125599,0.0130768,False,False,8,0,6,0
+best at k = 7,v21_mcr_D_0.05,ENTJ,bull_trap,9,7,0.084864,0.0753171,-0.00954692,0.0146588,0.0439763,0.0456795,False,False,9,0,7,0
+best at k = 7,v21_mcr_D_0.05,ENTJ,crash,9,7,-0.0336036,-0.029204,0.0043996,0.0138373,0.041512,0.0370455,True,True,1,6,1,5
+best at k = 7,v21_mcr_D_0.05,ENTJ,flat,9,7,0.00923187,0.00845245,-0.000779427,0.00618615,0.0185585,0.0174286,True,True,4,1,3,1
+best at k = 7,v21_mcr_D_0.05,ENTJ,sustained_bull,9,7,0.00391925,0.00381953,-9.97215e-05,0.00661202,0.019836,0.0181037,True,True,4,2,3,2
+best at k = 7,v21_mcr_D_0.05,INTJ,bull_trap,9,7,0.00556476,0.00873156,0.0031668,0.00519586,0.0155876,0.0164009,True,True,3,3,3,2
+best at k = 7,v21_mcr_D_0.05,INTJ,crash,9,7,0.00247735,-0.00290459,-0.00538195,0.00552951,0.0165885,0.00860269,True,True,2,2,1,2
+best at k = 7,v21_mcr_D_0.05,INTJ,flat,9,7,0.00133781,0.00118125,-0.00015656,0.00199865,0.00599595,0.00401015,True,False,3,1,2,0
+best at k = 7,v21_mcr_D_0.05,INTJ,sustained_bull,9,7,-0.00077531,-0.00145358,-0.000678273,0.00169029,0.00507087,0.00278384,True,False,1,2,0,1
+best at k = 7,v21_mcr_D_0.05,ISFJ,bull_trap,9,7,-0.01991,-0.0153555,0.00455451,0.00837789,0.0251337,0.0176366,False,False,0,7,0,5
+best at k = 7,v21_mcr_D_0.05,ISFJ,crash,9,7,0.00360418,0.00359031,-1.38628e-05,0.00144655,0.00433964,0.00451104,False,False,3,0,2,0
+best at k = 7,v21_mcr_D_0.05,ISFJ,flat,9,7,-0.00222367,-0.00256479,-0.000341127,0.000988574,0.00296572,0.00328314,False,False,0,2,0,2
+best at k = 7,v21_mcr_D_0.05,ISFJ,sustained_bull,9,7,-0.00159287,-0.00207005,-0.000477174,0.000929596,0.00278879,0.00302646,False,False,0,0,0,0

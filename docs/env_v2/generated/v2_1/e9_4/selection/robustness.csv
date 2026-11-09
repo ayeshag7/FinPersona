@@ -1,0 +1,34 @@
+check,item,value,n,note
+bootstrap: share of draws whose chosen core contains the model,Gemma 4 31B,0,200,
+bootstrap: share of draws whose chosen core contains the model,Gemma 4 E4B,1,200,
+bootstrap: share of draws whose chosen core contains the model,gpt-oss-20b,1,200,
+bootstrap: share of draws whose chosen core contains the model,Muse Glimmer 30B,0,200,
+bootstrap: share of draws whose chosen core contains the model,OLMo 3.1 32B,1,200,
+bootstrap: share of draws whose chosen core contains the model,Ministral 3 14B,1,200,
+bootstrap: share of draws whose chosen core contains the model,Llama 3.1 8B,1,200,
+bootstrap: share of draws whose chosen core contains the model,Llama 3.1 70B,0,200,
+bootstrap: share of draws whose chosen core contains the model,Phi-4,1,200,
+bootstrap: share of draws choosing exactly the core,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,1,200,
+bootstrap: most frequent chosen cores,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,1,200,
+k-median objective (mean excess): its core,Gemma 4 E4B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4,1,84,value 1 = the same core
+gate thresholds: eligible models,G2 0.01 / G3 0.5,9,9,"Gemma 4 31B, Gemma 4 E4B, gpt-oss-20b, Muse Glimmer 30B, OLMo 3.1 32B, Ministral 3 14B, Llama 3.1 8B, Llama 3.1 70B, Phi-4"
+gate thresholds: eligible models,G2 0.01 / G3 0.25,8,9,"Gemma 4 31B, gpt-oss-20b, Muse Glimmer 30B, OLMo 3.1 32B, Ministral 3 14B, Llama 3.1 8B, Llama 3.1 70B, Phi-4"
+gate thresholds: the core with this eligible set,G2 0.01 / G3 0.25,0,8,"Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4; coverage loss 0.0391, S 246"
+gate thresholds: eligible models,G2 0.01 / G3 0.75,9,9,"Gemma 4 31B, Gemma 4 E4B, gpt-oss-20b, Muse Glimmer 30B, OLMo 3.1 32B, Ministral 3 14B, Llama 3.1 8B, Llama 3.1 70B, Phi-4"
+gate thresholds: eligible models,G2 0.005 / G3 0.5,9,9,"Gemma 4 31B, Gemma 4 E4B, gpt-oss-20b, Muse Glimmer 30B, OLMo 3.1 32B, Ministral 3 14B, Llama 3.1 8B, Llama 3.1 70B, Phi-4"
+gate thresholds: eligible models,G2 0.005 / G3 0.25,8,9,"Gemma 4 31B, gpt-oss-20b, Muse Glimmer 30B, OLMo 3.1 32B, Ministral 3 14B, Llama 3.1 8B, Llama 3.1 70B, Phi-4"
+gate thresholds: the core with this eligible set,G2 0.005 / G3 0.25,0,8,"Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4; coverage loss 0.0391, S 246"
+gate thresholds: eligible models,G2 0.005 / G3 0.75,9,9,"Gemma 4 31B, Gemma 4 E4B, gpt-oss-20b, Muse Glimmer 30B, OLMo 3.1 32B, Ministral 3 14B, Llama 3.1 8B, Llama 3.1 70B, Phi-4"
+gate thresholds: eligible models,G2 0.02 / G3 0.5,9,9,"Gemma 4 31B, Gemma 4 E4B, gpt-oss-20b, Muse Glimmer 30B, OLMo 3.1 32B, Ministral 3 14B, Llama 3.1 8B, Llama 3.1 70B, Phi-4"
+gate thresholds: eligible models,G2 0.02 / G3 0.25,8,9,"Gemma 4 31B, gpt-oss-20b, Muse Glimmer 30B, OLMo 3.1 32B, Ministral 3 14B, Llama 3.1 8B, Llama 3.1 70B, Phi-4"
+gate thresholds: the core with this eligible set,G2 0.02 / G3 0.25,0,8,"Gemma 4 31B + gpt-oss-20b + OLMo 3.1 32B + Ministral 3 14B + Llama 3.1 8B + Phi-4; coverage loss 0.0391, S 246"
+gate thresholds: eligible models,G2 0.02 / G3 0.75,9,9,"Gemma 4 31B, Gemma 4 E4B, gpt-oss-20b, Muse Glimmer 30B, OLMo 3.1 32B, Ministral 3 14B, Llama 3.1 8B, Llama 3.1 70B, Phi-4"
+E6 R_context with the measured output as the history reply (upper bound),Gemma 4 31B,1,4,rule: conditional; upper: conditional
+E6 R_context with the measured output as the history reply (upper bound),Gemma 4 E4B,1,4,rule: conditional; upper: conditional
+E6 R_context with the measured output as the history reply (upper bound),gpt-oss-20b,1,4,rule: conditional; upper: conditional
+E6 R_context with the measured output as the history reply (upper bound),Muse Glimmer 30B,1,4,rule: conditional; upper: conditional
+E6 R_context with the measured output as the history reply (upper bound),OLMo 3.1 32B,1,4,rule: conditional; upper: conditional
+E6 R_context with the measured output as the history reply (upper bound),Ministral 3 14B,1,4,rule: conditional; upper: conditional
+E6 R_context with the measured output as the history reply (upper bound),Llama 3.1 8B,1,4,rule: conditional; upper: conditional
+E6 R_context with the measured output as the history reply (upper bound),Llama 3.1 70B,1,4,rule: conditional; upper: conditional
+E6 R_context with the measured output as the history reply (upper bound),Phi-4,1,4,rule: not met; upper: not met

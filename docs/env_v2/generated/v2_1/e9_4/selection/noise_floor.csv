@@ -1,0 +1,10 @@
+Model,label,n_splits,seeds_per_half,floor_p95,floor_mean
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,100,61,0.0109252,0.00634484
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,100,61,0.00639235,0.00413212
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,100,61,0.014762,0.00850339
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,100,61,0.0121684,0.0072807
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,100,61,0.00309839,0.00197931
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,100,61,0.0125244,0.00860868
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,100,61,0.00627065,0.00478728
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,100,61,0.00825378,0.00547249
+vllm/microsoft/phi-4|default,Phi-4,100,61,0.00723814,0.00481412
