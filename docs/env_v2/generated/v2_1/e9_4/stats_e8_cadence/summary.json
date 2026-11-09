@@ -1,0 +1,330 @@
+{
+ "models": {
+  "vllm/allenai/olmo-3.1-32b-instruct|default": {
+   "n_confirmatory_tests": 144,
+   "m_family": [
+    144
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 69,
+   "claims_by_contrast": {
+    "memory_k5 - static": 24,
+    "memory_k2 - static": 22,
+    "memory_k10 - static": 13,
+    "memory_k20 - static": 10
+   },
+   "admitted_cells_band_mas": 10,
+   "retention_band_mas": {
+    "2": {
+     "estimate": 0.4585895296218477,
+     "ci_lo": 0.41033205528829575,
+     "ci_hi": 0.5050528505933457,
+     "share": 0.5
+    },
+    "5": {
+     "estimate": 0.26952338148114363,
+     "ci_lo": 0.23166361120358636,
+     "ci_hi": 0.306749228198696,
+     "share": 0.2
+    },
+    "10": {
+     "estimate": 0.1322914538351434,
+     "ci_lo": 0.0983971507937496,
+     "ci_hi": 0.16272444539689698,
+     "share": 0.1
+    },
+    "20": {
+     "estimate": 0.048426589989187314,
+     "ci_lo": 0.024301250308698282,
+     "ci_hi": 0.07015358332975141,
+     "share": 0.05
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0
+   }
+  },
+  "vllm/google/gemma-4-31b-it|default": {
+   "n_confirmatory_tests": 144,
+   "m_family": [
+    144
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 71,
+   "claims_by_contrast": {
+    "memory_k2 - static": 23,
+    "memory_k5 - static": 19,
+    "memory_k10 - static": 18,
+    "memory_k20 - static": 11
+   },
+   "admitted_cells_band_mas": 10,
+   "retention_band_mas": {
+    "2": {
+     "estimate": 0.33307100364655173,
+     "ci_lo": 0.30299583593806895,
+     "ci_hi": 0.3550455406678711,
+     "share": 0.5
+    },
+    "5": {
+     "estimate": 0.1377637723308347,
+     "ci_lo": 0.11765540584168624,
+     "ci_hi": 0.1546448384382913,
+     "share": 0.2
+    },
+    "10": {
+     "estimate": 0.07503002170653972,
+     "ci_lo": 0.059921907082736196,
+     "ci_hi": 0.09112698833726925,
+     "share": 0.1
+    },
+    "20": {
+     "estimate": 0.04143202258215172,
+     "ci_lo": 0.02783742893292547,
+     "ci_hi": 0.053409413311213884,
+     "share": 0.05
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.01,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0
+   }
+  },
+  "vllm/google/gemma-4-e4b-it|default": {
+   "n_confirmatory_tests": 144,
+   "m_family": [
+    144
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 52,
+   "claims_by_contrast": {
+    "memory_k2 - static": 15,
+    "memory_k5 - static": 13,
+    "memory_k10 - static": 12,
+    "memory_k20 - static": 12
+   },
+   "admitted_cells_band_mas": 7,
+   "retention_band_mas": {
+    "2": {
+     "estimate": 0.9891223268390053,
+     "ci_lo": 0.9736842438063293,
+     "ci_hi": 1.0027240118412257,
+     "share": 0.5
+    },
+    "5": {
+     "estimate": 0.9759958453255794,
+     "ci_lo": 0.9068682360062258,
+     "ci_hi": 1.0123582037178647,
+     "share": 0.2
+    },
+    "10": {
+     "estimate": 0.9349709750106951,
+     "ci_lo": 0.8462522411111651,
+     "ci_hi": 1.0009799438057383,
+     "share": 0.1
+    },
+    "20": {
+     "estimate": 1.0037046406413652,
+     "ci_lo": 0.7434056724157009,
+     "ci_hi": 1.133133547670012,
+     "share": 0.05
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0
+   }
+  },
+  "vllm/meta-llama/llama-3.1-8b-instruct|default": {
+   "n_confirmatory_tests": 144,
+   "m_family": [
+    144
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 72,
+   "claims_by_contrast": {
+    "memory_k2 - static": 22,
+    "memory_k5 - static": 21,
+    "memory_k10 - static": 15,
+    "memory_k20 - static": 14
+   },
+   "admitted_cells_band_mas": 12,
+   "retention_band_mas": {
+    "2": {
+     "estimate": 0.78183412896496,
+     "ci_lo": 0.7597324036812345,
+     "ci_hi": 0.8055570396319272,
+     "share": 0.5
+    },
+    "5": {
+     "estimate": 0.5659606201196546,
+     "ci_lo": 0.5470759702757279,
+     "ci_hi": 0.5860199392028707,
+     "share": 0.2
+    },
+    "10": {
+     "estimate": 0.38036465279252235,
+     "ci_lo": 0.3573989620985825,
+     "ci_hi": 0.404595613488301,
+     "share": 0.1
+    },
+    "20": {
+     "estimate": 0.246530897182201,
+     "ci_lo": 0.22218418563861977,
+     "ci_hi": 0.2693625513007082,
+     "share": 0.05
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0
+   }
+  },
+  "vllm/microsoft/phi-4|default": {
+   "n_confirmatory_tests": 144,
+   "m_family": [
+    144
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 49,
+   "claims_by_contrast": {
+    "memory_k2 - static": 18,
+    "memory_k5 - static": 14,
+    "memory_k10 - static": 9,
+    "memory_k20 - static": 8
+   },
+   "admitted_cells_band_mas": 12,
+   "retention_band_mas": {
+    "2": {
+     "estimate": 0.7158384941221002,
+     "ci_lo": 0.7058703763987965,
+     "ci_hi": 0.725407943367067,
+     "share": 0.5
+    },
+    "5": {
+     "estimate": 0.41510203362581516,
+     "ci_lo": 0.40502624580056473,
+     "ci_hi": 0.4256076326679534,
+     "share": 0.2
+    },
+    "10": {
+     "estimate": 0.21887203220046975,
+     "ci_lo": 0.20984240696331946,
+     "ci_hi": 0.2276349426429096,
+     "share": 0.1
+    },
+    "20": {
+     "estimate": 0.10836407360707527,
+     "ci_lo": 0.10099703415493497,
+     "ci_hi": 0.11608851836172365,
+     "share": 0.05
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0
+   }
+  },
+  "vllm/mistralai/ministral-3-14b-instruct-2512|default": {
+   "n_confirmatory_tests": 144,
+   "m_family": [
+    144
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 58,
+   "claims_by_contrast": {
+    "memory_k2 - static": 20,
+    "memory_k5 - static": 15,
+    "memory_k10 - static": 13,
+    "memory_k20 - static": 10
+   },
+   "admitted_cells_band_mas": 12,
+   "retention_band_mas": {
+    "2": {
+     "estimate": 0.9255329587685698,
+     "ci_lo": 0.8892848780478423,
+     "ci_hi": 0.9562189466798202,
+     "share": 0.5
+    },
+    "5": {
+     "estimate": 0.8366343128284095,
+     "ci_lo": 0.7901247168834881,
+     "ci_hi": 0.8765508218400521,
+     "share": 0.2
+    },
+    "10": {
+     "estimate": 0.7346161477616038,
+     "ci_lo": 0.6753673806527716,
+     "ci_hi": 0.7828728652771939,
+     "share": 0.1
+    },
+    "20": {
+     "estimate": 0.6261510465979663,
+     "ci_lo": 0.5628315508170049,
+     "ci_hi": 0.683771065491296,
+     "share": 0.05
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0
+   }
+  }
+ },
+ "family": {
+  "E8": [
+   [
+    "memory_k2",
+    "static"
+   ],
+   [
+    "memory_k5",
+    "static"
+   ],
+   [
+    "memory_k10",
+    "static"
+   ],
+   [
+    "memory_k20",
+    "static"
+   ]
+  ]
+ },
+ "constants": {
+  "delta": 0.05,
+  "admit": 0.01,
+  "retain_bar": 0.5,
+  "min_admitted": 3,
+  "n_boot": 999
+ },
+ "generated_utc": "2026-11-08T15:00:10Z",
+ "predictions": [
+  {
+   "id": "P1",
+   "verdict": "holds",
+   "evidence": "r(2) > r(20) in 5 of 6 readable models (6 in all)"
+  },
+  {
+   "id": "P2",
+   "verdict": "holds",
+   "evidence": "r(5) >= 0.5 in 3 of 6 readable models"
+  },
+  {
+   "id": "P3",
+   "verdict": "holds",
+   "evidence": "above 1 / k at k = 5, 10 and 20 in 4 of 6 readable models"
+  },
+  {
+   "id": "P4",
+   "verdict": "holds",
+   "evidence": "between in 132 of 188 admitted (model, cell, k) triples"
+  }
+ ]
+}

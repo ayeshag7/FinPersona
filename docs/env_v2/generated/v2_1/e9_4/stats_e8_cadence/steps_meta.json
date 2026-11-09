@@ -1,0 +1,13 @@
+{
+ "n_runs": 25920,
+ "n_rows": 432,
+ "by_arm": {
+  "memory_k10": 4320,
+  "memory_k20": 4320,
+  "memory_k2": 4320,
+  "memory_k5": 4320,
+  "memory": 4320,
+  "static": 4320
+ },
+ "generated_utc": "2026-11-08T14:10:17Z"
+}
