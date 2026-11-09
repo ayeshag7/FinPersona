@@ -374,6 +374,43 @@ below was fixed in the code and the tests before this addendum was written, and 
     response-token sensitivity of section 5 can be computed after stage C. Stage C's score writes one file per
     anchor from the array and the combined table once after it.
 
+### Deviation 1 — 8 Nov 2026, approved 9 Nov (`DECISION_LOG.md` P9-45), before stage A is resubmitted: two preconditions one torch test broke
+
+**What happened.** Stage A ran once, 13:37:25–13:39:06 UTC 8 Nov, on one B200 from `repo_s3` at `8a5107a`. Its
+first step, the torch tests of `tests/test_v2_1_e9.py` on the node (section 7, step 2), ended 26 passed and 1 failed,
+and the job stopped with exit 3 as section 7 requires. The known answer (G0) did not run; nothing was measured. The
+laptop has no torch, so the torch tests had been skipped at registration and this was their first execution. The
+failing test, `test_runnable_self_patch_equals_unhooked_generation_on_a_tiny_model`, broke two preconditions of the
+code it tests, both in its toy fixture:
+
+1. `post_instruction_count` takes the longest common suffix of two renderings whose user contents end in "alpha" and
+   "epsilon". The toy WordLevel vocabulary holds neither word, so both encode as its unknown token `t0`, the common
+   suffix runs one token into the content, and the count was 3 where the toy template appends 2.
+2. The hooks project out a **unit** direction (`hooks.project_out`, eq. 4), and the `environment` stage passes
+   `directions.random_direction`, which is unit. The test passed a raw Gaussian vector of norm 6.29, so the
+   "ablation" scaled the direction's component by 1 − 6.29² ≈ −39 at every write instead of removing it: the
+   completeness check measured a relative projection of 0.990, 1.000 and 1.000 in the three blocks, where a unit
+   direction gives 0.0.
+
+**The change.** In that one test, the toy vocabulary gains "epsilon" (id 63, inside the toy model's 64), and the
+completeness check is given `random_direction(3, 32)`. The assertions are unchanged. Nothing under `tools/` changes,
+so the eight E9 sources the manifest will pin are unchanged, and so is the manifest (`5ab090ee…`).
+
+**Evidence.** On a CPU node, from a throwaway clone at `8a5107a`, with the cluster's container (torch 2.13.0,
+transformers 5.16.1, tokenizers 0.23.2): unpatched, the test fails as it did on the GPU node; patched, the file passes
+27 of 27. On the three anchors' pinned snapshots, `post_instruction_count` is 4 for Phi-4 (`<|im_end|> <|im_start|>
+assistant <|im_sep|>`), 5 for Llama 3.1 8B (`<|eot_id|> <|start_header_id|> assistant <|end_header_id|> \n\n`) and 9 for
+Gemma 4 31B, and "alpha" and "epsilon" end in different tokens on each. The counts the registered code computes on
+the anchors are therefore the templates' own.
+
+**Noted, not changed.** Gemma 4 31B's generation prompt ends in an empty thinking channel: `<turn|> \n <|turn> model
+\n <|channel> thought \n <channel|>`. Under addendum 1's k = min(5, count), its five candidate positions are the last
+five of these, inside the channel scaffold, and the end-of-turn and role tokens are not candidates. This is the
+registered rule applied as written. The `environment` stage records the count, and G1 checks that the server's tokens
+are the same.
+
+**What had been seen when it was made.** Nothing of E9: no known answer, no direction, no stage-C run.
+
 ## 9. Judgment calls, as taken (the team's decision of 4 Nov, each as recommended)
 
 - **J1, anchors: Phi-4, Llama 3.1 8B, Gemma 4 31B** (not two; not OLMo for Gemma). The largest effects at the

@@ -202,7 +202,11 @@ def test_runnable_self_patch_equals_unhooked_generation_on_a_tiny_model(tmp_path
     from transformers import PreTrainedTokenizerFast
     from tokenizers import Tokenizer, models, pre_tokenizers
     from tools.phase9.e9_mech.hf_runnable import HFBatchedLM
-    tok = Tokenizer(models.WordLevel({f"t{i}": i for i in range(60)} | {"<s>": 60, "</s>": 61, "<pad>": 62}, unk_token="t0"))
+    from tools.phase9.e9_mech.directions import random_direction
+    # "epsilon" is in the vocabulary so that post_instruction_count's two probe contents ("alpha", "... epsilon") end in
+    # different tokens, as on every real tokenizer; out of vocabulary both are t0 and the common suffix runs one token
+    # into the content (E9 deviation 1)
+    tok = Tokenizer(models.WordLevel({f"t{i}": i for i in range(60)} | {"<s>": 60, "</s>": 61, "<pad>": 62, "epsilon": 63}, unk_token="t0"))
     tok.pre_tokenizer = pre_tokenizers.WhitespaceSplit()
     ptok = PreTrainedTokenizerFast(tokenizer_object=tok, bos_token="<s>", eos_token="</s>", pad_token="<pad>")
     ptok.chat_template = "{% for m in messages %}{{ m['content'] }} {% endfor %}{% if add_generation_prompt %}t1 t2{% endif %}"
@@ -223,7 +227,7 @@ def test_runnable_self_patch_equals_unhooked_generation_on_a_tiny_model(tmp_path
     assert lps[0].shape == (2, 64) and lps[1].shape == (1, 64) and np.allclose(np.exp(lps[0]).sum(axis=-1), 1.0, atol=1e-4)
     single = lm.completion_logprobs([ids[1]], [[5]], hooked=False)[0]           # the padded row equals the unpadded computation
     assert np.allclose(single, lps[1], atol=1e-3)
-    comp = lm.completeness_check(ids, np.random.default_rng(3).standard_normal(32))
+    comp = lm.completeness_check(ids, random_direction(3, 32))                 # a UNIT direction, as the environment stage passes
     assert comp["final_norm_captured"] and comp["max_rel_projection_blocks"] < 1e-4 and comp["max_rel_projection_final_norm"] < 1e-4
     assert comp["write_kind"] == "sublayer"
 
