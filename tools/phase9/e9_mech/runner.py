@@ -96,7 +96,7 @@ def load_lm(key: str, snapshot: str, batch: int = 16, add_layer: Optional[int] =
     from tools.phase9.e9_mech.hf_runnable import HFBatchedLM
     _, hf = anchor(key)
     return HFBatchedLM(snapshot, key, hf["sampling"], TEMPERATURE, MAX_NEW_TOKENS, batch_size=batch, add_layer=add_layer,
-                       device=device).load()
+                       device=device, content_format=hf["content_format"]).load()
 
 
 def stored_run(results_root: str, subdir: str, setting: str, mc, cell: dict) -> Dict[str, str]:
@@ -211,7 +211,7 @@ def stage_environment(key: str, snapshot: str, out_dir: str = MECH_DIR, device: 
            "model_type": lm.resolved.model_type, "blocks_path": lm.resolved.blocks_path, "write_kind": lm.resolved.write_kind,
            "final_norm_path": lm.resolved.final_norm_path, "n_layers": lm.resolved.n_layers, "d_model": lm.d_model,
            "registered": {"n_layers": hf["n_layers"], "d_model": hf["d_model"]},
-           "n_post_instruction_tokens": lm.n_post_instruction, "n_pos": n_pos,
+           "n_post_instruction_tokens": lm.n_post_instruction, "n_pos": n_pos, "content_format": lm.content_format,
            "sampling_in_file": found, "generation_kwargs": lm.gen_kwargs, "generation_settings": lm.generation_settings,
            "eos_ids": sorted(lm.eos_ids), "pad_token_id": int(lm.tokenizer.pad_token_id),
            "completeness": comp, "completeness_bar": COMPLETENESS_BAR, "completeness_ok": comp_ok, "generated_utc": _utc()}
@@ -240,11 +240,12 @@ def stage_tokens(key: str, snapshot: str, vllm_url: str, served: str, out_dir: s
     """Gate G1: the ids the in-process tokenizer produces equal the ids the vLLM server produces for the same messages.
     Loads the tokenizer only."""
     from tools.phase9.e9_mech.hf_runnable import load_tokenizer, render_ids
+    _, hf = anchor(key)
     tok = load_tokenizer(snapshot)
     probes = probe_messages(key)
     rows, n_bad = [], 0
     for pr in probes:
-        hf_ids = render_ids(tok, pr["messages"])
+        hf_ids = render_ids(tok, pr["messages"], hf["content_format"])
         v_ids = vllm_tokenize(vllm_url, served, pr["messages"])
         same = hf_ids == v_ids
         n_bad += int(not same)

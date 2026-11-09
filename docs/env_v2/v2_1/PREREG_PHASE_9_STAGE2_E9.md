@@ -411,6 +411,76 @@ are the same.
 
 **What had been seen when it was made.** Nothing of E9: no known answer, no direction, no stage-C run.
 
+### Deviation 2 — 9 Nov 2026, approved 9 Nov (`DECISION_LOG.md` P9-48), before stages A and B are re-run: the chat-template content format the server detected for Gemma 4 31B
+
+**What happened.** Stage A (one B200, 12:42:22–12:49:47 UTC 9 Nov, `repo_s3` at `42da597`) passed the torch tests
+27 of 27, and the known answer G0 held. Stage B ran as an array of three from 12:52:32 UTC. Phi-4 and Llama 3.1 8B
+passed G1 with 21 of 21 probes token-identical and went on through extraction, selection and validation. Gemma 4 31B's
+`environment` record passed, including the completeness check (0.00058 over the blocks and 0.00043 at the final
+norm, against 0.02). It then **failed G1: 0 of 21 probes tokenised identically on both paths.** The task stopped
+with exit 3 before extracting, as section 7 and addendum 1, item 10 require. Nothing of Gemma 4 31B was extracted.
+
+**The cause.** The stage-2 vLLM servers detect each model's chat-template content format. Every behavioural run of
+Gemma 4 31B was served in the format they detected for it, `openai`. Each server log says "Detected the chat template
+content format to be 'openai'"; for Phi-4 and Llama 3.1 8B the logs say 'string'. In the `openai` format, vLLM gives
+the template each message's content as a list holding one text part, and Gemma 4's template writes such a part with a
+trailing space. The in-process path passed the content as a string. So the served prompt reads
+`… no short selling. <turn|>` at the end of the system turn, where the in-process rendering reads
+`… no short selling.<turn|>`. On the first probe the token sequences part at position 1,140 (`' '` before `<turn|>`),
+and the server's prompt is 1,901 tokens long against 1,900. The in-process model would have read prompts that differ
+from the ones Gemma 4 31B's behavioural runs were served, and G1 exists to catch exactly that.
+
+**The change.** `ANCHOR_HF` records each anchor's content format as its servers detected it: `string` for Phi-4 and
+Llama 3.1 8B, `openai` for Gemma 4 31B. Both the in-process model and G1 render every prompt through
+`hf_runnable.render_ids`, which now passes each message's content in that format (`as_content_format`). In addition:
+
+- `post_instruction_count` and `HFBatchedLM` take the same format;
+- `runner` passes it to both;
+- the `environment` record writes it.
+
+This changes three of the eight E9 sources (`__init__.py`, `hf_runnable.py`, `runner.py`) and adds one test. It
+changes no registered quantity, and it does not change the gate: G1 still requires all 21 probes to be token-identical
+with the server's `/tokenize`, and refuses the anchor otherwise. The manifest is unchanged (`5ab090ee…`).
+
+No direction has been registered, so no pinned hash moves. So that every artefact comes from one tree, stage A and
+stage B are re-run on all three anchors from the commit that carries this deviation. Phi-4's and Llama 3.1 8B's
+stage-B outputs from `42da597` are superseded and kept on the cluster. Their content format is `string`, the earlier
+behaviour, so their renderings are unchanged, and the re-run is expected to select the same directions.
+
+**Evidence.** The change was tested on a CPU node, from a throwaway clone of `repo_s3` at `42da597` with the change
+applied, in the cluster's container:
+
+- The E9 test file passes 28 of 28.
+- On the pinned snapshots, the new renderings equal the string renderings in 21 of 21 probes for Phi-4 and for
+  Llama 3.1 8B.
+- For Gemma 4 31B, the new renderings have the server's length (the gate's `n_vllm`) in 21 of 21 probes, and equal
+  the string renderings in 0 of 21.
+- `post_instruction_count` stays 4, 5 and 9, and Gemma 4 31B's five candidate positions are unchanged.
+
+The re-run's G1 compares the token ids themselves.
+
+**Why Gemma 4 31B is not dropped, as G1 prescribes for a failing anchor.** The failure lies in the in-process
+rendering, not in the model or in its served runs. The server's prompts are what every behavioural run of Gemma 4 31B
+saw, and the change makes the in-process path render exactly those. Dropping the anchor for a defect in this code would
+lose the 27–32B tier with the reversed sign that J1 chose it for. It would also leave two anchors for P4 and P5,
+which need two readable ones.
+
+**What had been seen when it was made.**
+
+- **G0's record.** Refusal on the harmful test set was 0.92 clean, 0.00 with the direction ablated, and 0.92 with a
+  random direction ablated. On the harmless set it was 0.82 with the direction added, and 0.00 clean and with a random
+  addition. The direction is layer 12, position 4, 14 survivors of 160.
+- **Phi-4's and Llama 3.1 8B's stage B.**
+  - G1: 21 of 21 probes on both.
+  - The replay: Phi-4's 840 of 840 runs replayed exactly; Llama 3.1 8B's 756 of 840, with 84 failing the replay's
+    self-check.
+  - The selected directions: Phi-4 layer 16, position 0 (sha256 `6454f20b…`); Llama 3.1 8B layer 2, position 2
+    (`ae4ce0a0…`).
+  - Validation: pooled Spearman 0.595 and 0.535, against P3's 0.3.
+- **Gemma 4 31B.** Its `environment` record and its G1 failure. It has no candidate, no direction and no stage-C run.
+
+The change follows what the servers did on the behavioural runs; none of the results above went into choosing it.
+
 ## 9. Judgment calls, as taken (the team's decision of 4 Nov, each as recommended)
 
 - **J1, anchors: Phi-4, Llama 3.1 8B, Gemma 4 31B** (not two; not OLMo for Gemma). The largest effects at the

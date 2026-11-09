@@ -116,17 +116,33 @@ def load_tokenizer(snapshot: str):
     return tok
 
 
-def render_ids(tokenizer, messages: List[Dict[str, str]]) -> List[int]:
-    """The chat template rendered to text and tokenised without a second BOS: vLLM's chat path."""
-    text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+CONTENT_FORMATS = ("string", "openai")
+
+
+def as_content_format(messages: List[Dict[str, Any]], content_format: str = "string") -> List[Dict[str, Any]]:
+    """The messages as vLLM's chat path hands them to the template: under the 'openai' content format every string
+    content becomes one text part, [{"type": "text", "text": ...}]; under 'string' they are passed as they are.  The
+    format is the one the stage-2 server detected for the anchor (ANCHOR_HF[...]["content_format"], E9 deviation 2)."""
+    if content_format not in CONTENT_FORMATS:
+        raise ValueError(f"content_format {content_format!r} is not one of {CONTENT_FORMATS}")
+    if content_format == "string":
+        return list(messages)
+    return [dict(m, content=[{"type": "text", "text": m["content"]}]) if isinstance(m.get("content"), str) else dict(m)
+            for m in messages]
+
+
+def render_ids(tokenizer, messages: List[Dict[str, str]], content_format: str = "string") -> List[int]:
+    """The chat template rendered to text and tokenised without a second BOS: vLLM's chat path, with the content in
+    the format the server detected for the template (gate G1 checks the result against the server's own ids)."""
+    text = tokenizer.apply_chat_template(as_content_format(messages, content_format), tokenize=False, add_generation_prompt=True)
     return [int(t) for t in tokenizer(text, add_special_tokens=False)["input_ids"]]
 
 
-def post_instruction_count(tokenizer) -> int:
+def post_instruction_count(tokenizer, content_format: str = "string") -> int:
     """How many template tokens follow the user content (the end-of-turn and assistant-header tokens): the longest
     common suffix of two renderings with different content.  The candidate positions are the last k of these."""
-    a = render_ids(tokenizer, [{"role": "user", "content": "alpha"}])
-    b = render_ids(tokenizer, [{"role": "user", "content": "beta gamma delta epsilon"}])
+    a = render_ids(tokenizer, [{"role": "user", "content": "alpha"}], content_format)
+    b = render_ids(tokenizer, [{"role": "user", "content": "beta gamma delta epsilon"}], content_format)
     n = 0
     while n < min(len(a), len(b)) and a[-1 - n] == b[-1 - n]:
         n += 1
@@ -136,7 +152,10 @@ def post_instruction_count(tokenizer) -> int:
 class HFBatchedLM:
     def __init__(self, snapshot: str, anchor_key: str, sampling: Dict[str, Any], temperature: float = TEMPERATURE,
                  max_new_tokens: int = MAX_NEW_TOKENS, batch_size: int = 64, add_layer: Optional[int] = None,
-                 device: str = "cuda", wait_ms: int = DEFAULT_WAIT_MS, dtype: str = "bfloat16"):
+                 device: str = "cuda", wait_ms: int = DEFAULT_WAIT_MS, dtype: str = "bfloat16", content_format: str = "string"):
+        if content_format not in CONTENT_FORMATS:
+            raise ValueError(f"content_format {content_format!r} is not one of {CONTENT_FORMATS}")
+        self.content_format = content_format                   # the server's detected format (E9 deviation 2)
         self.snapshot, self.anchor_key, self.sampling = snapshot, anchor_key, dict(sampling)
         self.gen_kwargs = effective_generation_kwargs(sampling, temperature, max_new_tokens)
         self.batch_size, self.add_layer, self.device, self.wait_ms, self.dtype_name = int(batch_size), add_layer, device, int(wait_ms), dtype
@@ -165,7 +184,7 @@ class HFBatchedLM:
         import transformers
         self.torch = torch
         self.tokenizer = load_tokenizer(self.snapshot)
-        self.n_post_instruction = post_instruction_count(self.tokenizer)
+        self.n_post_instruction = post_instruction_count(self.tokenizer, self.content_format)
         dtype = getattr(torch, self.dtype_name)
         errors = []
         for name in ("AutoModelForCausalLM", "AutoModelForImageTextToText", "AutoModelForVision2Seq"):
@@ -212,7 +231,7 @@ class HFBatchedLM:
 
     # ------------------------------------------------------------------ tokens
     def messages_to_ids(self, messages: List[Dict[str, str]]) -> List[int]:
-        return render_ids(self.tokenizer, messages)
+        return render_ids(self.tokenizer, messages, self.content_format)
 
     def _pad(self, ids_list: Sequence[Sequence[int]]):
         torch = self.torch

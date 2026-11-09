@@ -42,16 +42,24 @@ ANCHOR_HF = {
     "vllm/microsoft/phi-4|default": {
         "hf_id": "microsoft/phi-4", "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
         "model_type": "phi3", "n_layers": 40, "d_model": 5120, "kv_bytes_per_token": 40 * 10 * 128 * 4,
-        "sampling": {}, "sampling_source": "generation_config.json carries no sampling parameter: vLLM's defaults"},
+        "sampling": {}, "sampling_source": "generation_config.json carries no sampling parameter: vLLM's defaults",
+        "content_format": "string"},
     "vllm/meta-llama/llama-3.1-8b-instruct|default": {
         "hf_id": "meta-llama/Llama-3.1-8B-Instruct", "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
         "model_type": "llama", "n_layers": 32, "d_model": 4096, "kv_bytes_per_token": 32 * 8 * 128 * 4,
-        "sampling": {"top_p": 0.9}, "sampling_source": "generation_config.json: temperature 0.6 (overridden by the request), top_p 0.9"},
+        "sampling": {"top_p": 0.9}, "sampling_source": "generation_config.json: temperature 0.6 (overridden by the request), top_p 0.9",
+        "content_format": "string"},
     "vllm/google/gemma-4-31b-it|default": {
         "hf_id": "google/gemma-4-31B-it", "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
         "model_type": "gemma4", "n_layers": 60, "d_model": 5376, "kv_bytes_per_token": 10 * 16 * 256 * 4,
-        "sampling": {"top_k": 64, "top_p": 0.95}, "sampling_source": "generation_config.json: temperature 1.0 (overridden by the request), top_k 64, top_p 0.95"},
+        "sampling": {"top_k": 64, "top_p": 0.95}, "sampling_source": "generation_config.json: temperature 1.0 (overridden by the request), top_k 64, top_p 0.95",
+        "content_format": "openai"},
 }
+# "content_format": the chat-template content format the stage-2 vLLM server DETECTED for the anchor's template and
+# served every run with (its log: "Detected the chat template content format to be ..."; E8's servers 9 Nov: 'openai'
+# for Gemma 4 31B, 'string' for Phi-4 and Llama 3.1 8B).  Under 'openai' vLLM hands the template each message's content
+# as one text part, and Gemma 4's template writes a space after a part, so the served prompt carries " <turn|>" where
+# a string rendering has "<turn|>": one token, found by gate G1 (E9 deviation 2).  hf_runnable.render_ids follows it.
 TEMPERATURE = 0.2                                          # experiments.arms_v2.FACTOR_DEFAULTS["temperature"], the grid's
 MAX_NEW_TOKENS = 8192                                      # e9_roster.OPENROUTER_MAX_TOKENS: the roster's runaway bar
 

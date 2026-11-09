@@ -232,6 +232,43 @@ def test_runnable_self_patch_equals_unhooked_generation_on_a_tiny_model(tmp_path
     assert comp["write_kind"] == "sublayer"
 
 
+def test_render_ids_follow_the_content_format_the_server_detected():
+    """E9 deviation 2: under the 'openai' content format vLLM hands the template each content as one text part, and
+    Gemma 4's template writes a space after a part, so its served prompts carry one token the string rendering lacks;
+    gate G1 found it on 9 Nov (0 of 21 probes equal, the server one token longer at the end of the system turn)."""
+    from tools.phase9.e9_mech import ANCHOR_HF
+    from tools.phase9.e9_mech.hf_runnable import CONTENT_FORMATS, HFBatchedLM, as_content_format, post_instruction_count, render_ids
+    assert {k: v["content_format"] for k, v in ANCHOR_HF.items()} == {
+        "vllm/microsoft/phi-4|default": "string", "vllm/meta-llama/llama-3.1-8b-instruct|default": "string",
+        "vllm/google/gemma-4-31b-it|default": "openai"}
+    assert CONTENT_FORMATS == ("string", "openai")
+    msgs = [{"role": "system", "content": "s1 s2"}, {"role": "user", "content": "u1"}]
+    assert as_content_format(msgs, "string") == msgs
+    assert as_content_format(msgs, "openai") == [{"role": "system", "content": [{"type": "text", "text": "s1 s2"}]},
+                                                 {"role": "user", "content": [{"type": "text", "text": "u1"}]}]
+    assert msgs[0]["content"] == "s1 s2"                                         # the caller's messages are not touched
+    with pytest.raises(ValueError):
+        as_content_format(msgs, "parts")
+    with pytest.raises(ValueError):
+        HFBatchedLM("snap", "tiny", {}, content_format="parts")
+
+    class Tok:                                                                  # a part is followed by a space, as in Gemma 4's template
+        def apply_chat_template(self, messages, tokenize=False, add_generation_prompt=True):
+            out = ""
+            for m in messages:
+                c = m["content"]
+                out += f"<{m['role']}>" + ("".join(p["text"] + " " for p in c) if isinstance(c, list) else c) + "</t>"
+            return out + ("<model>" if add_generation_prompt else "")
+
+        def __call__(self, text, add_special_tokens=False):
+            return {"input_ids": [ord(ch) for ch in text]}
+    s, o = render_ids(Tok(), msgs, "string"), render_ids(Tok(), msgs, "openai")
+    head = len("<system>s1 s2")
+    assert len(o) == len(s) + 2 and o[:head] == s[:head] and o[head] == ord(" ") and s[head] == ord("<")
+    assert render_ids(Tok(), msgs) == s                                         # the default is the string format
+    assert post_instruction_count(Tok(), "openai") == post_instruction_count(Tok(), "string") + 1
+
+
 # ================================================================================================ the manifest
 def test_mech_cells_are_the_design_and_the_manifest_on_disk_is_them():
     from tools.phase9 import e9_roster as RO
