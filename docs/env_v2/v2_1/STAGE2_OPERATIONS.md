@@ -1424,3 +1424,77 @@ committed as `42da597`. The conductor read stage B's gates as never satisfiable 
 * Phi-4 `50264045` finished at 14:57:02 (16 h 42 min).
 * Gemma 4 31B `50264046` was still running, on CPU.
 * The merge `50264047` is held until it ends.
+
+### 9 Nov 17:05 UTC – 10 Nov 05:00 UTC: stages A and B under deviation 2; stage C running; E7 complete
+
+**Stage A `50442490`**, 17:06:30–17:13:25.
+* The node's tests passed 28 of 28.
+* **G0 reproduced exactly**: the same rates, and the same direction (sha256 `23dc7462…`).
+
+**Stage B `50442491`** started on three B200s at 17:16:20. **Gemma 4 31B passed G1, 21 of 21.**
+* **Llama 3.1 8B**, 1 h 02 min.
+  * Its outputs equal those of `42da597`: direction sha256 `ae4ce0a0…`, layer 2, position 2.
+  * Replay 756 of 840; the same 84 runs fail the self-check, on the portfolio columns (`Cash`, `Holdings_Value`,
+    `Cash_Share`, `Portfolio_Value`): ISFJ-swapped 43, ENTJ-memory 38, ISFJ-static 3. Phi-4 has none.
+* **Phi-4**, 1 h 48 min: identical outputs, sha256 `6454f20b…`.
+* **Gemma 4 31B**, 5 h 38 min. Replay 840 of 840; validation 1,080 of 1,080.
+
+**The chain.**
+* Each job registered its anchor's direction and wrote its row into `repo_s3`'s `DECISION_LOG.md` and the record file,
+  then submitted that anchor's stage C:
+  * Llama 3.1 8B at 18:22 (P9-49b, stage C `50458459`);
+  * Phi-4 at 19:04 (P9-49a, `50467170`);
+  * Gemma 4 31B at 22:54 (P9-49c, `50509604`, with `mechScore` `50509605`).
+* The manifest is now sha256 `1ab1b208…`, with the eight sources pinned.
+* All three rows and the manifest are committed (`454f4f9`).
+
+**Gemma 4 31B's registered direction is the zero vector.**
+* **What was selected.** The selection kept 5 of its 300 candidates: layer 0, positions 0–4. At layer 0 every prompt
+  carries the same template tokens at the post-instruction positions, so the difference in means is identically zero
+  there (bypass, KL and induce all 0).
+* **Why nothing else survived.** All 295 non-zero candidates failed the KL filter:
+  * the lowest KL is 0.14, at layer 45, and the median is 20.0;
+  * 209 candidates' ablated readouts never parse.
+* **The cause.** Gemma 4 31B's residual stream carries massive activations: the top five dimensions hold 75–97 % of
+  the squared norm, dimension 2041 most of it. Its mandate contrast points along them, and removing that direction
+  breaks the model. On Phi-4 and Llama 3.1 8B, every non-zero candidate's KL is 0.0008–0.78 (117–124 of 120–124 under
+  0.1).
+* **The consequences.**
+  * The coded rule admits the zero difference, and on Gemma 4 31B it is all that survives.
+  * The recorded doses are ENTJ +0 and ISFJ +0, so Gemma's `mech_abl` and `mech_add` are exact no-ops.
+  * Its validation Spearman is NaN, so P3 cannot hold, and the gates keep Gemma 4 31B out of P4–P6.
+  * Its `mech_clean` runs still serve P2.
+
+**Stage C runs at about six times its projection** (provisional; P0 is computed by `runner --stage cost` after stage
+C).
+
+| anchor | measured at about 04:30 UTC 10 Nov | GPU-h per run | against the registered 3× projection | 1,920 runs at this rate |
+|---|---|---|---|---|
+| Llama 3.1 8B | 240 runs in 9.3 h, about 26 runs per hour | 0.039 | 7.2× the 0.0054 | about 75 GPU-h |
+| Phi-4 | 180 in 9.4 h | 0.052 | 9.1× the 0.0057 | about 100 GPU-h |
+| Gemma 4 31B | 80 in about 5.1 h | 0.064 | 3.8× the 0.0169 | about 123 GPU-h |
+
+Every run so far is `ok`. Gemma 4 31B logs out-of-memory splits, which are handled.
+
+**The allocation.**
+* Our GPU time on the B200 partition since 6 Nov is 266.6 GPU-h, against Lingfei's approval of about 400 (sacct, at
+  04:54 UTC 10 Nov).
+* The first stage-C round ends at the 2-day limit: Llama at 18:25, Phi-4 at 19:07 and Gemma at 22:54 UTC 11 Nov.
+  That brings the total to about 384 GPU-h.
+* **Finishing Phi-4 and Llama 3.1 8B as registered** adds about 78 GPU-h, for about 455–462 in all, done by about
+  23:00 UTC 13 Nov.
+* **Finishing Gemma 4 31B's no-op settings as well** adds about 75 GPU-h more.
+
+**Submitted 04:54 UTC 10 Nov:**
+* **The continuations.** Llama 3.1 8B `50555762` and Phi-4 `50555763`, `mechC` with a 4-day limit, `afterany` on
+  their first-round tasks. A run writes its CSV only at its end, so a killed run is redone, and finished ones are read
+  from the checkpoint. The partition allows 14 days, and the first round had 2.
+* **The score job.** `mechScore` `50509605` now waits on both continuations and on Gemma 4 31B's task.
+* **The proposed stop for Gemma 4 31B.** `50555764`, HELD: a CPU job that cancels Gemma's stage C once its 600
+  `mech_clean` cells have all been attempted, at about 13:00 UTC 11 Nov. It is released only on the user's yes
+  (proposed deviation 3).
+
+**E7: complete.**
+* The salience parts finished: Gemma 4 31B `50264046` at 19:35 9 Nov, and the merge `50264047` at 19:37. Six models,
+  48 files, every frame 1,440 of 1,440.
+* The read: **P1 fails, P5 holds**, and E7 ends 1 holding and 4 failing (P9-50, `d096322`).
