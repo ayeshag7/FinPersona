@@ -1498,3 +1498,22 @@ Every run so far is `ok`. Gemma 4 31B logs out-of-memory splits, which are handl
 * The salience parts finished: Gemma 4 31B `50264046` at 19:35 9 Nov, and the merge `50264047` at 19:37. Six models,
   48 files, every frame 1,440 of 1,440.
 * The read: **P1 fails, P5 holds**, and E7 ends 1 holding and 4 failing (P9-50, `d096322`).
+
+### 05:30–06:00 UTC 10 Nov: the user approves deviation 3 and the overrun
+
+**The user, about 05:40 UTC 10 Nov:** "Yes, on both the open decisions … go over time but finish all model runs for
+all experiments properly."
+
+* **Deviation 3 (P9-51, `7b39b02`).** The stopper `50555764` was released at 05:46:08 and started at 05:48:24 on a
+  CPU node. Its first poll counted 96 of 600 clean attempts, matching the ledger. When the count reaches 600 it
+  cancels `50509604_2`, expected around 13:30 UTC 11 Nov.
+* **Gemma 4 31B's cost and score.** `50562025` (CPU, `afterany` on `50509604`) runs `cost` and the anchor's own
+  `score`, which the cancelled step would have run. `mechScore` `50509605` now also waits on it.
+* **The overrun (P9-52).** The continuations `50555762` and `50555763` stand. Stage C is re-quoted at about 220
+  GPU-h, E9 at about 230, and the programme at about 460, against the allocation's 400.
+* **GPU time.** sacct at 05:46 UTC 10 Nov: 269.2 GPU-h (`fp_stage2_b200` 228.7, `fp_e9_mech` 40.5).
+* **Ledgers at 05:46.** Llama 3.1 8B 256, Phi-4 192 and Gemma 4 31B 96 runs `ok`, all `mech_clean`, 0 non-ok.
+
+**Still idle.** The fourth B200 has nothing to run, and from Gemma 4 31B's cut so does a second: E9 runs one GPU per
+anchor. E6 proper waits for the team's choice of roster, delta and S with Lingfei, which its gate requires before
+any run.
