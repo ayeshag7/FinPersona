@@ -1,0 +1,38 @@
+{
+ "anchor": "vllm/microsoft/phi-4|default",
+ "bypass": 0.6333333333333333,
+ "cosine_with_brief_contrast": 0.6960925256329954,
+ "d_model": 5120,
+ "doses": {
+  "ENTJ": -3.2630017378283807,
+  "ISFJ": -0.1007148554650719
+ },
+ "generated_utc": "2026-11-09T18:31:59Z",
+ "induce": 0.04791666666666666,
+ "kl": 0.015483279208031794,
+ "layer": 16,
+ "n_candidates": 160,
+ "n_layers": 40,
+ "n_pos": 4,
+ "n_select_states": 48,
+ "n_survivors": 54,
+ "n_trader_states": 48,
+ "norm_raw": 3.430163621902466,
+ "observed_signs": {
+  "ENTJ": -1.0,
+  "ISFJ": 1.0
+ },
+ "pos": 0,
+ "readout_parse_share_clean": 1.0,
+ "rule": "Arditi: prune layers >= 32, KL <= 0.1 over 32 trader tokens, induce >= 0 on each persona's measured dose, max bypass; signs are the observed clean single-step shifts",
+ "sha256": "6454f20bffaf0c1e16903f8a973bd306e301239c05cd6df32c40dbf8cafba759",
+ "single_step_effect_mean_by_persona": {
+  "ENTJ": -0.2625,
+  "ISFJ": 0.0
+ },
+ "spearman_clean_readout_vs_logged_target": 0.9999999999999999,
+ "survivors_at_kl": {
+  "0.05": 54,
+  "0.2": 54
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "anchor": "vllm/meta-llama/llama-3.1-8b-instruct|default",
+ "bypass": 0.005295161105276502,
+ "cosine_with_brief_contrast": 0.5226696983870144,
+ "d_model": 4096,
+ "doses": {
+  "ENTJ": -0.01123657712579728,
+  "ISFJ": 0.007694921811031561
+ },
+ "generated_utc": "2026-11-09T17:59:38Z",
+ "induce": 0.01746041666666667,
+ "kl": 0.0548898644434909,
+ "layer": 2,
+ "n_candidates": 160,
+ "n_layers": 32,
+ "n_pos": 5,
+ "n_select_states": 48,
+ "n_survivors": 110,
+ "n_trader_states": 48,
+ "norm_raw": 0.01525317132472992,
+ "observed_signs": {
+  "ENTJ": -1.0,
+  "ISFJ": 1.0
+ },
+ "pos": 2,
+ "readout_parse_share_clean": 1.0,
+ "rule": "Arditi: prune layers >= 25, KL <= 0.1 over 32 trader tokens, induce >= 0 on each persona's measured dose, max bypass; signs are the observed clean single-step shifts",
+ "sha256": "ae4ce0a00135945b58d4635f1afcf3772d94f9434d6bce1665618fd6653d58af",
+ "single_step_effect_mean_by_persona": {
+  "ENTJ": -0.38687916666666666,
+  "ISFJ": 0.08524999999999999
+ },
+ "spearman_clean_readout_vs_logged_target": 0.8018871416887108,
+ "survivors_at_kl": {
+  "0.05": 90,
+  "0.2": 112
+ }
+}

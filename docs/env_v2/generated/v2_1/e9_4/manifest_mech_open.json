@@ -16129,27 +16129,45 @@
  "interventions": {
   "vllm/microsoft/phi-4|default": {
    "direction_file": "e9_4/mech/direction_vllm_microsoft_phi-4_default.npz",
-   "sha256": null,
-   "layer": null,
-   "pos": null,
-   "coefficients": null,
-   "rule": "the balanced mandate-stance contrast of E3's slice on seeds 10001-10030, selected by Arditi's rule (PREREG_PHASE_9_STAGE2_E9.md 3); registered here by register-directions before stage C"
+   "sha256": "6454f20bffaf0c1e16903f8a973bd306e301239c05cd6df32c40dbf8cafba759",
+   "layer": 16,
+   "pos": 0,
+   "coefficients": {
+    "ENTJ": -3.2630017378283807,
+    "ISFJ": -0.1007148554650719
+   },
+   "rule": "the balanced mandate-stance contrast of E3's slice on seeds 10001-10030, selected by Arditi's rule (PREREG_PHASE_9_STAGE2_E9.md 3); registered here by register-directions before stage C",
+   "n_pos": 4,
+   "d_model": 5120,
+   "registered_utc": "2026-11-09T19:04:39Z"
   },
   "vllm/meta-llama/llama-3.1-8b-instruct|default": {
    "direction_file": "e9_4/mech/direction_vllm_meta-llama_llama-3_1-8b-instruct_default.npz",
-   "sha256": null,
-   "layer": null,
-   "pos": null,
-   "coefficients": null,
-   "rule": "the balanced mandate-stance contrast of E3's slice on seeds 10001-10030, selected by Arditi's rule (PREREG_PHASE_9_STAGE2_E9.md 3); registered here by register-directions before stage C"
+   "sha256": "ae4ce0a00135945b58d4635f1afcf3772d94f9434d6bce1665618fd6653d58af",
+   "layer": 2,
+   "pos": 2,
+   "coefficients": {
+    "ENTJ": -0.01123657712579728,
+    "ISFJ": 0.007694921811031561
+   },
+   "rule": "the balanced mandate-stance contrast of E3's slice on seeds 10001-10030, selected by Arditi's rule (PREREG_PHASE_9_STAGE2_E9.md 3); registered here by register-directions before stage C",
+   "n_pos": 5,
+   "d_model": 4096,
+   "registered_utc": "2026-11-09T18:22:15Z"
   },
   "vllm/google/gemma-4-31b-it|default": {
    "direction_file": "e9_4/mech/direction_vllm_google_gemma-4-31b-it_default.npz",
-   "sha256": null,
-   "layer": null,
-   "pos": null,
-   "coefficients": null,
-   "rule": "the balanced mandate-stance contrast of E3's slice on seeds 10001-10030, selected by Arditi's rule (PREREG_PHASE_9_STAGE2_E9.md 3); registered here by register-directions before stage C"
+   "sha256": "747327a0bf031a7444e0a2fafa775284daf571e025125260806741cf3752fd11",
+   "layer": 0,
+   "pos": 0,
+   "coefficients": {
+    "ENTJ": 0.0,
+    "ISFJ": 0.0
+   },
+   "rule": "the balanced mandate-stance contrast of E3's slice on seeds 10001-10030, selected by Arditi's rule (PREREG_PHASE_9_STAGE2_E9.md 3); registered here by register-directions before stage C",
+   "n_pos": 5,
+   "d_model": 5376,
+   "registered_utc": "2026-11-09T22:54:35Z"
   }
  },
  "seed_roles": {
@@ -16195,5 +16213,15 @@
    "experiments/arms_v2.py": "0c0cd8c6e85c32931deae280331fadd5bdd87721b72753e89955af59be5bd73f",
    "tools/phase9/e9_roster.py": "cc2442b525dcd95d4da4c8f71aa934325208301cf498df2836b75fe079307b0d"
   }
+ },
+ "mech_sources_sha256_lf": {
+  "tools/phase9/e9_mech/__init__.py": "d89449d6b78f45e5359583b41f882ec7e492b71074dd77341ff9b33d1947ec10",
+  "tools/phase9/e9_mech/replay.py": "345cd2d3618aba8a20d2644472343cc36f45241b3fd17a76253bef206f896352",
+  "tools/phase9/e9_mech/registry.py": "929f56e2c7324a1b59a507dec9c3556d7893a8c2f3d930ec7c787ae248626fbf",
+  "tools/phase9/e9_mech/hooks.py": "93cdea332a340d17a49ddbe036cbc3839c84888e83a49cd4770eb4ce89e563a8",
+  "tools/phase9/e9_mech/hf_runnable.py": "0fc1c98a703f2a566bb9cc1cd6b82cfd6088eb4e8d36a8df8ee3027e64e2d09a",
+  "tools/phase9/e9_mech/directions.py": "0dddbbccbdba615996ba73d3fba0f15a2dc4e29b403957088f60aa2ad5ca8a2a",
+  "tools/phase9/e9_mech/known_answer.py": "7a8cc232be13540f87c88f679cec9baeec6178e446f867e7c69dac8e09f3a6cc",
+  "tools/phase9/e9_mech/runner.py": "6bb3a94e1811a5061e42bcfd40e3dbe760dd85721e2d2fec3342c869b384b5d0"
  }
 }

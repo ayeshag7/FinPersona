@@ -1,0 +1,38 @@
+{
+ "anchor": "vllm/google/gemma-4-31b-it|default",
+ "bypass": 0.0,
+ "cosine_with_brief_contrast": 0.0,
+ "d_model": 5376,
+ "doses": {
+  "ENTJ": 0.0,
+  "ISFJ": 0.0
+ },
+ "generated_utc": "2026-11-09T21:33:58Z",
+ "induce": 0.0,
+ "kl": 0.0,
+ "layer": 0,
+ "n_candidates": 300,
+ "n_layers": 60,
+ "n_pos": 5,
+ "n_select_states": 48,
+ "n_survivors": 5,
+ "n_trader_states": 48,
+ "norm_raw": 0.0,
+ "observed_signs": {
+  "ENTJ": -1.0,
+  "ISFJ": 1.0
+ },
+ "pos": 0,
+ "readout_parse_share_clean": 1.0,
+ "rule": "Arditi: prune layers >= 48, KL <= 0.1 over 32 trader tokens, induce >= 0 on each persona's measured dose, max bypass; signs are the observed clean single-step shifts",
+ "sha256": "747327a0bf031a7444e0a2fafa775284daf571e025125260806741cf3752fd11",
+ "single_step_effect_mean_by_persona": {
+  "ENTJ": -0.06041666666666667,
+  "ISFJ": 0.01652916666666665
+ },
+ "spearman_clean_readout_vs_logged_target": 0.9984195206943559,
+ "survivors_at_kl": {
+  "0.05": 5,
+  "0.2": 6
+ }
+}
