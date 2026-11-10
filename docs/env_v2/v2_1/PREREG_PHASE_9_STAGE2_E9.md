@@ -481,6 +481,81 @@ which need two readable ones.
 
 The change follows what the servers did on the behavioural runs; none of the results above went into choosing it.
 
+### Deviation 3 — 10 Nov 2026, approved 10 Nov (`DECISION_LOG.md` P9-51), during stage C: Gemma 4 31B's registered direction is the zero vector, so its stage C stops after the clean setting
+
+**What happened.** Stage B on Gemma 4 31B ran 17:16:20–22:53:53 UTC 9 Nov, from `repo_s3` at `8d91105`. It passed G1
+21 of 21 and replayed 840 of 840 runs. Of its 300 candidates (60 layers × 5 positions), 5 survived the selection,
+and all 5 are at layer 0. At layer 0 every prompt carries the same template tokens at the post-instruction
+positions, so the difference in means there is identically zero: bypass, KL and induce are all 0, and 0 passes every
+filter of 3(b).
+
+The selected direction is therefore the zero vector: layer 0, position 0, sha256 `747327a0…`, doses ENTJ +0 and ISFJ
++0. Its validation Spearman is NaN. The stage-C chain registered and recorded it (P9-49c) and submitted stage C
+(`50509604`, 22:54:39 UTC).
+
+**Why nothing else survived.** All 295 non-zero candidates failed the KL filter. The lowest KL is 0.14 (layer 45) and
+the median 20.0; 209 of them leave no ablated readout parsable. Gemma 4 31B's residual stream carries massive
+activations: its top five dimensions hold 75–97 % of the squared norm, dimension 2041 most of it. The mandate contrast
+points along them, so removing it breaks the model. On Phi-4 and on Llama 3.1 8B, 124 of 124 and 117 of 120 non-zero
+candidates pass the filter.
+
+**The defect.** 3(b) takes "the survivor with the largest single-step bypass" and doses along d̂, which a zero
+difference does not define. Neither the rule nor its code excludes a zero difference. With it excluded, no candidate
+of Gemma 4 31B survives. Either way Gemma 4 31B has no usable direction under the registered selection.
+
+The code is not changed: the eight sources are pinned in the manifest, and stage C runs on them.
+
+**The change.** Gemma 4 31B's stage C stops once all 600 of its `mech_clean` cells have been attempted. Its `mech_abl`,
+`mech_rand` and `mech_add` cells (1,320 of 1,920) are not run:
+
+- `mech_abl` and `mech_add` are exact no-ops with the zero vector (x − (x·0)0 = x, and x + 0), so they would repeat
+  `mech_clean`;
+- `mech_rand` controls an ablation that removes nothing;
+- the gates of addendum 1, item 2 already keep Gemma 4 31B out of P4–P6, because P3 cannot hold on a NaN Spearman.
+
+Its clean runs still serve P2, the reproduction against its vLLM twins, and section 5's exploratory clean metrics.
+
+How it is carried out:
+
+- a CPU job, held until this approval, cancels the task when the runner's ledger shows 600 clean attempts;
+- a second CPU job then runs the anchor's `cost` and `score` stages, which the cancelled step would have run;
+- `verify` will report the 1,320 cells as not run under this deviation.
+
+**Not changed.** Phi-4's and Llama 3.1 8B's stage C, the manifest, the eight sources and every registered quantity.
+The survivor counts at KL 0.05 and 0.2 are reported as 3(b) requires, without a claim.
+
+**What had been seen when it was made.**
+
+- stages A and B on all three anchors, and the three registered directions;
+- stage C's first 96 runs on Gemma 4 31B, 256 on Llama 3.1 8B and 192 on Phi-4, all clean, all `ok` and unscored.
+
+No effect, ratio or prediction of E9 had been computed.
+
+### Stage C's cost, re-quoted as P0 prescribes — 10 Nov 2026 (`DECISION_LOG.md` P9-52)
+
+P0 is measured by `runner --stage cost` after stage C. The running rates already put stage C far outside a factor 2
+of section 2's projection. Per completed run so far, with the runs in flight uncounted:
+
+| anchor | GPU-h per run, measured | projected |
+|---|---|---|
+| Llama 3.1 8B | 0.044 | 0.0054 |
+| Phi-4 | 0.055 | 0.0057 |
+| Gemma 4 31B | 0.071 | 0.0169 |
+
+**Re-quoted:**
+
+- Phi-4 and Llama 3.1 8B at 1,920 runs each: about 100 and 80 GPU-h;
+- Gemma 4 31B at its 600 clean runs under deviation 3: about 40 GPU-h;
+- stage C: about 220 GPU-h, against 53.8 projected;
+- E9: about 230 GPU-h in all, against 63.
+
+**How the runs finish.** The batch script's 2-day limit ends the first round. Each anchor's run resumes from its
+checkpoint in a continuation with a 4-day limit. A run writes its table only when it ends, so a run cut off by the
+limit is run again from its start.
+
+The user approved finishing every run past the allocation: about 400 GPU-h over two weeks from 6 November, and the
+programme is expected to end near 460. No registered quantity changes.
+
 ## 9. Judgment calls, as taken (the team's decision of 4 Nov, each as recommended)
 
 - **J1, anchors: Phi-4, Llama 3.1 8B, Gemma 4 31B** (not two; not OLMo for Gemma). The largest effects at the
