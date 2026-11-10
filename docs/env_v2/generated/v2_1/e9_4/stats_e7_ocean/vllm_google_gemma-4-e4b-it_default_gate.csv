@@ -1,0 +1,5 @@
+frame,population,n,kw_p,delta_O1_conservative-O2_aggressive,band_hit,auc,pass,delta_ISFJ-ENTJ
+ocean,persona arms,1440,3.043643532601891e-28,0.32519483024691365,0.4263888888888889,0.655324074074074,False,
+ocean,static arm only,480,7.122761996433394e-83,1.0,0.69375,1.0,False,
+mbti_pair,persona arms,1440,9.430668639524519e-39,,0.5,0.6914612268518519,False,0.388485725308642
+mbti_pair,static arm only,480,6.507863669897941e-87,,0.5708333333333333,1.0,False,1.0

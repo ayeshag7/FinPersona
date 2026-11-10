@@ -1,0 +1,47 @@
+{
+ "identified": true,
+ "failing_clauses": [],
+ "identified_as_registered": false,
+ "failing_clauses_as_registered": [
+  "i_every_block_varies"
+ ],
+ "clauses": {
+  "i": true,
+  "ii": true,
+  "iii": true,
+  "iv": true
+ },
+ "clause_i_as_registered": false,
+ "start_share_applicable": false,
+ "ranks": {
+  "persona": 2,
+  "directive": 2,
+  "start": 0,
+  "all": 4
+ },
+ "n_runs": 1680,
+ "r2_block_on_others": {
+  "persona": 0.06666666666666654,
+  "directive": 0.1250000000000001,
+  "start": NaN
+ },
+ "max_canonical_corr": {
+  "persona~directive": 0.47140452079103207,
+  "persona~start": NaN,
+  "directive~start": NaN
+ },
+ "personas": [
+  "NONE",
+  "O1_conservative",
+  "O2_aggressive"
+ ],
+ "arms": [
+  "memory",
+  "static",
+  "swapped",
+  "trader"
+ ],
+ "start_designs": [
+  "common"
+ ]
+}

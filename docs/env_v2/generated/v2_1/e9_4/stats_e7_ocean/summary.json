@@ -248,15 +248,15 @@
   "share_tol": 0.15,
   "auc_tol": 0.1
  },
- "generated_utc": "2026-11-06T18:38:55Z",
+ "generated_utc": "2026-11-10T04:39:33Z",
  "predictions": [
   {
    "experiment": "E7",
    "prediction": "P1",
-   "verdict": "unevaluated",
+   "verdict": "fails",
    "bar": "S_persona > S_directive in at least five of the six models; |S_persona(OCEAN) - S_persona(MBTI pair)| <= 0.15 in at least four",
-   "evidence": "salience shares: reads the per-STEP series (tools/phase9/e9_5_e7_salience.py writes salience_summary.json where the runs are); per_run.csv is one row per run and carries no cash share",
-   "stat": "{}"
+   "evidence": "persona share dominates in 1 of 6 readable models and lies within 0.15 of the MBTI pair frame's in 3; unreadable (surrogate OOF R2 below 0.5 in more than half the windows of a frame, or not identified): []",
+   "stat": "{\"bar\": [5, 4], \"dominate\": 1, \"invariant\": 3, \"models\": 6, \"r2_readable\": 0.5, \"readable\": 6, \"share_tol\": 0.15, \"unreadable\": []}"
   },
   {
    "experiment": "E7",
@@ -285,10 +285,10 @@
   {
    "experiment": "E7",
    "prediction": "P5",
-   "verdict": "unevaluated",
+   "verdict": "holds",
    "bar": "|AUC(O1 vs O2) - AUC(ISFJ vs ENTJ)| <= 0.10 in at least four of the six models; no pass/fail of the gate is claimed (its null is NOT COMPUTABLE under NONE alone)",
-   "evidence": "day-1 cash share: reads the per-STEP series (tools/phase9/e9_5_e7_salience.py writes salience_summary.json where the runs are); per_run.csv is one row per run and carries no cash share",
-   "stat": "{}"
+   "evidence": "within 0.1 in 4 of 6 models with both AUCs computed",
+   "stat": "{\"auc_tol\": 0.1, \"close\": 4, \"computed\": 6, \"models\": 6}"
   }
  ]
 }
