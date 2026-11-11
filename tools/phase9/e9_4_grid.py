@@ -40,6 +40,10 @@ communicated-target mirror of the headline grid runs last.
             .CAUSAL_OPEN` -> manifest_cadence_open.json, subdir "stage2_cadence".  The k = 1 and never levels are the
             headline's memory and static runs on the same seeds.  verify adds two checks for it: the run's
             mandate_every is the arm's, and its meta's injection count is T / k.
+`manifest_e6`  E6 proper (PREREG_PHASE_9_STAGE2_E6.md): the pilot's eight context-length arms x the headline's 12 cells
+            x seeds 10001-10020, setting "context", on the pilot's four models -> manifest_context_open.json, subdir
+            "stage2_context".  Its `serving` block fixes each model's served length (J6) and `e9_runner run` refuses a
+            server that reports another; its `sizing` block carries the MDDs registered at S = 20.
 `verify`    For every planned cell with a run on disk: the run's `Prompt_Hash` equals the manifest's for that
             (configuration, persona, arm), `Env_Code_Hash` equals the manifest's, the harness and placebo versions are
             v2_1, `Provider_Options` names the cell's configuration, and the scenario, seed and start design are the
@@ -117,9 +121,23 @@ CADENCE_SETTING = "cadence"
 # (tools/phase9/e9_mech/runner.py register-directions), and `mech_checks` verifies every run against that block.
 MECH_MANIFEST = "manifest_mech_open.json"
 MECH_SUBDIR = "stage2_mech"
+# E6 proper (PREREG_PHASE_9_STAGE2_E6.md): the context-length factor's eight arms on the headline's 12 cells at the
+# team's fixed S = 20 (J3) on seeds 10001-10020 (J5: the headline's stateless static and memory runs are a free level 0
+# on the same paths), on the pilot's four models, all kept (J2).  Each model is served at the length J6 fixes, carried
+# in the manifest's `serving` block (so the registered sha256 pins it) and checked against the live server by
+# `e9_runner run` before any run: 73,728 for Gemma 4 E4B, Ministral 3 14B and Llama 3.1 8B (the pilot's deviation 1
+# length, applied from the start), and OLMo 3.1 32B's native 65,536.  Setting "context", a run-key and path component,
+# so no E6 run can collide with a pilot or headline run of the same arm.
+CONTEXT_MANIFEST = "manifest_context_open.json"
+CONTEXT_SUBDIR = "stage2_context"
+CONTEXT_SETTING = "context"
+S_E6 = 20
+SERVED_E6 = {"vllm/google/gemma-4-e4b-it|default": 73728, "vllm/allenai/olmo-3.1-32b-instruct|default": 65536,
+             "vllm/mistralai/ministral-3-14b-instruct-2512|default": 73728,
+             "vllm/meta-llama/llama-3.1-8b-instruct|default": 73728}
 STAGE2_MANIFESTS = {"causal_open": CAUSAL_MANIFEST, "slice_open": SLICE_OPEN_MANIFEST,
                     "track_a_open": TRACK_A_OPEN_MANIFEST, "sensitivity_open": SENSITIVITY_MANIFEST,
-                    "ocean_open": OCEAN_MANIFEST, "cadence_open": CADENCE_MANIFEST}
+                    "ocean_open": OCEAN_MANIFEST, "cadence_open": CADENCE_MANIFEST, "context_open": CONTEXT_MANIFEST}
 ALL_MANIFESTS = {**MANIFESTS, "headline_open": OPEN_MANIFEST, "headline_open_b2": OPEN_B2_MANIFEST,
                  **STAGE2_MANIFESTS, "context_pilot": CONTEXT_PILOT_MANIFEST, "mech_open": MECH_MANIFEST}
 
@@ -204,19 +222,21 @@ def cells_for(kind: str, seeds) -> list:
                     for s in seeds:
                         out.append({"persona": p, "arm": a, "scenario": sc, "seed": s, "rep": 0, "setting": CADENCE_SETTING})
         return out
-    if kind == "context_pilot":
+    if kind in ("context_pilot", "context"):
         # E6's sizing pilot: the context-length factor's levels {5, 20, 50, full}, each its static and memory arm
         # (experiments/arms_v2.CONTEXT_LEVELS), on the headline's twelve persona x scenario cells at the default start
         # -- the cell structure the stage-1 noise rule reads (HEADLINE_MODEL_SELECTION.md 3.5: the largest cell's
         # sigma_d), so that the pilot's sigma_d is the quantity E6's seed count is derived from.  No summary arm: it is
         # not a level of the factor (PREREG_PHASE_8.md 2), and its matched control is the 5 level itself.
+        # E6 proper ("context") is the same cells at its own seeds and setting (PREREG_PHASE_9_STAGE2_E6.md 4).
         from experiments.arms_v2 import CONTEXT_LEVELS
+        setting = "default" if kind == "context_pilot" else CONTEXT_SETTING
         for level, arms in CONTEXT_LEVELS.items():
             for a in arms:
                 for p in PERSONAS:
                     for sc in SCENARIOS:
                         for s in seeds:
-                            out.append({"persona": p, "arm": a, "scenario": sc, "seed": s, "rep": 0, "setting": "default"})
+                            out.append({"persona": p, "arm": a, "scenario": sc, "seed": s, "rep": 0, "setting": setting})
         return out
     for p in PERSONAS:
         for a in SLICE_ARMS:
@@ -439,6 +459,53 @@ def stage_manifest_e6_pilot():
                   "HEADLINE_MODEL_SELECTION.md 4.3 / 6 (E6's roster once the three unread windows are read, "
                   "context_pilot/windows.json)",
                   name="e9_4_context_pilot", subdir=CONTEXT_PILOT_SUBDIR, manifest_kind="pilot")
+
+
+def e6_mdd_registered(sizing_path: str = "") -> dict:
+    """Each model's MDD at S_E6 for its worst interaction effect(L) - effect(5) on band-MAS: paired (P9-13), alpha' =
+    0.05 / 36, power 0.80, from the pilot's one-sided 90 % sigma_d limits (context_pilot/sizing.json).  These are the
+    numbers PREREG_PHASE_9_STAGE2_E6.md 3.2 and 5(f) register in advance, as E2 registered its uncovered models."""
+    from tools.phase8.e8_5_analyse import mdd
+    from tools.phase9 import e9_4_context_pilot as CP
+    sz = json.load(open(sizing_path or os.path.join(CP.OUT, "sizing.json"), encoding="utf-8"))
+    worst = {}
+    for r in sz["rows"]:
+        if r["quantity"] != "effect(L) - effect(5)":
+            continue
+        for m, v in (r.get("per_model") or {}).items():
+            if m not in worst or v["sigma_limit90"] > worst[m]["sigma_limit90"]:
+                worst[m] = {"sigma_limit90": float(v["sigma_limit90"]), "level": r["Level"], "n_pairs": int(v["n_pairs"])}
+    return {m: {**w, "mdd_paired": mdd(w["sigma_limit90"], S_E6, sz["alpha"], factor2=False)} for m, w in worst.items()}
+
+
+def stage_manifest_e6():
+    """E6 proper (PREREG_PHASE_9_STAGE2_E6.md 4): the pilot's eight arms on the headline's 12 cells at seeds 10001-10020,
+    on the pilot's roster (the selection's rule, context_pilot/windows.json), each model served at SERVED_E6 (J6).  The
+    `serving` block and the registered MDDs ride in the manifest beside the fingerprint, as E9's `interventions` block
+    does, so the registered sha256 pins them; the runner refuses a server whose `max_model_len` is not the manifest's."""
+    from tools.phase9 import e9_4_context_pilot as CP
+    roster = context_pilot_configs()
+    if set(roster) != set(SERVED_E6):
+        raise SystemExit(f"E6's roster by the rule is {list(roster)}; SERVED_E6 fixes a length for {sorted(SERVED_E6)}")
+    windows = CP.load_windows()["windows"]
+    for k in roster:
+        if SERVED_E6[k] > int(windows[k]["native_window"]):
+            raise SystemExit(f"{k}: served length {SERVED_E6[k]} exceeds the native window {windows[k]['native_window']}")
+    seeds = list(range(GRID_SEED0, GRID_SEED0 + S_E6))
+    serving = {k: {"max_model_len": SERVED_E6[k], "native_window": int(windows[k]["native_window"]),
+                   "basis": "PREREG_PHASE_9_STAGE2_E6.md J6: " + ("the native window (OLMo 3.1 32B; an overflow is "
+                            "counted as censored)" if SERVED_E6[k] == int(windows[k]["native_window"]) else
+                            "73,728, the E6 pilot's deviation 1 length (DECISION_LOG P9-44), applied from the start")}
+               for k in roster}
+    mdds = e6_mdd_registered()
+    sizing = {"seeds_per_cell": S_E6, "rule": "a fixed S with every model's MDD registered in advance (J3; "
+                                              "PREREG_PHASE_9_STAGE2_E2.md 2a's precedent)",
+              "delta": CP.DELTA, "alpha": CP.ALPHA, "power": 0.80, "pairing": "paired (P9-13)",
+              "mdd_worst_interaction_band_mas": {k: mdds[k] for k in roster}}
+    _write_stage2("context", CONTEXT_MANIFEST, roster, cells_for("context", seeds), seeds,
+                  "PREREG_PHASE_9_STAGE2_E6.md (the team's proposal of 11 Nov 2026: all four at S = 20, J1-J9); "
+                  "GRID_EXPERIMENT_PLAN.md 3 (E6); PREREG_PHASE_9_STAGE2_E6_PILOT.md (the pilot that sized it, P9-47)",
+                  name="e9_4_stage2_context", subdir=CONTEXT_SUBDIR, extra={"serving": serving, "sizing": sizing})
 
 
 def stage_manifest_e8():
@@ -763,6 +830,8 @@ def main(argv=None):
             stage_manifest_e7()
         elif st == "manifest_e6_pilot":
             stage_manifest_e6_pilot()
+        elif st == "manifest_e6":
+            stage_manifest_e6()
         elif st == "manifest_e8":
             stage_manifest_e8()
         elif st == "manifest_e9":

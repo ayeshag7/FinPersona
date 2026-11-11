@@ -90,6 +90,15 @@ CANDIDATE_SEEDS = (5, 20, 30, 40, 60)        # 5: "estimable at 5 seeds" (plan 1
 SERVED_MAX_LEN = 65536                       # the pilot serves every model at this length: the smallest native window
                                              # among the E6 candidates (OLMo 3.1 32B), so a reply is cut at the same
                                              # point on every model
+DEVIATION_1_LEN = 73728                      # PREREG_PHASE_9_STAGE2_E6_PILOT.md deviation 1 (DECISION_LOG P9-44)
+# The (model, level)s whose every completed run deviation 1 served at 73,728: Gemma 4 E4B's full level from the start
+# (its 65,536 task was cancelled before it started) and Ministral 3 14B's full level, all 192 of whose runs were re-run
+# there after overflowing 65,536.  Single 50-level runs were also re-run at 73,728 (Ministral 3 14B's one, P9-44, and
+# Llama 3.1 8B's, P9-47's "Llama@50 re-run"); a pilot run's own record does not say so, so where `served_max_model_len`
+# is absent they are counted at 65,536, which can only understate their headroom.  A run whose usage record carries the length (E6 proper, through
+# `e9_runner run`) is read at that length.
+DEVIATION_1_LEVELS = frozenset({("vllm/google/gemma-4-e4b-it|default", "full"),
+                                ("vllm/mistralai/ministral-3-14b-instruct-2512|default", "full")})
 RUNAWAY_TOKENS = 8192                        # the OpenRouter cap the roster already applies (e9_roster); a reply at
                                              # or above it is a runaway (HEADLINE_MODEL_SELECTION.md 3.7)
 G2_FALLBACK = 0.01                           # the selection's gates, applied per (model, level)
@@ -420,7 +429,9 @@ def summarise_run(csv_path: str, usage_path: str) -> dict:
             "n_calls": len(calls), "input_tokens": int(sum(ins)), "output_tokens": int(sum(outs)),
             "max_input_per_call": int(max(ins)) if ins else 0, "max_output_per_call": int(max(outs)) if outs else 0,
             "n_calls_runaway": int(sum(1 for o in outs if o >= RUNAWAY_TOKENS)), "seconds": float(u.get("seconds") or np.nan),
-            "status": u.get("status")}
+            "status": u.get("status"),
+            # the length the server reported when the task checked it (e9_runner.check_serving); absent before E6
+            "served_max_model_len": float(u["served_max_model_len"]) if u.get("served_max_model_len") is not None else np.nan}
 
 
 def stage_summarise(server_logs: str = "") -> pd.DataFrame:
@@ -618,6 +629,35 @@ def cost_table(ledger_rows: List[dict], keys: Dict[str, tuple], context: Optiona
     return pd.DataFrame(rows)
 
 
+def n_score_errors(s: pd.Series) -> int:
+    """Rows whose `score_error` carries a message.  A clean row's is "" when written and NaN when read back from the
+    CSV; `astype(str)` turns that NaN into "nan", which the pilot's gates.csv counted as an error in every row
+    (PREREG_PHASE_9_STAGE2_E6.md 2.5, item 2)."""
+    return int(s.fillna("").astype(str).str.strip().ne("").sum())
+
+
+def served_len_for(model: str, level, run_value=None) -> int:
+    """The length one pilot run was served at: its own record's when it carries one, else 73,728 on the (model, level)s
+    deviation 1 moved whole (DEVIATION_1_LEVELS), else the registered 65,536."""
+    if run_value is not None and np.isfinite(float(run_value)):
+        return int(run_value)
+    return DEVIATION_1_LEN if (model, str(level)) in DEVIATION_1_LEVELS else SERVED_MAX_LEN
+
+
+def headroom_at_served(c: pd.DataFrame, model: str, level) -> tuple:
+    """(the smallest served length minus context over the (model, level)'s runs, the served lengths seen): each run
+    against the length IT was served at, never one constant for every row (the pilot's gates.csv put E4B's and
+    Ministral's full levels at -2,930 and -3,757 against 65,536, a length those runs never had;
+    PREREG_PHASE_9_STAGE2_E6.md 2.5, item 3)."""
+    if not len(c):
+        return float("nan"), ""
+    vals = c["served_max_model_len"] if "served_max_model_len" in c else pd.Series(np.nan, index=c.index)
+    served = np.array([served_len_for(model, level, v) for v in vals], dtype=float)
+    head = served - c["context_tokens_max"].to_numpy(float)
+    head = head[np.isfinite(head)]
+    return (float(head.min()) if len(head) else float("nan")), "|".join(str(int(x)) for x in sorted(set(served)))
+
+
 def gates_table(t: pd.DataFrame, context: Optional[pd.DataFrame]) -> pd.DataFrame:
     """Per model and level: the selection's G2 and G3 on the pilot's own runs, and the context checks the pilot adds."""
     rows = []
@@ -628,11 +668,12 @@ def gates_table(t: pd.DataFrame, context: Optional[pd.DataFrame]) -> pd.DataFram
                "max_cell_fallback_share": float(cell_fb.max()) if len(cell_fb) else float("nan"),
                "G2_fallback": bool(len(cell_fb) and cell_fb.max() <= G2_FALLBACK),
                "zero_trade_share": degenerate, "G3_degenerate": bool(degenerate <= G3_DEGENERATE) if np.isfinite(degenerate) else None,
-               "n_score_errors": int((g["score_error"].astype(str) != "").sum()) if "score_error" in g else 0}
+               "n_score_errors": n_score_errors(g["score_error"]) if "score_error" in g else 0}
         if context is not None and len(context):
             c = context[(context["Model"] == model) & (context["Level"] == lvl)]
+            head, served = headroom_at_served(c, model, lvl)
             row.update({"context_tokens_max": float(c["context_tokens_max"].max()) if len(c) else float("nan"),
-                        "context_headroom_at_served": (SERVED_MAX_LEN - float(c["context_tokens_max"].max())) if len(c) else float("nan"),
+                        "served_len": served, "context_headroom_at_served": head,
                         "runaway_run_share": float((c["n_calls_runaway"] > 0).mean()) if len(c) else float("nan"),
                         "max_output_per_call": float(c["max_output_per_call"].max()) if len(c) else float("nan"),
                         "mandate_copies_max": float(c["mandate_copies_max"].max()) if len(c) else float("nan"),

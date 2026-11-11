@@ -30,6 +30,9 @@ New in Phase 9:
 * **The harness is the grid's:** `harness_version="v2_1"`, `placebo_version="v2_1"` (P8-4, P8-5), dividends paid
   (P7-2), crash delta 0.70.
 * **Progress.** Every finished run prints a progress line with an ETA.
+* **The served length (E6, PREREG_PHASE_9_STAGE2_E6.md J6).** A manifest with a `serving` block fixes each model's
+  `max_model_len`; `run` reads the live server's from `<VLLM_BASE_URL>/models` and refuses a mismatch before any run,
+  and every run's usage record then carries `served_max_model_len`.  A manifest without the block runs as before.
 
 Outputs:
 
@@ -50,7 +53,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import replace
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import pandas as pd
 
@@ -254,7 +257,8 @@ def usage_recorder_v9():
     return UsageRecorderV9()
 
 
-def run_one(mc: RO.ModelConfig, cell: dict, subdir: str, ledger_dir: str, kind: str, T_run: int = T) -> dict:
+def run_one(mc: RO.ModelConfig, cell: dict, subdir: str, ledger_dir: str, kind: str, T_run: int = T,
+            served_len: Optional[int] = None) -> dict:
     from simulation.runner_v2 import run_simulation_v2
     from tools.phase8.e8_5_variance_pilot import usage_recorder as usage_recorder_e85
     # OpenRouter runs need the response id and the provider-reported cost (P9-8); every other route keeps E8.5's
@@ -307,6 +311,10 @@ def run_one(mc: RO.ModelConfig, cell: dict, subdir: str, ledger_dir: str, kind: 
              "n_generation_ids": len(gen_ids), "upstream_pinned": mc.upstream,
              "n_fallbacks": n_fb, "n_provider_fallbacks": n_prov_fb,
              "parse_status_counts": parse_counts, "llm_errors": rec.errors[:50], "calls": rec.calls}
+    if served_len is not None:
+        # E6 (PREREG_PHASE_9_STAGE2_E6.md J6): the length the server reported when the task checked it, so every
+        # run's own record says what it was served at (the E6 pilot's gates had to assume it; that file's 2.5, item 3)
+        usage["served_max_model_len"] = int(served_len)
     os.makedirs(paths["dir"], exist_ok=True)
     if status == "ok":
         with open(paths["usage"], "w", encoding="utf-8", newline="\n") as fh:
@@ -547,6 +555,44 @@ def parse_arms(arms: str, cells: list) -> frozenset:
     return want
 
 
+def served_length(base_url: str, served_name: str, timeout: float = 10.0) -> Optional[int]:
+    """The `max_model_len` a vLLM server reports for `served_name` on its OpenAI-compatible model list
+    (`<base_url>/models`), or None when the server lists the model without one or does not list it."""
+    import urllib.request
+    with urllib.request.urlopen(base_url.rstrip("/") + "/models", timeout=timeout) as r:
+        doc = json.load(r)
+    for card in doc.get("data") or []:
+        if card.get("id") == served_name:
+            v = card.get("max_model_len")
+            return int(v) if v is not None else None
+    return None
+
+
+def check_serving(m: dict, mc: RO.ModelConfig, fetch=None) -> Optional[int]:
+    """A manifest with a `serving` block (E6, PREREG_PHASE_9_STAGE2_E6.md J6) fixes each model's served length, and
+    the live server must report exactly that length before anything runs: a run served at another length is not the
+    registered design, and its reply room at the bound would differ.  Returns the length checked, or None for a
+    manifest that fixes none (every manifest before E6, which therefore runs exactly as before)."""
+    if "serving" not in m:
+        return None
+    block = (m.get("serving") or {}).get(mc.key)
+    if not block or block.get("max_model_len") is None:
+        raise SystemExit(f"REFUSING TO RUN: manifest {m['name']!r} fixes served lengths but none for {mc.key}")
+    want = int(block["max_model_len"])
+    if mc.provider != "vllm":
+        raise SystemExit(f"REFUSING TO RUN: manifest {m['name']!r} fixes a served length; {mc.key} is not served by vLLM")
+    base = os.getenv("VLLM_BASE_URL", "http://127.0.0.1:8000/v1")
+    try:
+        have = (fetch or served_length)(base, mc.model[len("vllm/"):])
+    except Exception as exc:                                     # noqa: BLE001 -- refused, never assumed
+        raise SystemExit(f"REFUSING TO RUN: could not read the served length from {base}/models "
+                         f"({type(exc).__name__}: {str(exc)[:120]}); manifest {m['name']!r} fixes {want} for {mc.key}")
+    if have != want:
+        raise SystemExit(f"REFUSING TO RUN: the server reports max_model_len {have} for {mc.key}; manifest {m['name']!r} "
+                         f"fixes {want} (PREREG_PHASE_9_STAGE2_E6.md J6)")
+    return have
+
+
 def stage_run(manifest_path: str, config: str, workers: int, max_runs: int = 0, shard: str = "", arms: str = "") -> int:
     m = load_manifest(manifest_path)
     if m.get("kind") == "mech":
@@ -556,6 +602,7 @@ def stage_run(manifest_path: str, config: str, workers: int, max_runs: int = 0, 
     if mc.key not in m["configs"]:
         raise SystemExit(f"{mc.key} is not in manifest {m['name']!r}: {m['configs']}")
     verify_fingerprint(m)
+    served = check_serving(m, mc)
     cells = m["cells"]
     only_arms = parse_arms(arms, cells)
     if only_arms:
@@ -579,11 +626,12 @@ def stage_run(manifest_path: str, config: str, workers: int, max_runs: int = 0, 
     print(f"[{m['name']}] {mc.key}: {len(cells)} runs in the manifest"
           f"{' (arms ' + ','.join(sorted(only_arms)) + ')' if only_arms else ''}, {len(have)} done, {len(pending)} pending, "
           f"{len(abandoned)} abandoned after {MAX_ATTEMPTS} non-ok attempts; {workers} workers; "
-          f"shard {si}/{sn}; started {_utc()}", flush=True)
+          f"shard {si}/{sn}{'; served at ' + str(served) + ' (the manifest fixes it)' if served else ''}; started {_utc()}",
+          flush=True)
     t0 = time.time(); n = 0; bad = 0
     try:
         with ThreadPoolExecutor(max_workers=workers) as ex:
-            futs = [ex.submit(run_one, mc, c, m["subdir"], m["ledger_dir"], m["kind"], T_run) for c in pending]
+            futs = [ex.submit(run_one, mc, c, m["subdir"], m["ledger_dir"], m["kind"], T_run, served) for c in pending]
             for fu in as_completed(futs):
                 u = fu.result()
                 n += 1; bad += u["status"] != "ok"
