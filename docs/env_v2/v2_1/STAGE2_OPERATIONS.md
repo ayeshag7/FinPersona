@@ -1517,3 +1517,64 @@ all experiments properly."
 **Still idle.** The fourth B200 has nothing to run, and from Gemma 4 31B's cut so does a second: E9 runs one GPU per
 anchor. E6 proper waits for the team's choice of roster, delta and S with Lingfei, which its gate requires before
 any run.
+
+### 10 Nov 06:00 UTC – 11 Nov 15:00 UTC: Gemma 4 31B cut; P3 read in full; a harness defect behind Llama's replay failures
+
+**The tunnel** was down 15:08 UTC 10 Nov – 07:30 UTC 11 Nov, 07:58–14:00 and again from 14:31 UTC 11 Nov. The jobs ran
+through every outage unattended, as designed.
+
+**Gemma 4 31B's cut (deviation 3).**
+* Its 600 `mech_clean` cells: 600 attempted and 600 `ok`, the last at 08:24:52 UTC 11 Nov.
+* The stopper `50555764` polls every 5 minutes. It logged 593 of 600 at 08:24:02 and cancelled `50509604_2` at
+  08:29:02. In between, 23 `mech_abl` runs (ISFJ, static) finished `ok`; they stay in the ledger (P9-53).
+* Its cost and score `50562025` ran 08:31:44–08:32:09:
+  - 33.51 busy GPU-h over 623 runs, 0.0538 per run, 3.18× the projection;
+  - 1,103 rows scored (623 runs and 480 vLLM twins), 0 errors.
+* `mechScore` `50509605` now waits only on the two continuations.
+
+**Phi-4 and Llama 3.1 8B at 14:02 UTC 11 Nov.**
+* Each has 1,024 of 1,920 runs `ok` (600 clean, 424 ablate), 0 non-ok.
+* The runs complete in waves of 64: Phi-4 every 1.7–2.0 h in the ablate setting, Llama 3.1 8B every 2.2–3.5 h.
+  Llama's 100 out-of-memory lines are CUDA allocator warnings; the runner splits such a batch and retries it
+  (addendum 1, item 9), and every run is `ok`.
+* The first rounds end at the 2-day limit, Llama at 18:25 and Phi-4 at 19:07 UTC 11 Nov, each losing the wave then in
+  flight. The continuations `50555762` and `50555763` (4-day limit, `afterany`) are queued and their dependencies
+  verified.
+* Projected finish: Phi-4 about 12 Nov 15:00 – 13 Nov 09:00 UTC, Llama 3.1 8B about 12 Nov 21:00 – 13 Nov 16:00 UTC.
+
+**GPU time.** sacct at 14:02 UTC 11 Nov: **360.5 GPU-h** since 6 Nov (`fp_stage2_b200` 228.7, `fp_e9_mech` 131.8).
+The programme is projected at about 415–455.
+
+**Idle.** Two of the four B200s have been idle since 08:29 UTC 11 Nov. E9 runs one GPU per anchor and its runner
+cannot be sharded without wrapping pinned code. E6 proper is the only work that could use them, and it needs
+Lingfei's confirmation and a new allocation first.
+
+**Records, 11 Nov.**
+* **P9-53** (`55b522d`). P3 in full: it fails on all three anchors. Phi-4 and Llama 3.1 8B fail on the static arm's
+  persona order, and Gemma 4 31B on its zero direction, so P4–P6 are degenerate whatever stage C shows.
+* **P9-54.** Five corrections to the E6 pilot's record.
+* **P9-55.** The harness defect below.
+* **P9-56.** E8's P4 had been counted without its crash cells, through a label mismatch in a join. With the join
+  corrected and the read re-run, it gives 175 of 252 and still holds. Four smaller corrections to the E7 and E8 record.
+* **Results documents** for E7, E8 and the E6 pilot (`E7_RESULTS.md`, `E8_RESULTS.md`, `E6_PILOT_RESULTS.md`), in
+  `E2_RESULTS.md`'s form with a citation table. Each carries P9-55's caveat until the scan is read.
+
+**Llama 3.1 8B's replay failures, explained (P9-55).**
+* The CPU job `50827352` (read-only, 68 s) rebuilt the 84 extraction and 96 validation runs E9's replay check
+  refused. Each first departs from its log in `Cash`, on a day it traded.
+* On that day the model had sent `target_weights`, mostly its risky share (w = 1 − target in 159 of 180). In a
+  single-asset run the runner passes the list to the portfolio unnormalised, so 1–25 % of the portfolio vanished.
+* **Every single-asset run of every model is exposed** wherever the model sent the field. The scan `50828497` (CPU,
+  read-only) checks that every logged day of every run in the four record trees conserves value. Its result decides
+  what the defect reaches.
+
+**The Hugging Face push is staged.** The outbox holds E7's (327 MB), the pilot's (144 MB) and E8's (789 MB) archives,
+and there is no token on the cluster. It needs the account holder's `hf auth login`; the push skips what is already
+online, and the token is removed once the push verifies.
+
+**E6 proper.** The draft, `PREREG_PHASE_9_STAGE2_E6.md` (not registered), records the team's proposal of 11 Nov:
+* all four models at S = 20: 426 GPU-h and 7,680 runs, with every model's MDD registered in advance;
+* J2–J9 taken, J8 (a) and J9 (b) as recommended.
+
+Its section-10 build is in progress. **No run of E6 proper is made before Lingfei confirms and the allocation
+exists.**
