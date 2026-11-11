@@ -556,6 +556,54 @@ limit is run again from its start.
 The user approved finishing every run past the allocation: about 400 GPU-h over two weeks from 6 November, and the
 programme is expected to end near 460. No registered quantity changes.
 
+### P3 in full, and Gemma 4 31B's cut as carried out — 11 Nov 2026 (`DECISION_LOG.md` P9-53)
+
+A correction of the record, not a deviation. Nothing registered changes.
+
+**What the record said.** Deviation 2 gives stage B's validation as "pooled Spearman 0.595 and 0.535, against P3's
+0.3", and P9-48 says the same. That is the first of section 3(c)'s three criteria, and P3 needs all three. The
+validation files of the registered directions (`e9_4/mech/validation_<anchor>.json`, stage B from `8d91105`, 9 Nov)
+give all three:
+
+| anchor | runs replayed (prompts) | Spearman ρ, pooled (≥ 0.3) | static arm's mean projection, ISFJ / INTJ / ENTJ (ISFJ > INTJ > ENTJ) | swapped arm (both 90 % intervals above 0) | P3 |
+|---|---|---|---|---|---|
+| Phi-4 | 1,080 of 1,080 (21,600) | 0.595: holds | 3.183 / 3.212 / 3.227, the reverse order: **fails** | ISFJ memory − swapped 3.644 [3.635, 3.653]; ENTJ swapped − memory 3.218 [3.208, 3.228]: holds | **fails** |
+| Llama 3.1 8B | 984 of 1,080 (19,680); 96 fail the replay's self-check | 0.535: holds | 0.2656 / 0.2552 / 0.2677, ENTJ highest: **fails** | 0.0129 [0.0128, 0.0130]; 0.0180 [0.0180, 0.0181]: holds | **fails** |
+| Gemma 4 31B | 1,080 of 1,080 (21,589) | NaN, the zero direction (deviation 3): fails | 0 / 0 / 0: **fails** | 0 [0, 0] on both: fails | **fails** |
+
+**P3 fails on all three anchors.** On Phi-4 and Llama 3.1 8B it fails on the ordering alone. The direction predicts
+the logged cash share out of sample and follows the mandate on the swapped arm. But on the static arm, which carries
+no mandate block, the mean projections do not order the personas as registered. What follows is registered:
+
+- M3 on each anchor is reported as a null of extraction, not of mediation (section 4, P3).
+- P4–P6 read only anchors whose P2 and P3 hold (addendum 1, item 2). No anchor can become readable, whatever P2 and
+  stage C show. P4 and P5 will read `degenerate` (item 6), and so will P6, with Gemma 4 31B blocked.
+
+**What this changes in P9-52's reasoning.** P9-52 gave the loss of P4 and P5 as the reason not to stop at the
+allocation. P3 had already failed on every anchor, so P4 and P5 were degenerate either way. The decision itself
+stands on the user's instruction of 10 Nov to finish every run, and on section 4, which does not stop stage C when
+P3 fails. Phi-4's and Llama 3.1 8B's ablate, random and add runs are scored and read as registered. The family, the
+ratios and section 5's exploratory reads are reported under P3's verdict.
+
+**Gemma 4 31B's cut, as carried out (deviation 3).**
+
+- Its 600 `mech_clean` cells: 600 attempted and 600 `ok`, the last at 08:24:52 UTC 11 Nov.
+- The stopper polls the ledger every 5 minutes. Before its next poll the runner had moved on to the `mech_abl` cells,
+  as its order puts them next. 23 ablate runs (ISFJ, static arm) finished between 08:25:43 and 08:28:10 UTC and are in
+  the ledger as `ok`. The stopper cancelled the task at 08:29:02 UTC, and the runs then in flight were lost.
+- With the zero direction, these 23 runs repeat the clean setting's computation. They are kept and reported, not
+  deleted, and they carry no claim: the gates keep Gemma 4 31B out of P4–P6. `verify` will count 1,297 cells not run
+  under deviation 3, not 1,320.
+- The anchor's `cost` and `score` ran at 08:31:44–08:32:09 UTC:
+  - 33.51 busy GPU-hours over its 623 runs, 0.0538 per run: **3.18× section 2's projection of 0.0169**, outside P0's
+    factor 2;
+  - 1,103 rows scored, 0 scoring errors: the 623 runs and 480 vLLM twins (2 personas × 2 arms × 4 scenarios ×
+    30 seeds).
+
+**What had been seen when this was written.** The three validation files, the runner's ledgers, the stopper's log
+and Gemma 4 31B's cost record. No effect, ratio or prediction of stage C had been computed, and no scored table had
+been read.
+
 ## 9. Judgment calls, as taken (the team's decision of 4 Nov, each as recommended)
 
 - **J1, anchors: Phi-4, Llama 3.1 8B, Gemma 4 31B** (not two; not OLMo for Gemma). The largest effects at the
