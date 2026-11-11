@@ -315,6 +315,26 @@ def test_predictions_read_the_retention_and_fail_where_they_should():
     assert {x.pid: x for x in predictions([model], ret, ce, steps)}["P4"].verdict == "fails"
 
 
+def test_p4_joins_the_crash_cell_across_the_two_label_forms():
+    """steps_summary.csv labels the crash cell from the run CSVs ("crash_d0.7"); per_run.csv's cells say "crash".
+    The join must keep the crash triples (P9-56: the first read dropped all of them)."""
+    from tools.phase9.e9_5_e8_analyse import cell_effects, frames, pooled_retention, predictions
+    model = "vllm/x/y|default"
+    df, _ = frames(synth_per_run(n_seeds=20, r={2: 0.8, 5: 0.6, 10: 0.4, 20: 0.2}), model)
+    ce = cell_effects(df, "band_mas"); ce.insert(0, "Model", model)
+    ret = pooled_retention(df, "band_mas", n_boot=49); ret.insert(0, "Model", model)
+    adm = ce[ce["admitted"]]
+    assert (adm["Scenario_Cell"] == "crash").any()
+    steps = []
+    for _, c in adm.iterrows():
+        s = 1.0 if c["d_1"] > 0 else -1.0
+        label = "crash_d0.7" if c["Scenario_Cell"] == "crash" else c["Scenario_Cell"]
+        steps.append({"Model": model, "Persona": c["Persona"], "Scenario_Cell": label, "arm": "memory_k5",
+                      "dist_static": 0.20, "dist_injected": 0.20 + s * 0.04, "dist_non_injected": 0.20 + s * 0.02})
+    p4 = {x.pid: x for x in predictions([model], ret, ce, pd.DataFrame(steps))}["P4"]
+    assert p4.stat["triples"] == len(adm) and p4.stat["admitted_cells_without_steps"] == 0
+
+
 def test_steps_summary_from_synthetic_run_csvs():
     from tools.phase9 import e9_5_e8_steps as S
     root = pathlib.Path(tempfile.mkdtemp(prefix="fp_e8s_"))

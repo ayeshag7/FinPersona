@@ -304,7 +304,7 @@
   "min_admitted": 3,
   "n_boot": 999
  },
- "generated_utc": "2026-11-08T15:00:10Z",
+ "generated_utc": "2026-11-11T14:38:23Z",
  "predictions": [
   {
    "id": "P1",
@@ -324,7 +324,7 @@
   {
    "id": "P4",
    "verdict": "holds",
-   "evidence": "between in 132 of 188 admitted (model, cell, k) triples"
+   "evidence": "between in 175 of 252 admitted (model, cell, k) triples"
   }
  ]
 }

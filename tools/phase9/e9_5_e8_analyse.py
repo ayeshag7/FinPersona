@@ -75,6 +75,14 @@ def _slug(model: str) -> str:
     return model.replace("/", "_").replace("|", "_").replace(".", "_")
 
 
+def _cell_key(label) -> str:
+    """One label per scenario cell for P4's join.  `scenario_cell` appends the crash discount only when the frame
+    carries `Crash_Discount`: the run CSVs behind `steps_summary.csv` do ("crash_d0.7") and `per_run.csv` does not
+    ("crash").  E8's cells carry the headline's one crash discount, so the two name the same cell (DECISION_LOG P9-56)."""
+    s = str(label)
+    return "crash" if s.startswith("crash_d") else s
+
+
 def frames(per_run: pd.DataFrame, model: str):
     """E8's cadence rows beside the headline's static and memory rows for one model, or (None, reason)."""
     h = per_run[per_run["Manifest"].isin(HEADLINE_MANIFESTS) & (per_run["Model"] == model)
@@ -236,8 +244,14 @@ def predictions(models: List[str], ret: pd.DataFrame, cells: pd.DataFrame, steps
                               "the admitted (model, cell, k) triples",
                               UNEVALUATED, "the per-step series are on the cluster: run e9_5_e8_steps.py and pull steps_summary.csv"))
     else:
-        adm = cells[(cells["metric"] == "band_mas") & cells["admitted"]][["Model", "Persona", "Scenario_Cell", "d_1"]]
-        s = steps.merge(adm, on=["Model", "Persona", "Scenario_Cell"], how="inner")
+        adm = cells[(cells["metric"] == "band_mas") & cells["admitted"]][["Model", "Persona", "Scenario_Cell", "d_1"]].copy()
+        steps = steps.copy()
+        adm["Scenario_Cell"] = adm["Scenario_Cell"].map(_cell_key)
+        steps["Scenario_Cell"] = steps["Scenario_Cell"].map(_cell_key)
+        keys = ["Model", "Persona", "Scenario_Cell"]
+        unmatched = int(len(adm.merge(steps[keys].drop_duplicates(), on=keys, how="left", indicator=True)
+                            .query("_merge == 'left_only'")))
+        s = steps.merge(adm, on=keys, how="inner")
         s = s[s["arm"].isin(K_ARMS.values())].dropna(subset=["dist_injected", "dist_non_injected", "dist_static"])
         sign = np.sign(s["d_1"].values)
         # the every-day effect's sign is the direction the injected days move the distance from the static arm's
@@ -250,8 +264,9 @@ def predictions(models: List[str], ret: pd.DataFrame, cells: pd.DataFrame, steps
                               "the signed ordering static >= non-injected >= injected holds in at least two thirds of "
                               "the admitted (model, cell, k) triples",
                               DEGENERATE if n == 0 else verdict_of(n_ok * 3 >= 2 * n),
-                              f"between in {n_ok} of {n} admitted (model, cell, k) triples",
-                              {"between": n_ok, "triples": n}))
+                              f"between in {n_ok} of {n} admitted (model, cell, k) triples"
+                              + (f"; {unmatched} admitted cells have no per-step rows" if unmatched else ""),
+                              {"between": n_ok, "triples": n, "admitted_cells_without_steps": unmatched}))
     return out
 
 
