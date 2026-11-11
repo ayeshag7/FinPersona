@@ -286,6 +286,33 @@ comparison of arms had been computed.
 **Approved by the user on 7 Nov** as the option of serving the overflowing runs longer and re-running them ("all should
 be run properly"). The length was then set at 73,728, not the 131,072 first proposed, for J2's reason above.
 
+### Corrections to the record — 11 Nov 2026 (`DECISION_LOG.md` P9-54)
+
+These were found when E6's draft was written from the pilot's files (`PREREG_PHASE_9_STAGE2_E6.md` 2.5). None
+changes a verdict, a count or the sizing. Each is recorded so that nothing downstream inherits it, and the text above
+is left as registered.
+
+1. **Section 2's f².** The sentence gives G_ref's inflation as "f²(84) = 1.268". The one-sided 90 % factor at df 84
+   is 1.2375: `shape.json` carries it (`f2_at_e8_5_df_d`, 1.23755), and so does section 2's own table (f = 1.112 at
+   S_p = 8). G_ref = 5,760 ÷ 1.23755 = 4,654.4, and every count in the table follows from it. Only the sentence's
+   number is wrong.
+2. **`gates.csv`, `n_score_errors`.** The column equals the run count in all 16 rows (192, and 179 for OLMo at 50),
+   because the code counted a missing value as an error. `per_run_context_pilot.csv` has 0 score errors in its 3,059
+   rows, as P9-47 records.
+3. **`gates.csv`, `context_headroom_at_served`.** It is computed against 65,536 in all 16 rows. Gemma 4 E4B's and
+   Ministral 3 14B's full levels were served at 73,728 under deviation 1. Their largest contexts were 68,466 and
+   69,293 tokens, so their headroom is +5,262 and +4,435, not −2,930 and −3,757. No run was served below 65,536, so in
+   the other 14 rows the value is a lower bound.
+4. **`gates.csv`'s verdict columns.** It carries pass or fail for three of 3(d)'s gates: G2, G3 and the copies count.
+   The headroom, the runaway share and the token method are values only, and the runaway share has no registered bar.
+5. **P2 by model.** P9-47 records P2 as failing and lists Ministral 3 14B at "0.34x" without saying that it fails.
+   The factor is symmetric (`prediction_p2`: max(r, 1/r)), so 0.34× is a factor of 2.95, and it fails. P2 fails on
+   three of the four models (OLMo 3.1 32B 6.17, Llama 3.1 8B 3.15, Ministral 3 14B 2.95) and holds on Gemma 4 E4B
+   (1.88).
+
+The code behind items 2 and 3 is corrected before E6 reuses it (E6's draft, section 10, item 4). The pilot's
+committed files are kept as they were generated.
+
 ## 9. Judgment calls for the team
 
 - **J1, S_p = 8 by the rule, or 4.** Four seeds per cell halves the pilot (384 runs per model, ≈ 54 GPU-h projected)
