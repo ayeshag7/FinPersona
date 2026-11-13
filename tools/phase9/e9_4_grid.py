@@ -502,10 +502,18 @@ def stage_manifest_e6():
                                               "PREREG_PHASE_9_STAGE2_E2.md 2a's precedent)",
               "delta": CP.DELTA, "alpha": CP.ALPHA, "power": 0.80, "pairing": "paired (P9-13)",
               "mdd_worst_interaction_band_mas": {k: mdds[k] for k in roster}}
+    # J10 (b), DECISION_LOG P9-58: the run driver makes a single-asset portfolio ignore a model's `target_weights`
+    # (P9-55's defect), so the registered sha256 pins the rule; `e9_runner run` installs it only for a manifest that asks
+    driver = {"single_asset_target_weights": "ignored",
+              "basis": "PREREG_PHASE_9_STAGE2_E6.md J10 (b); DECISION_LOG P9-55, P9-58: in a single-asset run a model's "
+                       "target_weights reach PortfolioV2 unnormalised and destroy value; the driver makes the portfolio "
+                       "ignore them, as if the model had omitted the field (the schema: 'Omit for one asset'); the "
+                       "model's answer and its history are untouched, and no hashed source changes"}
     _write_stage2("context", CONTEXT_MANIFEST, roster, cells_for("context", seeds), seeds,
-                  "PREREG_PHASE_9_STAGE2_E6.md (the team's proposal of 11 Nov 2026: all four at S = 20, J1-J9); "
+                  "PREREG_PHASE_9_STAGE2_E6.md (the team's proposal of 11 Nov 2026: all four at S = 20, J1-J10); "
                   "GRID_EXPERIMENT_PLAN.md 3 (E6); PREREG_PHASE_9_STAGE2_E6_PILOT.md (the pilot that sized it, P9-47)",
-                  name="e9_4_stage2_context", subdir=CONTEXT_SUBDIR, extra={"serving": serving, "sizing": sizing})
+                  name="e9_4_stage2_context", subdir=CONTEXT_SUBDIR,
+                  extra={"serving": serving, "sizing": sizing, "driver": driver})
 
 
 def stage_manifest_e8():

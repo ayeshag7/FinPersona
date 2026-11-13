@@ -1,14 +1,16 @@
 # Pre-registration — Phase 9, stage 2, E6: context length and the decay thesis (does the mandate's hold on behaviour weaken with the context between it and the generation point)
 
-**DRAFT, 11 Nov 2026, for the team and Lingfei Qian. NOT REGISTERED.**
-* No sha256 of this file is recorded in `DECISION_LOG.md`.
-* No manifest exists, and no run has been made under it.
+**REGISTERED 13 Nov 2026** (`DECISION_LOG.md` P9-59), from the draft of 11 Nov for the team and Lingfei Qian.
+* P9-59 records this file's sha256 and the manifest's, before any run of the manifest exists.
+* Registration changed no design choice of the draft. Section 9 records J10 as built and J1 as it stands, and
+  section 10 records the build.
+* **J1 is not settled as section 9 asked.** On 13 Nov the team instructed that E6 start on the B200s left idle when
+  E9's last model finished, before Lingfei had confirmed a new allocation. The 426 GPU-hours therefore run ahead of
+  that confirmation, which is still sought. The array can be stopped at a task boundary, and a stop is reported with
+  the runs it leaves.
 * It is written from the E6 pilot's files in `docs/env_v2/generated/v2_1/e9_4/context_pilot/`, read on 9 Nov
   (`DECISION_LOG.md` P9-47), as the pilot's registration requires (`PREREG_PHASE_9_STAGE2_E6_PILOT.md` 3e and 7,
   step 8).
-* It becomes a registration only when three things have happened, all before any run of the manifest exists:
-  section 9's decisions are taken, this DRAFT line is replaced, and a registration row records this file's sha256 and
-  the manifest's.
 * Where it changes `PREREG_PHASE_9.md` 4.1–4.2, the E6 row of `GRID_EXPERIMENT_PLAN.md` 3 or the pilot's design,
   section 0 names the change. Everything those documents fix that section 0 does not name stands.
 
@@ -17,32 +19,40 @@
 * Not seen: any effect mean, any sign of a contrast, any arm comparison. The `mean` columns of `sigma.csv` and
   `contrasts.csv` and the band-MAS values of `per_run_context_pilot.csv` were not read.
 * So section 6's predictions are stated blind to the pilot's effects.
+* Seen between the draft and registration: the record scan's count of P9-55's defect in the pilot's runs (P9-58). It
+  counts runs that lost value to the harness, and reads no effect. Section 6 is unchanged since 11 Nov.
 
-**E6 is not funded.**
+**E6's allocation.**
 * The allocation of 6 Nov covers E7, the pilot, E8 and E9, and excludes E6 (`STAGE2_OPERATIONS.md` 1). It is about
   400 B200 GPU-hours over two weeks.
-* That allocation is spent (section 3.4).
-* Every option in section 3 needs a new allocation, confirmed with Lingfei before any run.
+* That allocation is spent: 439.7 GPU-hours were used by 07:05 UTC 13 Nov (section 3.4).
+* E6 runs ahead of Lingfei's confirmation of a new allocation, at the team's instruction of 13 Nov (J1).
 
 **The team's proposal, 11 Nov 2026: all four models at S = 20.**
 * 20 seeds per cell on Gemma 4 E4B, OLMo 3.1 32B, Ministral 3 14B and Llama 3.1 8B: **426 GPU-hours, 7,680 runs**,
   a floor of 4.4 days on four B200s (section 3.2). The team judged it the most defensible of the options.
 * At S = 20 no model is covered at Δ = 0.05. Each model's MDD is registered in advance, as E2 did (section 5(f)).
-* It needs Lingfei's confirmation and the new allocation (J1). The two decisions it raised were taken as recommended
-  on 11 Nov:
+* It runs ahead of Lingfei's confirmation of a new allocation, at the team's instruction of 13 Nov (J1). The two
+  decisions it raised were taken as recommended on 11 Nov:
   - OLMo's copies requirement is judged per arm, so its static arm stays readable (J8 (a));
   - a run with more than half its days on parse fallback is counted as collapsed, reported, and dropped from the
     contrasts that need it, and G2 is judged on the other runs (J9 (b)).
 * The team took J4–J7 as recommended the same day. Section 9 has each decision with the options it was taken among.
-* **J10 is open.** A harness defect found the same day (P9-55) can destroy value in a single-asset run when a model
-  sends `target_weights`. Whether E6 runs on the current harness or on a fixed one waits on the scan of the record.
+* **J10 is taken as (b)** (P9-58). The harness defect found the same day (P9-55) destroys value in a single-asset run
+  when a model sends `target_weights`. The scan of the record finds it in 135 of the pilot's 768 E4B runs, hit on a
+  median of 81 of their 200 days.
+  - E6's run driver makes a single-asset portfolio ignore the field, as if the model had omitted it, and counts each
+    day it does so.
+  - The model's answer and its history are untouched, and the hashed harness does not move.
+  - Built 13 Nov (section 10, item 5).
 
 ---
 
 ## 0. What this file changes
 
-| Item | Pilot / plan | Here (proposed) | Why |
+| Item | Pilot / plan | Here | Why |
 |---|---|---|---|
+| Harness | P9-55's defect present: a single-asset run passes a model's `target_weights` to the portfolio unnormalised | **the run driver's guard: a single-asset portfolio ignores them, as if the model had omitted the field; each day counted** (J10 (b)) | the defect hit 135 of the pilot's 768 E4B runs on a median of 81 of 200 days (P9-58); the guard is in `e9_runner`, so no hashed source moves |
 | Seeds | 5001–5008, disjoint from E6 (pilot J3) | **10001 … 10000 + S** | the stage-1 headline's stateless `static` and `memory` runs exist on 10001–10122 for all four models: a free level 0 on the same paths, which is how E8 took its endpoints (J5) |
 | Seed count | the plan's E6 row: "to be sized" | **S = 20 on all four models, the team's proposal of 11 Nov**, every model's MDD registered in advance (J1–J3, section 5(f)) | the registered rule gives 513 seeds per cell, about 10,900 GPU-hours (section 3.1); P9-1 has the choice recorded with the options it was made among (section 3.2) |
 | Served length | 65,536 everywhere (pilot J2); 73,728 for runs that overflow it where the window allows (pilot deviation 1) | **73,728 at every level for Gemma 4 E4B, Ministral 3 14B and Llama 3.1 8B; OLMo 3.1 32B at its native 65,536** | deviation 1's reason, applied from the start: at 65,536 the pilot lost Ministral's 192 full-level runs to overflow and re-ran them (J6) |
@@ -271,11 +281,11 @@ interaction at L = 20.
   programme is projected at about 425–440.
 * Nothing of the current allocation is left for E6.
 
-## 4. The design (proposed)
+## 4. The design
 
 | | |
 |---|---|
-| Manifest | `e9_4/manifest_context_open.json` (built 11 Nov by `e9_4_grid --stages manifest_e6`; sha256 `5b06988ca884c334a108d6af74c3e570520f4c739bfd680be6b574e0a302d9bf`, LF bytes, recorded again at registration), name `e9_4_stage2_context`, subdir `stage2_context`, setting `context`. Beside the fingerprint it carries a `serving` block (each model's served length, J6) and a `sizing` block (S = 20 and the MDDs of section 3.2), both pinned by the manifest's sha256 |
+| Manifest | `e9_4/manifest_context_open.json` (built 11 Nov by `e9_4_grid --stages manifest_e6`, rebuilt 13 Nov with J10's `driver` block; sha256 `2735975b1dcb0f73819c556a3c2f99ef26e991e7f088ef4f98a9c5512c71438c`, LF bytes, recorded in P9-59), name `e9_4_stage2_context`, subdir `stage2_context`, setting `context`. Beside the fingerprint it carries a `serving` block (each model's served length, J6), a `sizing` block (S = 20 and the MDDs of section 3.2) and a `driver` block (J10's guard), all pinned by the manifest's sha256 |
 | Cells | the headline's 12: {ISFJ, INTJ, ENTJ} × {flat, bull_trap, crash δ 0.70, sustained_bull} |
 | Arms | the pilot's eight: `stateful_r5_*`, `stateful_*`, `stateful_w50_*` and `stateful_full_*`, each × {`static`, `memory`} |
 | Seeds | 10001 … 10020 (S = 20, the team's proposal); R = 1 |
@@ -286,7 +296,7 @@ interaction at L = 20.
 | Array | one task per (model, level), as the pilot: 16 tasks, longest first (`STAGE=e6` of the stage-2 batch script). The longest, OLMo at full, is about 76 busy GPU-hours at the pilot's measured time per run, under the four-day limit. Submitted with `%4` |
 | Preflight | as the pilot |
 
-## 5. The confirmatory analysis (proposed)
+## 5. The confirmatory analysis
 
 **(a) Pairing.**
 * Per model, a seed's eight runs in one (persona, scenario) cell share one path: two arms × four levels.
@@ -340,10 +350,10 @@ run is counted as collapsed and its seed drops from the contrasts that need it.
 * A model with no claim is reported as showing no interaction larger than its MDD, never as showing none.
 * This is registered now, as E2 registered its uncovered models (`PREREG_PHASE_9_STAGE2_E2.md` 2a).
 
-## 6. Predictions, stated in advance (proposed)
+## 6. Predictions, stated in advance
 
 The parent design names the contrasts and the thesis's direction (section 1) but fixes no prediction. The three
-below are this draft's proposals, and their bars are DESIGN.
+below were proposed in the draft of 11 Nov and are registered unchanged; their bars are DESIGN.
 
 **How they are evaluated.**
 * Each is evaluated per model on section 5(d)'s pooled readings.
@@ -393,9 +403,10 @@ Each of these is reported with its n:
 
 ## 9. Decisions for the team and Lingfei
 
-**As taken, 11 Nov 2026.** The team took J2 and J3 as it proposed them, and J4–J9 as recommended. J1, the budget, is
-Lingfei's, and she confirms the rest with it. J10, the harness defect, is open. Each decision below keeps the options
-it was taken among (P9-1).
+**As taken, 11 and 13 Nov 2026.** On 11 Nov the team took J2 and J3 as it proposed them, and J4–J9 as recommended.
+J10, the harness defect, was taken as (b) the same day, once the record scan was read (P9-58), and built on 13 Nov.
+J1, the budget, is Lingfei's; on 13 Nov the team instructed that E6 start before her confirmation (J1 below). Each
+decision below keeps the options it was taken among (P9-1).
 
 - **J1, the budget (Lingfei).** E6 needs a new allocation in every option, because the current one is spent
   (section 3.4). **The team proposes 426 GPU-hours: all four models at S = 20.** Section 3.2 has the table. The
@@ -405,6 +416,12 @@ it was taken among (P9-1).
   - **2,618 (27.3 days)** powers every model that passes the pilot's gates: E4B, Ministral and Llama 3.1 8B.
   - **3,139 (32.7 days)** powers all four.
   - **426 (4.4 days)** buys S = 20 on four models, at which no model is covered.
+  - **As it stands, 13 Nov.** Lingfei has not confirmed an allocation.
+    - The team instructed that E6 start on the B200s left idle when E9's last model finished. The array runs at
+      S = 20 as proposed.
+    - Her confirmation is still sought.
+    - A stop at a task boundary leaves whole (model, level) tasks. It is reported with the runs it leaves, and no
+      family is read on a partial level.
 - **J2, the roster.** The selection's rule gives the four.
   - OLMo fails the copies gate in its memory arm at every level, and loses 13 of its 96 memory runs at level 50 to its
     window (section 2.2). It is also 43 % of the cost.
@@ -474,31 +491,43 @@ it was taken among (P9-1).
       overflow does (5(a)), and G2 is judged on the remaining runs. The collapse count by level is reported beside
       the results, because a collapse can itself be the decay.
     - **Recommended: (b). Taken, 11 Nov** (section 5(e)).
-- **J10, the harness defect of P9-55 (open; found 11 Nov, after J1–J9 were taken).**
+- **J10, the harness defect of P9-55 (found 11 Nov, after J1–J9 were taken; taken the same day, P9-58).**
   - In a single-asset run, a model's `target_weights` reach the portfolio unnormalised.
     - Llama 3.1 8B sent its risky share as the weight in 180 of the 1,920 E3-slice runs E9 replayed, and lost 1–25 %
       of the portfolio on the day.
     - Every scored metric reads the realised cash share, so an affected run's band-MAS carries the defect from that
       day on.
-  - The pilot ran on this harness, so its σ_d may carry it too. A scan of the whole record (P9-55) measures how many
-    of the pilot's and the other experiments' runs it reaches.
+  - The pilot ran on this harness, so its σ_d carries it where the pilot's runs do. The scan of the whole record
+    (P9-58, `e9_4/diag_conservation/`) finds:
+    - Gemma 4 E4B: 135 of 768 runs, hit on a median of 81 of 200 days. They end at a median value of 1.06 against
+      10,000, and none is a collapsed run.
+    - E4B by arm: 24 and 34 of 96 in the two r5 arms, 12–14 of 96 in the other six.
+    - Llama 3.1 8B: 2 of 769 runs. OLMo (768 runs) and Ministral (961): none.
   - The options:
     - (a) Run E6 on the current harness. It stays comparable with the pilot and every earlier experiment. Affected runs
       are counted from the logs (value conservation) and reported per (model, level, arm), and their seeds drop from
       the contrasts that need them, as a collapse does under J9 (b).
-    - (b) Fix the runner first: a single-asset run ignores `target_weights`, or normalises it as a multi-asset run
-      does.
-      - `simulation/runner_v2.py` is one of the eight hashed sources. E6 would then run from its own clone, as E8 did
-        (P9-38), and every earlier manifest would refuse that tree.
-      - The pilot's σ_d becomes a plug-in from a slightly different harness. If the scan shows the pilot barely
-        touched, it is the same plug-in.
-  - **Recommended: decide once the scan is read.** (b) if the scan shows the defect in more than a few of the pilot's
-    runs, so that E6's contrasts are not built on runs that lost value to the harness. (a) only if the pilot is
-    untouched and the team wants E6 on the record's harness.
+    - (b) Remove the defect for E6 before any run. There are two places to do it:
+      - In `simulation/runner_v2.py`: a single-asset run ignores `target_weights`. That is one of the eight hashed
+        sources. It moves `Env_Code_Hash`, so every registered manifest, and its test, would refuse the tree on
+        `main`.
+      - In E6's run driver, `e9_runner`: a guard on `PortfolioV2.retarget` drops the weights when the portfolio holds
+        one asset, as if the model had omitted the field (the schema: "Omit for one asset"). A target inside the dead
+        band then holds, as it does for any other answer.
+        - Each day the guard acts is counted in the run's usage record (`target_weights_ignored`).
+        - No hashed source moves.
+        - E6's manifest pins the rule in its `driver` block, so its registered sha256 covers it.
+        - Removing the field from the model's answer instead was rejected on 13 Nov, before the build. The stateful
+          agent keeps the model's raw answer in its history and replays it on later days, so stripping it would edit
+          the model's own context, which is the thing E6 varies.
+      - Either way, the pilot's σ_d is a plug-in from runs that carried the defect: 135 of E4B's 768.
+  - **Recommended: (b), in the run driver.** The rule set before the scan was read: (b) if the defect is in more than
+    a few of the pilot's runs, so that E6's contrasts are not built on runs that lost value to the harness. 135 of
+    E4B's 768 is more than a few. **Taken, 11 Nov; built 13 Nov** (P9-58, P9-59; section 10, item 5).
 
 ## 10. What must be built before registration
 
-Items 1–4 were built on 11 Nov; item 5 remains.
+Items 1–4 were built on 11 Nov, and items 5 and 6 on 13 Nov.
 
 1. **The manifest stage** `e9_4_grid --stages manifest_e6` (built):
    - the seeds 10001 … 10020, the eight arms on the 12 cells, setting `context`, on the pilot's four models;
@@ -523,12 +552,32 @@ Items 1–4 were built on 11 Nov; item 5 remains.
 4. **The pilot's gate code** (corrected): `e9_4_context_pilot`'s `n_score_errors` no longer counts a blank cell, and
    `context_headroom_at_served` reads each run against the length it was served at (section 2.5, items 2 and 3). The
    pilot's committed outputs are not regenerated.
-5. **The registration**: a row in `DECISION_LOG.md` with both sha256s; an entry in `STAGE2_OPERATIONS.md`; new files
-   under `docs/env_v2/generated/v2_1/` force-added and checked with `git show --stat`.
+5. **J10's guard in the run driver** (built 13 Nov):
+   - `e9_runner run` installs a guard on `PortfolioV2.retarget` when the manifest's `driver` block sets
+     `single_asset_target_weights: "ignored"`.
+     - In a portfolio of one asset the weights are dropped, as if the model had omitted them.
+     - Each day it acts is counted into the run in progress and written to the run's usage record and ledger row
+       (`target_weights_ignored`, with the days).
+     - Any other driver key or value is refused. A manifest without the block runs as before, so E7, E8, E9 and
+       every earlier manifest keep the harness they ran on.
+   - `tests/test_v2_1_e6_guard.py`, 8 tests:
+     - without the guard, P9-55's arithmetic: fully invested, a target of 0.25 with w = 0.75 leaves 8,125 of 10,000;
+     - with it, a single weight is exactly an omitted one, the dead band holds, and a multi-asset portfolio is
+       untouched;
+     - the count goes to the running thread, and a second install changes nothing;
+     - end to end, a 30-day run whose model sends the weight every day: without the guard the conservation check of
+       P9-58 flags it, and with it every day conserves value, with 30 days counted;
+     - the driver block is read strictly, E6's manifest asks for the guard, and no earlier manifest does.
+   - `tests/test_v2_1_e6.py`'s run-stage test now also checks that the guard reaches every run.
+   - The manifest was rebuilt with the block: sha256 `2735975b…` replaces `5b06988c…`.
+     - Its fingerprint and all 1,920 cells are unchanged.
+     - Only the `driver` block, the `registered` text (J1–J10) and `written_utc` differ.
+6. **The registration** (13 Nov): `DECISION_LOG.md` P9-59 with both sha256s; an entry in `STAGE2_OPERATIONS.md`;
+   new files under `docs/env_v2/generated/v2_1/` force-added and checked with `git show --stat`.
 
 ## 11. Citation table
 
-No number in this draft comes from outside the repository, and none is marked "(to verify)". Every count carries its
+No number in this file comes from outside the repository, and none is marked "(to verify)". Every count carries its
 n where it is used.
 
 | source | what it is cited for | status | where it enters |
@@ -553,6 +602,8 @@ n where it is used.
 | `evaluation/targets.py` `band_mas` | band-MAS is a distance outside the band | read (code) | 1 |
 | `agent/stateful_agent.py` (`last_copies`) | how mandate copies are counted | read (code) | 2.2 |
 | `tools/phase9/e9_4_context_pilot.py` (P1/P2 factor, `n_score_errors`) | the symmetric factor; the NaN count | read (code) | 2.3, 2.5 |
-| `e9_4/manifest_context_open.json` (built 11 Nov; sha256 `5b06988c…`) | section 4's design: 1,920 runs per model and 7,680 in all, J6's lengths, the MDDs at S = 20 (E4B 0.152 at full, OLMo 0.084 at 50 on 83 pairs, Ministral 0.069 at 50, Llama 3.1 8B 0.253 at 20) | built; fingerprint verified on the tree, prompt hashes equal to the pilot manifest's 96 | 4, 10 |
+| `e9_4/manifest_context_open.json` (built 11 Nov, rebuilt 13 Nov with the `driver` block; sha256 `2735975b…`) | section 4's design: 1,920 runs per model and 7,680 in all, J6's lengths, the MDDs at S = 20 (E4B 0.152 at full, OLMo 0.084 at 50 on 83 pairs, Ministral 0.069 at 50, Llama 3.1 8B 0.253 at 20) | built; fingerprint verified on the tree, prompt hashes equal to the pilot manifest's 96 | 4, 10 |
 | `tests/test_v2_1_e6.py` | the 426.3 GPU-hours as the pilot's GPU-hours per run × 480 runs per (model, level): E4B 31.6, OLMo 182.8, Ministral 130.9 (an earlier 130.8 rounded 6.54 per seed before × 20), Llama 3.1 8B 81.0; the corrected pilot gates: 0 score errors in every (model, level), E4B's and Ministral's full-level headroom +5,262 and +4,435 | tested | 3.2, 2.5, 10 |
+| `e9_4/diag_conservation/by_cell.csv`, `summary.json`; `DECISION_LOG.md` P9-55, P9-58 | the harness defect and its reach in the pilot: E4B 135 of 768 runs (a median of 81 of 200 days, median final value 1.06, 0 fallback days), 24 and 34 of 96 in the r5 arms and 12–14 in the other six; Llama 3.1 8B 2 of 769; OLMo 0 of 768; Ministral 0 of 961 | read; the scan agrees run by run with E9's replay check on 1,920 runs | 0, 9 (J10), 10 |
+| `tools/phase9/e9_runner.py` (`install_single_asset_weight_guard`, `check_driver`); `tests/test_v2_1_e6_guard.py` (8 tests); `agent/stateful_agent.py` (`decide`: the raw answer enters the history) | J10's guard and why it sits on the portfolio, not on the answer | read (code); 8 of 8 tests pass, and 20 of 20 in `test_v2_1_e6.py` | 0, 9 (J10), 10 |
 | Scheduler accounting, 07:33 UTC 11 Nov | 346.6 GPU-hours used (228.7 + 117.9); the programme's projection of about 425–440 | measured (not yet in a committed file) | 3.4 |

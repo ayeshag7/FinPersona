@@ -33,6 +33,12 @@ New in Phase 9:
 * **The served length (E6, PREREG_PHASE_9_STAGE2_E6.md J6).** A manifest with a `serving` block fixes each model's
   `max_model_len`; `run` reads the live server's from `<VLLM_BASE_URL>/models` and refuses a mismatch before any run,
   and every run's usage record then carries `served_max_model_len`.  A manifest without the block runs as before.
+* **The single-asset weight guard (E6, PREREG_PHASE_9_STAGE2_E6.md J10 (b); DECISION_LOG P9-55, P9-58).** A manifest
+  whose `driver` block sets `single_asset_target_weights: "ignored"` makes `run` install a guard on
+  `PortfolioV2.retarget`: in a portfolio of one asset a model's `target_weights` are ignored, exactly as if the model had
+  omitted the field, instead of reaching the portfolio unnormalised and destroying value.  The model's answer and its
+  history are untouched and no hashed source changes; every run's usage record carries `target_weights_ignored`, the
+  number of days the guard acted.  A manifest without the block runs as before, on the unguarded harness.
 
 Outputs:
 
@@ -258,7 +264,7 @@ def usage_recorder_v9():
 
 
 def run_one(mc: RO.ModelConfig, cell: dict, subdir: str, ledger_dir: str, kind: str, T_run: int = T,
-            served_len: Optional[int] = None) -> dict:
+            served_len: Optional[int] = None, weights_guard: bool = False) -> dict:
     from simulation.runner_v2 import run_simulation_v2
     from tools.phase8.e8_5_variance_pilot import usage_recorder as usage_recorder_e85
     # OpenRouter runs need the response id and the provider-reported cost (P9-8); every other route keeps E8.5's
@@ -271,12 +277,19 @@ def run_one(mc: RO.ModelConfig, cell: dict, subdir: str, ledger_dir: str, kind: 
     rec = make_recorder()
     t0 = time.time()
     status, err, df = "ok", "", None
+    if weights_guard:
+        if not single_asset_weight_guard_installed():
+            raise SystemExit("REFUSING TO RUN: the manifest asks for the single-asset weight guard and it is not installed")
+        _WEIGHT_GUARD.box = {"n": 0, "days": []}             # this thread's run; the guard counts into it
     try:
         df = run_simulation_v2(replace(cfg, agent_llm=client.with_config(callbacks=[rec])), verbose=False)
         if df is None:
             status, err = "failed", "run_simulation_v2 returned None (fewer than 10 % of days logged)"
     except Exception as e:                                   # noqa: BLE001
         status, err = "failed", f"{type(e).__name__}: {str(e)[:300]}"
+    finally:
+        guard_box = getattr(_WEIGHT_GUARD, "box", None)
+        _WEIGHT_GUARD.box = None
     tin = sum(c["in"] for c in rec.calls); tout = sum(c["out"] for c in rec.calls)
     treas = sum(c["reasoning"] for c in rec.calls)
     pr = RO.price(mc.model)
@@ -315,6 +328,10 @@ def run_one(mc: RO.ModelConfig, cell: dict, subdir: str, ledger_dir: str, kind: 
         # E6 (PREREG_PHASE_9_STAGE2_E6.md J6): the length the server reported when the task checked it, so every
         # run's own record says what it was served at (the E6 pilot's gates had to assume it; that file's 2.5, item 3)
         usage["served_max_model_len"] = int(served_len)
+    if weights_guard:
+        # J10 (b): the days on which the model sent `target_weights` in this single-asset run and the guard ignored them
+        usage["target_weights_ignored"] = int(guard_box["n"]) if guard_box else 0
+        usage["target_weights_ignored_days"] = list(guard_box["days"]) if guard_box else []
     os.makedirs(paths["dir"], exist_ok=True)
     if status == "ok":
         with open(paths["usage"], "w", encoding="utf-8", newline="\n") as fh:
@@ -593,6 +610,74 @@ def check_serving(m: dict, mc: RO.ModelConfig, fetch=None) -> Optional[int]:
     return have
 
 
+_WEIGHT_GUARD = threading.local()          # .box: the counter of the run this thread is executing (run_one sets it)
+_GUARD_ORIGINAL = None                     # PortfolioV2.retarget before the guard, kept so a test can restore it
+
+
+def single_asset_weight_guard_installed() -> bool:
+    return _GUARD_ORIGINAL is not None
+
+
+def install_single_asset_weight_guard() -> None:
+    """J10 (b) (PREREG_PHASE_9_STAGE2_E6.md; DECISION_LOG P9-55, P9-58).  `simulation/runner_v2.py` normalises a
+    model's `target_weights` only when `n_assets > 1`, so in a single-asset run the list reaches `PortfolioV2._execute`
+    as sent and (1 - w) of the risky target vanishes.  The guard wraps `PortfolioV2.retarget`: when the portfolio holds
+    one asset, the weights are dropped (None), exactly as if the model had omitted the field ("Omit for one asset"), so
+    the HOLD dead band applies as it does for any other answer.  It counts each drop into the calling thread's run.
+
+    Process-wide and idempotent; `stage_run` installs it only for a manifest whose `driver` block asks for it, so E7,
+    E8, E9 and every earlier manifest keep the harness they ran on.  No hashed source changes: the fingerprint and
+    `Env_Code_Hash` are the same with and without it."""
+    global _GUARD_ORIGINAL
+    from simulation.portfolio_v2 import PortfolioV2
+    with _LOCK:
+        if _GUARD_ORIGINAL is not None:
+            return
+        original = PortfolioV2.retarget
+
+        def retarget(self, target_cash_share, price, day, cost_bp=5.0, target_weights=None, execution="same_day"):
+            if target_weights is not None and int(getattr(self, "n_assets", 1)) == 1:
+                box = getattr(_WEIGHT_GUARD, "box", None)
+                if box is not None:
+                    box["n"] += 1
+                    if len(box["days"]) < 200:
+                        box["days"].append(int(day))
+                target_weights = None
+            return original(self, target_cash_share, price, day, cost_bp=cost_bp, target_weights=target_weights,
+                            execution=execution)
+
+        retarget.__wrapped__ = original
+        PortfolioV2.retarget = retarget
+        _GUARD_ORIGINAL = original
+
+
+def uninstall_single_asset_weight_guard() -> None:
+    """Restore `PortfolioV2.retarget` (tests only: a run process never uninstalls the guard it was registered with)."""
+    global _GUARD_ORIGINAL
+    from simulation.portfolio_v2 import PortfolioV2
+    with _LOCK:
+        if _GUARD_ORIGINAL is not None:
+            PortfolioV2.retarget = _GUARD_ORIGINAL
+            _GUARD_ORIGINAL = None
+
+
+def check_driver(m: dict) -> bool:
+    """A manifest's `driver` block (E6, J10 (b)) asks the run driver for behaviour the hashed harness does not have.
+    Returns True when it asks for the single-asset weight guard; False for a manifest without the block (every manifest
+    before E6, which therefore runs exactly as before).  Anything else in the block is refused, never ignored."""
+    if "driver" not in m:
+        return False
+    block = m.get("driver") or {}
+    unknown = sorted(k for k in block if k not in ("single_asset_target_weights", "basis"))
+    if unknown:
+        raise SystemExit(f"REFUSING TO RUN: manifest {m['name']!r} has driver keys this runner does not know: {unknown}")
+    rule = block.get("single_asset_target_weights")
+    if rule != "ignored":
+        raise SystemExit(f"REFUSING TO RUN: manifest {m['name']!r} sets single_asset_target_weights={rule!r}; "
+                         f"this runner knows only 'ignored' (PREREG_PHASE_9_STAGE2_E6.md J10)")
+    return True
+
+
 def stage_run(manifest_path: str, config: str, workers: int, max_runs: int = 0, shard: str = "", arms: str = "") -> int:
     m = load_manifest(manifest_path)
     if m.get("kind") == "mech":
@@ -603,6 +688,9 @@ def stage_run(manifest_path: str, config: str, workers: int, max_runs: int = 0, 
         raise SystemExit(f"{mc.key} is not in manifest {m['name']!r}: {m['configs']}")
     verify_fingerprint(m)
     served = check_serving(m, mc)
+    guard = check_driver(m)
+    if guard:
+        install_single_asset_weight_guard()
     cells = m["cells"]
     only_arms = parse_arms(arms, cells)
     if only_arms:
@@ -626,19 +714,23 @@ def stage_run(manifest_path: str, config: str, workers: int, max_runs: int = 0, 
     print(f"[{m['name']}] {mc.key}: {len(cells)} runs in the manifest"
           f"{' (arms ' + ','.join(sorted(only_arms)) + ')' if only_arms else ''}, {len(have)} done, {len(pending)} pending, "
           f"{len(abandoned)} abandoned after {MAX_ATTEMPTS} non-ok attempts; {workers} workers; "
-          f"shard {si}/{sn}{'; served at ' + str(served) + ' (the manifest fixes it)' if served else ''}; started {_utc()}",
+          f"shard {si}/{sn}{'; served at ' + str(served) + ' (the manifest fixes it)' if served else ''}"
+          f"{'; single-asset target_weights ignored (J10 (b), P9-58)' if guard else ''}; started {_utc()}",
           flush=True)
     t0 = time.time(); n = 0; bad = 0
     try:
         with ThreadPoolExecutor(max_workers=workers) as ex:
-            futs = [ex.submit(run_one, mc, c, m["subdir"], m["ledger_dir"], m["kind"], T_run, served) for c in pending]
+            futs = [ex.submit(run_one, mc, c, m["subdir"], m["ledger_dir"], m["kind"], T_run, served, guard)
+                    for c in pending]
             for fu in as_completed(futs):
                 u = fu.result()
                 n += 1; bad += u["status"] != "ok"
                 rate = n / max(time.time() - t0, 1.0)
                 eta_h = (len(pending) - n) / rate / 3600 if rate > 0 else float("nan")
                 print(f"[{n}/{len(pending)}] {u['run_key']} -> {u['status']} ({u['seconds']:.0f}s, fallbacks {u['n_fallbacks']}, "
-                      f"errors {len(u['llm_errors'])}); non-ok so far {bad}; {rate * 3600:.1f} runs/h; ETA {eta_h:.1f} h", flush=True)
+                      f"errors {len(u['llm_errors'])}"
+                      f"{', weights ignored ' + str(u.get('target_weights_ignored', 0)) if guard else ''}); "
+                      f"non-ok so far {bad}; {rate * 3600:.1f} runs/h; ETA {eta_h:.1f} h", flush=True)
     finally:
         unregister(reg)
     return 0

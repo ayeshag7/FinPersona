@@ -188,15 +188,20 @@ def test_stage_run_passes_the_checked_length_to_every_run(monkeypatch, tmp_path)
     monkeypatch.setattr(R, "RESULTS", str(tmp_path / "results"))
     monkeypatch.setattr(R, "GEN", str(tmp_path / "gen"))
 
-    def fake_run_one(mc, cell, subdir, ledger_dir, kind, T_run, served_len=None):
-        got.append(served_len)
-        return {"run_key": "k", "status": "ok", "seconds": 1.0, "n_fallbacks": 0, "llm_errors": []}
+    def fake_run_one(mc, cell, subdir, ledger_dir, kind, T_run, served_len=None, weights_guard=False):
+        got.append((served_len, weights_guard))
+        return {"run_key": "k", "status": "ok", "seconds": 1.0, "n_fallbacks": 0, "llm_errors": [],
+                "target_weights_ignored": 0}
     monkeypatch.setattr(R, "run_one", fake_run_one)
-    assert R.stage_run(str(path), E4B, workers=2) == 0
-    assert got == [73728, 73728, 73728]
-    monkeypatch.setattr(R, "served_length", lambda base, name: 65536)
-    with pytest.raises(SystemExit, match="REFUSING TO RUN"):
-        R.stage_run(str(path), E4B, workers=2)
+    try:
+        assert R.stage_run(str(path), E4B, workers=2) == 0
+        # the length the task checked, and J10 (b)'s guard (the manifest's `driver` block), reach every run
+        assert got == [(73728, True)] * 3 and R.single_asset_weight_guard_installed()
+        monkeypatch.setattr(R, "served_length", lambda base, name: 65536)
+        with pytest.raises(SystemExit, match="REFUSING TO RUN"):
+            R.stage_run(str(path), E4B, workers=2)
+    finally:
+        R.uninstall_single_asset_weight_guard()             # process-wide: never leak it into another test
 
 
 # ================================================================================================ the pilot's gate code

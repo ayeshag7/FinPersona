@@ -15395,8 +15395,8 @@
   10020
  ],
  "seeds_per_cell": 20,
- "registered": "PREREG_PHASE_9_STAGE2_E6.md (the team's proposal of 11 Nov 2026: all four at S = 20, J1-J9); GRID_EXPERIMENT_PLAN.md 3 (E6); PREREG_PHASE_9_STAGE2_E6_PILOT.md (the pilot that sized it, P9-47)",
- "written_utc": "2026-11-11T14:25:58Z",
+ "registered": "PREREG_PHASE_9_STAGE2_E6.md (the team's proposal of 11 Nov 2026: all four at S = 20, J1-J10); GRID_EXPERIMENT_PLAN.md 3 (E6); PREREG_PHASE_9_STAGE2_E6_PILOT.md (the pilot that sized it, P9-47)",
+ "written_utc": "2026-11-13T07:29:24Z",
  "serving": {
   "vllm/google/gemma-4-e4b-it|default": {
    "max_model_len": 73728,
@@ -15452,6 +15452,10 @@
     "mdd_paired": 0.2531471223417863
    }
   }
+ },
+ "driver": {
+  "single_asset_target_weights": "ignored",
+  "basis": "PREREG_PHASE_9_STAGE2_E6.md J10 (b); DECISION_LOG P9-55, P9-58: in a single-asset run a model's target_weights reach PortfolioV2 unnormalised and destroy value; the driver makes the portfolio ignore them, as if the model had omitted the field (the schema: 'Omit for one asset'); the model's answer and its history are untouched, and no hashed source changes"
  },
  "fingerprint": {
   "prompt_hash": {
