@@ -1578,3 +1578,54 @@ online, and the token is removed once the push verifies.
 
 Its section-10 build is in progress. **No run of E6 proper is made before Lingfei confirms and the allocation
 exists.**
+
+### 11 Nov 15:00 UTC – 13 Nov 08:45 UTC: E9 complete; the record scan read; the Hugging Face push; E6 registered and started
+
+**The tunnel.** It was down 11 Nov ~17:15 – 12 Nov 06:31 UTC (the laptop slept), 12 Nov 07:16 – 13 Nov 06:20 and
+13 Nov 07:23 – 08:12. The cluster ran on through each gap; the login node also closes a session about an hour after
+login.
+
+**E9's stage C is complete.**
+* The first rounds hit their two-day limit at 18:26 (Llama 3.1 8B) and 19:08 UTC 11 Nov (Phi-4), and the
+  continuations `50555762` and `50555763` started at 19:45 UTC. The handover left the GPUs idle 1.3 h and 0.6 h, and
+  the batch in flight at each cut was lost and re-run.
+* Phi-4: 1,920 of 1,920 `ok` at 06:11 UTC 13 Nov; 2,400 rows scored (the runs and their 480 vLLM twins), 0 errors.
+* Llama 3.1 8B: 1,920 of 1,920 `ok` at 08:02 UTC 13 Nov. `mechScore` `50509605` ran 08:05–08:06 UTC.
+* 0 non-ok runs on either. B200 GPU-hours since 6 Nov: 439.7 at 07:05 UTC 13 Nov.
+* Next: `e9_4_grid --stages verify --only mech_open`, the pull, `e9_5_e9_analyse`, P0–P6.
+
+**The record scan (P9-58).** Job `50828497` (CPU, 14:33–14:38 UTC 11 Nov) read every logged day of 192,556 runs.
+P9-55's defect reaches Gemma 4 E4B (5,611 of 30,312 runs) and Llama 3.1 8B (1,744 of 31,337), and no other model.
+It agrees run by run with E9's replay check on 1,920 runs. Tables in `e9_4/diag_conservation/` (commit `a1eed60`).
+
+**The Hugging Face push.** Job `50973058` (CPU, 06:57–07:08 UTC 12 Nov) uploaded 214 files (11.05 GiB) to the
+private dataset and excluded 214 (split pieces, the code bundles, the archives with no run in them); 0 failed.
+* All 214 were checked on the Hub at the outbox's sizes, and the manifest is online.
+* The push re-sent every file: the script's online check reads sizes the repo listing does not carry unless asked,
+  so it never skips; deduplication on the Hub made it take 4.1 min.
+* It also sent E7's, the pilot's and E8's per-task archives, which duplicate the per-model ones.
+* The account holder's interactive login saves the token under the `HF_HOME` that `~/.bashrc` sets for interactive
+  shells only, so the job was given `HF_TOKEN_PATH` (a path, never the token). The token is to be removed and revoked.
+
+**E6 registered and started.** The team instructed on 13 Nov that E6 start if the GPUs sat idle; three of four were
+idle from 06:11 UTC and all four from 08:02 UTC.
+* J10's guard was built in the run driver and the manifest rebuilt with its `driver` block (P9-59, commit `9509424`):
+  pre-registration sha256 `3bb384f3…`, manifest `2735975b…`. Lingfei has not confirmed the allocation; the
+  registration records that E6 runs ahead of it.
+* `repo_s4` was cloned from `repo_s3` and brought to the registration commit by a bundle. The sha256s and the
+  fingerprint were verified on the cluster, and the E6 and guard tests passed there (28 of 28) in the venv the runs
+  use. That venv has no `pytest`, so it was side-installed under `pytest_overlay/` and put on `PYTHONPATH` for the
+  tests only.
+* **The first submission, `51137197` (08:15 UTC), refused before any run** (P9-60). Each task's server came up and
+  its preflight passed, and then the served-length check got HTTP 401 from `/v1/models`: the batch script's
+  `VLLM_API_KEY` reaches the server, and the check sent no key. Tasks 0–5 failed with exit 4 after 2:40–6:42; 6–15
+  were cancelled; about 0.6 GPU-hours.
+* The check now sends the client's key (commit `ae04a76`). Against a live E6 server, Ministral's `/v1/models`
+  answered 401 without the key and `max_model_len` 73,728 with it.
+* `repo_s4` was fast-forwarded to `ae04a76`; the sha256s and fingerprint were verified again, and 29 of 29 tests
+  passed. The laptop's copy of `tools/cluster/` had overwritten six tracked files there with CRLF copies of the same
+  content; they were restored from the commit before any task started.
+* **Resubmitted as `51140139`** (08:42 UTC, `STAGE=e6`, 16 tasks, at most four at once).
+* By 08:54 UTC tasks 0 and 1 (OLMo 3.1 32B at the full and 50-day levels) had passed the served-length check at
+  65,536 and started their runners with the guard on ("single-asset target_weights ignored"), 480 runs pending
+  each, and a third task was starting. No refusal.
