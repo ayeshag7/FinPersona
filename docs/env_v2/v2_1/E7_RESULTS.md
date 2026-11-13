@@ -11,10 +11,17 @@ the decision rule and the five predictions with their bars were registered befor
 (`DECISION_LOG.md` P9-35). One deviation was taken: the per-step job reads v2.1's `'n/m'` P/E as missing (deviation 1,
 P9-43). It was approved after the family and P2–P4 had been computed, and before anything of P1 or P5 had been.
 
-**A harness defect found on 11 Nov may reach some of these runs (`DECISION_LOG.md` P9-55).** In a single-asset run, a model's
-`target_weights` reach the portfolio unnormalised and destroy value on the day it sends them. Llama 3.1 8B did so in
-180 of the 1,920 E3-slice runs E9 replayed. A scan of every logged day of the record is measuring which runs of
-this experiment it reaches. Until it is read, these results stand as the registered read, not as final.
+**A harness defect reaches two of this experiment's six models (`DECISION_LOG.md` P9-55, P9-58).** In a single-asset
+run, a model's `target_weights` reach the portfolio unnormalised and destroy value on each day it sends them. A scan
+of every logged day of the record (11 Nov) finds it in two models:
+- **Gemma 4 E4B:** 234 of 1,440 runs, all in its O2-aggressive static cell (234 of that cell's 240).
+- **Llama 3.1 8B:** 291 of 1,440, mostly in its O2 memory cell (143 of 240) and its O1 swapped cell (132 of 240).
+
+A flagged run is hit on a median of 4 days for E4B and 1 for Llama 3.1 8B. The other four models' 5,760 runs conserve
+value on every day.
+
+The registered read below stands. A re-read without the two models, and one without the flagged runs, will be
+reported beside it. Until then, E4B's and Llama 3.1 8B's readings here are not final.
 
 ---
 

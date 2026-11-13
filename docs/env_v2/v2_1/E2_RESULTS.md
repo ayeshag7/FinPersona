@@ -1,6 +1,6 @@
 # E2 — the causal package: results
 
-**3 November 2026. All six models. Final.** Llama 3.1 8B has joined as a sixth family under deviation 1 of
+**3 November 2026. All six models.** Llama 3.1 8B has joined as a sixth family under deviation 1 of
 `PREREG_PHASE_9_STAGE2_E2.md`. It changes nothing in the headline, for a reason worth stating up front: **its
 `placebo_directive` arm is uninterpretable under the deviation's own rules and carries no claim**, so the arm the
 headline rests on is still read on five models. Its other two arms are clean and they *strengthen* the finding —
@@ -9,6 +9,22 @@ headline rests on is still read on five models. Its other two arms are clean and
 Read against `PREREG_PHASE_9_STAGE2_E2.md`. Nothing here was decided after seeing a number: the family, the metrics,
 the decision rule, the absorption ratio and both its guards were registered before the array was submitted
 (`DECISION_LOG.md` P9-24).
+
+**A harness defect found on 11 Nov reaches two of E2's six models (`DECISION_LOG.md` P9-55, P9-58).** In a
+single-asset run, a model's `target_weights` reach the portfolio unnormalised and destroy value on each day it sends
+them. A scan of every logged day of the record finds it in two models:
+- **Gemma 4 E4B:** 187 of its 1,080 E2 runs, mostly in its ENTJ cells: 91 of 120 in placebo_declarative and 65 of
+  120 in wrapper_only.
+- **Llama 3.1 8B:** 18 of 1,080.
+
+The headline's static and memory runs that every contrast here is formed against carry it too. On E2's 60 seeds:
+- E4B: 179 of 240 in its ENTJ static cell, 52 and 53 of 240 in its INTJ static and memory cells;
+- Llama 3.1 8B: 90 of 240 in its ENTJ memory cell.
+
+A flagged run is hit on a median of 1 day. The other four models' 4,320 E2 runs conserve value on every day.
+
+The registered read below stands. A re-read without the two models, and one without the flagged runs, will be
+reported beside it. Until then, E4B's and Llama 3.1 8B's readings here are not final.
 
 ---
 

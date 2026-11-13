@@ -17,10 +17,18 @@ registration).
 predictions"). P4 was counted without the crash cells. The join was corrected and the read re-run on 11 Nov
 (`DECISION_LOG.md` P9-56). With the crash cells counted, P4 still holds.
 
-**A harness defect found on 11 Nov may reach some of these runs (`DECISION_LOG.md` P9-55).** In a single-asset run, a model's
-`target_weights` reach the portfolio unnormalised and destroy value on the day it sends them. Llama 3.1 8B did so in
-180 of the 1,920 E3-slice runs E9 replayed. A scan of every logged day of the record is measuring which runs of
-this experiment it reaches. Until it is read, these results stand as the registered read, not as final.
+**A harness defect reaches two of this experiment's six models (`DECISION_LOG.md` P9-55, P9-58).** In a single-asset
+run, a model's `target_weights` reach the portfolio unnormalised and destroy value on each day it sends them. A scan
+of every logged day of the record (11 Nov) finds it in two models:
+- **Gemma 4 E4B:** 548 of 2,880 runs. Its share rises with the cadence: 87, 124, 155 and 182 of 720 at k = 2, 5, 10
+  and 20.
+- **Llama 3.1 8B:** 23 of 2,880.
+
+A flagged run is hit on a median of 1 day. The other four models' 11,520 runs conserve value on every day.
+
+The registered read below stands. A re-read without the two models, and one without the flagged runs, will be
+reported beside it. Until then, E4B's and Llama 3.1 8B's readings here are not final. E4B's is the one to watch,
+because its defect varies with k, the factor E8 tests.
 
 ---
 

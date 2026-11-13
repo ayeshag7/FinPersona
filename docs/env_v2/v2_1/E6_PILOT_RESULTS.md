@@ -21,10 +21,19 @@ here.
 **Five entries in the pilot's own record are wrong or incomplete.** They are corrected below, and `DECISION_LOG.md`
 P9-54 records the corrections. None changes a verdict.
 
-**A harness defect found on 11 Nov may reach some of these runs (`DECISION_LOG.md` P9-55).** In a single-asset run, a model's
-`target_weights` reach the portfolio unnormalised and destroy value on the day it sends them. Llama 3.1 8B did so in
-180 of the 1,920 E3-slice runs E9 replayed. A scan of every logged day of the record is measuring which runs of
-this experiment it reaches. Until it is read, these results stand as the registered read, not as final.
+**A harness defect reaches two of the pilot's four models (`DECISION_LOG.md` P9-55, P9-58).** In a single-asset run,
+a model's `target_weights` reach the portfolio unnormalised and destroy value on each day it sends them. A scan of
+every logged day of the record (11 Nov) finds it in two models:
+- **Gemma 4 E4B:** 135 of 768 runs, hit on most of their days (a median of 81 of 200).
+  - Those runs end at a median value of 1.06 against 10,000, and 94 of the 135 end below 100.
+  - None of them is a collapsed run: each has 0 fallback days.
+  - E4B's share is 24 and 34 of 96 in the two r5 arms, and 12–14 of 96 in the other six.
+- **Llama 3.1 8B:** 2 of 769, hit on 3 and 130 days.
+
+OLMo's 768 runs and Ministral's 961 conserve value on every day.
+
+The pilot's record stands as registered, but E4B's readings here are not final, and that includes its σ_d. E6 proper
+will run with the defect removed in its run driver (J10 (b), P9-58).
 
 ---
 
