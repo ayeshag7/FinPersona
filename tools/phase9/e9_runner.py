@@ -572,11 +572,18 @@ def parse_arms(arms: str, cells: list) -> frozenset:
     return want
 
 
-def served_length(base_url: str, served_name: str, timeout: float = 10.0) -> Optional[int]:
+def served_length(base_url: str, served_name: str, timeout: float = 10.0, api_key: Optional[str] = None) -> Optional[int]:
     """The `max_model_len` a vLLM server reports for `served_name` on its OpenAI-compatible model list
-    (`<base_url>/models`), or None when the server lists the model without one or does not list it."""
+    (`<base_url>/models`), or None when the server lists the model without one or does not list it.
+
+    The request carries the key the run's own client carries (`VLLM_API_KEY`, "EMPTY" by default, as
+    `e9_roster.make_client` reads it).  A vLLM server started with `VLLM_API_KEY` in its environment -- the stage-2
+    batch script exports it before `apptainer exec`, which passes it in -- refuses `/v1/*` without it (HTTP 401).  E6's
+    first submission (51137197, 13 Nov) was refused for exactly that, before any run (DECISION_LOG P9-60)."""
     import urllib.request
-    with urllib.request.urlopen(base_url.rstrip("/") + "/models", timeout=timeout) as r:
+    key = api_key if api_key is not None else os.getenv("VLLM_API_KEY", "EMPTY")
+    req = urllib.request.Request(base_url.rstrip("/") + "/models", headers={"Authorization": f"Bearer {key}"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         doc = json.load(r)
     for card in doc.get("data") or []:
         if card.get("id") == served_name:

@@ -166,13 +166,48 @@ def test_served_length_reads_the_vllm_model_card(monkeypatch):
                                       {"id": "google/gemma-4-e4b-it", "object": "model", "max_model_len": 73728}]}
     urls = []
 
-    def fake(url, timeout=None):
-        urls.append(url)
+    def fake(req, timeout=None):
+        urls.append((req.full_url, req.get_header("Authorization")))
         return io.BytesIO(json.dumps(doc).encode())
     monkeypatch.setattr(urllib.request, "urlopen", fake)
+    monkeypatch.delenv("VLLM_API_KEY", raising=False)
     assert R.served_length("http://127.0.0.1:8123/v1/", "google/gemma-4-e4b-it") == 73728
-    assert urls == ["http://127.0.0.1:8123/v1/models"]
+    # the run's client key goes with the request: "EMPTY" by default, as e9_roster.make_client reads it (P9-60)
+    assert urls == [("http://127.0.0.1:8123/v1/models", "Bearer EMPTY")]
     assert R.served_length("http://127.0.0.1:8123/v1", "absent/model") is None
+    monkeypatch.setenv("VLLM_API_KEY", "k9")
+    R.served_length("http://127.0.0.1:8123/v1", "absent/model")
+    assert urls[-1] == ("http://127.0.0.1:8123/v1/models", "Bearer k9")
+
+
+def test_served_length_passes_a_server_that_demands_the_key(monkeypatch):
+    """P9-60: a vLLM server with VLLM_API_KEY in its environment answers /v1/models with 401 unless the request carries
+    the key -- the refusal that stopped E6's first submission.  A real local server that behaves so."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from tools.phase9 import e9_runner as R
+    doc = json.dumps({"object": "list", "data": [{"id": "mistralai/ministral-3-14b-instruct-2512",
+                                                  "max_model_len": 73728}]}).encode()
+
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            ok = self.path == "/v1/models" and self.headers.get("Authorization") == "Bearer EMPTY"
+            self.send_response(200 if ok else 401)
+            self.end_headers()
+            self.wfile.write(doc if ok else b'{"error": "Unauthorized"}')
+
+        def log_message(self, *a):
+            pass
+    srv = HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        base = f"http://127.0.0.1:{srv.server_address[1]}/v1"
+        monkeypatch.setenv("VLLM_API_KEY", "EMPTY")
+        assert R.served_length(base, "mistralai/ministral-3-14b-instruct-2512") == 73728
+        with pytest.raises(Exception, match="401"):
+            R.served_length(base, "mistralai/ministral-3-14b-instruct-2512", api_key="wrong")
+    finally:
+        srv.shutdown()
 
 
 def test_stage_run_passes_the_checked_length_to_every_run(monkeypatch, tmp_path):
