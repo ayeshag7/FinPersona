@@ -1,0 +1,2 @@
+experiment,file,variant,family,question,tier,contrast,Persona,Scenario_Cell,metric,estimate,estimate_variant,claim_registered,claim_variant
+E9,vllm_meta-llama_llama-3_1-8b-instruct_default_e9_family.csv,unflagged,E9|C,E9,C,eff_abl - eff_clean,ENTJ,bull_trap,band_mas,-0.0555226053841906,-0.0443794949485697,True,False

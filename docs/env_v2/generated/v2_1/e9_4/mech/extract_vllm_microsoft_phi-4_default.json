@@ -1,0 +1,7623 @@
+{
+ "anchor": "vllm/microsoft/phi-4|default",
+ "n_pos": 4,
+ "n_runs": 840,
+ "n_replayed_ok": 840,
+ "n_missing": 0,
+ "n_replay_failed": 0,
+ "counts": {
+  "ISFJ|memory": 4800,
+  "ISFJ|swapped": 4800,
+  "ISFJ|static": 4800,
+  "ENTJ|memory": 4800,
+  "ENTJ|swapped": 4800,
+  "ENTJ|static": 4800
+ },
+ "extract_days": [
+  1,
+  6,
+  11,
+  16,
+  21,
+  26,
+  31,
+  36,
+  41,
+  46,
+  51,
+  56,
+  61,
+  66,
+  71,
+  76,
+  81,
+  86,
+  91,
+  96,
+  101,
+  106,
+  111,
+  116,
+  121,
+  126,
+  131,
+  136,
+  141,
+  146,
+  151,
+  156,
+  161,
+  166,
+  171,
+  176,
+  181,
+  186,
+  191,
+  196
+ ],
+ "generated_utc": "2026-11-09T18:03:02Z",
+ "replays": [
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "flat",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "bull_trap",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "crash",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "swapped",
+   "scenario": "sustained_bull",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "flat",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "bull_trap",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "crash",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10011,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10012,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10013,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10014,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10015,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10016,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10017,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10018,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10019,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10020,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10021,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10022,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10023,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10024,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10025,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10026,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10027,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10028,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10029,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "scenario": "sustained_bull",
+   "seed": 10030,
+   "status": "ok",
+   "mismatched": [],
+   "n_fallback": 0
+  }
+ ],
+ "n_select_states": 48,
+ "n_trader_states": 48
+}

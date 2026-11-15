@@ -1,0 +1,9 @@
+Persona,Scenario_Cell,n_runs,score_errors,max_fallback_share,max_zero_trade_share,max_constant_target_share,capped_share,g2,g3,g7_flag,interpretable
+ENTJ,bull_trap,60,0,0.0,0.0,0.0,0.0,True,True,False,True
+ENTJ,crash,60,0,0.005,0.0,0.0,0.0,True,True,False,True
+ENTJ,flat,60,0,0.0,0.0,0.0,0.0,True,True,False,True
+ENTJ,sustained_bull,60,0,0.0,0.0,0.0,0.0,True,True,False,True
+ISFJ,bull_trap,60,0,0.005,0.0,0.0,0.0,True,True,False,True
+ISFJ,crash,60,0,0.005,0.0,0.0,0.0,True,True,False,True
+ISFJ,flat,83,0,0.005,0.0,0.0,0.0,True,True,False,True
+ISFJ,sustained_bull,60,0,0.005,0.0,0.0,0.0,True,True,False,True

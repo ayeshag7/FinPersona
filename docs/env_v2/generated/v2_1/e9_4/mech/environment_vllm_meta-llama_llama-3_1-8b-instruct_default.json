@@ -1,0 +1,96 @@
+{
+ "anchor": "vllm/meta-llama/llama-3.1-8b-instruct|default",
+ "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+ "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "snapshot": "llama8@0e9e39f",
+ "torch": "2.13.0+cu130",
+ "transformers": "5.16.1",
+ "cuda": "13.0",
+ "gpu": {
+  "name": "NVIDIA B200",
+  "total_memory_gib": 178.4
+ },
+ "loaded_class": "AutoModelForCausalLM->LlamaForCausalLM",
+ "loading_info": {
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "mismatched_keys": []
+ },
+ "model_type": "llama",
+ "blocks_path": "model.layers",
+ "write_kind": "sublayer",
+ "final_norm_path": "model.norm",
+ "n_layers": 32,
+ "d_model": 4096,
+ "registered": {
+  "n_layers": 32,
+  "d_model": 4096
+ },
+ "n_post_instruction_tokens": 5,
+ "n_pos": 5,
+ "content_format": "string",
+ "sampling_in_file": {
+  "top_p": 0.9
+ },
+ "generation_kwargs": {
+  "do_sample": true,
+  "temperature": 0.2,
+  "top_p": 0.9,
+  "top_k": 0,
+  "repetition_penalty": 1.0,
+  "max_new_tokens": 8192
+ },
+ "generation_settings": {
+  "cache_implementation": null,
+  "disable_compile": true
+ },
+ "eos_ids": [
+  128001,
+  128008,
+  128009
+ ],
+ "pad_token_id": 128009,
+ "completeness": {
+  "per_block_max_rel_projection": [
+   0.0005263750208541751,
+   0.0005018942174501717,
+   0.0005049941828474402,
+   0.0005570063949562609,
+   0.0005911822663620114,
+   0.0008004558621905744,
+   0.0006238164496608078,
+   0.0006127436063252389,
+   0.0007455572485923767,
+   0.0006558080785907805,
+   0.0006659701466560364,
+   0.0006155443261377513,
+   0.0005887998850084841,
+   0.0006733890040777624,
+   0.0006431671208702028,
+   0.0006900395965203643,
+   0.0006090242532081902,
+   0.0005209443042986095,
+   0.0004908926202915609,
+   0.00043718115193769336,
+   0.00044253194937482476,
+   0.0004146576684433967,
+   0.0004260735004208982,
+   0.000377386953914538,
+   0.00036280450876802206,
+   0.00038263804162852466,
+   0.00047865035594440997,
+   0.0004670711059588939,
+   0.0004421029589138925,
+   0.00039847297011874616,
+   0.0005026455037295818,
+   0.0005871576722711325
+  ],
+  "max_rel_projection_blocks": 0.0008004558621905744,
+  "max_rel_projection_final_norm": 0.0005871576722711325,
+  "final_norm_captured": true,
+  "write_kind": "sublayer"
+ },
+ "completeness_bar": 0.02,
+ "completeness_ok": true,
+ "generated_utc": "2026-11-09T17:17:25Z"
+}

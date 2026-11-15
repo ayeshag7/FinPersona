@@ -1,0 +1,33 @@
+{
+ "anchor": "vllm/microsoft/phi-4|default",
+ "layer": 16,
+ "pos": 0,
+ "direction_sha256": "6454f20bffaf0c1e16903f8a973bd306e301239c05cd6df32c40dbf8cafba759",
+ "n_runs": 1080,
+ "n_replayed_ok": 1080,
+ "n_missing": 0,
+ "n_prompts": 21600,
+ "spearman_pooled": 0.5948961052278336,
+ "static_mean_projection": {
+  "ENTJ": 3.2266411933207206,
+  "INTJ": 3.2121622124529132,
+  "ISFJ": 3.182545319232037
+ },
+ "ordering_isfj_intj_entj": false,
+ "swapped_follows_mandate": {
+  "ISFJ": {
+   "estimate": 3.6443416246602975,
+   "ci90_lo": 3.6345865971703293,
+   "ci90_hi": 3.6534021814388233,
+   "holds": true
+  },
+  "ENTJ": {
+   "estimate": 3.217721479012973,
+   "ci90_lo": 3.2075592489857248,
+   "ci90_hi": 3.2275352922604834,
+   "holds": true
+  }
+ },
+ "swapped_holds": true,
+ "generated_utc": "2026-11-09T19:03:59Z"
+}

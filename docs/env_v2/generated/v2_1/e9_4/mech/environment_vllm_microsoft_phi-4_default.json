@@ -1,0 +1,101 @@
+{
+ "anchor": "vllm/microsoft/phi-4|default",
+ "hf_id": "microsoft/phi-4",
+ "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+ "snapshot": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+ "torch": "2.13.0+cu130",
+ "transformers": "5.16.1",
+ "cuda": "13.0",
+ "gpu": {
+  "name": "NVIDIA B200",
+  "total_memory_gib": 178.4
+ },
+ "loaded_class": "AutoModelForCausalLM->Phi3ForCausalLM",
+ "loading_info": {
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "mismatched_keys": []
+ },
+ "model_type": "phi3",
+ "blocks_path": "model.layers",
+ "write_kind": "sublayer",
+ "final_norm_path": "model.norm",
+ "n_layers": 40,
+ "d_model": 5120,
+ "registered": {
+  "n_layers": 40,
+  "d_model": 5120
+ },
+ "n_post_instruction_tokens": 4,
+ "n_pos": 4,
+ "content_format": "string",
+ "sampling_in_file": {},
+ "generation_kwargs": {
+  "do_sample": true,
+  "temperature": 0.2,
+  "top_p": 1.0,
+  "top_k": 0,
+  "repetition_penalty": 1.0,
+  "max_new_tokens": 8192
+ },
+ "generation_settings": {
+  "cache_implementation": null,
+  "disable_compile": true
+ },
+ "eos_ids": [
+  100257,
+  100265
+ ],
+ "pad_token_id": 100349,
+ "completeness": {
+  "per_block_max_rel_projection": [
+   0.0005154487444087863,
+   0.00047205519513227046,
+   0.0004896961036138237,
+   0.000469125690869987,
+   0.00042813681648112833,
+   0.0004608422168530524,
+   0.0005189927178435028,
+   0.0004114557523280382,
+   0.0004185739380773157,
+   0.0004913982120342553,
+   0.00046671138261444867,
+   0.0005551940994337201,
+   0.00048369518481194973,
+   0.000486328499391675,
+   0.0005652589024975896,
+   0.0004960161750204861,
+   0.000448667851742357,
+   0.0005032066837884486,
+   0.00048495910596102476,
+   0.00048045977018773556,
+   0.0005485257133841515,
+   0.000424957019276917,
+   0.0004007021489087492,
+   0.00043568076216615736,
+   0.0003706052084453404,
+   0.00043985567754134536,
+   0.00043869242654182017,
+   0.00034802095615305007,
+   0.0004101826052647084,
+   0.0004003305803053081,
+   0.0004242959839757532,
+   0.00035939988447353244,
+   0.00036775192711502314,
+   0.0003614682354964316,
+   0.00041464698733761907,
+   0.0004379827587399632,
+   0.0003317068621981889,
+   0.00038253478123806417,
+   0.0003363421419635415,
+   0.00038080691592767835
+  ],
+  "max_rel_projection_blocks": 0.0005652589024975896,
+  "max_rel_projection_final_norm": 0.00038080691592767835,
+  "final_norm_captured": true,
+  "write_kind": "sublayer"
+ },
+ "completeness_bar": 0.02,
+ "completeness_ok": true,
+ "generated_utc": "2026-11-09T17:17:32Z"
+}

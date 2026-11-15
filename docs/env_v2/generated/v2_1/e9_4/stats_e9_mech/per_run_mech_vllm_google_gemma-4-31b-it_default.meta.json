@@ -1,0 +1,25 @@
+{
+ "scoring_json_sha256": "112843968c060d88bf8ee88fc4d8735b01d22a071e430c3c13d2a6a544ede45a",
+ "n_runs_scored": 1103,
+ "n_score_errors": 0,
+ "scored_vs_planned": {
+  "vllm/google/gemma-4-31b-it|default|mech_abl": [
+   23,
+   600
+  ],
+  "vllm/google/gemma-4-31b-it|default|mech_add": [
+   0,
+   240
+  ],
+  "vllm/google/gemma-4-31b-it|default|mech_clean": [
+   600,
+   600
+  ],
+  "vllm/google/gemma-4-31b-it|default|mech_rand": [
+   0,
+   480
+  ]
+ },
+ "n_vllm_twins": 480,
+ "generated_utc": "2026-11-11T08:32:08Z"
+}

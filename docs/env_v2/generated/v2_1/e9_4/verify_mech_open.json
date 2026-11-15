@@ -1,0 +1,33 @@
+{
+ "registered": "plan 13.4; PREREG_PHASE_9.md 4.1",
+ "rows": [
+  {
+   "manifest": "mech_open",
+   "config": "vllm/microsoft/phi-4|default",
+   "planned": 1920,
+   "verified": 1920,
+   "missing": 0,
+   "mismatched": 0
+  },
+  {
+   "manifest": "mech_open",
+   "config": "vllm/meta-llama/llama-3.1-8b-instruct|default",
+   "planned": 1920,
+   "verified": 1920,
+   "missing": 0,
+   "mismatched": 0
+  },
+  {
+   "manifest": "mech_open",
+   "config": "vllm/google/gemma-4-31b-it|default",
+   "planned": 1920,
+   "verified": 623,
+   "missing": 1297,
+   "mismatched": 0
+  }
+ ],
+ "mismatches": [],
+ "pass": true,
+ "complete": false,
+ "generated_utc": "2026-11-14T14:33:07Z"
+}

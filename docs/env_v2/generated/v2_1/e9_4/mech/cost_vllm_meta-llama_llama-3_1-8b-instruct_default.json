@@ -1,0 +1,14 @@
+{
+ "anchor": "vllm/meta-llama/llama-3.1-8b-instruct|default",
+ "n_runs_ok": 1920,
+ "n_ledger_rows": 1920,
+ "busy_gpu_hours": 82.43534286922879,
+ "gpu_hours_per_run": 0.042935074411056665,
+ "vllm_gpu_hours_per_run": 0.00180249,
+ "projection_factor": 3.0,
+ "projected_gpu_hours_per_run": 0.005407469999999999,
+ "measured_over_vllm": 23.81986829943948,
+ "measured_over_projection": 7.93995609981316,
+ "mean_batch_size": 63.881245929405274,
+ "generated_utc": "2026-11-13T08:02:05Z"
+}

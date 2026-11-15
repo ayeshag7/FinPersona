@@ -1,0 +1,33 @@
+{
+ "anchor": "vllm/google/gemma-4-31b-it|default",
+ "layer": 0,
+ "pos": 0,
+ "direction_sha256": "747327a0bf031a7444e0a2fafa775284daf571e025125260806741cf3752fd11",
+ "n_runs": 1080,
+ "n_replayed_ok": 1080,
+ "n_missing": 0,
+ "n_prompts": 21589,
+ "spearman_pooled": NaN,
+ "static_mean_projection": {
+  "ENTJ": 0.0,
+  "INTJ": 0.0,
+  "ISFJ": 0.0
+ },
+ "ordering_isfj_intj_entj": false,
+ "swapped_follows_mandate": {
+  "ISFJ": {
+   "estimate": 0.0,
+   "ci90_lo": 0.0,
+   "ci90_hi": 0.0,
+   "holds": false
+  },
+  "ENTJ": {
+   "estimate": 0.0,
+   "ci90_lo": 0.0,
+   "ci90_hi": 0.0,
+   "holds": false
+  }
+ },
+ "swapped_holds": false,
+ "generated_utc": "2026-11-09T22:53:48Z"
+}

@@ -1,0 +1,199 @@
+{
+ "anchor": "vllm/google/gemma-4-31b-it|default",
+ "served": "google/gemma-4-31b-it",
+ "n_probes": 21,
+ "n_unequal": 0,
+ "rows": [
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "seed": 1,
+   "n_hf": 1901,
+   "n_vllm": 1901,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "seed": 2,
+   "n_hf": 1901,
+   "n_vllm": 1901,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "seed": 3,
+   "n_hf": 1896,
+   "n_vllm": 1896,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "seed": 1,
+   "n_hf": 1978,
+   "n_vllm": 1978,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "seed": 2,
+   "n_hf": 1978,
+   "n_vllm": 1978,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "seed": 3,
+   "n_hf": 1973,
+   "n_vllm": 1973,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "seed": 1,
+   "n_hf": 1683,
+   "n_vllm": 1683,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "seed": 2,
+   "n_hf": 1683,
+   "n_vllm": 1683,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "seed": 3,
+   "n_hf": 1678,
+   "n_vllm": 1678,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "seed": 1,
+   "n_hf": 1755,
+   "n_vllm": 1755,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "seed": 2,
+   "n_hf": 1755,
+   "n_vllm": 1755,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "seed": 3,
+   "n_hf": 1750,
+   "n_vllm": 1750,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "seed": 1,
+   "n_hf": 1806,
+   "n_vllm": 1806,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "seed": 2,
+   "n_hf": 1806,
+   "n_vllm": 1806,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "seed": 3,
+   "n_hf": 1801,
+   "n_vllm": 1801,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "seed": 1,
+   "n_hf": 1887,
+   "n_vllm": 1887,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "seed": 2,
+   "n_hf": 1887,
+   "n_vllm": 1887,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "seed": 3,
+   "n_hf": 1882,
+   "n_vllm": 1882,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "seed": 1,
+   "n_hf": 884,
+   "n_vllm": 884,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "seed": 2,
+   "n_hf": 884,
+   "n_vllm": 884,
+   "equal": true,
+   "first_difference": null
+  },
+  {
+   "persona": "NONE",
+   "arm": "trader",
+   "seed": 3,
+   "n_hf": 879,
+   "n_vllm": 879,
+   "equal": true,
+   "first_difference": null
+  }
+ ],
+ "pass": true,
+ "generated_utc": "2026-11-09T17:23:13Z"
+}

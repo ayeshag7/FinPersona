@@ -1,0 +1,60 @@
+{
+ "basis": "DECISION_LOG P9-58 (3)",
+ "experiments": [
+  "E9"
+ ],
+ "variants": {
+  "clean": "without vllm/google/gemma-4-e4b-it|default and vllm/meta-llama/llama-3.1-8b-instruct|default",
+  "unflagged": "without the runs diag_value_conservation flagged (descriptive only)"
+ },
+ "registered_rerun": "reproduces every committed verdict and claim",
+ "registered_rerun_evidence_text_differs": [],
+ "per_run_rows": {
+  "registered": 186286,
+  "clean": 127390,
+  "unflagged": 179163
+ },
+ "per_run_mech_rows": {
+  "registered": 5903,
+  "clean": 3503,
+  "unflagged": 5736
+ },
+ "predictions_moved": {
+  "clean": [],
+  "unflagged": []
+ },
+ "claims": {
+  "clean": {
+   "gained": 0,
+   "lost": 0
+  },
+  "unflagged": {
+   "gained": 0,
+   "lost": 1
+  }
+ },
+ "runs": [
+  {
+   "experiment": "E9",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 757.9,
+   "analyser_sha256": "dea0ab22f619da540240786aa564e5550a66e8fecc7d60686df86b1f3705ff02"
+  },
+  {
+   "experiment": "E9",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 467.7,
+   "analyser_sha256": "dea0ab22f619da540240786aa564e5550a66e8fecc7d60686df86b1f3705ff02"
+  },
+  {
+   "experiment": "E9",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 759.0,
+   "analyser_sha256": "dea0ab22f619da540240786aa564e5550a66e8fecc7d60686df86b1f3705ff02"
+  }
+ ],
+ "generated_utc": "2026-11-15T10:43:53Z"
+}

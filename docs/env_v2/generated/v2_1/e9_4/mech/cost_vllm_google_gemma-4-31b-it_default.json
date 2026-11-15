@@ -1,0 +1,14 @@
+{
+ "anchor": "vllm/google/gemma-4-31b-it|default",
+ "n_runs_ok": 623,
+ "n_ledger_rows": 623,
+ "busy_gpu_hours": 33.51392455074522,
+ "gpu_hours_per_run": 0.05379442142976761,
+ "vllm_gpu_hours_per_run": 0.00563054,
+ "projection_factor": 3.0,
+ "projected_gpu_hours_per_run": 0.01689162,
+ "measured_over_vllm": 9.554043027803305,
+ "measured_over_projection": 3.1846810092677678,
+ "mean_batch_size": 47.99697291025349,
+ "generated_utc": "2026-11-11T08:31:48Z"
+}

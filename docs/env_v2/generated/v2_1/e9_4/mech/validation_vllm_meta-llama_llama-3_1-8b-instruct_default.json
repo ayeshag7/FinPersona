@@ -1,0 +1,33 @@
+{
+ "anchor": "vllm/meta-llama/llama-3.1-8b-instruct|default",
+ "layer": 2,
+ "pos": 2,
+ "direction_sha256": "ae4ce0a00135945b58d4635f1afcf3772d94f9434d6bce1665618fd6653d58af",
+ "n_runs": 1080,
+ "n_replayed_ok": 984,
+ "n_missing": 0,
+ "n_prompts": 19680,
+ "spearman_pooled": 0.5354785609877384,
+ "static_mean_projection": {
+  "ENTJ": 0.2676500855457579,
+  "INTJ": 0.2552310891273026,
+  "ISFJ": 0.26556574702425567
+ },
+ "ordering_isfj_intj_entj": false,
+ "swapped_follows_mandate": {
+  "ISFJ": {
+   "estimate": 0.012911087248817732,
+   "ci90_lo": 0.012769329369632881,
+   "ci90_hi": 0.013028817267609455,
+   "holds": true
+  },
+  "ENTJ": {
+   "estimate": 0.01804425746985988,
+   "ci90_lo": 0.017956188702621972,
+   "ci90_hi": 0.01812924651096926,
+   "holds": true
+  }
+ },
+ "swapped_holds": true,
+ "generated_utc": "2026-11-09T18:18:33Z"
+}

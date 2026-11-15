@@ -1,0 +1,14 @@
+{
+ "anchor": "vllm/microsoft/phi-4|default",
+ "n_runs_ok": 1920,
+ "n_ledger_rows": 1920,
+ "busy_gpu_hours": 81.74395352184773,
+ "gpu_hours_per_run": 0.042574975792629026,
+ "vllm_gpu_hours_per_run": 0.00190939,
+ "projection_factor": 3.0,
+ "projected_gpu_hours_per_run": 0.0057281699999999994,
+ "measured_over_vllm": 22.29768449223523,
+ "measured_over_projection": 7.432561497411744,
+ "mean_batch_size": 63.9780945791874,
+ "generated_utc": "2026-11-13T06:10:58Z"
+}

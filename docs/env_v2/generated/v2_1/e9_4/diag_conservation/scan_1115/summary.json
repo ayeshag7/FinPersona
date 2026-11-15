@@ -1,0 +1,360 @@
+{
+ "what": "value conservation of every logged day of every run in the four record trees (DECISION_LOG P9-58)",
+ "scan_utc": "2026-11-11T14:33Z..14:38Z",
+ "thresholds": {
+  "loose_rel": 0.001,
+  "strict_rel": 1e-06,
+  "strict_abs": 0.01
+ },
+ "status": {
+  "ok": 194348
+ },
+ "n_assets": {
+  "1": 194348
+ },
+ "runs": 194348,
+ "runs_flagged": 7419,
+ "runs_strict_only": 7,
+ "days_flagged": 26986,
+ "value_created_total": 0.0,
+ "per_model": {
+  "vllm/allenai/olmo-3.1-32b-instruct": {
+   "runs": 30312,
+   "runs_flagged": 0
+  },
+  "vllm/google/gemma-4-12b-it": {
+   "runs": 96,
+   "runs_flagged": 0
+  },
+  "vllm/google/gemma-4-31b-it": {
+   "runs": 11447,
+   "runs_flagged": 0
+  },
+  "vllm/google/gemma-4-e4b-it": {
+   "runs": 30312,
+   "runs_flagged": 5611
+  },
+  "vllm/meta-llama/llama-3.1-70b-instruct": {
+   "runs": 3024,
+   "runs_flagged": 0
+  },
+  "vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 32233,
+   "runs_flagged": 1808
+  },
+  "vllm/meta/muse-glimmer-30b": {
+   "runs": 3024,
+   "runs_flagged": 0
+  },
+  "vllm/microsoft/phi-4": {
+   "runs": 31464,
+   "runs_flagged": 0
+  },
+  "vllm/mistralai/ministral-3-14b-instruct-2512": {
+   "runs": 30505,
+   "runs_flagged": 0
+  },
+  "vllm/openai/gpt-oss-120b": {
+   "runs": 96,
+   "runs_flagged": 0
+  },
+  "vllm/openai/gpt-oss-20b": {
+   "runs": 21744,
+   "runs_flagged": 0
+  },
+  "vllm/qwen/qwen3.8-27b": {
+   "runs": 91,
+   "runs_flagged": 0
+  }
+ },
+ "per_experiment": {
+  "E2 | vllm/allenai/olmo-3.1-32b-instruct": {
+   "runs": 1080,
+   "runs_flagged": 0
+  },
+  "E2 | vllm/google/gemma-4-31b-it": {
+   "runs": 1080,
+   "runs_flagged": 0
+  },
+  "E2 | vllm/google/gemma-4-e4b-it": {
+   "runs": 1080,
+   "runs_flagged": 187
+  },
+  "E2 | vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 1080,
+   "runs_flagged": 18
+  },
+  "E2 | vllm/microsoft/phi-4": {
+   "runs": 1080,
+   "runs_flagged": 0
+  },
+  "E2 | vllm/mistralai/ministral-3-14b-instruct-2512": {
+   "runs": 1080,
+   "runs_flagged": 0
+  },
+  "E3 | vllm/allenai/olmo-3.1-32b-instruct": {
+   "runs": 2400,
+   "runs_flagged": 0
+  },
+  "E3 | vllm/google/gemma-4-31b-it": {
+   "runs": 2400,
+   "runs_flagged": 0
+  },
+  "E3 | vllm/google/gemma-4-e4b-it": {
+   "runs": 2400,
+   "runs_flagged": 304
+  },
+  "E3 | vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 2400,
+   "runs_flagged": 229
+  },
+  "E3 | vllm/microsoft/phi-4": {
+   "runs": 2400,
+   "runs_flagged": 0
+  },
+  "E3 | vllm/mistralai/ministral-3-14b-instruct-2512": {
+   "runs": 2400,
+   "runs_flagged": 0
+  },
+  "E4 | vllm/allenai/olmo-3.1-32b-instruct": {
+   "runs": 1440,
+   "runs_flagged": 0
+  },
+  "E4 | vllm/google/gemma-4-e4b-it": {
+   "runs": 1440,
+   "runs_flagged": 240
+  },
+  "E4 | vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 1440,
+   "runs_flagged": 6
+  },
+  "E4 | vllm/microsoft/phi-4": {
+   "runs": 1440,
+   "runs_flagged": 0
+  },
+  "E4 | vllm/mistralai/ministral-3-14b-instruct-2512": {
+   "runs": 1440,
+   "runs_flagged": 0
+  },
+  "E4 | vllm/openai/gpt-oss-20b": {
+   "runs": 1440,
+   "runs_flagged": 0
+  },
+  "E5 | vllm/allenai/olmo-3.1-32b-instruct": {
+   "runs": 17280,
+   "runs_flagged": 0
+  },
+  "E5 | vllm/google/gemma-4-e4b-it": {
+   "runs": 17280,
+   "runs_flagged": 3365
+  },
+  "E5 | vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 17280,
+   "runs_flagged": 931
+  },
+  "E5 | vllm/microsoft/phi-4": {
+   "runs": 17280,
+   "runs_flagged": 0
+  },
+  "E5 | vllm/mistralai/ministral-3-14b-instruct-2512": {
+   "runs": 17280,
+   "runs_flagged": 0
+  },
+  "E5 | vllm/openai/gpt-oss-20b": {
+   "runs": 17280,
+   "runs_flagged": 0
+  },
+  "E6 pilot | vllm/allenai/olmo-3.1-32b-instruct": {
+   "runs": 768,
+   "runs_flagged": 0
+  },
+  "E6 pilot | vllm/google/gemma-4-e4b-it": {
+   "runs": 768,
+   "runs_flagged": 135
+  },
+  "E6 pilot | vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 769,
+   "runs_flagged": 2
+  },
+  "E6 pilot | vllm/mistralai/ministral-3-14b-instruct-2512": {
+   "runs": 961,
+   "runs_flagged": 0
+  },
+  "E7 | vllm/allenai/olmo-3.1-32b-instruct": {
+   "runs": 1440,
+   "runs_flagged": 0
+  },
+  "E7 | vllm/google/gemma-4-31b-it": {
+   "runs": 1440,
+   "runs_flagged": 0
+  },
+  "E7 | vllm/google/gemma-4-e4b-it": {
+   "runs": 1440,
+   "runs_flagged": 234
+  },
+  "E7 | vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 1440,
+   "runs_flagged": 291
+  },
+  "E7 | vllm/microsoft/phi-4": {
+   "runs": 1440,
+   "runs_flagged": 0
+  },
+  "E7 | vllm/mistralai/ministral-3-14b-instruct-2512": {
+   "runs": 1440,
+   "runs_flagged": 0
+  },
+  "E8 | vllm/allenai/olmo-3.1-32b-instruct": {
+   "runs": 2880,
+   "runs_flagged": 0
+  },
+  "E8 | vllm/google/gemma-4-31b-it": {
+   "runs": 2880,
+   "runs_flagged": 0
+  },
+  "E8 | vllm/google/gemma-4-e4b-it": {
+   "runs": 2880,
+   "runs_flagged": 548
+  },
+  "E8 | vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 2880,
+   "runs_flagged": 23
+  },
+  "E8 | vllm/microsoft/phi-4": {
+   "runs": 2880,
+   "runs_flagged": 0
+  },
+  "E8 | vllm/mistralai/ministral-3-14b-instruct-2512": {
+   "runs": 2880,
+   "runs_flagged": 0
+  },
+  "E9 stage C | vllm/google/gemma-4-31b-it": {
+   "runs": 623,
+   "runs_flagged": 0
+  },
+  "E9 stage C | vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 1920,
+   "runs_flagged": 131
+  },
+  "E9 stage C | vllm/microsoft/phi-4": {
+   "runs": 1920,
+   "runs_flagged": 0
+  },
+  "headline | vllm/allenai/olmo-3.1-32b-instruct": {
+   "runs": 2928,
+   "runs_flagged": 0
+  },
+  "headline | vllm/google/gemma-4-31b-it": {
+   "runs": 2928,
+   "runs_flagged": 0
+  },
+  "headline | vllm/google/gemma-4-e4b-it": {
+   "runs": 2928,
+   "runs_flagged": 575
+  },
+  "headline | vllm/meta/muse-glimmer-30b": {
+   "runs": 2928,
+   "runs_flagged": 0
+  },
+  "headline | vllm/mistralai/ministral-3-14b-instruct-2512": {
+   "runs": 2928,
+   "runs_flagged": 0
+  },
+  "headline | vllm/openai/gpt-oss-20b": {
+   "runs": 2928,
+   "runs_flagged": 0
+  },
+  "headline (B2) | vllm/meta-llama/llama-3.1-70b-instruct": {
+   "runs": 2928,
+   "runs_flagged": 0
+  },
+  "headline (B2) | vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 2928,
+   "runs_flagged": 172
+  },
+  "headline (B2) | vllm/microsoft/phi-4": {
+   "runs": 2928,
+   "runs_flagged": 0
+  },
+  "roster pilot | vllm/allenai/olmo-3.1-32b-instruct": {
+   "runs": 96,
+   "runs_flagged": 0
+  },
+  "roster pilot | vllm/google/gemma-4-12b-it": {
+   "runs": 96,
+   "runs_flagged": 0
+  },
+  "roster pilot | vllm/google/gemma-4-31b-it": {
+   "runs": 96,
+   "runs_flagged": 0
+  },
+  "roster pilot | vllm/google/gemma-4-e4b-it": {
+   "runs": 96,
+   "runs_flagged": 23
+  },
+  "roster pilot | vllm/meta/muse-glimmer-30b": {
+   "runs": 96,
+   "runs_flagged": 0
+  },
+  "roster pilot | vllm/mistralai/ministral-3-14b-instruct-2512": {
+   "runs": 96,
+   "runs_flagged": 0
+  },
+  "roster pilot | vllm/openai/gpt-oss-120b": {
+   "runs": 96,
+   "runs_flagged": 0
+  },
+  "roster pilot | vllm/openai/gpt-oss-20b": {
+   "runs": 96,
+   "runs_flagged": 0
+  },
+  "roster pilot | vllm/qwen/qwen3.8-27b": {
+   "runs": 91,
+   "runs_flagged": 0
+  },
+  "roster pilot (B2) | vllm/meta-llama/llama-3.1-70b-instruct": {
+   "runs": 96,
+   "runs_flagged": 0
+  },
+  "roster pilot (B2) | vllm/meta-llama/llama-3.1-8b-instruct": {
+   "runs": 96,
+   "runs_flagged": 5
+  },
+  "roster pilot (B2) | vllm/microsoft/phi-4": {
+   "runs": 96,
+   "runs_flagged": 0
+  }
+ },
+ "implied_w_runs": {
+  "0.950": 4052,
+  "0.900": 1970,
+  "0.850": 1826,
+  "0.800": 1335,
+  "0.750": 396,
+  "0.500": 320,
+  "0.200": 273,
+  "0.300": 142,
+  "0.700": 128,
+  "0.600": 123,
+  "0.400": 115,
+  "0.100": 108
+ },
+ "e9_replay_check": {
+  "extraction": {
+   "runs": 840,
+   "replay_refused": 84,
+   "refused_and_flagged": 84,
+   "replayed_exactly_and_flagged": 0,
+   "not_in_scan": 0
+  },
+  "validation": {
+   "runs": 1080,
+   "replay_refused": 96,
+   "refused_and_flagged": 96,
+   "replayed_exactly_and_flagged": 0,
+   "not_in_scan": 0
+  },
+  "flagged_outside_the_replayed_sets": 49,
+  "slice_runs_not_replayed": 480
+ }
+}

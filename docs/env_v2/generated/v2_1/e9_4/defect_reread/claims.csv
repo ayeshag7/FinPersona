@@ -1,0 +1,5 @@
+experiment,file,variant,status,rows,claims_registered,only_registered,only_variant,claims_variant,gained,lost,max_abs_estimate_change
+E9,vllm_meta-llama_llama-3_1-8b-instruct_default_e9_family.csv,clean,model not in the variant,32,13,,,,,,
+E9,vllm_meta-llama_llama-3_1-8b-instruct_default_e9_family.csv,unflagged,read,32,13,0.0,0.0,12.0,0.0,1.0,0.0500834244262807
+E9,vllm_microsoft_phi-4_default_e9_family.csv,clean,read,32,18,0.0,0.0,18.0,0.0,0.0,0.0
+E9,vllm_microsoft_phi-4_default_e9_family.csv,unflagged,read,32,18,0.0,0.0,18.0,0.0,0.0,0.0

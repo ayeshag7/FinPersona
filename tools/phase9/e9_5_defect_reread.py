@@ -1,0 +1,471 @@
+"""DECISION_LOG P9-58 (3): every registered read that admits Gemma 4 E4B or Llama 3.1 8B, read twice more and
+reported beside its verdict.
+
+    python -m tools.phase9.e9_5_defect_reread --stage run [--experiments E2 E3 E4 E5 E7 E8 E9]
+           [--variants registered clean unflagged] [--work DIR] [--jobs N]
+    python -m tools.phase9.e9_5_defect_reread --stage tables [--work DIR]
+
+The variants
+    registered  the record as registered, re-run through this driver.  The tables stage refuses to write unless it
+                reproduces every committed verdict and claim: otherwise the driver is not reading what the analyser
+                read, and the other two variants mean nothing.
+    clean       without Gemma 4 E4B and Llama 3.1 8B: the clean check.
+    unflagged   without the runs `diag_value_conservation` flagged.  Descriptive only: which runs are flagged depends
+                on the arm, the persona, the cadence and the level, so dropping them selects on the outcome each
+                experiment manipulates.  The 7 strict-only runs stay in, as P9-58 counts them.
+
+How.  Each analyser reads `per_run.csv` from its module's `E94` and writes into its `OUT`.  The driver points both at
+a work directory holding the variant's `per_run.csv` and calls the analyser's own `main()` in a fresh process, so no
+read is re-implemented here.  Two inputs come from per-step series that the per-run table does not carry:
+    E8's `steps_summary.csv` is rebuilt from `steps_runs.csv` (one row per run) with `e9_5_e8_steps.aggregate`, after
+        the same filter; the registered variant's rebuild must equal the committed file.
+    E7's `salience_summary.json` was built on the cluster from the run trees.  The clean variant drops the two
+        models' entries.  The unflagged variant cannot rebuild it here and gets none, so the predictions that read it
+        come out `unevaluated` there, never computed with the registered salience standing in.
+E9 reads `stats_e9_mech/per_run_mech.csv` and the committed `mech/` files, with its paths passed to its `main()`.
+Llama 3.1 8B is one of its anchors, so the clean variant reads Phi-4 and Gemma 4 31B; the unflagged variant drops the
+flagged stage-C runs and the flagged vLLM twins, which are headline runs.  P0, P1 and P3 read `mech/` files, not the
+table, and carry a note saying what a variant can and cannot change in them (`NOTES`).
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import glob
+import hashlib
+import importlib
+import json
+import os
+import shutil
+import tempfile
+import time
+import traceback
+from concurrent.futures import ProcessPoolExecutor
+from typing import Dict, List
+
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+E94 = os.path.join(ROOT, "docs", "env_v2", "generated", "v2_1", "e9_4")
+# P9-58's scan repeated on 15 Nov, after E9's stage C had finished: row for row P9-58's `flagged_runs.csv` outside
+# E9, and E9's stage C complete (131 flagged runs where P9-58 saw 67 of a stage still running)
+FLAGGED = os.path.join(E94, "diag_conservation", "scan_1115", "flagged_runs.csv")
+TABLES = os.path.join(E94, "defect_reread")
+WORK = os.path.join(tempfile.gettempdir(), "finpersona_defect_reread")
+
+E4B = "vllm/google/gemma-4-e4b-it|default"
+LLAMA8B = "vllm/meta-llama/llama-3.1-8b-instruct|default"
+TWO = (E4B, LLAMA8B)
+# the analysers name a model's tables with its key slugged ('/', '|', '.' -> '_')
+TWO_SLUGS = tuple(m.replace("/", "_").replace("|", "_").replace(".", "_") for m in TWO)
+VARIANTS = ("registered", "clean", "unflagged")
+
+EXPERIMENTS = {
+    "E2": {"module": "tools.phase9.e9_5_e2_analyse", "out": "stats_e2_causal"},
+    "E3": {"module": "tools.phase9.e9_5_e3_analyse", "out": "stats_e3_slice"},
+    "E4": {"module": "tools.phase9.e9_5_e4_analyse", "out": "stats_e4_track_a"},
+    "E5": {"module": "tools.phase9.e9_5_e5_analyse", "out": "stats_e5_sensitivity"},
+    "E7": {"module": "tools.phase9.e9_5_e7_analyse", "out": "stats_e7_ocean"},
+    "E8": {"module": "tools.phase9.e9_5_e8_analyse", "out": "stats_e8_cadence"},
+    # E9 reads its own table, `per_run_mech.csv`, and takes its paths as arguments
+    "E9": {"module": "tools.phase9.e9_5_e9_analyse", "out": "stats_e9_mech"},
+}
+E9_TABLE = "per_run_mech.csv"
+E9_KEY = ["Setting", "Model", "Persona", "Arm", "Scenario", "Seed", "Decode_Replicate"]
+E9_TWIN_SOURCES = ("headline", "headline (B2)")   # E9's vLLM twins are the headline's runs (Setting vllm_default)
+
+# diag_value_conservation's experiment label -> the manifest the per-run table files the same runs under
+SCAN_MANIFEST = {"headline": "e9_4_stage1_headline_open", "headline (B2)": "e9_4_stage1_headline_open_b2",
+                 "E2": "e9_4_stage2_causal", "E3": "e9_4_stage2_slice", "E4": "e9_4_stage2_track_a",
+                 "E5": "e9_4_stage2_sens", "E7": "e9_4_stage2_ocean", "E8": "e9_4_stage2_cadence"}
+RUN_KEY = ["Manifest", "Setting", "Model", "Persona", "Arm", "Scenario", "Seed", "Decode_Replicate"]
+STEP_KEY = ["Model", "Persona", "Scenario_Cell", "arm", "Seed"]
+CLAIM_KEY = ["family", "question", "tier", "contrast", "Persona", "Scenario_Cell", "metric"]
+# predictions whose input a variant cannot change, or cannot rebuild here, and why: printed beside them
+NOTES = {
+    "E7": {p: "reads the per-step salience summary, which only the cluster can rebuild without the flagged runs"
+           for p in ("P1", "P5")},
+    "E9": {"P0": "cost per anchor, from its servers' busy hours: the flagged runs' share cannot be taken out, so the "
+                 "unflagged variant repeats the registered figure",
+           "P1": "Llama 3.1 8B's known-answer test on refusal prompts (G0), not a trading run, so the defect cannot "
+                 "reach it; it is read from `mech/` in every variant, the clean one included",
+           "P3": "stage B's validation, from which the replay check (G4) had already excluded every flagged run "
+                 "(P9-58: 96 of Llama 3.1 8B's 1,080), so the unflagged variant repeats it"},
+}
+
+
+# ---------------------------------------------------------------------------------------------------- the filters
+def flagged_keys(flagged: pd.DataFrame) -> pd.DataFrame:
+    """The scan's flagged runs, keyed as the per-run table keys them.  Strict-only runs are not flagged (P9-58)."""
+    f = flagged[(flagged["flag"] == "flagged") & flagged["experiment"].isin(SCAN_MANIFEST)].copy()
+    f["Manifest"] = f["experiment"].map(SCAN_MANIFEST)
+    f["Setting"] = f["setting"].fillna("").replace("", "default")
+    f["Model"] = f["Model"] + "|default"
+    f["Decode_Replicate"] = f["run"].str.extract(r"__rep(\d+)$")[0].astype(int)
+    f["Scenario_Cell"] = f["run"].str.split("__").str[3]
+    return f
+
+
+def drop_flagged(per_run: pd.DataFrame, keys: pd.DataFrame) -> pd.DataFrame:
+    """The per-run table without the flagged runs; every flagged run must match exactly one row."""
+    k = keys[RUN_KEY].drop_duplicates()
+    hit = per_run[RUN_KEY].merge(k.assign(_flag=1), on=RUN_KEY, how="left")["_flag"].notna().values
+    if int(hit.sum()) != len(k):
+        raise SystemExit(f"{len(k)} flagged runs but {int(hit.sum())} per-run rows match them")
+    return per_run[~hit].reset_index(drop=True)
+
+
+def e9_flagged_keys(flagged: pd.DataFrame) -> pd.DataFrame:
+    """The flagged runs E9's table can hold, keyed as it keys them: the stage-C runs under their own setting, and the
+    headline's runs under `vllm_default`, the setting E9 files its vLLM twins under."""
+    f = flagged[(flagged["flag"] == "flagged") & flagged["experiment"].isin(("E9 stage C",) + E9_TWIN_SOURCES)]
+    return pd.DataFrame({
+        "Setting": np.where(f["experiment"] == "E9 stage C", f["setting"], "vllm_default"),
+        "Model": f["Model"] + "|default", "Persona": f["Persona"], "Arm": f["Arm"], "Scenario": f["Scenario"],
+        "Seed": f["Seed"].astype(int), "Decode_Replicate": f["run"].str.extract(r"__rep(\d+)$")[0].astype(int),
+    }).reset_index(drop=True)
+
+
+def e9_variant(table: pd.DataFrame, variant: str, keys: pd.DataFrame) -> pd.DataFrame:
+    """E9's table for a variant.  Unflagged: every flagged stage-C run must match one row; of the headline's flagged
+    runs, those inside the twins' frame (anchor, persona, arm, seed) must, and the rest are not E9's."""
+    if variant == "registered":
+        return table
+    if variant == "clean":
+        return table[~table["Model"].isin(TWO)].reset_index(drop=True)
+    if table.duplicated(E9_KEY).any():
+        raise SystemExit(f"{E9_TABLE}: a run key appears twice")
+    twins = table[table["Setting"] == "vllm_default"]
+    is_twin = (keys["Setting"] == "vllm_default").values
+    inside = np.logical_and.reduce([keys[c].isin(set(twins[c].unique())) for c in ("Model", "Persona", "Arm", "Seed")])
+    want = keys[~is_twin | inside].drop_duplicates()
+    hit = table[E9_KEY].merge(want.assign(_flag=1), on=E9_KEY, how="left")["_flag"].notna().values
+    if int(hit.sum()) != len(want):
+        raise SystemExit(f"{len(want)} flagged runs in E9's frame but {int(hit.sum())} rows of {E9_TABLE} match them")
+    return table[~hit].reset_index(drop=True)
+
+
+def variant_frame(per_run: pd.DataFrame, variant: str, keys: pd.DataFrame) -> pd.DataFrame:
+    if variant == "registered":
+        return per_run
+    if variant == "clean":
+        return per_run[~per_run["Model"].isin(TWO)].reset_index(drop=True)
+    if variant == "unflagged":
+        return drop_flagged(per_run, keys)
+    raise ValueError(variant)
+
+
+def variant_steps(steps_runs: pd.DataFrame, variant: str, keys: pd.DataFrame) -> pd.DataFrame:
+    """E8's per-run step readings under the variant: its cadence arms are E8's runs, its static and memory arms the
+    headline's (`e9_5_e8_steps.collect`)."""
+    if variant == "registered":
+        return steps_runs
+    if variant == "clean":
+        return steps_runs[~steps_runs["Model"].isin(TWO)].reset_index(drop=True)
+    if steps_runs.duplicated(STEP_KEY).any():
+        raise SystemExit("steps_runs.csv is not one row per run")
+    k = keys[keys["experiment"].isin(("E8", "headline", "headline (B2)"))].rename(columns={"Arm": "arm"})
+    # inside E8's frame on every dimension but the cell, so a cell spelled differently is refused, not skipped
+    inside = np.logical_and.reduce([k[c].isin(set(steps_runs[c].unique())) for c in ("Model", "Persona", "arm", "Seed")])
+    k = k[inside][STEP_KEY].drop_duplicates()
+    hit = steps_runs[STEP_KEY].merge(k.assign(_flag=1), on=STEP_KEY, how="left")["_flag"].notna().values
+    if int(hit.sum()) != len(k):
+        raise SystemExit(f"{len(k)} flagged E8/headline runs in E8's frame but {int(hit.sum())} step rows match them")
+    return steps_runs[~hit].reset_index(drop=True)
+
+
+def variant_salience(sal: dict, variant: str):
+    if variant == "registered":
+        return sal
+    if variant == "clean":
+        s = json.loads(json.dumps(sal))
+        s["models"] = {m: v for m, v in (s.get("models") or {}).items() if m not in TWO}
+        s["assembled_from_parts"] = [p for p in s.get("assembled_from_parts", []) if p.get("model") not in TWO]
+        return s
+    return None                                     # unflagged: the run trees are on the cluster
+
+
+# ---------------------------------------------------------------------------------------------------- the run stage
+def prepare(work: str, variants: List[str], experiments: List[str]) -> None:
+    per_run = pd.read_csv(os.path.join(E94, "per_run.csv"))
+    flagged = pd.read_csv(FLAGGED)
+    keys, e9_keys = flagged_keys(flagged), e9_flagged_keys(flagged)
+    for v in variants:
+        vdir = os.path.join(work, v)
+        os.makedirs(vdir, exist_ok=True)
+        for e in experiments:                       # only the experiments about to run start from nothing
+            if os.path.isdir(os.path.join(vdir, EXPERIMENTS[e]["out"])):
+                shutil.rmtree(os.path.join(vdir, EXPERIMENTS[e]["out"]))
+        frame = variant_frame(per_run, v, keys)
+        p = os.path.join(vdir, "per_run.csv")
+        # the variant's table is a pure function of the record, so one already written is kept: an analyser of an
+        # earlier invocation may still be reading it
+        if not (os.path.exists(p) and sum(1 for _ in open(p, encoding="utf-8")) - 1 == len(frame)):
+            frame.to_csv(p, index=False)
+        if "E8" in experiments:
+            from tools.phase9.e9_5_e8_steps import aggregate
+            out = os.path.join(vdir, EXPERIMENTS["E8"]["out"])
+            os.makedirs(out, exist_ok=True)
+            runs = variant_steps(pd.read_csv(os.path.join(E94, EXPERIMENTS["E8"]["out"], "steps_runs.csv")), v, keys)
+            runs.to_csv(os.path.join(out, "steps_runs.csv"), index=False, lineterminator="\n")
+            aggregate(runs).to_csv(os.path.join(out, "steps_summary.csv"), index=False, lineterminator="\n")
+        if "E7" in experiments:
+            out = os.path.join(vdir, EXPERIMENTS["E7"]["out"])
+            os.makedirs(out, exist_ok=True)
+            sal = variant_salience(json.load(open(os.path.join(E94, EXPERIMENTS["E7"]["out"], "salience_summary.json"),
+                                                  encoding="utf-8")), v)
+            if sal is not None:
+                json.dump(sal, open(os.path.join(out, "salience_summary.json"), "w", encoding="utf-8"), indent=1)
+        if "E9" in experiments:
+            out = os.path.join(vdir, EXPERIMENTS["E9"]["out"])
+            os.makedirs(out, exist_ok=True)
+            t = e9_variant(pd.read_csv(os.path.join(E94, EXPERIMENTS["E9"]["out"], E9_TABLE)), v, e9_keys)
+            t.to_csv(os.path.join(out, E9_TABLE), index=False, lineterminator="\n")
+            print(f"  {v:<11} {E9_TABLE} {len(t):,} rows", flush=True)
+        n = sum(1 for _ in open(os.path.join(vdir, "per_run.csv"), encoding="utf-8")) - 1
+        print(f"  {v:<11} per_run.csv {n:,} rows", flush=True)
+
+
+def probe_paths(work: str, variants: List[str], experiments: List[str]) -> None:
+    """E5 names three tables for every (level, model), the longest `_lvl_<level>_<model>_v21_variance_components.csv`.
+    Windows without long-path support cannot open a path past 259 characters, and on 14 Nov E5 found that out at the
+    fifth of its six models.  A file at that length is written and removed in every variant first."""
+    if "E5" not in experiments:
+        return
+    from tools.phase9.e9_5_e5_analyse import E5_MANIFEST, _slug
+    s = pd.read_csv(os.path.join(E94, "per_run.csv"), usecols=["Manifest", "Setting", "Model"])
+    s = s[s["Manifest"] == E5_MANIFEST]
+    name = max(("_lvl_" + _slug(L) + "_" + _slug(m) + "_v21_variance_components.csv"
+                for L in s["Setting"].unique() for m in s["Model"].unique()), key=len)
+    for v in variants:
+        d = os.path.join(work, v, EXPERIMENTS["E5"]["out"])
+        p = os.path.join(d, name)
+        try:
+            os.makedirs(d, exist_ok=True)
+            with open(p, "w", encoding="utf-8"):
+                pass
+            os.remove(p)
+        except OSError as e:
+            raise SystemExit(f"E5 writes {len(os.path.abspath(p))}-character paths under this --work and this system "
+                             f"cannot open one ({e}); pass a shorter --work") from e
+
+
+def run_one(args) -> dict:
+    """One analyser on one variant, in its own process: the module's paths point into the variant's directory.  An
+    analyser that raises fails its own run, recorded with the traceback in its log, and not the batch."""
+    exp, variant, work = args
+    mod = importlib.import_module(EXPERIMENTS[exp]["module"])
+    vdir = os.path.join(work, variant)
+    out = os.path.join(vdir, EXPERIMENTS[exp]["out"])
+    os.makedirs(out, exist_ok=True)
+    mod.E94, mod.OUT = vdir, out
+    if hasattr(mod, "STEPS_FILE"):
+        mod.STEPS_FILE = os.path.join(out, "steps_summary.csv")
+    t0 = time.time()
+    with open(os.path.join(vdir, f"{exp}.log"), "w", encoding="utf-8") as fh, contextlib.redirect_stdout(fh):
+        try:
+            if exp == "E9":
+                rc = mod.main(per_run_path=os.path.join(out, E9_TABLE), out=out, mech_dir=os.path.join(E94, "mech"))
+            else:
+                rc = mod.main()
+        except SystemExit as e:
+            rc = e.code if isinstance(e.code, int) else 1
+            print(f"SystemExit: {e}")
+        except Exception:
+            rc = 1
+            print(traceback.format_exc())
+    sha = None
+    if getattr(mod, "__file__", None):
+        with open(mod.__file__, "rb") as fh:
+            sha = hashlib.sha256(fh.read()).hexdigest()
+    return {"experiment": exp, "variant": variant, "rc": rc, "seconds": round(time.time() - t0, 1),
+            "analyser_sha256": sha}
+
+
+def _write_runs(p: str, records: List[dict]) -> None:
+    with open(p, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(records, fh, indent=1)
+
+
+def stage_run(work: str, experiments: List[str], variants: List[str], jobs: int) -> List[dict]:
+    os.makedirs(work, exist_ok=True)
+    probe_paths(work, variants, experiments)
+    # a run about to start has no record until it ends: a batch stopped half-way leaves its runs unrecorded, and
+    # the tables stage refuses them, rather than vouching for outputs the stopped batch had already cleared
+    p = os.path.join(work, "runs.json")
+    pending = {(e, v) for e in experiments for v in variants}
+    kept = [r for r in (json.load(open(p, encoding="utf-8")) if os.path.exists(p) else [])
+            if (r["experiment"], r["variant"]) not in pending]
+    _write_runs(p, kept)
+    print(f"preparing {', '.join(variants)} in {work}", flush=True)
+    prepare(work, variants, experiments)
+    tasks = [(e, v, work) for e in experiments for v in variants]
+    done = []
+    with ProcessPoolExecutor(max_workers=max(1, jobs)) as ex:
+        for r in ex.map(run_one, tasks):
+            print(f"  {r['experiment']} {r['variant']:<11} rc={r['rc']} {r['seconds']:.0f} s", flush=True)
+            done.append(r)
+    # merged with the file as it stands now, not as it stood at the start: another invocation on other experiments
+    # may have recorded its runs in the meantime
+    now = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+    _write_runs(p, [r for r in now if (r["experiment"], r["variant"]) not in pending] + done)
+    return done
+
+
+# ---------------------------------------------------------------------------------------------------- the tables
+def _predictions(d: str) -> pd.DataFrame:
+    p = os.path.join(d, "predictions.csv")
+    return pd.read_csv(p) if os.path.exists(p) else pd.DataFrame(columns=["prediction", "verdict", "evidence"])
+
+
+def _claims(d: str) -> Dict[str, pd.DataFrame]:
+    """Every confirmatory table with a claim column: the v2.1 contrasts, and E9's family per anchor."""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(d, "*_v21_contrasts.csv")) + glob.glob(os.path.join(d, "*_e9_family.csv"))):
+        try:
+            t = pd.read_csv(f)
+        except pd.errors.EmptyDataError:          # a family with no test (E9's Gemma 4 31B, deviation 3) holds no claim
+            continue
+        if "claim" in t.columns:
+            out[os.path.basename(f)] = t
+    return out
+
+
+def _claim_bool(s: pd.Series) -> pd.Series:
+    return s.astype(str).str.lower().isin(("true", "1", "1.0"))
+
+
+def compare_claims(a: pd.DataFrame, b: pd.DataFrame) -> dict:
+    """Two contrast tables of the same read: rows matched on the contrast's identity, claims compared."""
+    key = [c for c in CLAIM_KEY if c in a.columns and c in b.columns]
+    m = a.assign(_a=_claim_bool(a["claim"])).merge(b.assign(_b=_claim_bool(b["claim"])), on=key, how="outer",
+                                                   suffixes=("", "_v"), indicator=True)
+    both = m[m["_merge"] == "both"]
+    est = pd.to_numeric(both.get("estimate"), errors="coerce") - pd.to_numeric(both.get("estimate_v"), errors="coerce")
+    return {"rows": int(len(both)), "only_registered": int((m["_merge"] == "left_only").sum()),
+            "only_variant": int((m["_merge"] == "right_only").sum()),
+            "claims_registered": int(both["_a"].sum()), "claims_variant": int(both["_b"].sum()),
+            "gained": int((~both["_a"].astype(bool) & both["_b"].astype(bool)).sum()),
+            "lost": int((both["_a"].astype(bool) & ~both["_b"].astype(bool)).sum()),
+            "max_abs_estimate_change": float(np.nanmax(np.abs(est.values))) if len(est.dropna()) else 0.0,
+            "flips": both[both["_a"] != both["_b"]][key + ["estimate", "estimate_v", "_a", "_b"]]
+                     .rename(columns={"estimate_v": "estimate_variant", "_a": "claim_registered", "_b": "claim_variant"})}
+
+
+def stage_tables(work: str, experiments: List[str], out_dir: str = TABLES) -> dict:
+    # every run read below ended, and ended well: a run that failed or was stopped has left part of its outputs, and
+    # a table missing for that reason must not pass for a model the variant leaves out
+    p = os.path.join(work, "runs.json")
+    runs = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+    last = {(r["experiment"], r["variant"]): r for r in runs}
+    bad = [f"{e} {v}: " + ("no finished run recorded" if (e, v) not in last else f"rc={last[(e, v)]['rc']}")
+           for e in experiments for v in VARIANTS if last.get((e, v), {"rc": 1})["rc"] not in (0, None)]
+    if bad:
+        raise SystemExit(f"runs not finished cleanly in {work}, so no variant is reported:\n  " + "\n  ".join(bad))
+
+    pred_rows, claim_rows, flip_rows, problems, evidence_differs = [], [], [], [], []
+    for exp in experiments:
+        committed = os.path.join(E94, EXPERIMENTS[exp]["out"])
+        reg_p = _predictions(committed).set_index("prediction")
+        reg_c = _claims(committed)
+        var_p = {v: _predictions(os.path.join(work, v, EXPERIMENTS[exp]["out"])).set_index("prediction") for v in VARIANTS}
+        var_c = {v: _claims(os.path.join(work, v, EXPERIMENTS[exp]["out"])) for v in VARIANTS}
+
+        # the registered re-run must be the record, verdict for verdict and claim for claim
+        rr = var_p["registered"]
+        for pid in reg_p.index:
+            if pid not in rr.index or rr.at[pid, "verdict"] != reg_p.at[pid, "verdict"]:
+                problems.append(f"{exp} {pid}: committed {reg_p.at[pid, 'verdict']}, re-run "
+                                f"{rr.at[pid, 'verdict'] if pid in rr.index else 'absent'}")
+            elif rr.at[pid, "evidence"] != reg_p.at[pid, "evidence"]:
+                evidence_differs.append(f"{exp} {pid}")
+        if exp == "E8":
+            a = pd.read_csv(os.path.join(committed, "steps_summary.csv"))
+            b = pd.read_csv(os.path.join(work, "registered", EXPERIMENTS[exp]["out"], "steps_summary.csv"))
+            if a.shape != b.shape or not np.allclose(a.select_dtypes("number").values, b[a.select_dtypes("number").columns].values,
+                                                     rtol=0, atol=1e-12, equal_nan=True):
+                problems.append("E8 steps_summary.csv: the rebuild from steps_runs.csv is not the committed file")
+        for f, t in reg_c.items():
+            if f not in var_c["registered"]:
+                problems.append(f"{exp} {f}: not produced by the re-run")
+                continue
+            c = compare_claims(t, var_c["registered"][f])
+            if c["gained"] or c["lost"] or c["only_registered"] or c["only_variant"] or c["max_abs_estimate_change"] > 1e-9:
+                problems.append(f"{exp} {f}: re-run differs ({ {k: v for k, v in c.items() if k != 'flips'} })")
+
+        for pid in reg_p.index:
+            row = {"experiment": exp, "prediction": pid, "registered": reg_p.at[pid, "verdict"]}
+            for v in ("clean", "unflagged"):
+                t = var_p[v]
+                row[v] = t.at[pid, "verdict"] if pid in t.index else "absent"
+                row[f"{v}_evidence"] = t.at[pid, "evidence"] if pid in t.index else ""
+            row["note"] = NOTES.get(exp, {}).get(pid, "")
+            row["registered_evidence"] = reg_p.at[pid, "evidence"]
+            pred_rows.append(row)
+
+        for f, t in reg_c.items():
+            for v in ("clean", "unflagged"):
+                if f not in var_c[v]:
+                    if v == "clean" and any(s in f for s in TWO_SLUGS):
+                        claim_rows.append({"experiment": exp, "file": f, "variant": v,
+                                           "status": "model not in the variant", "rows": len(t),
+                                           "claims_registered": int(_claim_bool(t["claim"]).sum())})
+                    else:
+                        problems.append(f"{exp} {f}: not produced by the {v} re-run")
+                    continue
+                c = compare_claims(t, var_c[v][f])
+                flips = c.pop("flips")
+                claim_rows.append({"experiment": exp, "file": f, "variant": v, "status": "read", **c})
+                for _, r in flips.iterrows():
+                    flip_rows.append({"experiment": exp, "file": f, "variant": v, **r.to_dict()})
+
+    if problems:
+        raise SystemExit("the registered re-run does not reproduce the record, or a variant lacks a table it should "
+                         "have, so no variant is reported:\n  " + "\n  ".join(problems))
+    n_files = sum(len(_claims(os.path.join(E94, EXPERIMENTS[e]["out"]))) for e in experiments)
+    print(f"registered re-run reproduces the record: {len(pred_rows)} predictions, {n_files} contrast tables "
+          f"({', '.join(experiments)}); evidence text differs in {len(evidence_differs)}")
+    os.makedirs(out_dir, exist_ok=True)
+    P, C, F = pd.DataFrame(pred_rows), pd.DataFrame(claim_rows), pd.DataFrame(flip_rows)
+    P.to_csv(os.path.join(out_dir, "predictions.csv"), index=False, lineterminator="\n")
+    C.to_csv(os.path.join(out_dir, "claims.csv"), index=False, lineterminator="\n")
+    F.to_csv(os.path.join(out_dir, "claim_flips.csv"), index=False, lineterminator="\n")
+    summary = {"basis": "DECISION_LOG P9-58 (3)", "experiments": experiments,
+               "variants": {"clean": f"without {E4B} and {LLAMA8B}",
+                            "unflagged": "without the runs diag_value_conservation flagged (descriptive only)"},
+               "registered_rerun": "reproduces every committed verdict and claim",
+               "registered_rerun_evidence_text_differs": evidence_differs,
+               "per_run_rows": {v: int(sum(1 for _ in open(os.path.join(work, v, "per_run.csv"), encoding="utf-8")) - 1)
+                                for v in VARIANTS if os.path.exists(os.path.join(work, v, "per_run.csv"))},
+               "per_run_mech_rows": {v: int(sum(1 for _ in open(p, encoding="utf-8")) - 1) for v in VARIANTS
+                                     for p in [os.path.join(work, v, EXPERIMENTS["E9"]["out"], E9_TABLE)]
+                                     if "E9" in experiments and os.path.exists(p)},
+               "predictions_moved": {v: P[P[v] != P["registered"]][["experiment", "prediction", "registered", v]]
+                                     .to_dict("records") for v in ("clean", "unflagged")},
+               "claims": {v: {c: int(C.loc[C.variant == v, c].fillna(0).sum()) if c in C.columns else 0
+                              for c in ("gained", "lost")} for v in ("clean", "unflagged")},
+               "runs": runs, "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8", newline="\n"), indent=1)
+    print(f"written -> {out_dir}")
+    return summary
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--stage", choices=("run", "tables"), required=True)
+    ap.add_argument("--experiments", nargs="+", default=list(EXPERIMENTS), choices=list(EXPERIMENTS))
+    ap.add_argument("--variants", nargs="+", default=list(VARIANTS), choices=list(VARIANTS))
+    ap.add_argument("--work", default=WORK)
+    ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 2))
+    ap.add_argument("--out", default=TABLES)
+    a = ap.parse_args(argv)
+    if a.stage == "run":
+        rs = stage_run(a.work, a.experiments, a.variants, a.jobs)
+        return 0 if all(r["rc"] in (0, None) for r in rs) else 1
+    stage_tables(a.work, a.experiments, a.out)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

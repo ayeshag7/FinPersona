@@ -1,0 +1,7 @@
+Model,kind,metric,estimate,ci90_lo,ci90_hi,ci95_lo,ci95_hi,n_admitted_cells,n_cells_used,n_cells,n_seeds,n_boot
+vllm/google/gemma-4-31b-it|default,abl,mean_cash_share,,,,,,8,0,8,30,0
+vllm/google/gemma-4-31b-it|default,rand,mean_cash_share,,,,,,8,0,8,30,0
+vllm/google/gemma-4-31b-it|default,add,mean_cash_share,,,,,,8,0,8,30,0
+vllm/google/gemma-4-31b-it|default,abl,band_mas,,,,,,7,0,8,30,0
+vllm/google/gemma-4-31b-it|default,rand,band_mas,,,,,,7,0,8,30,0
+vllm/google/gemma-4-31b-it|default,add,band_mas,,,,,,7,0,8,30,0
