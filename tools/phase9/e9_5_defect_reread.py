@@ -83,7 +83,14 @@ RUN_KEY = ["Manifest", "Setting", "Model", "Persona", "Arm", "Scenario", "Seed",
 STEP_KEY = ["Model", "Persona", "Scenario_Cell", "arm", "Seed"]
 CLAIM_KEY = ["family", "question", "tier", "contrast", "Persona", "Scenario_Cell", "metric"]
 # predictions whose input a variant cannot change, or cannot rebuild here, and why: printed beside them
+FIVE_OF_SIX = ("clean variant: the bar counts five of the six models and four remain, so it fails as written "
+               "whatever they show; the evidence says how many of the four meet it")
 NOTES = {
+    "E3": {"P3": FIVE_OF_SIX},
+    "E5": {"P1": "unflagged variant: R5 needs every model's paired difference on every seed, so a row whose level "
+                 "lost a flagged run reads 'robust (sign only; criteria ii/iii not computable)', which P1 does not "
+                 "count: the variant cannot be read against P1's bar (DECISION_LOG P9-62 gives the rows' verdicts)",
+           "P4": FIVE_OF_SIX},
     "E7": {p: "reads the per-step salience summary, which only the cluster can rebuild without the flagged runs"
            for p in ("P1", "P5")},
     "E9": {"P0": "cost per anchor, from its servers' busy hours: the flagged runs' share cannot be taken out, so the "

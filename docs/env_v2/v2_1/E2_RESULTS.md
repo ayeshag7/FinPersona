@@ -23,8 +23,14 @@ The headline's static and memory runs that every contrast here is formed against
 
 A flagged run is hit on a median of 1 day. The other four models' 4,320 E2 runs conserve value on every day.
 
-The registered read below stands. A re-read without the two models, and one without the flagged runs, will be
-reported beside it. Until then, E4B's and Llama 3.1 8B's readings here are not final.
+The registered read below stands. It was re-read twice on 15 Nov (`DECISION_LOG.md` P9-62): once without the two
+models, and once without the flagged runs. The second is descriptive only, because which runs are flagged depends on
+the arm.
+- **No verdict moves in either.**
+- **Claims, without the flagged runs:** E4B gains 3 and loses 1 (18 to 20). Llama 3.1 8B's 24 do not move, and every
+  other model's claims are identical.
+
+The tables are in `e9_4/defect_reread/`.
 
 ---
 

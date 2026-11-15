@@ -1,6 +1,12 @@
 {
  "basis": "DECISION_LOG P9-58 (3)",
  "experiments": [
+  "E2",
+  "E3",
+  "E4",
+  "E5",
+  "E7",
+  "E8",
   "E9"
  ],
  "variants": {
@@ -20,8 +26,58 @@
   "unflagged": 5736
  },
  "predictions_moved": {
-  "clean": [],
-  "unflagged": []
+  "clean": [
+   {
+    "experiment": "E3",
+    "prediction": "P3",
+    "registered": "holds",
+    "clean": "fails"
+   },
+   {
+    "experiment": "E5",
+    "prediction": "P4",
+    "registered": "holds",
+    "clean": "fails"
+   },
+   {
+    "experiment": "E7",
+    "prediction": "P5",
+    "registered": "holds",
+    "clean": "fails"
+   },
+   {
+    "experiment": "E8",
+    "prediction": "P2",
+    "registered": "holds",
+    "clean": "fails"
+   },
+   {
+    "experiment": "E8",
+    "prediction": "P3",
+    "registered": "holds",
+    "clean": "fails"
+   }
+  ],
+  "unflagged": [
+   {
+    "experiment": "E5",
+    "prediction": "P1",
+    "registered": "holds",
+    "unflagged": "fails"
+   },
+   {
+    "experiment": "E7",
+    "prediction": "P1",
+    "registered": "fails",
+    "unflagged": "unevaluated"
+   },
+   {
+    "experiment": "E7",
+    "prediction": "P5",
+    "registered": "holds",
+    "unflagged": "unevaluated"
+   }
+  ]
  },
  "claims": {
   "clean": {
@@ -29,32 +85,158 @@
    "lost": 0
   },
   "unflagged": {
-   "gained": 0,
-   "lost": 1
+   "gained": 22,
+   "lost": 132
   }
  },
  "runs": [
   {
+   "experiment": "E5",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 2773.0,
+   "analyser_sha256": "fb1d345aad5278e50ffd415e84557398e625940c80fcfeb5abb804bce18cd856"
+  },
+  {
+   "experiment": "E5",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 1805.7,
+   "analyser_sha256": "fb1d345aad5278e50ffd415e84557398e625940c80fcfeb5abb804bce18cd856"
+  },
+  {
+   "experiment": "E5",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 2724.0,
+   "analyser_sha256": "fb1d345aad5278e50ffd415e84557398e625940c80fcfeb5abb804bce18cd856"
+  },
+  {
+   "experiment": "E8",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 1392.6,
+   "analyser_sha256": "1d972921a6c4b05bfde90ca382e26cfa9b71091a9540380f43f9e87f3bd2d40a"
+  },
+  {
+   "experiment": "E8",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 831.3,
+   "analyser_sha256": "1d972921a6c4b05bfde90ca382e26cfa9b71091a9540380f43f9e87f3bd2d40a"
+  },
+  {
+   "experiment": "E8",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 1346.6,
+   "analyser_sha256": "1d972921a6c4b05bfde90ca382e26cfa9b71091a9540380f43f9e87f3bd2d40a"
+  },
+  {
+   "experiment": "E7",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 582.2,
+   "analyser_sha256": "5c70a3b853c654038a40019e291b2ce21fb161d0b9580b06d63c1d37b078c093"
+  },
+  {
+   "experiment": "E7",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 395.0,
+   "analyser_sha256": "5c70a3b853c654038a40019e291b2ce21fb161d0b9580b06d63c1d37b078c093"
+  },
+  {
+   "experiment": "E7",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 543.4,
+   "analyser_sha256": "5c70a3b853c654038a40019e291b2ce21fb161d0b9580b06d63c1d37b078c093"
+  },
+  {
+   "experiment": "E4",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 336.1,
+   "analyser_sha256": "c46e90c79a8d5bebde2fce3e67e37a33462db9b7e6dd8a9c110668edfc1d8208"
+  },
+  {
+   "experiment": "E4",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 207.5,
+   "analyser_sha256": "c46e90c79a8d5bebde2fce3e67e37a33462db9b7e6dd8a9c110668edfc1d8208"
+  },
+  {
+   "experiment": "E4",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 310.1,
+   "analyser_sha256": "c46e90c79a8d5bebde2fce3e67e37a33462db9b7e6dd8a9c110668edfc1d8208"
+  },
+  {
+   "experiment": "E3",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 266.0,
+   "analyser_sha256": "2c3f00bf7f1ff7f09039bc19782c618a65014cd4818d225d76897218adbd5d6e"
+  },
+  {
+   "experiment": "E3",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 169.1,
+   "analyser_sha256": "2c3f00bf7f1ff7f09039bc19782c618a65014cd4818d225d76897218adbd5d6e"
+  },
+  {
+   "experiment": "E3",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 230.1,
+   "analyser_sha256": "2c3f00bf7f1ff7f09039bc19782c618a65014cd4818d225d76897218adbd5d6e"
+  },
+  {
+   "experiment": "E2",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 106.7,
+   "analyser_sha256": "bc5a8787090bd3088fbf94fd38935369e301d317769fcb1252e68f86ec28411b"
+  },
+  {
+   "experiment": "E2",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 66.0,
+   "analyser_sha256": "bc5a8787090bd3088fbf94fd38935369e301d317769fcb1252e68f86ec28411b"
+  },
+  {
+   "experiment": "E2",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 108.9,
+   "analyser_sha256": "bc5a8787090bd3088fbf94fd38935369e301d317769fcb1252e68f86ec28411b"
+  },
+  {
    "experiment": "E9",
    "variant": "registered",
    "rc": 0,
-   "seconds": 757.9,
+   "seconds": 686.0,
    "analyser_sha256": "dea0ab22f619da540240786aa564e5550a66e8fecc7d60686df86b1f3705ff02"
   },
   {
    "experiment": "E9",
    "variant": "clean",
    "rc": 0,
-   "seconds": 467.7,
+   "seconds": 473.7,
    "analyser_sha256": "dea0ab22f619da540240786aa564e5550a66e8fecc7d60686df86b1f3705ff02"
   },
   {
    "experiment": "E9",
    "variant": "unflagged",
    "rc": 0,
-   "seconds": 759.0,
+   "seconds": 684.5,
    "analyser_sha256": "dea0ab22f619da540240786aa564e5550a66e8fecc7d60686df86b1f3705ff02"
   }
  ],
- "generated_utc": "2026-11-15T10:43:53Z"
+ "generated_utc": "2026-11-15T11:07:37Z"
 }

@@ -20,8 +20,18 @@ of every logged day of the record (11 Nov) finds it in two models:
 A flagged run is hit on a median of 4 days for E4B and 1 for Llama 3.1 8B. The other four models' 5,760 runs conserve
 value on every day.
 
-The registered read below stands. A re-read without the two models, and one without the flagged runs, will be
-reported beside it. Until then, E4B's and Llama 3.1 8B's readings here are not final.
+The registered read below stands. It was re-read twice on 15 Nov (`DECISION_LOG.md` P9-62):
+- **Without the two models, P5 fails.**
+  - The AUCs fall within 0.10 of each other in 2 of the 4 remaining models, against a bar of four of six.
+  - E4B and Llama 3.1 8B were two of the four that met it.
+  - P1–P4 do not move.
+- **Without the flagged runs** (descriptive only, because which runs are flagged depends on the arm):
+  - **P1 and P5 cannot be read.** They need the per-step salience summary, which only the cluster can rebuild.
+  - **P2–P4 do not move.**
+  - **Claims:** E4B's go from 20 to 21 and Llama 3.1 8B's from 38 to 35. Every other model's are identical.
+  - **E4B's O2-aggressive static cell** keeps only 6 of its 240 runs, so 54 of E4B's contrast rows cannot be formed.
+
+So P5 holds only with E4B and Llama 3.1 8B in the model set. The tables are in `e9_4/defect_reread/`.
 
 ---
 

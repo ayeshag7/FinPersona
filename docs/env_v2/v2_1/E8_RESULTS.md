@@ -26,9 +26,18 @@ of every logged day of the record (11 Nov) finds it in two models:
 
 A flagged run is hit on a median of 1 day. The other four models' 11,520 runs conserve value on every day.
 
-The registered read below stands. A re-read without the two models, and one without the flagged runs, will be
-reported beside it. Until then, E4B's and Llama 3.1 8B's readings here are not final. E4B's is the one to watch,
-because its defect varies with k, the factor E8 tests.
+The registered read below stands. It was re-read twice on 15 Nov (`DECISION_LOG.md` P9-62):
+- **Without the two models, P2 and P3 fail.**
+  - **P2:** r(5) ≥ 0.5 holds in 1 of the 4 remaining models (Ministral), against half. E4B (0.976) and Llama 3.1 8B
+    (0.566) were two of the three that met it.
+  - **P3:** it holds in 2 of 4 (Phi-4 and Ministral), against two thirds. E4B and Llama 3.1 8B were two of the four.
+  - P1 and P4 do not move.
+- **Without the flagged runs** (descriptive only, because which runs are flagged depends on the arm):
+  - **All four verdicts stand**, so the two models meet P2's and P3's bars on their unflagged runs too.
+  - **Claims:** E4B's fall from 52 to 31; it carries the most flagged runs here, 548 of 2,880. Llama 3.1 8B's rise
+    from 72 to 74. Every other model's are identical.
+
+So P2 and P3 hold only with E4B and Llama 3.1 8B in the model set. The tables are in `e9_4/defect_reread/`.
 
 ---
 

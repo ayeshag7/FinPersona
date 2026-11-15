@@ -1,5 +1,247 @@
-experiment,file,variant,status,rows,claims_registered,only_registered,only_variant,claims_variant,gained,lost,max_abs_estimate_change
-E9,vllm_meta-llama_llama-3_1-8b-instruct_default_e9_family.csv,clean,model not in the variant,32,13,,,,,,
-E9,vllm_meta-llama_llama-3_1-8b-instruct_default_e9_family.csv,unflagged,read,32,13,0.0,0.0,12.0,0.0,1.0,0.0500834244262807
-E9,vllm_microsoft_phi-4_default_e9_family.csv,clean,read,32,18,0.0,0.0,18.0,0.0,0.0,0.0
-E9,vllm_microsoft_phi-4_default_e9_family.csv,unflagged,read,32,18,0.0,0.0,18.0,0.0,0.0,0.0
+experiment,file,variant,status,rows,only_registered,only_variant,claims_registered,claims_variant,gained,lost,max_abs_estimate_change
+E2,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,108,0.0,0.0,45,45.0,0.0,0.0,0.0
+E2,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,108,0.0,0.0,45,45.0,0.0,0.0,0.0
+E2,vllm_google_gemma-4-31b-it_default_v21_contrasts.csv,clean,read,108,0.0,0.0,24,24.0,0.0,0.0,0.0
+E2,vllm_google_gemma-4-31b-it_default_v21_contrasts.csv,unflagged,read,108,0.0,0.0,24,24.0,0.0,0.0,0.0
+E2,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,108,,,18,,,,
+E2,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,108,0.0,0.0,18,20.0,3.0,1.0,17.489561773795504
+E2,vllm_meta-llama_llama-3_1-8b-instruct_default_fallback_free_v21_contrasts.csv,clean,model not in the variant,72,,,12,,,,
+E2,vllm_meta-llama_llama-3_1-8b-instruct_default_fallback_free_v21_contrasts.csv,unflagged,read,72,0.0,0.0,12,12.0,0.0,0.0,1.2172573093610213
+E2,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,108,,,12,,,,
+E2,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,108,0.0,0.0,12,12.0,0.0,0.0,1.2172573093610213
+E2,vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,108,0.0,0.0,26,26.0,0.0,0.0,0.0
+E2,vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,108,0.0,0.0,26,26.0,0.0,0.0,0.0
+E2,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,108,0.0,0.0,15,15.0,0.0,0.0,0.0
+E2,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,108,0.0,0.0,15,15.0,0.0,0.0,0.0
+E3,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,144,0.0,0.0,48,48.0,0.0,0.0,0.0
+E3,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,48,48.0,0.0,0.0,0.0
+E3,vllm_google_gemma-4-31b-it_default_v21_contrasts.csv,clean,read,144,0.0,0.0,59,59.0,0.0,0.0,0.0
+E3,vllm_google_gemma-4-31b-it_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,59,59.0,0.0,0.0,0.0
+E3,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,144,,,36,,,,
+E3,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,36,34.0,3.0,5.0,27.106936917497524
+E3,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,144,,,54,,,,
+E3,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,54,50.0,1.0,5.0,9.45140811160487
+E3,vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,144,0.0,0.0,47,47.0,0.0,0.0,0.0
+E3,vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,47,47.0,0.0,0.0,0.0
+E3,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,144,0.0,0.0,47,47.0,0.0,0.0,0.0
+E3,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,47,47.0,0.0,0.0,0.0
+E4,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,144,0.0,0.0,48,48.0,0.0,0.0,0.0
+E4,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,48,48.0,0.0,0.0,0.0
+E4,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,144,,,44,,,,
+E4,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,120,24.0,0.0,40,38.0,0.0,2.0,22.957742313237908
+E4,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,144,,,49,,,,
+E4,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,49,47.0,1.0,3.0,12.18787696499193
+E4,vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,144,0.0,0.0,55,55.0,0.0,0.0,0.0
+E4,vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,55,55.0,0.0,0.0,0.0
+E4,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,144,0.0,0.0,48,48.0,0.0,0.0,0.0
+E4,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,48,48.0,0.0,0.0,0.0
+E4,vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,144,0.0,0.0,44,44.0,0.0,0.0,0.0
+E4,vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,44,44.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,23,23.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,23,23.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,15,,,,
+E5,_lvl_sens_garch_set__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,15,12.0,0.0,3.0,25.079498697511617
+E5,_lvl_sens_garch_set__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,24,,,,
+E5,_lvl_sens_garch_set__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,23.0,0.0,1.0,9.235152637963957
+E5,_lvl_sens_garch_set__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,20,20.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,20,20.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,23,23.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,23,23.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,12,12.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,12,12.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,13,,,,
+E5,_lvl_sens_garch_set__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,13,9.0,0.0,4.0,24.295396969553078
+E5,_lvl_sens_garch_set__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,24,,,,
+E5,_lvl_sens_garch_set__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,20.0,0.0,4.0,11.9663344414874
+E5,_lvl_sens_garch_set__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,18,18.0,0.0,0.0,0.0
+E5,_lvl_sens_garch_set__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,18,18.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,16,,,,
+E5,_lvl_sens_half_life__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,16,11.0,0.0,5.0,23.429830116961856
+E5,_lvl_sens_half_life__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,24,,,,
+E5,_lvl_sens_half_life__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,25.0,1.0,0.0,13.710268817768444
+E5,_lvl_sens_half_life__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,19,19.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,19,19.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,29,29.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,29,29.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,16,16.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,16,16.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,17,,,,
+E5,_lvl_sens_half_life__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,17,13.0,0.0,4.0,28.580412525263366
+E5,_lvl_sens_half_life__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,26,,,,
+E5,_lvl_sens_half_life__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,26,27.0,2.0,1.0,10.711507807480356
+E5,_lvl_sens_half_life__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,20,20.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,20,20.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,16,16.0,0.0,0.0,0.0
+E5,_lvl_sens_half_life__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,16,16.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,13,,,,
+E5,_lvl_sens_jump_rate__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,13,7.0,0.0,6.0,29.720485115764827
+E5,_lvl_sens_jump_rate__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,25,,,,
+E5,_lvl_sens_jump_rate__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,25,24.0,1.0,2.0,12.514491024602778
+E5,_lvl_sens_jump_rate__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,25,25.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,25,25.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,17,17.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,17,17.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,14,,,,
+E5,_lvl_sens_jump_rate__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,14,12.0,1.0,3.0,24.028722725135946
+E5,_lvl_sens_jump_rate__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,24,,,,
+E5,_lvl_sens_jump_rate__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,24.0,0.0,0.0,11.460999157607839
+E5,_lvl_sens_jump_rate__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,18,18.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,18,18.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,26,26.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,26,26.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,17,17.0,0.0,0.0,0.0
+E5,_lvl_sens_jump_rate__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,17,17.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,16,,,,
+E5,_lvl_sens_mu_V__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,16,12.0,0.0,4.0,26.804075351619943
+E5,_lvl_sens_mu_V__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,24,,,,
+E5,_lvl_sens_mu_V__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,23.0,0.0,1.0,16.916305838651457
+E5,_lvl_sens_mu_V__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,20,20.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,20,20.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,25,25.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,25,25.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,15,15.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,15,15.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,20,20.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,20,20.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,16,,,,
+E5,_lvl_sens_mu_V__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,16,8.0,0.0,8.0,23.688089078136716
+E5,_lvl_sens_mu_V__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,26,,,,
+E5,_lvl_sens_mu_V__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,26,26.0,1.0,1.0,7.742419900869294
+E5,_lvl_sens_mu_V__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,25,25.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,25,25.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,14,14.0,0.0,0.0,0.0
+E5,_lvl_sens_mu_V__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,14,14.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,18,,,,
+E5,_lvl_sens_sbar__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,18,12.0,1.0,7.0,26.50225257809086
+E5,_lvl_sens_sbar__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,27,,,,
+E5,_lvl_sens_sbar__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,27,26.0,0.0,1.0,7.8337693161033535
+E5,_lvl_sens_sbar__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,23,23.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,23,23.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,15,15.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,15,15.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,15,,,,
+E5,_lvl_sens_sbar__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,15,10.0,0.0,5.0,27.925201609875426
+E5,_lvl_sens_sbar__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,26,,,,
+E5,_lvl_sens_sbar__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,26,23.0,0.0,3.0,7.934021329679926
+E5,_lvl_sens_sbar__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,19,19.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,19,19.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,25,25.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,25,25.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,19,19.0,0.0,0.0,0.0
+E5,_lvl_sens_sbar__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,19,19.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__high_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,17,,,,
+E5,_lvl_sens_sigma_V__high_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,17,12.0,0.0,5.0,22.67725579641374
+E5,_lvl_sens_sigma_V__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,26,,,,
+E5,_lvl_sens_sigma_V__high_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,26,24.0,0.0,2.0,14.69789826040516
+E5,_lvl_sens_sigma_V__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__high_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,18,18.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__high_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,18,18.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,16,16.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__high_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,16,16.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,20,20.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__low_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,20,20.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,17,,,,
+E5,_lvl_sens_sigma_V__low_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,17,13.0,0.0,4.0,26.64142038531883
+E5,_lvl_sens_sigma_V__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,25,,,,
+E5,_lvl_sens_sigma_V__low_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,25,24.0,1.0,2.0,6.744811607922211
+E5,_lvl_sens_sigma_V__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__low_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,26,26.0,0.0,0.0,1.7763568394002505e-15
+E5,_lvl_sens_sigma_V__low_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,26,26.0,0.0,0.0,1.7763568394002505e-15
+E5,_lvl_sens_sigma_V__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,17,17.0,0.0,0.0,0.0
+E5,_lvl_sens_sigma_V__low_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,17,17.0,0.0,0.0,0.0
+E5,_stage1_60_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_stage1_60_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_stage1_60_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,15,,,,
+E5,_stage1_60_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,15,9.0,0.0,6.0,23.81698265217996
+E5,_stage1_60_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,23,,,,
+E5,_stage1_60_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,23,21.0,0.0,2.0,12.084242833263295
+E5,_stage1_60_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_stage1_60_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_stage1_60_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_stage1_60_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_stage1_60_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,16,16.0,0.0,0.0,0.0
+E5,_stage1_60_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,16,16.0,0.0,0.0,0.0
+E5,_stage1_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_stage1_vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,24,24.0,0.0,0.0,0.0
+E5,_stage1_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,72,,,17,,,,
+E5,_stage1_vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,17,12.0,0.0,5.0,27.28494944705666
+E5,_stage1_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,72,,,25,,,,
+E5,_stage1_vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,25,26.0,1.0,0.0,11.736662042448476
+E5,_stage1_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_stage1_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
+E5,_stage1_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_stage1_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
+E5,_stage1_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,15,15.0,0.0,0.0,1.9949319973733282e-16
+E5,_stage1_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,15,15.0,0.0,0.0,1.9949319973733282e-16
+E7,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,144,0.0,0.0,23,23.0,0.0,0.0,4.996003610813204e-16
+E7,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,23,23.0,0.0,0.0,4.996003610813204e-16
+E7,vllm_allenai_olmo-3_1-32b-instruct_default_within_ocean_v21_contrasts.csv,clean,read,96,0.0,0.0,0,0.0,0.0,0.0,1.1102230246251565e-16
+E7,vllm_allenai_olmo-3_1-32b-instruct_default_within_ocean_v21_contrasts.csv,unflagged,read,96,0.0,0.0,0,0.0,0.0,0.0,1.1102230246251565e-16
+E7,vllm_google_gemma-4-31b-it_default_v21_contrasts.csv,clean,read,144,0.0,0.0,43,43.0,0.0,0.0,4.440892098500626e-16
+E7,vllm_google_gemma-4-31b-it_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,43,43.0,0.0,0.0,4.440892098500626e-16
+E7,vllm_google_gemma-4-31b-it_default_within_ocean_v21_contrasts.csv,clean,read,96,0.0,0.0,0,0.0,0.0,0.0,2.220446049250313e-16
+E7,vllm_google_gemma-4-31b-it_default_within_ocean_v21_contrasts.csv,unflagged,read,96,0.0,0.0,0,0.0,0.0,0.0,2.220446049250313e-16
+E7,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,144,,,26,,,,
+E7,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,126,18.0,0.0,20,21.0,2.0,1.0,14.849681441420069
+E7,vllm_google_gemma-4-e4b-it_default_within_ocean_v21_contrasts.csv,clean,model not in the variant,96,,,0,,,,
+E7,vllm_google_gemma-4-e4b-it_default_within_ocean_v21_contrasts.csv,unflagged,read,60,36.0,0.0,0,0.0,0.0,0.0,34.39551630905819
+E7,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,144,,,38,,,,
+E7,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,38,35.0,1.0,4.0,13.922175946553477
+E7,vllm_meta-llama_llama-3_1-8b-instruct_default_within_ocean_v21_contrasts.csv,clean,model not in the variant,96,,,0,,,,
+E7,vllm_meta-llama_llama-3_1-8b-instruct_default_within_ocean_v21_contrasts.csv,unflagged,read,96,0.0,0.0,0,0.0,0.0,0.0,18.022545721586745
+E7,vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,144,0.0,0.0,53,53.0,0.0,0.0,1.7763568394002505e-15
+E7,vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,53,53.0,0.0,0.0,1.7763568394002505e-15
+E7,vllm_microsoft_phi-4_default_within_ocean_v21_contrasts.csv,clean,read,96,0.0,0.0,0,0.0,0.0,0.0,3.552713678800501e-15
+E7,vllm_microsoft_phi-4_default_within_ocean_v21_contrasts.csv,unflagged,read,96,0.0,0.0,0,0.0,0.0,0.0,3.552713678800501e-15
+E7,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,144,0.0,0.0,49,49.0,0.0,0.0,2.220446049250313e-16
+E7,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,49,49.0,0.0,0.0,2.220446049250313e-16
+E7,vllm_mistralai_ministral-3-14b-instruct-2512_default_within_ocean_v21_contrasts.csv,clean,read,96,0.0,0.0,0,0.0,0.0,0.0,0.0
+E7,vllm_mistralai_ministral-3-14b-instruct-2512_default_within_ocean_v21_contrasts.csv,unflagged,read,96,0.0,0.0,0,0.0,0.0,0.0,0.0
+E8,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,288,0.0,0.0,69,69.0,0.0,0.0,6.661338147750939e-16
+E8,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,288,0.0,0.0,69,69.0,0.0,0.0,6.661338147750939e-16
+E8,vllm_google_gemma-4-31b-it_default_v21_contrasts.csv,clean,read,288,0.0,0.0,71,71.0,0.0,0.0,1.7763568394002505e-15
+E8,vllm_google_gemma-4-31b-it_default_v21_contrasts.csv,unflagged,read,288,0.0,0.0,71,71.0,0.0,0.0,1.7763568394002505e-15
+E8,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,clean,model not in the variant,288,,,52,,,,
+E8,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,read,288,0.0,0.0,52,31.0,0.0,21.0,22.47770673930054
+E8,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,clean,model not in the variant,288,,,72,,,,
+E8,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,read,288,0.0,0.0,72,74.0,2.0,0.0,1.2155284821699741
+E8,vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,288,0.0,0.0,49,49.0,0.0,0.0,3.552713678800501e-15
+E8,vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,288,0.0,0.0,49,49.0,0.0,0.0,3.552713678800501e-15
+E8,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,288,0.0,0.0,58,58.0,0.0,0.0,3.3306690738754696e-16
+E8,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,288,0.0,0.0,58,58.0,0.0,0.0,3.3306690738754696e-16
+E9,vllm_meta-llama_llama-3_1-8b-instruct_default_e9_family.csv,clean,model not in the variant,32,,,13,,,,
+E9,vllm_meta-llama_llama-3_1-8b-instruct_default_e9_family.csv,unflagged,read,32,0.0,0.0,13,12.0,0.0,1.0,0.0500834244262807
+E9,vllm_microsoft_phi-4_default_e9_family.csv,clean,read,32,0.0,0.0,18,18.0,0.0,0.0,0.0
+E9,vllm_microsoft_phi-4_default_e9_family.csv,unflagged,read,32,0.0,0.0,18,18.0,0.0,0.0,0.0

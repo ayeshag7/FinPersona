@@ -32,8 +32,17 @@ every logged day of the record (11 Nov) finds it in two models:
 
 OLMo's 768 runs and Ministral's 961 conserve value on every day.
 
-The pilot's record stands as registered, but E4B's readings here are not final, and that includes its σ_d. E6 proper
-will run with the defect removed in its run driver (J10 (b), P9-58).
+The pilot's record stands as registered, and both verdicts survive the two re-reads of 15 Nov (`DECISION_LOG.md`
+P9-62):
+- **P1, the cost.**
+  - Without the two models, it holds on the 8 remaining pairs; the worst is 1.99, Ministral at 50.
+  - Without the flagged runs, it cannot be recomputed. The cost is each server task's busy hours over its runs, and
+    one run's share cannot be taken out.
+- **P2, the noise.** It fails in both re-reads, on OLMo (6.17) and Ministral (2.95), whose runs carry no flag.
+
+E4B's σ_d, and with it its factor of 1.88, is still not final. Recomputing it without its flagged runs needs the run
+tree on the cluster, and whatever it gives cannot move P2. E6 proper runs with the defect removed in its run driver
+(J10 (b), P9-58).
 
 ---
 
