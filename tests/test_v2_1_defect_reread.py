@@ -409,3 +409,16 @@ def test_e7_salience_drops_exactly_the_flagged_runs():
         S.drop_runs(d, keys.assign(Seed=10009))
     # a flagged run of a persona the frame does not hold (an OCEAN run against the MBTI pair) is not this frame's
     assert S.drop_runs(d, keys.assign(Persona="O2_aggressive"))[1] == 0
+
+
+def test_e6_variants_and_the_scan_that_licenses_unflagged(tmp_path):
+    t = pd.DataFrame({"Model": [E4B, L8, OLMO], "x": [1, 2, 3]})
+    assert D.e6_variant(t, "registered") is t
+    assert list(D.e6_variant(t, "clean")["Model"]) == [OLMO]
+    ok, bad = tmp_path / "ok.json", tmp_path / "bad.json"
+    ok.write_text(json.dumps({"n_runs": 3, "n_scanned": 3, "n_bad_runs": 0}))
+    bad.write_text(json.dumps({"n_runs": 3, "n_scanned": 3, "n_bad_runs": 1}))
+    assert D.e6_variant(t, "unflagged", str(ok)) is t
+    with pytest.raises(SystemExit, match="1 flagged runs"):
+        D.e6_variant(t, "unflagged", str(bad))
+    assert D.EXPERIMENTS["E6"]["out"] == "stats_e6_context" and set(D.NOTES["E6"]) == {"P1", "P2", "P3"}

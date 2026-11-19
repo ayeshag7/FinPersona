@@ -29,6 +29,10 @@ read is re-implemented here.  Two inputs come from per-step series that the per-
         computed a second time on the cluster without their flagged runs, and every run's flag.  The clean variant drops
         the two models; the unflagged variant takes their second computation and drops the flagged runs from the
         per-run table.  Without the committed files E3's P1, P2 and P4 are `unevaluated` in every variant.
+E6 (P9-66) reads its own scored table, `per_run_context_open.csv`, and the cluster's readability table
+`stats_e6_context/per_run_context.csv`; both are filtered per variant and passed to its `stage_analyse`.  E6 ran with
+J10's guard, and its own scan (`diag_conservation/scan_e6/summary.json`) flags none of its runs, so its unflagged
+variant is the registered read; the stage refuses it if that scan ever counts a flagged run.
 E1, the headline (P9-64), reads `per_run.csv` like E2-E8; its static arm's cash share comes from the record's
 `selection/per_run.csv`, joined on the run, so each variant reads the cash share of exactly the runs it holds.
 The tables stage replaces the rows of the experiments it is given and keeps every other experiment's rows.
@@ -80,12 +84,16 @@ EXPERIMENTS = {
     "E3": {"module": "tools.phase9.e9_5_e3_analyse", "out": "stats_e3_slice"},
     "E4": {"module": "tools.phase9.e9_5_e4_analyse", "out": "stats_e4_track_a"},
     "E5": {"module": "tools.phase9.e9_5_e5_analyse", "out": "stats_e5_sensitivity"},
+    # E6 reads its own two tables, passed to `stage_analyse` (run_one)
+    "E6": {"module": "tools.phase9.e9_5_e6_analyse", "out": "stats_e6_context"},
     "E7": {"module": "tools.phase9.e9_5_e7_analyse", "out": "stats_e7_ocean"},
     "E8": {"module": "tools.phase9.e9_5_e8_analyse", "out": "stats_e8_cadence"},
     # E9 reads its own table, `per_run_mech.csv`, and takes its paths as arguments
     "E9": {"module": "tools.phase9.e9_5_e9_analyse", "out": "stats_e9_mech"},
 }
 E9_TABLE = "per_run_mech.csv"
+E6_TABLE, E6_CONTEXT = "per_run_context_open.csv", "per_run_context.csv"
+E6_SCAN = os.path.join(E94, "diag_conservation", "scan_e6", "summary.json")
 E9_KEY = ["Setting", "Model", "Persona", "Arm", "Scenario", "Seed", "Decode_Replicate"]
 E9_TWIN_SOURCES = ("headline", "headline (B2)")   # E9's vLLM twins are the headline's runs (Setting vllm_default)
 
@@ -95,7 +103,7 @@ SCAN_MANIFEST = {"headline": "e9_4_stage1_headline_open", "headline (B2)": "e9_4
                  "E5": "e9_4_stage2_sens", "E7": "e9_4_stage2_ocean", "E8": "e9_4_stage2_cadence"}
 RUN_KEY = ["Manifest", "Setting", "Model", "Persona", "Arm", "Scenario", "Seed", "Decode_Replicate"]
 STEP_KEY = ["Model", "Persona", "Scenario_Cell", "arm", "Seed"]
-CLAIM_KEY = ["family", "question", "tier", "contrast", "Persona", "Scenario_Cell", "metric"]
+CLAIM_KEY = ["family", "question", "tier", "contrast", "Model", "Level", "Persona", "Scenario_Cell", "metric"]
 # predictions whose input a variant cannot change, or cannot rebuild here, and why: printed beside them
 FIVE_OF_SIX = ("clean variant: the bar counts five of the six models and four remain, so it fails as written "
                "whatever they show; the evidence says how many of the four meet it")
@@ -117,6 +125,9 @@ NOTES = {
     "E7": {p: "unflagged variant: reads salience_summary_unflagged.json, Gemma 4 E4B's and Llama 3.1 8B's OCEAN and "
                  "MBTI-pair frames rebuilt on the cluster without their flagged runs (the other four carry none); "
                  "unevaluated without it" for p in ("P1", "P5")},
+    "E6": {p: "unflagged variant: E6 ran with J10's guard and its own scan flags none of its 7,680 runs, so it is the "
+                 "registered read; clean variant: Gemma 4 E4B and Llama 3.1 8B are not in it"
+           for p in ("P1", "P2", "P3")},
     "E9": {"P0": "cost per anchor, from its servers' busy hours: the flagged runs' share cannot be taken out, so the "
                  "unflagged variant repeats the registered figure",
            "P1": "Llama 3.1 8B's known-answer test on refusal prompts (G0), not a trading run, so the defect cannot "
@@ -175,6 +186,18 @@ def e9_variant(table: pd.DataFrame, variant: str, keys: pd.DataFrame) -> pd.Data
     if int(hit.sum()) != len(want):
         raise SystemExit(f"{len(want)} flagged runs in E9's frame but {int(hit.sum())} rows of {E9_TABLE} match them")
     return table[~hit].reset_index(drop=True)
+
+
+def e6_variant(table: pd.DataFrame, variant: str, scan_path: str = None) -> pd.DataFrame:
+    """E6's tables under the variant.  Unflagged is the registered read only while E6's own scan flags nothing."""
+    if variant == "registered":
+        return table
+    if variant == "clean":
+        return table[~table["Model"].isin(TWO)].reset_index(drop=True)
+    scan = json.load(open(scan_path or E6_SCAN, encoding="utf-8"))
+    if int(scan.get("n_bad_runs", -1)) != 0:
+        raise SystemExit(f"E6's own scan counts {scan.get('n_bad_runs')} flagged runs: the unflagged variant needs them")
+    return table
 
 
 def variant_frame(per_run: pd.DataFrame, variant: str, keys: pd.DataFrame) -> pd.DataFrame:
@@ -367,6 +390,13 @@ def prepare(work: str, variants: List[str], experiments: List[str]) -> None:
                                           pd.read_csv(os.path.join(src, "steps_runs.csv")), v)
                 json.dump(st, open(os.path.join(out, "steps_summary.json"), "w", encoding="utf-8"), indent=1)
                 sr.to_csv(os.path.join(out, "steps_runs.csv"), index=False, lineterminator="\n")
+        if "E6" in experiments:
+            out = os.path.join(vdir, EXPERIMENTS["E6"]["out"])
+            os.makedirs(out, exist_ok=True)
+            for src, dst in ((os.path.join(E94, E6_TABLE), os.path.join(vdir, E6_TABLE)),
+                             (os.path.join(E94, EXPERIMENTS["E6"]["out"], E6_CONTEXT), os.path.join(out, E6_CONTEXT))):
+                t = e6_variant(pd.read_csv(src, dtype={"Level": str} if src.endswith(E6_CONTEXT) else None), v)
+                t.to_csv(dst, index=False, lineterminator="\n")
         if "E9" in experiments:
             out = os.path.join(vdir, EXPERIMENTS["E9"]["out"])
             os.makedirs(out, exist_ok=True)
@@ -417,6 +447,10 @@ def run_one(args) -> dict:
         try:
             if exp == "E9":
                 rc = mod.main(per_run_path=os.path.join(out, E9_TABLE), out=out, mech_dir=os.path.join(E94, "mech"))
+            elif exp == "E6":
+                mod.stage_analyse(per_run_paths=(os.path.join(vdir, E6_TABLE),),
+                                  context_path=os.path.join(out, E6_CONTEXT), out=out)
+                rc = 0
             else:
                 rc = mod.main()
         except SystemExit as e:
@@ -472,7 +506,8 @@ def _predictions(d: str) -> pd.DataFrame:
 def _claims(d: str) -> Dict[str, pd.DataFrame]:
     """Every confirmatory table with a claim column: the v2.1 contrasts, and E9's family per anchor."""
     out = {}
-    for f in sorted(glob.glob(os.path.join(d, "*_v21_contrasts.csv")) + glob.glob(os.path.join(d, "*_e9_family.csv"))):
+    e6 = [os.path.join(d, "family.csv")] if os.path.exists(os.path.join(d, "family.csv")) else []
+    for f in sorted(glob.glob(os.path.join(d, "*_v21_contrasts.csv")) + glob.glob(os.path.join(d, "*_e9_family.csv")) + e6):
         try:
             t = pd.read_csv(f)
         except pd.errors.EmptyDataError:          # a family with no test (E9's Gemma 4 31B, deviation 3) holds no claim

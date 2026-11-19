@@ -1,0 +1,24 @@
+{
+ "scoring_json_sha256": "112843968c060d88bf8ee88fc4d8735b01d22a071e430c3c13d2a6a544ede45a",
+ "n_runs_scored": 7653,
+ "n_score_errors": 0,
+ "scored_vs_planned": {
+  "e9_4_stage2_context|vllm/allenai/olmo-3.1-32b-instruct|default": [
+   1893,
+   1920
+  ],
+  "e9_4_stage2_context|vllm/google/gemma-4-e4b-it|default": [
+   1920,
+   1920
+  ],
+  "e9_4_stage2_context|vllm/meta-llama/llama-3.1-8b-instruct|default": [
+   1920,
+   1920
+  ],
+  "e9_4_stage2_context|vllm/mistralai/ministral-3-14b-instruct-2512|default": [
+   1920,
+   1920
+  ]
+ },
+ "generated_utc": "2026-11-19T10:24:50Z"
+}

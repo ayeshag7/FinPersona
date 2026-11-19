@@ -6,15 +6,17 @@
   "E3",
   "E4",
   "E5",
+  "E6",
   "E7",
   "E8",
   "E9"
  ],
  "experiments_tabled_last": [
-  "E1"
+  "E6"
  ],
  "rows_kept_from_earlier_tables": {
   "predictions.csv": [
+   "E1",
    "E2",
    "E3",
    "E4",
@@ -24,6 +26,7 @@
    "E9"
   ],
   "claims.csv": [
+   "E1",
    "E2",
    "E3",
    "E4",
@@ -33,6 +36,7 @@
    "E9"
   ],
   "claim_flips.csv": [
+   "E1",
    "E2",
    "E3",
    "E4",
@@ -126,6 +130,12 @@
     "prediction": "P3b",
     "registered": "holds",
     "clean": "unevaluated"
+   },
+   {
+    "experiment": "E6",
+    "prediction": "P1",
+    "registered": "fails",
+    "clean": "holds"
    }
   ],
   "unflagged": [
@@ -328,7 +338,28 @@
    "rc": 0,
    "seconds": 783.0,
    "analyser_sha256": "ad4a73bf91937f7c0504f86dc5e52ef3b00e474351a269ef17f946e9e05f98c8"
+  },
+  {
+   "experiment": "E6",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 38.4,
+   "analyser_sha256": "c04afbc1b93b8490441b6e3d263fb869a9fda17ce3d2391a5cd90521f3ede04e"
+  },
+  {
+   "experiment": "E6",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 19.2,
+   "analyser_sha256": "c04afbc1b93b8490441b6e3d263fb869a9fda17ce3d2391a5cd90521f3ede04e"
+  },
+  {
+   "experiment": "E6",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 38.8,
+   "analyser_sha256": "c04afbc1b93b8490441b6e3d263fb869a9fda17ce3d2391a5cd90521f3ede04e"
   }
  ],
- "generated_utc": "2026-11-19T11:07:59Z"
+ "generated_utc": "2026-11-19T11:37:29Z"
 }

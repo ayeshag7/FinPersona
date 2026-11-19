@@ -203,8 +203,8 @@ E5,_stage1_vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,
 E5,_stage1_vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
 E5,_stage1_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
 E5,_stage1_vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
-E5,_stage1_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,15,15.0,0.0,0.0,1.994931997373328e-16
-E5,_stage1_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,15,15.0,0.0,0.0,1.994931997373328e-16
+E5,_stage1_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,15,15.0,0.0,0.0,1.9949319973733282e-16
+E5,_stage1_vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,15,15.0,0.0,0.0,1.9949319973733282e-16
 E7,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,clean,read,144,0.0,0.0,23,23.0,0.0,0.0,4.996003610813204e-16
 E7,vllm_allenai_olmo-3_1-32b-instruct_default_v21_contrasts.csv,unflagged,read,144,0.0,0.0,23,23.0,0.0,0.0,4.996003610813204e-16
 E7,vllm_allenai_olmo-3_1-32b-instruct_default_within_ocean_v21_contrasts.csv,clean,read,96,0.0,0.0,0,0.0,0.0,0.0,1.1102230246251563e-16
@@ -261,5 +261,7 @@ E1,vllm_microsoft_phi-4_default_v21_contrasts.csv,clean,read,72,0.0,0.0,22,22.0,
 E1,vllm_microsoft_phi-4_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,22,22.0,0.0,0.0,0.0
 E1,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,clean,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
 E1,vllm_mistralai_ministral-3-14b-instruct-2512_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,21,21.0,0.0,0.0,0.0
-E1,vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,15,15.0,0.0,0.0,1.9949319973733282e-16
-E1,vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,15,15.0,0.0,0.0,1.9949319973733282e-16
+E1,vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,clean,read,72,0.0,0.0,15,15.0,0.0,0.0,1.994931997373328e-16
+E1,vllm_openai_gpt-oss-20b_default_v21_contrasts.csv,unflagged,read,72,0.0,0.0,15,15.0,0.0,0.0,1.994931997373328e-16
+E6,family.csv,clean,read,72,72.0,0.0,9,9.0,0.0,0.0,0.0
+E6,family.csv,unflagged,read,144,0.0,0.0,11,11.0,0.0,0.0,0.0

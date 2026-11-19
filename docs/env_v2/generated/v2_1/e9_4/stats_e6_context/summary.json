@@ -1,0 +1,258 @@
+{
+ "registered": "PREREG_PHASE_9_STAGE2_E6.md",
+ "manifest": "e9_4_stage2_context",
+ "models": {
+  "vllm/allenai/olmo-3.1-32b-instruct|default": {
+   "n_scored": 1893,
+   "mdd_registered_S20": 0.084,
+   "n_family_tests_computed": 36,
+   "m_family": 36,
+   "decision_rule": "bh_within",
+   "n_claims": 0,
+   "null_reads": "no interaction larger than its MDD (0.084)",
+   "collapsed_by_level": {
+    "5": {
+     "static": 0,
+     "memory": 0
+    },
+    "20": {
+     "static": 0,
+     "memory": 0
+    },
+    "50": {
+     "static": 0,
+     "memory": 0
+    },
+    "full": {
+     "static": 0,
+     "memory": 0
+    }
+   },
+   "readability": {
+    "5": "static arm only",
+    "20": "static arm only",
+    "50": "static arm only",
+    "full": "static arm only"
+   },
+   "pooled_band_mas_full": {
+    "memory - static": [
+     -0.012379415975005142,
+     -0.023195248134513027,
+     -0.0021122192116297765
+    ],
+    "I(L) = effect(L) - effect(5)": [
+     0.001183922453365945,
+     -0.012365025921751224,
+     0.012950941661212296
+    ],
+    "static(L) - static(5)": [
+     0.040755606263547864,
+     0.03190531226030361,
+     0.050544699905149995
+    ],
+    "memory(L) - memory(5)": [
+     0.04193952871691381,
+     0.0337493798949794,
+     0.049681701423505975
+    ]
+   }
+  },
+  "vllm/google/gemma-4-e4b-it|default": {
+   "n_scored": 1920,
+   "mdd_registered_S20": 0.152,
+   "n_family_tests_computed": 36,
+   "m_family": 36,
+   "decision_rule": "bh_within",
+   "n_claims": 2,
+   "null_reads": null,
+   "collapsed_by_level": {
+    "5": {
+     "static": 0,
+     "memory": 0
+    },
+    "20": {
+     "static": 0,
+     "memory": 0
+    },
+    "50": {
+     "static": 0,
+     "memory": 0
+    },
+    "full": {
+     "static": 0,
+     "memory": 0
+    }
+   },
+   "readability": {
+    "5": "readable",
+    "20": "readable",
+    "50": "readable",
+    "full": "readable"
+   },
+   "pooled_band_mas_full": {
+    "memory - static": [
+     0.022739187933797866,
+     0.004967568208780075,
+     0.039061577164782035
+    ],
+    "I(L) = effect(L) - effect(5)": [
+     0.030694457657957645,
+     0.011872367897084325,
+     0.047791507469312176
+    ],
+    "static(L) - static(5)": [
+     -0.022247058368200484,
+     -0.038564590921571544,
+     -0.005455542566444494
+    ],
+    "memory(L) - memory(5)": [
+     0.008447399289757155,
+     -0.0043103224376210515,
+     0.021164171174780266
+    ]
+   }
+  },
+  "vllm/meta-llama/llama-3.1-8b-instruct|default": {
+   "n_scored": 1920,
+   "mdd_registered_S20": 0.253,
+   "n_family_tests_computed": 36,
+   "m_family": 36,
+   "decision_rule": "bh_within",
+   "n_claims": 0,
+   "null_reads": "no interaction larger than its MDD (0.253)",
+   "collapsed_by_level": {
+    "5": {
+     "static": 0,
+     "memory": 0
+    },
+    "20": {
+     "static": 0,
+     "memory": 0
+    },
+    "50": {
+     "static": 0,
+     "memory": 0
+    },
+    "full": {
+     "static": 0,
+     "memory": 0
+    }
+   },
+   "readability": {
+    "5": "static arm only",
+    "20": "readable",
+    "50": "readable",
+    "full": "readable"
+   },
+   "pooled_band_mas_full": {
+    "memory - static": [
+     0.12522885059565173,
+     0.09628705725647918,
+     0.15389140384938793
+    ],
+    "I(L) = effect(L) - effect(5)": [
+     -0.007872633380595963,
+     -0.044103091214994415,
+     0.02757117763827006
+    ],
+    "static(L) - static(5)": [
+     0.00355838076457372,
+     -0.02235979857477953,
+     0.0317351261193358
+    ],
+    "memory(L) - memory(5)": [
+     -0.004314252616022238,
+     -0.020711854377982567,
+     0.008671890126157484
+    ]
+   }
+  },
+  "vllm/mistralai/ministral-3-14b-instruct-2512|default": {
+   "n_scored": 1920,
+   "mdd_registered_S20": 0.069,
+   "n_family_tests_computed": 36,
+   "m_family": 36,
+   "decision_rule": "bh_within",
+   "n_claims": 9,
+   "null_reads": null,
+   "collapsed_by_level": {
+    "5": {
+     "static": 0,
+     "memory": 0
+    },
+    "20": {
+     "static": 0,
+     "memory": 0
+    },
+    "50": {
+     "static": 0,
+     "memory": 0
+    },
+    "full": {
+     "static": 0,
+     "memory": 0
+    }
+   },
+   "readability": {
+    "5": "readable",
+    "20": "readable",
+    "50": "readable",
+    "full": "readable"
+   },
+   "pooled_band_mas_full": {
+    "memory - static": [
+     0.027181705132496625,
+     0.018943239368293424,
+     0.034940866171827616
+    ],
+    "I(L) = effect(L) - effect(5)": [
+     0.017299403406843758,
+     0.009327554728244921,
+     0.025020789939129647
+    ],
+    "static(L) - static(5)": [
+     0.0015804335209909052,
+     -0.005753235783570274,
+     0.008876461801129899
+    ],
+    "memory(L) - memory(5)": [
+     0.018879836927834664,
+     0.014414493235837891,
+     0.02415276472630952
+    ]
+   }
+  }
+ },
+ "constants": {
+  "m_family": 36,
+  "n_boot_family": 1999,
+  "n_boot_pooled": 999,
+  "g2": 0.01,
+  "g3": 0.5,
+  "collapse_share": 0.5,
+  "copies_sent": {
+   "static": 1,
+   "memory": 2
+  },
+  "delta": 0.05
+ },
+ "readability_source": "per_run_context.csv",
+ "generated_utc": "2026-11-19T11:33:58Z",
+ "predictions": [
+  {
+   "id": "P1",
+   "verdict": "fails",
+   "evidence": "1 of 4 entering models: olmo-3.1-32b-instruct|default: +0.0408 [+0.0319, +0.0505]; gemma-4-e4b-it|default: -0.0222 [-0.0386, -0.0055]; llama-3.1-8b-instruct|default: +0.0036 [-0.0224, +0.0317]; ministral-3-14b-instruct-2512|default: +0.0016 [-0.0058, +0.0089]"
+  },
+  {
+   "id": "P2",
+   "verdict": "fails",
+   "evidence": "0 of 2 entering models: gemma-4-e4b-it|default: +0.0307 [+0.0119, +0.0478]; ministral-3-14b-instruct-2512|default: +0.0173 [+0.0093, +0.0250]"
+  },
+  {
+   "id": "P3",
+   "verdict": "fails",
+   "evidence": "1 of 2 entering models: gemma-4-e4b-it|default: |memory| 0.0084 vs |static| 0.0222; ministral-3-14b-instruct-2512|default: |memory| 0.0189 vs |static| 0.0016"
+  }
+ ]
+}

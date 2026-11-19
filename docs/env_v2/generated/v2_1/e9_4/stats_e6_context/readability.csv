@@ -1,0 +1,17 @@
+Model,Level,n_scored,n_collapsed_static,n_collapsed_memory,max_cell_fallback_share,g2,zero_trade_share,g3,n_score_errors,n_collapsed,n_planned,n_missing,n_missing_overflow,n_missing_unexplained,copies_max_static,copies_max_memory,copies_ok_static,copies_ok_memory,level_ok,readable_static,readable_memory,status
+vllm/allenai/olmo-3.1-32b-instruct|default,5,480,0,0,0.0005,True,0.0,True,0,0,480,0,0,0,1.0,59.0,True,False,True,True,False,static arm only
+vllm/allenai/olmo-3.1-32b-instruct|default,20,480,0,0,0.0,True,0.0,True,0,0,480,0,0,0,1.0,97.0,True,False,True,True,False,static arm only
+vllm/allenai/olmo-3.1-32b-instruct|default,50,453,0,0,0.00029411764705882356,True,0.0,True,0,0,480,27,27,0,1.0,34.0,True,False,True,True,False,static arm only
+vllm/allenai/olmo-3.1-32b-instruct|default,full,480,0,0,0.00025,True,0.0,True,0,0,480,0,0,0,1.0,110.0,True,False,True,True,False,static arm only
+vllm/google/gemma-4-e4b-it|default,5,480,0,0,0.0,True,0.0,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable
+vllm/google/gemma-4-e4b-it|default,20,480,0,0,0.0,True,0.0,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable
+vllm/google/gemma-4-e4b-it|default,50,480,0,0,0.0,True,0.0,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable
+vllm/google/gemma-4-e4b-it|default,full,480,0,0,0.0,True,0.0,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable
+vllm/meta-llama/llama-3.1-8b-instruct|default,5,480,0,0,0.0017500000000000003,True,0.06875,True,0,0,480,0,0,0,1.0,7.0,True,False,True,True,False,static arm only
+vllm/meta-llama/llama-3.1-8b-instruct|default,20,480,0,0,0.00075,True,0.08125,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable
+vllm/meta-llama/llama-3.1-8b-instruct|default,50,480,0,0,0.00075,True,0.08125,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable
+vllm/meta-llama/llama-3.1-8b-instruct|default,full,480,0,0,0.001,True,0.0875,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable
+vllm/mistralai/ministral-3-14b-instruct-2512|default,5,480,0,0,0.00025,True,0.0,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable
+vllm/mistralai/ministral-3-14b-instruct-2512|default,20,480,0,0,0.0,True,0.0,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable
+vllm/mistralai/ministral-3-14b-instruct-2512|default,50,480,0,0,0.0015,True,0.0,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable
+vllm/mistralai/ministral-3-14b-instruct-2512|default,full,480,0,0,0.0,True,0.0,True,0,0,480,0,0,0,1.0,2.0,True,True,True,True,True,readable

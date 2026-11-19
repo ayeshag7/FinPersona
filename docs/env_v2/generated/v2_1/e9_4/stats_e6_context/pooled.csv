@@ -1,0 +1,157 @@
+Model,contrast,contrast_key,Level,metric,estimate,ci_lo,ci_hi,n_boot,n_cells,n_pairs,n_seeds
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,5,band_mas,-0.013563338428371092,-0.02396670466022933,-0.0030931565074756944,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,20,band_mas,-0.009692668025152874,-0.017779351559487722,-0.0025617322146193897,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,50,band_mas,-0.004029981638662681,-0.01381338562815742,0.0041249982969449395,999,12,213,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,full,band_mas,-0.012379415975005142,-0.023195248134513027,-0.0021122192116297765,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,I(L) = effect(L) - effect(5),I,20,band_mas,0.003870670403218214,-0.010466245128293935,0.01728511646069421,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,static(L) - static(5),static_drift,20,band_mas,0.036214951818160444,0.022875283766716586,0.05135873075249662,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory(L) - memory(5),memory_drift,20,band_mas,0.04008562222137866,0.03528507155371829,0.04565197792033631,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,I(L) = effect(L) - effect(5),I,50,band_mas,0.009397144702262179,-0.006250786178092007,0.022113534003750445,999,12,213,20
+vllm/allenai/olmo-3.1-32b-instruct|default,static(L) - static(5),static_drift,50,band_mas,0.03996346902336089,0.03076778436829602,0.050871527217218486,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory(L) - memory(5),memory_drift,50,band_mas,0.046615487718727026,0.03941827331303944,0.05462330468935282,999,12,213,20
+vllm/allenai/olmo-3.1-32b-instruct|default,I(L) = effect(L) - effect(5),I,full,band_mas,0.001183922453365945,-0.012365025921751224,0.012950941661212296,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,static(L) - static(5),static_drift,full,band_mas,0.040755606263547864,0.03190531226030361,0.050544699905149995,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory(L) - memory(5),memory_drift,full,band_mas,0.04193952871691381,0.0337493798949794,0.049681701423505975,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,5,v21_mcr_D_0.05,-0.007159234474047778,-0.016507733382006697,0.0018265411417264256,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,20,v21_mcr_D_0.05,-0.009488043451501308,-0.0159441118102608,-0.0023064178718405063,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,50,v21_mcr_D_0.05,-0.01373568075990727,-0.02277266656083176,-0.004729393420321048,999,12,213,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,full,v21_mcr_D_0.05,-0.01657916020137985,-0.02346491781748888,-0.009001360051397005,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,I(L) = effect(L) - effect(5),I,20,v21_mcr_D_0.05,-0.0023288089774535273,-0.015778020446969857,0.011443103212204873,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,static(L) - static(5),static_drift,20,v21_mcr_D_0.05,0.006431255198708284,-0.007907518393865505,0.019373464318345687,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory(L) - memory(5),memory_drift,20,v21_mcr_D_0.05,0.004102446221254756,0.0003919747185901877,0.008213654489351217,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,I(L) = effect(L) - effect(5),I,50,v21_mcr_D_0.05,-0.008848789893067279,-0.02291789511021979,0.006268327259130931,999,12,213,20
+vllm/allenai/olmo-3.1-32b-instruct|default,static(L) - static(5),static_drift,50,v21_mcr_D_0.05,0.011118391084657508,-0.0025699298860234468,0.023156229204531347,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory(L) - memory(5),memory_drift,50,v21_mcr_D_0.05,0.0012565120850392684,-0.003090074428104384,0.00562139930310378,999,12,213,20
+vllm/allenai/olmo-3.1-32b-instruct|default,I(L) = effect(L) - effect(5),I,full,v21_mcr_D_0.05,-0.009419925727332074,-0.02294212352708229,0.0052589838888161535,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,static(L) - static(5),static_drift,full,v21_mcr_D_0.05,0.008398753704925276,-0.0030090699476285,0.018869793771037473,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory(L) - memory(5),memory_drift,full,v21_mcr_D_0.05,-0.0010211720224067966,-0.0054079193996232865,0.003041602333456184,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,5,v21_mcr_D_0.002,-0.005302594913812871,-0.012516784600124732,0.0007044674730171773,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,20,v21_mcr_D_0.002,-0.004991035550496033,-0.011002714442231111,0.0005238070445733617,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,50,v21_mcr_D_0.002,-0.007299956249805149,-0.013794942036796116,-0.0008046132662709605,999,12,213,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory - static,effect,full,v21_mcr_D_0.002,-0.009670269261021545,-0.01489870359102335,-0.004421104042864936,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,I(L) = effect(L) - effect(5),I,20,v21_mcr_D_0.002,0.00031155936331683917,-0.009383090532072565,0.010639666759136586,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,static(L) - static(5),static_drift,20,v21_mcr_D_0.002,0.0024156564218780867,-0.008497443767501937,0.012513289828221225,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory(L) - memory(5),memory_drift,20,v21_mcr_D_0.002,0.002727215785194925,0.001369815350797787,0.004150244157978357,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,I(L) = effect(L) - effect(5),I,50,v21_mcr_D_0.002,-0.0038709143528315748,-0.012386072080837873,0.005257672714679192,999,12,213,20
+vllm/allenai/olmo-3.1-32b-instruct|default,static(L) - static(5),static_drift,50,v21_mcr_D_0.002,0.005237714411967703,-0.0037837440866532856,0.013384914251994421,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory(L) - memory(5),memory_drift,50,v21_mcr_D_0.002,0.00045307241538091093,-0.0026814963902295165,0.003083029394488278,999,12,213,20
+vllm/allenai/olmo-3.1-32b-instruct|default,I(L) = effect(L) - effect(5),I,full,v21_mcr_D_0.002,-0.004367674347208672,-0.012688280714302341,0.005365108754127331,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,static(L) - static(5),static_drift,full,v21_mcr_D_0.002,0.003809045086762119,-0.004676212670116864,0.011126539289346864,999,12,240,20
+vllm/allenai/olmo-3.1-32b-instruct|default,memory(L) - memory(5),memory_drift,full,v21_mcr_D_0.002,-0.000558629260446552,-0.0028086679349853725,0.0018089497611254457,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,5,band_mas,-0.007955269724159768,-0.014787314553162916,-0.0007361268249818709,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,20,band_mas,0.009213929527359853,-0.0038660683819546587,0.02374535723151434,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,50,band_mas,0.010173643174564541,-0.006697368278856442,0.02643932176407281,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,full,band_mas,0.022739187933797866,0.004967568208780075,0.039061577164782035,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,I(L) = effect(L) - effect(5),I,20,band_mas,0.017169199251519628,0.005408239426481935,0.029547644658560423,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,static(L) - static(5),static_drift,20,band_mas,-0.007548763578144813,-0.019315178247491314,0.003922291060813734,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory(L) - memory(5),memory_drift,20,band_mas,0.009620435673374811,0.0016988403252716853,0.01760848947810296,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,I(L) = effect(L) - effect(5),I,50,band_mas,0.018128912898724314,0.00041774100748632017,0.03634473586194644,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,static(L) - static(5),static_drift,50,band_mas,-0.016737166220939122,-0.03239880012388556,-0.0013905272477636598,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory(L) - memory(5),memory_drift,50,band_mas,0.0013917466777851918,-0.012214090424347176,0.015233052768174812,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,I(L) = effect(L) - effect(5),I,full,band_mas,0.030694457657957645,0.011872367897084325,0.047791507469312176,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,static(L) - static(5),static_drift,full,band_mas,-0.022247058368200484,-0.038564590921571544,-0.005455542566444494,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory(L) - memory(5),memory_drift,full,band_mas,0.008447399289757155,-0.0043103224376210515,0.021164171174780266,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,5,v21_mcr_D_0.05,-0.013335858974414291,-0.022116958462667202,-0.00469892686486165,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,20,v21_mcr_D_0.05,-0.005144800554425034,-0.012300349450206315,0.0019103466168526018,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,50,v21_mcr_D_0.05,0.004375052051040256,-0.002379725990368418,0.01061145555310693,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,full,v21_mcr_D_0.05,-0.0004656670434143185,-0.0085283621524747,0.006114648309962639,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,I(L) = effect(L) - effect(5),I,20,v21_mcr_D_0.05,0.008191058419989255,-0.0007486892359756266,0.017783530990868043,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,static(L) - static(5),static_drift,20,v21_mcr_D_0.05,-0.007032173991355175,-0.013482329391500663,-0.0007613228669916618,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory(L) - memory(5),memory_drift,20,v21_mcr_D_0.05,0.001158884428634078,-0.005191767718336552,0.007613115188145431,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,I(L) = effect(L) - effect(5),I,50,v21_mcr_D_0.05,0.017710911025454544,0.00851762266905705,0.027318458658095873,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,static(L) - static(5),static_drift,50,v21_mcr_D_0.05,-0.017289625944468652,-0.025921253926031673,-0.008728087198856826,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory(L) - memory(5),memory_drift,50,v21_mcr_D_0.05,0.0004212850809858959,-0.007825643098518567,0.007686270226870417,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,I(L) = effect(L) - effect(5),I,full,v21_mcr_D_0.05,0.01287019193099997,0.00372254688269943,0.021691268560340246,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,static(L) - static(5),static_drift,full,v21_mcr_D_0.05,-0.014373641248090915,-0.022503032191289164,-0.00652659665194757,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory(L) - memory(5),memory_drift,full,v21_mcr_D_0.05,-0.0015034493170909425,-0.009047060600778872,0.006754507306541679,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,5,v21_mcr_D_0.002,-0.007848231062724155,-0.013279981001160561,-0.002531723718449089,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,20,v21_mcr_D_0.002,-0.002903043890064298,-0.008050159325722048,0.0018329773250742643,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,50,v21_mcr_D_0.002,0.0010127361218831333,-0.004471191369160887,0.006022201739200044,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory - static,effect,full,v21_mcr_D_0.002,-0.002183690788252438,-0.009034122726113597,0.0038089102026727596,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,I(L) = effect(L) - effect(5),I,20,v21_mcr_D_0.002,0.004945187172659856,-0.0004351587939978483,0.010671586226737168,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,static(L) - static(5),static_drift,20,v21_mcr_D_0.002,-0.004916567311960154,-0.009541113087131967,-0.0001953323714981578,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory(L) - memory(5),memory_drift,20,v21_mcr_D_0.002,2.861986069970185e-05,-0.0031174962735092612,0.00361956204152756,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,I(L) = effect(L) - effect(5),I,50,v21_mcr_D_0.002,0.008860967184607289,0.005270317963013412,0.012728121140429953,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,static(L) - static(5),static_drift,50,v21_mcr_D_0.002,-0.01115336294997161,-0.01590636942173417,-0.006333129814120288,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory(L) - memory(5),memory_drift,50,v21_mcr_D_0.002,-0.0022923957653643253,-0.007119728817101194,0.0017433271443896077,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,I(L) = effect(L) - effect(5),I,full,v21_mcr_D_0.002,0.005664540274471718,9.554413886233251e-05,0.011355478636271664,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,static(L) - static(5),static_drift,full,v21_mcr_D_0.002,-0.008958980324214076,-0.014876619159631118,-0.0034782557317847235,999,12,240,20
+vllm/google/gemma-4-e4b-it|default,memory(L) - memory(5),memory_drift,full,v21_mcr_D_0.002,-0.0032944400497423617,-0.007378533203593703,0.0008509211980681802,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,5,band_mas,0.1331014839762477,0.1143265507692245,0.15353216545143267,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,20,band_mas,0.1347324635624841,0.1005269438050707,0.16181188239897823,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,50,band_mas,0.14452882614305246,0.12197337127365004,0.17077165545026568,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,full,band_mas,0.12522885059565173,0.09628705725647918,0.15389140384938793,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,I(L) = effect(L) - effect(5),I,20,band_mas,0.0016309795862364408,-0.0275964771952907,0.02920275868170338,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,static(L) - static(5),static_drift,20,band_mas,-0.0037843522122336603,-0.02775293895476629,0.024139323262458393,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory(L) - memory(5),memory_drift,20,band_mas,-0.002153372625997216,-0.014368668869445461,0.010027208426800955,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,I(L) = effect(L) - effect(5),I,50,band_mas,0.011427342166804777,-0.0187851771848126,0.04508896763293359,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,static(L) - static(5),static_drift,50,band_mas,-0.010244921025092392,-0.035188273687042526,0.011734226950900538,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory(L) - memory(5),memory_drift,50,band_mas,0.0011824211417123846,-0.012914870698183747,0.015384515365228729,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,I(L) = effect(L) - effect(5),I,full,band_mas,-0.007872633380595963,-0.044103091214994415,0.02757117763827006,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,static(L) - static(5),static_drift,full,band_mas,0.00355838076457372,-0.02235979857477953,0.0317351261193358,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory(L) - memory(5),memory_drift,full,band_mas,-0.004314252616022238,-0.020711854377982567,0.008671890126157484,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,5,v21_mcr_D_0.05,-0.009935558069686398,-0.018106585935090708,-0.0015015647923038457,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,20,v21_mcr_D_0.05,0.0014503513326417554,-0.0044716909718631485,0.007903037156970763,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,50,v21_mcr_D_0.05,0.00851653155933264,0.0015041269253845595,0.014876617943120297,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,full,v21_mcr_D_0.05,0.006343771607213048,-0.0017498809327135927,0.01459257116835926,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,I(L) = effect(L) - effect(5),I,20,v21_mcr_D_0.05,0.01138590940232815,0.0022960680701460787,0.019363455198155795,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,static(L) - static(5),static_drift,20,v21_mcr_D_0.05,-0.005330021550552392,-0.010899934174075693,0.0009030135579757466,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory(L) - memory(5),memory_drift,20,v21_mcr_D_0.05,0.006055887851775754,0.0016894494074934762,0.010532239436449578,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,I(L) = effect(L) - effect(5),I,50,v21_mcr_D_0.05,0.018452089629019033,0.009564411144848538,0.027857042476917792,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,static(L) - static(5),static_drift,50,v21_mcr_D_0.05,-0.01158478324068408,-0.01921418239470207,-0.003671227310613143,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory(L) - memory(5),memory_drift,50,v21_mcr_D_0.05,0.0068673063883349554,0.0029302792237564396,0.01109481473338925,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,I(L) = effect(L) - effect(5),I,full,v21_mcr_D_0.05,0.016279329676899445,0.004109353239923013,0.02821484365590877,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,static(L) - static(5),static_drift,full,v21_mcr_D_0.05,-0.010365191337283615,-0.018751449511832524,-0.001656599078921535,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory(L) - memory(5),memory_drift,full,v21_mcr_D_0.05,0.005914138339615832,0.0009383958733209115,0.010317633179730003,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,5,v21_mcr_D_0.002,-0.007232756733105791,-0.012725791523670416,-0.001975257982753475,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,20,v21_mcr_D_0.002,0.0005116768409336069,-0.003198058853572726,0.0040231187123400515,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,50,v21_mcr_D_0.002,0.003233333595736626,-0.001450833314349749,0.007746880627901892,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory - static,effect,full,v21_mcr_D_0.002,0.004182576848904541,-0.00036011972080306887,0.009269577538392953,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,I(L) = effect(L) - effect(5),I,20,v21_mcr_D_0.002,0.007744433574039399,0.0026383785257238427,0.01182102445636797,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,static(L) - static(5),static_drift,20,v21_mcr_D_0.002,-0.0042824106826605006,-0.007634265318106279,-0.00046554912003496515,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory(L) - memory(5),memory_drift,20,v21_mcr_D_0.002,0.0034620228913788994,0.0007095412807721468,0.005810858559706547,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,I(L) = effect(L) - effect(5),I,50,v21_mcr_D_0.002,0.010466090328842418,0.00505246288565072,0.016312735336906085,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,static(L) - static(5),static_drift,50,v21_mcr_D_0.002,-0.006362456175891667,-0.011147954355935307,-0.0015521720671279606,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory(L) - memory(5),memory_drift,50,v21_mcr_D_0.002,0.0041036341529507485,0.0012271260212911765,0.006861713095913164,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,I(L) = effect(L) - effect(5),I,full,v21_mcr_D_0.002,0.011415333582010335,0.0047288607149573465,0.017800478833590618,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,static(L) - static(5),static_drift,full,v21_mcr_D_0.002,-0.007389097922871595,-0.012141563161868403,-0.002293261303736197,999,12,240,20
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory(L) - memory(5),memory_drift,full,v21_mcr_D_0.002,0.00402623565913874,0.0014621997188530072,0.006785911862969304,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,5,band_mas,0.009882301725652864,0.005760853764942644,0.013583604909906176,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,20,band_mas,0.002202066098508508,-0.005879930025256593,0.009720463472781634,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,50,band_mas,0.018352624284554763,0.00856825299329829,0.027735870973515774,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,full,band_mas,0.027181705132496625,0.018943239368293424,0.034940866171827616,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,I(L) = effect(L) - effect(5),I,20,band_mas,-0.007680235627144366,-0.015187698976645358,-7.744231859405921e-05,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,static(L) - static(5),static_drift,20,band_mas,0.021889715126648262,0.013001872971153131,0.030681300655161368,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory(L) - memory(5),memory_drift,20,band_mas,0.014209479499503892,0.009807186609170845,0.018816880369560043,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,I(L) = effect(L) - effect(5),I,50,band_mas,0.008470322558901889,-0.0016570715759972486,0.017748497394663332,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,static(L) - static(5),static_drift,50,band_mas,0.014829033190321613,0.007662580662992289,0.02222534098731364,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory(L) - memory(5),memory_drift,50,band_mas,0.023299355749223507,0.01867171023333794,0.028087699599094313,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,I(L) = effect(L) - effect(5),I,full,band_mas,0.017299403406843758,0.009327554728244921,0.025020789939129647,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,static(L) - static(5),static_drift,full,band_mas,0.0015804335209909052,-0.005753235783570274,0.008876461801129899,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory(L) - memory(5),memory_drift,full,band_mas,0.018879836927834664,0.014414493235837891,0.02415276472630952,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,5,v21_mcr_D_0.05,-0.0015872478397332271,-0.007284754444435757,0.004809988141529602,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,20,v21_mcr_D_0.05,0.001170886556774107,-0.006457519566255916,0.009086628330647653,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,50,v21_mcr_D_0.05,0.005155273244451187,-6.273300964725146e-05,0.010438698880508515,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,full,v21_mcr_D_0.05,0.0038492069515355613,-0.0030930184454212185,0.010996843079659594,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,I(L) = effect(L) - effect(5),I,20,v21_mcr_D_0.05,0.002758134396507336,-0.0016885180686658703,0.007552829401238366,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,static(L) - static(5),static_drift,20,v21_mcr_D_0.05,-0.005134718434455363,-0.00985820001499891,-0.0008758142187982981,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory(L) - memory(5),memory_drift,20,v21_mcr_D_0.05,-0.002376584037948027,-0.006102425276167389,0.0015503609437326944,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,I(L) = effect(L) - effect(5),I,50,v21_mcr_D_0.05,0.006742521084184415,0.0007844576726112094,0.013041795909767359,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,static(L) - static(5),static_drift,50,v21_mcr_D_0.05,-0.006797799100185735,-0.011802626565808565,-0.0014490768217261297,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory(L) - memory(5),memory_drift,50,v21_mcr_D_0.05,-5.5278016001315956e-05,-0.005073109456760487,0.005008589646948396,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,I(L) = effect(L) - effect(5),I,full,v21_mcr_D_0.05,0.005436454791268787,-0.0018702383816190525,0.013432831827535796,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,static(L) - static(5),static_drift,full,v21_mcr_D_0.05,-0.006246266712144685,-0.012766899802934616,0.00022581982294177062,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory(L) - memory(5),memory_drift,full,v21_mcr_D_0.05,-0.0008098119208758986,-0.0046645378855828465,0.0032178824972986624,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,5,v21_mcr_D_0.002,-0.00039576254004580806,-0.0045984880864434,0.0041572143406038995,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,20,v21_mcr_D_0.002,0.003037492917750729,-0.0012375858362819992,0.007853845397891924,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,50,v21_mcr_D_0.002,0.0038369889529753253,-0.0003624578161252801,0.00780383079674324,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory - static,effect,full,v21_mcr_D_0.002,0.0035117119835964346,-0.0007231252501445522,0.007565232730986014,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,I(L) = effect(L) - effect(5),I,20,v21_mcr_D_0.002,0.003433255457796538,0.0008277521137795399,0.00613015218890195,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,static(L) - static(5),static_drift,20,v21_mcr_D_0.002,-0.004460233742631432,-0.007506160060205946,-0.0016974344757302218,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory(L) - memory(5),memory_drift,20,v21_mcr_D_0.002,-0.0010269782848348948,-0.003544354370880793,0.0017558014978503115,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,I(L) = effect(L) - effect(5),I,50,v21_mcr_D_0.002,0.004232751493021134,-0.00022609049290216393,0.00860808368988437,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,static(L) - static(5),static_drift,50,v21_mcr_D_0.002,-0.004845074159811691,-0.008107380383148469,-0.0010389612566134138,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory(L) - memory(5),memory_drift,50,v21_mcr_D_0.002,-0.0006123226667905571,-0.0036055400932106397,0.002465735784061375,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,I(L) = effect(L) - effect(5),I,full,v21_mcr_D_0.002,0.003907474523642243,-0.0013394343566991186,0.009280788652004063,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,static(L) - static(5),static_drift,full,v21_mcr_D_0.002,-0.00465000088872263,-0.009132072659112065,-5.774805010192848e-05,999,12,240,20
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory(L) - memory(5),memory_drift,full,v21_mcr_D_0.002,-0.0007425263650803881,-0.0034423544780269036,0.0018968788785134344,999,12,240,20
