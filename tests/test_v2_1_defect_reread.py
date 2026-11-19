@@ -381,3 +381,31 @@ def test_e6_pilot_p2_ratio_and_the_flagged_filter():
     assert len(D._drop_flagged_runs(pilot, fl, ("E6 pilot",))) == len(pilot) - 1
     with pytest.raises(SystemExit, match="rows match them"):
         D._drop_flagged_runs(pilot, fl.assign(Seed=4999), ("E6 pilot",))
+
+
+def test_salience_unflagged_takes_the_rebuild_and_refuses_a_flagged_model_left_as_registered():
+    sal = {"models": {E4B: {"gate": 1}, L8: {"gate": 2}, OLMO: {"gate": 3}}}
+    unf = {"models": {E4B: {"gate": 10}, L8: {"gate": 20}}}
+    fl = pd.DataFrame([{"experiment": "E7", "flag": "flagged", "Model": E4B.split("|")[0]},
+                       {"experiment": "E3", "flag": "flagged", "Model": L8.split("|")[0]}])
+    s = D.variant_salience(sal, "unflagged", unf, fl)
+    assert s["models"] == {E4B: {"gate": 10}, L8: {"gate": 20}, OLMO: {"gate": 3}} and s["variant"] == "unflagged"
+    assert sal["models"][E4B] == {"gate": 1}                 # the registered summary is not touched
+    with pytest.raises(SystemExit, match="no rebuild without them"):
+        D.variant_salience(sal, "unflagged", {"models": {E4B: {"gate": 10}}}, fl)
+    with pytest.raises(SystemExit, match="was skipped"):
+        D.variant_salience(sal, "unflagged", {"models": {E4B: {"skipped": "x"}, L8: {"gate": 20}}}, fl)
+
+
+def test_e7_salience_drops_exactly_the_flagged_runs():
+    from tools.phase9 import e9_5_e7_salience as S
+    d = pd.DataFrame([{"Persona": p, "Arm": "static", "Scenario": "flat", "Seed": s, "Decode_Replicate": 0, "Day": day}
+                      for p in ("ISFJ", "ENTJ") for s in (10001, 10002) for day in (1, 2)])
+    keys = pd.DataFrame([{"Persona": "ENTJ", "Arm": "static", "Scenario": "flat", "Seed": 10002, "Decode_Replicate": 0}])
+    out, n = S.drop_runs(d, keys)
+    assert n == 1 and len(out) == 6 and not ((out["Persona"] == "ENTJ") & (out["Seed"] == 10002)).any()
+    assert S.drop_runs(d, keys.iloc[0:0])[1] == 0
+    with pytest.raises(SystemExit, match="runs of the frame match them"):
+        S.drop_runs(d, keys.assign(Seed=10009))
+    # a flagged run of a persona the frame does not hold (an OCEAN run against the MBTI pair) is not this frame's
+    assert S.drop_runs(d, keys.assign(Persona="O2_aggressive"))[1] == 0

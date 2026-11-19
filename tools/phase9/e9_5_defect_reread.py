@@ -21,8 +21,10 @@ read is re-implemented here.  Two inputs come from per-step series that the per-
     E8's `steps_summary.csv` is rebuilt from `steps_runs.csv` (one row per run) with `e9_5_e8_steps.aggregate`, after
         the same filter; the registered variant's rebuild must equal the committed file.
     E7's `salience_summary.json` was built on the cluster from the run trees.  The clean variant drops the two
-        models' entries.  The unflagged variant cannot rebuild it here and gets none, so the predictions that read it
-        come out `unevaluated` there, never computed with the registered salience standing in.
+        models' entries.  The unflagged variant reads `salience_summary_unflagged.json`, the two models' OCEAN and
+        MBTI-pair frames rebuilt on the cluster without their flagged runs (`e9_5_e7_salience --flagged`), beside the
+        other four models' registered entries, which carry no flagged run.  Without that file it gets none, so the
+        predictions that read it come out `unevaluated` there, never computed with the registered salience standing in.
     E3's `steps_summary.json` and `steps_runs.csv` (`e9_5_e3_steps.py`, P9-63) carry the two models' shares and gate
         computed a second time on the cluster without their flagged runs, and every run's flag.  The clean variant drops
         the two models; the unflagged variant takes their second computation and drops the flagged runs from the
@@ -112,8 +114,9 @@ NOTES = {
                  "lost a flagged run reads 'robust (sign only; criteria ii/iii not computable)', which P1 does not "
                  "count: the variant cannot be read against P1's bar (DECISION_LOG P9-62 gives the rows' verdicts)",
            "P4": FIVE_OF_SIX},
-    "E7": {p: "reads the per-step salience summary, which only the cluster can rebuild without the flagged runs"
-           for p in ("P1", "P5")},
+    "E7": {p: "unflagged variant: reads salience_summary_unflagged.json, Gemma 4 E4B's and Llama 3.1 8B's OCEAN and "
+                 "MBTI-pair frames rebuilt on the cluster without their flagged runs (the other four carry none); "
+                 "unevaluated without it" for p in ("P1", "P5")},
     "E9": {"P0": "cost per anchor, from its servers' busy hours: the flagged runs' share cannot be taken out, so the "
                  "unflagged variant repeats the registered figure",
            "P1": "Llama 3.1 8B's known-answer test on refusal prompts (G0), not a trading run, so the defect cannot "
@@ -222,7 +225,9 @@ def variant_e3_steps(summary: dict, runs: pd.DataFrame, variant: str):
     return s, runs[~flag].reset_index(drop=True)
 
 
-def variant_salience(sal: dict, variant: str):
+def variant_salience(sal: dict, variant: str, unflagged: dict = None, flagged: pd.DataFrame = None):
+    """E7's salience summary under the variant.  Unflagged: the models rebuilt without their flagged runs replace their
+    registered entries; every model left as registered must carry no flagged E7 or E3 run, or the variant is refused."""
     if variant == "registered":
         return sal
     if variant == "clean":
@@ -230,7 +235,21 @@ def variant_salience(sal: dict, variant: str):
         s["models"] = {m: v for m, v in (s.get("models") or {}).items() if m not in TWO}
         s["assembled_from_parts"] = [p for p in s.get("assembled_from_parts", []) if p.get("model") not in TWO]
         return s
-    return None                                     # unflagged: the run trees are on the cluster
+    if unflagged is None:
+        return None                                 # the rebuild is made on the cluster, from the run trees
+    s = json.loads(json.dumps(sal))
+    rebuilt = unflagged.get("models") or {}
+    if flagged is not None:
+        f = flagged[(flagged["flag"] == "flagged") & flagged["experiment"].isin(("E7", "E3"))]
+        hit = sorted({m + "|default" for m in f["Model"]} & set(s.get("models") or {}) - set(rebuilt))
+        if hit:
+            raise SystemExit(f"E7 salience: {hit} carry flagged runs and no rebuild without them")
+    for m, v in rebuilt.items():
+        if "skipped" in v:
+            raise SystemExit(f"E7 salience: the rebuild of {m} was skipped ({v['skipped']})")
+        s["models"][m] = v
+    s["variant"] = "unflagged"
+    return s
 
 
 # ---------------------------------------------------------------------------------------------------- the E6 pilot
@@ -333,8 +352,10 @@ def prepare(work: str, variants: List[str], experiments: List[str]) -> None:
         if "E7" in experiments:
             out = os.path.join(vdir, EXPERIMENTS["E7"]["out"])
             os.makedirs(out, exist_ok=True)
-            sal = variant_salience(json.load(open(os.path.join(E94, EXPERIMENTS["E7"]["out"], "salience_summary.json"),
-                                                  encoding="utf-8")), v)
+            src = os.path.join(E94, EXPERIMENTS["E7"]["out"])
+            unf = os.path.join(src, "salience_summary_unflagged.json")
+            sal = variant_salience(json.load(open(os.path.join(src, "salience_summary.json"), encoding="utf-8")), v,
+                                   json.load(open(unf, encoding="utf-8")) if os.path.exists(unf) else None, flagged)
             if sal is not None:
                 json.dump(sal, open(os.path.join(out, "salience_summary.json"), "w", encoding="utf-8"), indent=1)
         if "E3" in experiments:

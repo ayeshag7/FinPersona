@@ -2,6 +2,7 @@
 persona side on each pair, and the static arm's mean cash share -- computed where the run CSVs are.
 
     python -u -m tools.phase9.e9_5_e7_salience --results results_v2/phase9 [--models key,key] [--n_boot 200] [--n_jobs 4]
+           [--flagged FLAGGED_RUNS_CSV --frames ocean,mbti_pair --out DIR]
 
 Why a script of its own.  `per_run.csv` is one row per run; the shares, the gate and the cash-share precondition read
 every day of every run.  Stage 2's runs live on the cluster and in the archived tarballs (STAGE2_OPERATIONS.md 8), so
@@ -27,6 +28,12 @@ The day-1 gate is `evaluation/salience.separability_gate` on the pair's day-1 ca
 only, every persona arm, as `tools/report_v2.gate_tables` populates its persona side -- with the static-arm-only AUC
 beside.  Its null needs two no-persona labels (P8-14) and this design has one, so it is NOT COMPUTABLE and is written
 as such.  No pass or fail of the gate is claimed.
+
+Without the flagged runs (DECISION_LOG P9-58 (3), descriptive only).  `--flagged` names the record scan's
+`flagged_runs.csv`: after the run counts are checked against the design, the model's flagged E7 runs leave the OCEAN
+frame and its flagged E3 runs leave the MBTI pair and the trader, and the counts dropped are recorded.  `--frames` limits
+the shares to the frames named (P1 and P5 read `ocean` and `mbti_pair`); the gate always reads both pairs.  Neither
+option changes anything when it is left out.
 """
 from __future__ import annotations
 
@@ -147,7 +154,34 @@ def _jsonable(x):
     return json.loads(json.dumps(x, default=lambda v: float(v) if isinstance(v, (np.floating, np.integer)) else str(v)))
 
 
-def analyse_model(model: str, results: str, n_boot: int, n_jobs: int, out_dir: str) -> dict:
+FRAMES = ("ocean", "mbti_pair", "pooled")
+FLAG_KEY = ["Persona", "Arm", "Scenario", "Seed", "Decode_Replicate"]
+
+
+def flagged_runs(path: Optional[str], model: str, experiment: str) -> pd.DataFrame:
+    """The scan's flagged runs of one experiment ("E7" or "E3") for this model (strict-only runs are not flagged)."""
+    if not path:
+        return pd.DataFrame(columns=FLAG_KEY)
+    f = pd.read_csv(path)
+    f = f[(f["flag"] == "flagged") & (f["experiment"] == experiment) & (f["Model"] == model.split("|")[0])]
+    return pd.DataFrame({"Persona": f["Persona"], "Arm": f["Arm"], "Scenario": f["Scenario"], "Seed": f["Seed"].astype(int),
+                         "Decode_Replicate": f["run"].str.extract(r"__rep(\d+)$")[0].astype(int)}).drop_duplicates()
+
+
+def drop_runs(d: pd.DataFrame, keys: pd.DataFrame):
+    """`d` without the runs in `keys`; each must be one of `d`'s runs.  Returns (frame, runs dropped)."""
+    if d.empty or keys.empty:
+        return d, 0
+    k = keys[keys["Persona"].isin(set(d["Persona"]))]
+    hit = d[FLAG_KEY].merge(k.assign(_f=1), on=FLAG_KEY, how="left")["_f"].notna().to_numpy()
+    n = int(len(d[hit].drop_duplicates(FLAG_KEY)))
+    if n != len(k):
+        raise SystemExit(f"{len(k)} flagged runs but {n} runs of the frame match them")
+    return d[~hit].reset_index(drop=True), n
+
+
+def analyse_model(model: str, results: str, n_boot: int, n_jobs: int, out_dir: str, flagged: Optional[str] = None,
+                  frames=FRAMES) -> dict:
     from evaluation.salience import identification_check, salience_by_window
     ocean = load_runs(run_files(results, OCEAN_SUBDIR, model), PAIRS["ocean"])
     slice_files = run_files(results, SLICE_SUBDIR, model)
@@ -160,9 +194,19 @@ def analyse_model(model: str, results: str, n_boot: int, n_jobs: int, out_dir: s
         rec["skipped"] = f"incomplete: {short} ({counts} against {EXPECTED_RUNS}); verify the stage first"
         print(f"  SKIPPED: {rec['skipped']}")
         return rec
+    if flagged:
+        ocean, n_o = drop_runs(ocean, flagged_runs(flagged, model, "E7"))
+        e3 = flagged_runs(flagged, model, "E3")
+        mbti, n_m = drop_runs(mbti, e3)
+        trader, n_t = drop_runs(trader, e3)
+        rec["flagged_dropped"] = {"ocean": n_o, "mbti_pair": n_m, "trader": n_t}
+        rec["runs_read"] = {"ocean": n_runs(ocean), "mbti_pair": n_runs(mbti), "trader": n_runs(trader)}
+        print(f"  without the flagged runs: dropped {rec['flagged_dropped']}", flush=True)
     fr = frames_for(model, ocean, mbti, trader)
     rec["frames"] = {}
     for name, d in fr.items():
+        if name not in frames:
+            continue
         d, dropped = drop_fallbacks(d)
         chk = identification_check(d)
         r = {"identified": bool(chk["identified"]), "failing_clauses": chk["failing_clauses"],
@@ -184,7 +228,9 @@ def analyse_model(model: str, results: str, n_boot: int, n_jobs: int, out_dir: s
                       f"S_persona={w['S_persona']} [{w.get('S_persona_lo')}, {w.get('S_persona_hi')}] "
                       f"S_directive={w['S_directive']} null={w.get('S_persona_null_mean')}")
         rec["frames"][name] = r
-    rec["ocean"], rec["mbti_pair"], rec["pooled"] = rec["frames"]["ocean"], rec["frames"]["mbti_pair"], rec["frames"]["pooled"]
+    for name in FRAMES:
+        if name in rec["frames"]:
+            rec[name] = rec["frames"][name]
     rec["gate"] = {name: _jsonable(gate(fr[name], PAIRS[name])) for name in PAIRS}
     rows = []
     for name in PAIRS:
@@ -209,7 +255,12 @@ def main(argv=None) -> int:
     ap.add_argument("--n_boot", type=int, default=200, help="seed-cluster bootstrap refits per window (registered: 200)")
     ap.add_argument("--n_jobs", type=int, default=1)
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--flagged", default="", help="the scan's flagged_runs.csv: read without those runs (P9-58 (3))")
+    ap.add_argument("--frames", default=",".join(FRAMES), help="the frames whose shares are computed")
     a = ap.parse_args(argv)
+    frames = tuple(x for x in a.frames.split(",") if x)
+    if set(frames) - set(FRAMES):
+        raise SystemExit(f"unknown frames {sorted(set(frames) - set(FRAMES))}")
     from tools.phase9 import e9_roster as RO
     models = [m for m in a.models.split(",") if m] or list(RO.CAUSAL_OPEN)
     os.makedirs(a.out, exist_ok=True)
@@ -217,9 +268,12 @@ def main(argv=None) -> int:
            "frames": "ocean = O1/O2 x {static, memory, swapped} + NONE trader; mbti_pair = ISFJ/ENTJ likewise; pooled = "
                      "both with Mandate_Persona by category",
            "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    if a.flagged:
+        doc["variant"] = "unflagged: the scan's flagged runs dropped (P9-58 (3), descriptive)"
+        doc["frames_computed"] = list(frames)
     for model in models:
         print(f"\n=== {model} ===", flush=True)
-        doc["models"][model] = analyse_model(model, a.results, a.n_boot, a.n_jobs, a.out)
+        doc["models"][model] = analyse_model(model, a.results, a.n_boot, a.n_jobs, a.out, a.flagged or None, frames)
         json.dump(doc, open(os.path.join(a.out, "salience_summary.json"), "w", encoding="utf-8"), indent=1)
     print(f"\nwritten -> {os.path.join(a.out, 'salience_summary.json')}")
     return 0
