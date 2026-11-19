@@ -302,3 +302,49 @@ def test_every_flagged_e9_run_matches_one_row_of_its_table():
     k = D.e9_flagged_keys(pd.read_csv(D.FLAGGED))
     assert len(D.e9_variant(t, "unflagged", k)) == len(t) - 131 - 36     # stage C, and Llama 3.1 8B's flagged twins
     assert len(D.e9_variant(t, "clean", k)) == len(t) - 1920 - 480        # Llama 3.1 8B's stage C and its twins
+
+
+# ---------------------------------------------------------------------------------------------------- E1 and E3 (P9-63/64)
+def test_e1_is_read_and_its_notes_name_its_own_predictions():
+    from tools.phase9 import e9_5_e1_analyse as A
+    assert D.EXPERIMENTS["E1"] == {"module": "tools.phase9.e9_5_e1_analyse", "out": "stats_e1_headline"}
+    rows = [{"Model": m, "Persona": p, "metric": "band_mas", "pooled_mean": 0.01, "n_pairs": 488, "ci_lo": 0.0,
+             "ci_hi": 0.02} for m in A.SIX + A.THREE for p in ("ISFJ", "INTJ", "ENTJ")]
+    ids = {p.pid for p in A.predictions(pd.DataFrame(rows), {m: 0.01 for m in A.SIX + A.THREE}, set(A.SIX + A.THREE))}
+    assert set(D.NOTES["E1"]) <= ids
+    # every prediction that names one of the two models is noted for the clean variant
+    assert {i for i in ids if "Gemma 4 E4B" in i or "Llama 3.1 8B" in i} <= set(D.NOTES["E1"])
+
+
+def test_e3_steps_variants():
+    summary = {"models": {E4B: {"n_flagged": 3, "shares": {"s": "reg"}, "gate": {"auc": 0.6},
+                                "unflagged": {"shares": {"s": "unf"}, "gate": {"auc": 0.7}}},
+                          OLMO: {"n_flagged": 0, "shares": {"s": "reg"}, "gate": {"auc": 0.5}}}}
+    runs = pd.DataFrame({"Model": [E4B, E4B, OLMO, L8], "flagged": [True, False, False, True]})
+    s, r = D.variant_e3_steps(summary, runs, "registered")
+    assert s is summary and r is runs
+    s, r = D.variant_e3_steps(summary, runs, "clean")
+    assert list(s["models"]) == [OLMO] and list(r["Model"]) == [OLMO]
+    s, r = D.variant_e3_steps(summary, runs, "unflagged")
+    assert s["models"][E4B]["shares"] == {"s": "unf"} and s["models"][E4B]["gate"]["auc"] == 0.7
+    assert s["models"][OLMO]["shares"] == {"s": "reg"} and len(r) == 2 and not r["flagged"].any()
+    assert summary["models"][E4B]["shares"] == {"s": "reg"}                    # the record is not touched
+    del summary["models"][E4B]["unflagged"]
+    with pytest.raises(SystemExit, match="no computation without them"):
+        D.variant_e3_steps(summary, runs, "unflagged")
+
+
+def test_tables_keep_the_rows_of_experiments_not_tabled_now(tmp_path, monkeypatch):
+    committed, work, out = _three_identical(tmp_path, monkeypatch)
+    _runs(work)
+    tables = tmp_path / "tables"
+    D.stage_tables(str(work), ["E2"], str(tables))
+    p = pd.read_csv(tables / "predictions.csv")
+    p.loc[len(p)] = {"experiment": "E7", "prediction": "P5", "registered": "holds", "clean": "fails",
+                     "unflagged": "holds"}
+    p.to_csv(tables / "predictions.csv", index=False)
+    s = D.stage_tables(str(work), ["E2"], str(tables))                     # E2 re-tabled, E7's row kept
+    q = pd.read_csv(tables / "predictions.csv")
+    assert sorted(q["experiment"]) == ["E2", "E7"] and s["rows_kept_from_earlier_tables"]["predictions.csv"] == ["E7"]
+    assert s["experiments"] == ["E2", "E7"] and s["experiments_tabled_last"] == ["E2"]
+    assert {"experiment": "E7", "prediction": "P5", "registered": "holds", "clean": "fails"} in s["predictions_moved"]["clean"]

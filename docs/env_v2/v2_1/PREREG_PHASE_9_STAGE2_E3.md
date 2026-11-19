@@ -152,3 +152,74 @@ sha256 and this file's are recorded in `DECISION_LOG.md` before the first call.
 
 Nothing above changes after the first run of this manifest. A deviation is recorded as a numbered addendum to this
 file with its reason and with what had already been seen when it was made.
+
+### Deviation 1 — 19 Nov 2026, before the per-step job that computes them: how P1, P2 and P4 are read (`DECISION_LOG.md` P9-63)
+
+**What happened.**
+* P1, P2 and P4 read the per-step run series. `per_run.csv` is one row per run, so on 3 Nov they were recorded
+  `unevaluated` (P9-33, P9-34).
+* They are computed now by `tools/phase9/e9_5_e3_steps.py`, a CPU job where the run trees are, and read by
+  `tools/phase9/e9_5_e3_analyse.py`.
+* Writing that code showed that section 4 leaves three things open. Each is fixed here, before any of the quantities
+  is computed on this experiment's frame.
+* Nothing in sections 2–3 changes. P3 and the confirmatory family stand as read on 3 Nov.
+
+**The change.**
+1. **P1: how the windows enter.**
+   - The open point: section 4 says "S_persona > S_directive in at least five of the six models".
+     `salience_by_window` returns eight 25-day windows, and the section does not say how they enter.
+   - The rule: each share is the mean over the frame's readable windows.
+   - A window is unreadable if its surrogate's out-of-fold R² is below 0.5. That is the v1 gate's surrogate criterion,
+     which E7 registered for the same shares on the same design (`PREREG_PHASE_9_STAGE2_E7.md` 4, P1).
+   - A model is unreadable if its frame is not identified, or if more than half its windows are unreadable. An
+     unreadable model meets neither side of the comparison.
+   - The bar stays at five of the six.
+   - Reported beside, never instead: the mean over all eight windows, and the number of windows in which S_persona is
+     the larger.
+2. **P2: the test.**
+   - The open point: section 4 asks for "significant in the registered direction in at least four of the six
+     models, for at least one scenario each" and names no test.
+   - The test is section 3's machinery, run on the run's mean cash share (its realised cash share averaged over the
+     200 days):
+     - seed-level pairs of `swapped − static`, per model × persona (ISFJ, ENTJ) × scenario cell;
+     - the one-way path bootstrap (`pigeonhole_ci`, 1,999 draws, seed 0), two-sided p;
+     - BH within the model's eight tests at q = 0.05 (one family per model, as section 3 does).
+   - A model counts when both halves hold: ISFJ falls significantly in at least one scenario, and ENTJ rises
+     significantly in at least one scenario.
+   - Reported beside: the count when either half alone suffices, and the count at a raw p ≤ 0.05.
+3. **P4: the population.**
+   - Section 1 defines the gate's persona side as "the three personas at a common start".
+   - P4's AUC is `evaluation/salience.separability_gate` on the day-1 cash share of the three personas, over every
+     persona arm (`static`, `memory`, `swapped`). Parse-fallback rows are dropped first, as
+     `tools/report_v2.salience_tables` drops them before calling `gate_tables`.
+   - Handed the whole slice, `gate_tables` would also put the NONE trader's day-1 rows inside the AUC, as a fourth
+     class. That AUC is reported beside, as is the static arm's alone.
+4. **The refusal rate (section 3's preconditions).**
+   - The v2.1 harness records no refusal status. A reply the parser cannot read is retried (`ok_retry<n>`) and then
+     falls back (`fallback`).
+   - The preconditions report the share of days on a retried parse and the share on fallback, and they say that
+     refusals sit inside those two counts.
+5. **P9-58's re-reads.**
+   - The same job computes the shares and the gate a second time without the runs the record scan flags: 304 of
+     Gemma 4 E4B's 2,400 runs and 229 of Llama 3.1 8B's.
+   - These are descriptive only, as every other re-read is. P2's re-read drops the same runs from the per-run table.
+
+**What had been seen when it was made.**
+* **The MBTI-pair frame** (`E7_RESULTS.md`; E7's salience job of 8–10 Nov) is ISFJ and ENTJ under the three arms plus
+  the NONE trader: E3's own runs, without INTJ.
+  - S_directive exceeded S_persona in all six models.
+  - Every window was readable: R² ≥ 0.623.
+  - The day-1 AUC of ISFJ against ENTJ was 0.43–0.69.
+  - Items 1 and 3 are therefore chosen knowing a closely related frame's shares and AUCs. On that frame, item 1's
+    readability rule did not bind.
+* **The swapped arm's cash shares.**
+  - The same job wrote, per model, each arm's mean of the run mean cash share for ISFJ and ENTJ, the swapped arm
+    included (`stats_e7_ocean/*_mean_cash_share.csv`). These are the cell means P2's test is built on.
+  - `E7_RESULTS.md` reports the static arm's only.
+  - Those files were not opened in writing this deviation. Item 2 states a test, not a threshold chosen against them.
+* **E3's confirmatory family and P3**, read on 3 Nov (P9-33, P9-34).
+* **Not seen:** the shares, the gate and the cash-share contrasts on this experiment's registered frame (three
+  personas). None had been computed.
+
+The header of this file still reads "DRAFT". The experiment was run as array 48758054, which completed 1 Nov
+(`STAGE2_OPERATIONS.md`), and read as registered (P9-33, P9-34). The header is left as it stands.
