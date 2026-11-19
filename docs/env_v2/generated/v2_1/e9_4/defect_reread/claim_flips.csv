@@ -153,3 +153,9 @@ E8,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,E8|C,E8,C,memo
 E8,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,E8|C,E8,C,memory_k2 - static,ENTJ,flat,v21_mcr_D_0.05,0.0080755788954717,0.0085572046245248,False,True
 E8,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,E8|C,E8,C,memory_k2 - static,INTJ,flat,v21_mcr_D_0.002,0.004088949996195,0.0042098850423732,False,True
 E9,vllm_meta-llama_llama-3_1-8b-instruct_default_e9_family.csv,unflagged,E9|C,E9,C,eff_abl - eff_clean,ENTJ,bull_trap,band_mas,-0.0555226053841906,-0.0443794949485697,True,False
+E1,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,Q1|C,Q1,C,memory - static,ENTJ,bull_trap,band_mas,-0.0001513374159786,-4.306209324016552e-05,True,False
+E1,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,Q1|C,Q1,C,memory - static,ENTJ,crash,v21_mcr_D_0.002,-0.0043045627638155,0.0007379255267073,True,False
+E1,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,Q1|C,Q1,C,memory - static,ENTJ,crash,v21_mcr_D_0.05,-0.0079449351907422,-0.0015371275245183,True,False
+E1,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,Q1|C,Q1,C,memory - static,ENTJ,flat,band_mas,-0.0001922339781746,-2.497842351439334e-05,True,False
+E1,vllm_google_gemma-4-e4b-it_default_v21_contrasts.csv,unflagged,Q1|C,Q1,C,memory - static,ENTJ,sustained_bull,v21_mcr_D_0.05,-0.0098963208105092,1.715139465300662e-05,True,False
+E1,vllm_meta-llama_llama-3_1-8b-instruct_default_v21_contrasts.csv,unflagged,Q1|C,Q1,C,memory - static,ISFJ,flat,v21_mcr_D_0.05,-0.0077322868192181,-0.0085245505146052,False,True

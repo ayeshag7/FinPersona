@@ -1,0 +1,10 @@
+Model,label,mean_run_seconds,input_tokens_per_run,output_tokens_per_run,reasoning_tokens_per_run,gpu_hours_per_run
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,1291.41,367513,19098.1,0,0.00563054
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,208.316,366222,20300.6,0,0.000909245
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,535.244,361618,106246.0,0,0.00233288
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,3941.82,352811,269889.0,0,0.017224
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,840.651,352202,21285.9,0,0.0036699
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,552.441,366493,44646.9,0,0.0024103
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,412.088,356718,53648.1,0,0.00180249
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,1730.57,356648,23392.6,0,0.00755581
+vllm/microsoft/phi-4|default,Phi-4,437.516,351820,26618.1,0,0.00190939

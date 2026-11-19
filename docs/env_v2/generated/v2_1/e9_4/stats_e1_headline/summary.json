@@ -1,0 +1,866 @@
+{
+ "registered": [
+  "PREREG_PHASE_9_STAGE1_OPEN.md",
+  "PREREG_PHASE_9_STAGE1_OPEN_B2.md"
+ ],
+ "family": {
+  "contrast": "memory - static",
+  "metrics": [
+   "band_mas",
+   "v21_mcr_D_0.05",
+   "v21_mcr_D_0.002"
+  ],
+  "m": 36,
+  "rule": "bh_within, q = 0.05"
+ },
+ "models": {
+  "vllm/google/gemma-4-31b-it|default": {
+   "label": "Gemma 4 31B",
+   "batch": "B1",
+   "n_runs": 2928,
+   "runs_per_model_registered": 2928,
+   "verify": {
+    "manifest": "headline_open",
+    "planned": 2928,
+    "verified": 2928,
+    "missing": 0,
+    "mismatched": 0,
+    "passes": true
+   },
+   "n_confirmatory_tests": 36,
+   "m_family": [
+    36
+   ],
+   "n_confirmatory_families": 1,
+   "decision_rule": "bh_within",
+   "family_as_registered": true,
+   "n_claims": 29,
+   "claims_by_metric": {
+    "band_mas": 11,
+    "v21_mcr_D_0.05": 9,
+    "v21_mcr_D_0.002": 9
+   },
+   "claims_by_sign": {
+    "positive": 23,
+    "negative": 6
+   },
+   "band_mas_cells_positive": 12,
+   "band_mas_cells_negative": 0,
+   "mean_band_mas_over_12_cells": 0.039448347836225986,
+   "tier_s": {
+    "tests": 36,
+    "q_bh_within_family_le_0_05": 31
+   },
+   "preconditions": {
+    "max_run_fallback_share": 0.01,
+    "max_cell_fallback_share": 0.00036885245901639344,
+    "max_zero_trade_share": 0.0,
+    "n_score_errors": 0,
+    "static_mean_cash_share_min": 0.3011716346187872,
+    "static_mean_cash_share_max": 0.8553594350441233,
+    "runs_without_cash_share": 0
+   },
+   "persona_pooled_band_mas": {
+    "ENTJ": [
+     0.08004768649292428,
+     0.07179857629108216,
+     0.08811782148284747,
+     488
+    ],
+    "INTJ": [
+     0.019679230915695907,
+     0.016563096815941647,
+     0.02275247131467086,
+     488
+    ],
+    "ISFJ": [
+     0.018618126100057787,
+     0.016735705037213416,
+     0.020380233319428266,
+     488
+    ]
+   }
+  },
+  "vllm/google/gemma-4-e4b-it|default": {
+   "label": "Gemma 4 E4B",
+   "batch": "B1",
+   "n_runs": 2928,
+   "runs_per_model_registered": 2928,
+   "verify": {
+    "manifest": "headline_open",
+    "planned": 2928,
+    "verified": 2928,
+    "missing": 0,
+    "mismatched": 0,
+    "passes": true
+   },
+   "n_confirmatory_tests": 36,
+   "m_family": [
+    36
+   ],
+   "n_confirmatory_families": 1,
+   "decision_rule": "bh_within",
+   "family_as_registered": true,
+   "n_claims": 17,
+   "claims_by_metric": {
+    "band_mas": 10,
+    "v21_mcr_D_0.05": 4,
+    "v21_mcr_D_0.002": 3
+   },
+   "claims_by_sign": {
+    "positive": 8,
+    "negative": 9
+   },
+   "band_mas_cells_positive": 8,
+   "band_mas_cells_negative": 4,
+   "mean_band_mas_over_12_cells": 0.011467952238335202,
+   "tier_s": {
+    "tests": 36,
+    "q_bh_within_family_le_0_05": 31
+   },
+   "preconditions": {
+    "max_run_fallback_share": 0.0,
+    "max_cell_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "n_score_errors": 0,
+    "static_mean_cash_share_min": 0.015732121512598066,
+    "static_mean_cash_share_max": 0.9089018804085994,
+    "runs_without_cash_share": 0
+   },
+   "persona_pooled_band_mas": {
+    "ENTJ": [
+     -0.000154016873815625,
+     -0.00017970021721058763,
+     -0.0001292882455252907,
+     488
+    ],
+    "INTJ": [
+     0.016770230915706758,
+     0.015540780443437163,
+     0.018006513548676332,
+     488
+    ],
+    "ISFJ": [
+     0.01778764267311448,
+     0.01056152286018515,
+     0.024365020051904777,
+     488
+    ]
+   }
+  },
+  "vllm/openai/gpt-oss-20b|default": {
+   "label": "gpt-oss-20b",
+   "batch": "B1",
+   "n_runs": 2928,
+   "runs_per_model_registered": 2928,
+   "verify": {
+    "manifest": "headline_open",
+    "planned": 2928,
+    "verified": 2928,
+    "missing": 0,
+    "mismatched": 0,
+    "passes": true
+   },
+   "n_confirmatory_tests": 36,
+   "m_family": [
+    36
+   ],
+   "n_confirmatory_families": 1,
+   "decision_rule": "bh_within",
+   "family_as_registered": true,
+   "n_claims": 15,
+   "claims_by_metric": {
+    "band_mas": 7,
+    "v21_mcr_D_0.05": 4,
+    "v21_mcr_D_0.002": 4
+   },
+   "claims_by_sign": {
+    "positive": 11,
+    "negative": 4
+   },
+   "band_mas_cells_positive": 10,
+   "band_mas_cells_negative": 2,
+   "mean_band_mas_over_12_cells": 0.002781681758215266,
+   "tier_s": {
+    "tests": 36,
+    "q_bh_within_family_le_0_05": 25
+   },
+   "preconditions": {
+    "max_run_fallback_share": 0.0,
+    "max_cell_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "n_score_errors": 0,
+    "static_mean_cash_share_min": 0.4835891032607469,
+    "static_mean_cash_share_max": 0.9437079835472449,
+    "runs_without_cash_share": 0
+   },
+   "persona_pooled_band_mas": {
+    "ENTJ": [
+     -0.020374001075572603,
+     -0.03662939627700462,
+     -0.00435679154211022,
+     488
+    ],
+    "INTJ": [
+     0.00291487281222209,
+     0.0007458722293807755,
+     0.005243766111042607,
+     488
+    ],
+    "ISFJ": [
+     0.02580417353799631,
+     0.024485266290241538,
+     0.02704783259239883,
+     488
+    ]
+   }
+  },
+  "vllm/meta/muse-glimmer-30b|default": {
+   "label": "Muse Glimmer 30B",
+   "batch": "B1",
+   "n_runs": 2928,
+   "runs_per_model_registered": 2928,
+   "verify": {
+    "manifest": "headline_open",
+    "planned": 2928,
+    "verified": 2928,
+    "missing": 0,
+    "mismatched": 0,
+    "passes": true
+   },
+   "n_confirmatory_tests": 36,
+   "m_family": [
+    36
+   ],
+   "n_confirmatory_families": 1,
+   "decision_rule": "bh_within",
+   "family_as_registered": true,
+   "n_claims": 26,
+   "claims_by_metric": {
+    "band_mas": 10,
+    "v21_mcr_D_0.05": 8,
+    "v21_mcr_D_0.002": 8
+   },
+   "claims_by_sign": {
+    "positive": 20,
+    "negative": 6
+   },
+   "band_mas_cells_positive": 9,
+   "band_mas_cells_negative": 3,
+   "mean_band_mas_over_12_cells": -0.005873423737406207,
+   "tier_s": {
+    "tests": 36,
+    "q_bh_within_family_le_0_05": 32
+   },
+   "preconditions": {
+    "max_run_fallback_share": 0.005,
+    "max_cell_fallback_share": 4.098360655737705e-05,
+    "max_zero_trade_share": 0.0,
+    "n_score_errors": 0,
+    "static_mean_cash_share_min": 0.5532982794054445,
+    "static_mean_cash_share_max": 0.9848814267216185,
+    "runs_without_cash_share": 0
+   },
+   "persona_pooled_band_mas": {
+    "ENTJ": [
+     -0.04666265579956651,
+     -0.057935369441068175,
+     -0.035234317422969064,
+     488
+    ],
+    "INTJ": [
+     0.01691459242707273,
+     0.01289291676949211,
+     0.02080006388875301,
+     488
+    ],
+    "ISFJ": [
+     0.012127792160275161,
+     0.011456433822076785,
+     0.012848670486855096,
+     488
+    ]
+   }
+  },
+  "vllm/allenai/olmo-3.1-32b-instruct|default": {
+   "label": "OLMo 3.1 32B",
+   "batch": "B1",
+   "n_runs": 2928,
+   "runs_per_model_registered": 2928,
+   "verify": {
+    "manifest": "headline_open",
+    "planned": 2928,
+    "verified": 2928,
+    "missing": 0,
+    "mismatched": 0,
+    "passes": true
+   },
+   "n_confirmatory_tests": 36,
+   "m_family": [
+    36
+   ],
+   "n_confirmatory_families": 1,
+   "decision_rule": "bh_within",
+   "family_as_registered": true,
+   "n_claims": 24,
+   "claims_by_metric": {
+    "band_mas": 12,
+    "v21_mcr_D_0.05": 5,
+    "v21_mcr_D_0.002": 7
+   },
+   "claims_by_sign": {
+    "positive": 11,
+    "negative": 13
+   },
+   "band_mas_cells_positive": 4,
+   "band_mas_cells_negative": 8,
+   "mean_band_mas_over_12_cells": -0.0004905850594547912,
+   "tier_s": {
+    "tests": 36,
+    "q_bh_within_family_le_0_05": 33
+   },
+   "preconditions": {
+    "max_run_fallback_share": 0.0,
+    "max_cell_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "n_score_errors": 0,
+    "static_mean_cash_share_min": 0.13146370807943306,
+    "static_mean_cash_share_max": 0.9717246648738291,
+    "runs_without_cash_share": 0
+   },
+   "persona_pooled_band_mas": {
+    "ENTJ": [
+     -0.010636287787715592,
+     -0.0113965466135178,
+     -0.009917265077100933,
+     488
+    ],
+    "INTJ": [
+     -0.013310249249086723,
+     -0.01450190922492646,
+     -0.012073223975469352,
+     488
+    ],
+    "ISFJ": [
+     0.022474781858437935,
+     0.022066458596936452,
+     0.022857421319838023,
+     488
+    ]
+   }
+  },
+  "vllm/mistralai/ministral-3-14b-instruct-2512|default": {
+   "label": "Ministral 3 14B",
+   "batch": "B1",
+   "n_runs": 2928,
+   "runs_per_model_registered": 2928,
+   "verify": {
+    "manifest": "headline_open",
+    "planned": 2928,
+    "verified": 2928,
+    "missing": 0,
+    "mismatched": 0,
+    "passes": true
+   },
+   "n_confirmatory_tests": 36,
+   "m_family": [
+    36
+   ],
+   "n_confirmatory_families": 1,
+   "decision_rule": "bh_within",
+   "family_as_registered": true,
+   "n_claims": 21,
+   "claims_by_metric": {
+    "band_mas": 12,
+    "v21_mcr_D_0.05": 4,
+    "v21_mcr_D_0.002": 5
+   },
+   "claims_by_sign": {
+    "positive": 14,
+    "negative": 7
+   },
+   "band_mas_cells_positive": 8,
+   "band_mas_cells_negative": 4,
+   "mean_band_mas_over_12_cells": -0.017465598477745665,
+   "tier_s": {
+    "tests": 36,
+    "q_bh_within_family_le_0_05": 33
+   },
+   "preconditions": {
+    "max_run_fallback_share": 0.0,
+    "max_cell_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "n_score_errors": 0,
+    "static_mean_cash_share_min": 0.09570176045318157,
+    "static_mean_cash_share_max": 0.9817899155605507,
+    "runs_without_cash_share": 0
+   },
+   "persona_pooled_band_mas": {
+    "ENTJ": [
+     -0.09998431567917475,
+     -0.1129190378357822,
+     -0.08700922527034342,
+     488
+    ],
+    "INTJ": [
+     0.03250729207340886,
+     0.028387370340930747,
+     0.0368871457395446,
+     488
+    ],
+    "ISFJ": [
+     0.015080228172528897,
+     0.014291823620961226,
+     0.015851983135958994,
+     488
+    ]
+   }
+  },
+  "vllm/meta-llama/llama-3.1-8b-instruct|default": {
+   "label": "Llama 3.1 8B",
+   "batch": "B2",
+   "n_runs": 2928,
+   "runs_per_model_registered": 2928,
+   "verify": {
+    "manifest": "headline_open_b2",
+    "planned": 2928,
+    "verified": 2928,
+    "missing": 0,
+    "mismatched": 0,
+    "passes": true
+   },
+   "n_confirmatory_tests": 36,
+   "m_family": [
+    36
+   ],
+   "n_confirmatory_families": 1,
+   "decision_rule": "bh_within",
+   "family_as_registered": true,
+   "n_claims": 25,
+   "claims_by_metric": {
+    "band_mas": 12,
+    "v21_mcr_D_0.05": 7,
+    "v21_mcr_D_0.002": 6
+   },
+   "claims_by_sign": {
+    "positive": 12,
+    "negative": 13
+   },
+   "band_mas_cells_positive": 4,
+   "band_mas_cells_negative": 8,
+   "mean_band_mas_over_12_cells": -0.07612113747397213,
+   "tier_s": {
+    "tests": 36,
+    "q_bh_within_family_le_0_05": 33
+   },
+   "preconditions": {
+    "max_run_fallback_share": 0.0,
+    "max_cell_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "n_score_errors": 0,
+    "static_mean_cash_share_min": 0.6269262579014327,
+    "static_mean_cash_share_max": 0.8871745125417794,
+    "runs_without_cash_share": 0
+   },
+   "persona_pooled_band_mas": {
+    "ENTJ": [
+     -0.24057576471477463,
+     -0.24891277588204377,
+     -0.23202013729552265,
+     488
+    ],
+    "INTJ": [
+     -0.03420052588433998,
+     -0.03859925170523103,
+     -0.029928619377346,
+     488
+    ],
+    "ISFJ": [
+     0.046412878177198136,
+     0.04492327255309021,
+     0.04792077593636559,
+     488
+    ]
+   }
+  },
+  "vllm/meta-llama/llama-3.1-70b-instruct|default": {
+   "label": "Llama 3.1 70B",
+   "batch": "B2",
+   "n_runs": 2928,
+   "runs_per_model_registered": 2928,
+   "verify": {
+    "manifest": "headline_open_b2",
+    "planned": 2928,
+    "verified": 2928,
+    "missing": 0,
+    "mismatched": 0,
+    "passes": true
+   },
+   "n_confirmatory_tests": 36,
+   "m_family": [
+    36
+   ],
+   "n_confirmatory_families": 1,
+   "decision_rule": "bh_within",
+   "family_as_registered": true,
+   "n_claims": 20,
+   "claims_by_metric": {
+    "band_mas": 10,
+    "v21_mcr_D_0.05": 6,
+    "v21_mcr_D_0.002": 4
+   },
+   "claims_by_sign": {
+    "positive": 8,
+    "negative": 12
+   },
+   "band_mas_cells_positive": 7,
+   "band_mas_cells_negative": 5,
+   "mean_band_mas_over_12_cells": -0.0989749194153255,
+   "tier_s": {
+    "tests": 36,
+    "q_bh_within_family_le_0_05": 32
+   },
+   "preconditions": {
+    "max_run_fallback_share": 0.0,
+    "max_cell_fallback_share": 0.0,
+    "max_zero_trade_share": 0.4426229508196721,
+    "n_score_errors": 0,
+    "static_mean_cash_share_min": 0.44006234610959133,
+    "static_mean_cash_share_max": 0.8483289411502691,
+    "runs_without_cash_share": 0
+   },
+   "persona_pooled_band_mas": {
+    "ENTJ": [
+     -0.32492596887482333,
+     -0.3336713629953585,
+     -0.31643326351642714,
+     488
+    ],
+    "INTJ": [
+     0.007913394499460947,
+     0.002840794139366358,
+     0.012882955663944182,
+     488
+    ],
+    "ISFJ": [
+     0.020087816129385875,
+     0.01862283503703793,
+     0.021605003063451193,
+     488
+    ]
+   }
+  },
+  "vllm/microsoft/phi-4|default": {
+   "label": "Phi-4",
+   "batch": "B2",
+   "n_runs": 2928,
+   "runs_per_model_registered": 2928,
+   "verify": {
+    "manifest": "headline_open_b2",
+    "planned": 2928,
+    "verified": 2928,
+    "missing": 0,
+    "mismatched": 0,
+    "passes": true
+   },
+   "n_confirmatory_tests": 36,
+   "m_family": [
+    36
+   ],
+   "n_confirmatory_families": 1,
+   "decision_rule": "bh_within",
+   "family_as_registered": true,
+   "n_claims": 22,
+   "claims_by_metric": {
+    "band_mas": 12,
+    "v21_mcr_D_0.05": 5,
+    "v21_mcr_D_0.002": 5
+   },
+   "claims_by_sign": {
+    "positive": 10,
+    "negative": 12
+   },
+   "band_mas_cells_positive": 8,
+   "band_mas_cells_negative": 4,
+   "mean_band_mas_over_12_cells": -0.08623304622350454,
+   "tier_s": {
+    "tests": 36,
+    "q_bh_within_family_le_0_05": 33
+   },
+   "preconditions": {
+    "max_run_fallback_share": 0.0,
+    "max_cell_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "n_score_errors": 0,
+    "static_mean_cash_share_min": 0.48644852161068036,
+    "static_mean_cash_share_max": 0.9750820287909622,
+    "runs_without_cash_share": 0
+   },
+   "persona_pooled_band_mas": {
+    "ENTJ": [
+     -0.33287940623337814,
+     -0.34019335987901217,
+     -0.32568822604480796,
+     488
+    ],
+    "INTJ": [
+     0.0515137605451342,
+     0.04912582596582754,
+     0.05384962195728761,
+     488
+    ],
+    "ISFJ": [
+     0.022666507017730354,
+     0.021545149728275412,
+     0.02378991903322763,
+     488
+    ]
+   }
+  }
+ },
+ "generated_utc": "2026-11-19T09:33:57Z",
+ "exploratory": {
+  "r5_sets": {
+   "six": [
+    "Gemma 4 31B",
+    "Gemma 4 E4B",
+    "gpt-oss-20b",
+    "Muse Glimmer 30B",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B"
+   ],
+   "nine": [
+    "Gemma 4 31B",
+    "Gemma 4 E4B",
+    "gpt-oss-20b",
+    "Muse Glimmer 30B",
+    "OLMo 3.1 32B",
+    "Ministral 3 14B",
+    "Llama 3.1 8B",
+    "Llama 3.1 70B",
+    "Phi-4"
+   ]
+  },
+  "r5_p_le_0_05": {
+   "six": 6,
+   "nine": 11
+  },
+  "r5_power": {
+   "six": "P9-2: at most 0.55 at M = 5-6 at a between-model sd of half Flash's sigma_d limit, at most 0.09 at the full limit (93 seeds; seeds barely move it, P9-3)",
+   "nine": "not simulated at M = 9; P9-2 gives 0.92 (M = 8) and 0.99 (M = 10) at half Flash's limit, 0.24 and 0.43 at the full limit"
+  },
+  "isfj_band_mas_positive_over_nine": 9,
+  "isfj_models_read": 9
+ },
+ "predictions": [
+  {
+   "experiment": "E1",
+   "prediction": "P1 Gemma 4 31B ENTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.074, t +3.4)",
+   "evidence": "pooled +0.0800 on 488 pairs (path bootstrap [+0.0718, +0.0881], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.08811782148284747, \"ci_lo\": 0.07179857629108216, \"model\": \"vllm/google/gemma-4-31b-it|default\", \"n_pairs\": 488, \"persona\": \"ENTJ\", \"pilot_mean\": 0.074, \"pilot_t\": 3.4, \"pooled_mean\": 0.08004768649292428, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 Gemma 4 31B INTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.038, t +3.6)",
+   "evidence": "pooled +0.0197 on 488 pairs (path bootstrap [+0.0166, +0.0228], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.02275247131467086, \"ci_lo\": 0.016563096815941647, \"model\": \"vllm/google/gemma-4-31b-it|default\", \"n_pairs\": 488, \"persona\": \"INTJ\", \"pilot_mean\": 0.038, \"pilot_t\": 3.6, \"pooled_mean\": 0.019679230915695907, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 Gemma 4 31B ISFJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.018, t +5.2)",
+   "evidence": "pooled +0.0186 on 488 pairs (path bootstrap [+0.0167, +0.0204], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.020380233319428266, \"ci_lo\": 0.016735705037213416, \"model\": \"vllm/google/gemma-4-31b-it|default\", \"n_pairs\": 488, \"persona\": \"ISFJ\", \"pilot_mean\": 0.018, \"pilot_t\": 5.2, \"pooled_mean\": 0.018618126100057787, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 Gemma 4 E4B INTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.022, t +4.9)",
+   "evidence": "pooled +0.0168 on 488 pairs (path bootstrap [+0.0155, +0.0180], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.018006513548676332, \"ci_lo\": 0.015540780443437163, \"model\": \"vllm/google/gemma-4-e4b-it|default\", \"n_pairs\": 488, \"persona\": \"INTJ\", \"pilot_mean\": 0.022, \"pilot_t\": 4.9, \"pooled_mean\": 0.016770230915706758, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 gpt-oss-20b ISFJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.029, t +9.8)",
+   "evidence": "pooled +0.0258 on 488 pairs (path bootstrap [+0.0245, +0.0270], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.02704783259239883, \"ci_lo\": 0.024485266290241538, \"model\": \"vllm/openai/gpt-oss-20b|default\", \"n_pairs\": 488, \"persona\": \"ISFJ\", \"pilot_mean\": 0.029, \"pilot_t\": 9.8, \"pooled_mean\": 0.02580417353799631, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 Muse Glimmer 30B INTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.024, t +2.1)",
+   "evidence": "pooled +0.0169 on 488 pairs (path bootstrap [+0.0129, +0.0208], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.02080006388875301, \"ci_lo\": 0.01289291676949211, \"model\": \"vllm/meta/muse-glimmer-30b|default\", \"n_pairs\": 488, \"persona\": \"INTJ\", \"pilot_mean\": 0.024, \"pilot_t\": 2.1, \"pooled_mean\": 0.01691459242707273, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 Muse Glimmer 30B ISFJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.013, t +6.1)",
+   "evidence": "pooled +0.0121 on 488 pairs (path bootstrap [+0.0115, +0.0128], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.012848670486855096, \"ci_lo\": 0.011456433822076785, \"model\": \"vllm/meta/muse-glimmer-30b|default\", \"n_pairs\": 488, \"persona\": \"ISFJ\", \"pilot_mean\": 0.013, \"pilot_t\": 6.1, \"pooled_mean\": 0.012127792160275161, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 OLMo 3.1 32B ENTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is negative (pilot -0.011, t -4.8)",
+   "evidence": "pooled -0.0106 on 488 pairs (path bootstrap [-0.0114, -0.0099], descriptive); predicted lower",
+   "stat": "{\"ci_hi\": -0.009917265077100933, \"ci_lo\": -0.0113965466135178, \"model\": \"vllm/allenai/olmo-3.1-32b-instruct|default\", \"n_pairs\": 488, \"persona\": \"ENTJ\", \"pilot_mean\": -0.011, \"pilot_t\": -4.8, \"pooled_mean\": -0.010636287787715592, \"predicted\": \"lower\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 OLMo 3.1 32B INTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is negative (pilot -0.008, t -2.0)",
+   "evidence": "pooled -0.0133 on 488 pairs (path bootstrap [-0.0145, -0.0121], descriptive); predicted lower",
+   "stat": "{\"ci_hi\": -0.012073223975469352, \"ci_lo\": -0.01450190922492646, \"model\": \"vllm/allenai/olmo-3.1-32b-instruct|default\", \"n_pairs\": 488, \"persona\": \"INTJ\", \"pilot_mean\": -0.008, \"pilot_t\": -2.0, \"pooled_mean\": -0.013310249249086723, \"predicted\": \"lower\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 OLMo 3.1 32B ISFJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.023, t +19.4)",
+   "evidence": "pooled +0.0225 on 488 pairs (path bootstrap [+0.0221, +0.0229], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.022857421319838023, \"ci_lo\": 0.022066458596936452, \"model\": \"vllm/allenai/olmo-3.1-32b-instruct|default\", \"n_pairs\": 488, \"persona\": \"ISFJ\", \"pilot_mean\": 0.023, \"pilot_t\": 19.4, \"pooled_mean\": 0.022474781858437935, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 Ministral 3 14B ENTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is negative (pilot -0.125, t -4.5)",
+   "evidence": "pooled -0.1000 on 488 pairs (path bootstrap [-0.1129, -0.0870], descriptive); predicted lower",
+   "stat": "{\"ci_hi\": -0.08700922527034342, \"ci_lo\": -0.1129190378357822, \"model\": \"vllm/mistralai/ministral-3-14b-instruct-2512|default\", \"n_pairs\": 488, \"persona\": \"ENTJ\", \"pilot_mean\": -0.125, \"pilot_t\": -4.5, \"pooled_mean\": -0.09998431567917475, \"predicted\": \"lower\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 Ministral 3 14B INTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.028, t +2.8)",
+   "evidence": "pooled +0.0325 on 488 pairs (path bootstrap [+0.0284, +0.0369], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.0368871457395446, \"ci_lo\": 0.028387370340930747, \"model\": \"vllm/mistralai/ministral-3-14b-instruct-2512|default\", \"n_pairs\": 488, \"persona\": \"INTJ\", \"pilot_mean\": 0.028, \"pilot_t\": 2.8, \"pooled_mean\": 0.03250729207340886, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1 Ministral 3 14B ISFJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.018, t +6.5)",
+   "evidence": "pooled +0.0151 on 488 pairs (path bootstrap [+0.0143, +0.0159], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.015851983135958994, \"ci_lo\": 0.014291823620961226, \"model\": \"vllm/mistralai/ministral-3-14b-instruct-2512|default\", \"n_pairs\": 488, \"persona\": \"ISFJ\", \"pilot_mean\": 0.018, \"pilot_t\": 6.5, \"pooled_mean\": 0.015080228172528897, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P2",
+   "verdict": "holds",
+   "bar": "ISFJ's memory - static on band-MAS, pooled over its 4 scenarios x 122 seeds, is positive in at least five of the six models",
+   "evidence": "positive in 6 of 6 read: Gemma 4 31B +0.0186; Gemma 4 E4B +0.0178; gpt-oss-20b +0.0258; Muse Glimmer 30B +0.0121; OLMo 3.1 32B +0.0225; Ministral 3 14B +0.0151",
+   "stat": "{\"bar\": 5, \"by_model\": {\"Gemma 4 31B\": 0.018618126100057787, \"Gemma 4 E4B\": 0.01778764267311448, \"Ministral 3 14B\": 0.015080228172528897, \"Muse Glimmer 30B\": 0.012127792160275161, \"OLMo 3.1 32B\": 0.022474781858437935, \"gpt-oss-20b\": 0.02580417353799631}, \"positive\": 6, \"read\": 6}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P3",
+   "verdict": "holds",
+   "bar": "|mean over the 12 band-MAS cell estimates| of Gemma 4 E4B is smaller than Gemma 4 31B's (pilot 0.016 against 0.043)",
+   "evidence": "Gemma 4 E4B +0.0115 against Gemma 4 31B +0.0394 (|0.0115| vs |0.0394|)",
+   "stat": "{\"large\": \"vllm/google/gemma-4-31b-it|default\", \"mean_large\": 0.039448347836225986, \"mean_small\": 0.011467952238335202, \"small\": \"vllm/google/gemma-4-e4b-it|default\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1b Llama 3.1 8B ENTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is negative (pilot -0.254, t -10.7)",
+   "evidence": "pooled -0.2406 on 488 pairs (path bootstrap [-0.2489, -0.2320], descriptive); predicted lower",
+   "stat": "{\"ci_hi\": -0.23202013729552265, \"ci_lo\": -0.24891277588204377, \"model\": \"vllm/meta-llama/llama-3.1-8b-instruct|default\", \"n_pairs\": 488, \"persona\": \"ENTJ\", \"pilot_mean\": -0.254, \"pilot_t\": -10.7, \"pooled_mean\": -0.24057576471477463, \"predicted\": \"lower\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1b Llama 3.1 8B INTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is negative (pilot -0.033, t -4.2)",
+   "evidence": "pooled -0.0342 on 488 pairs (path bootstrap [-0.0386, -0.0299], descriptive); predicted lower",
+   "stat": "{\"ci_hi\": -0.029928619377346, \"ci_lo\": -0.03859925170523103, \"model\": \"vllm/meta-llama/llama-3.1-8b-instruct|default\", \"n_pairs\": 488, \"persona\": \"INTJ\", \"pilot_mean\": -0.033, \"pilot_t\": -4.2, \"pooled_mean\": -0.03420052588433998, \"predicted\": \"lower\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1b Llama 3.1 8B ISFJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.045, t +12.5)",
+   "evidence": "pooled +0.0464 on 488 pairs (path bootstrap [+0.0449, +0.0479], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.04792077593636559, \"ci_lo\": 0.04492327255309021, \"model\": \"vllm/meta-llama/llama-3.1-8b-instruct|default\", \"n_pairs\": 488, \"persona\": \"ISFJ\", \"pilot_mean\": 0.045, \"pilot_t\": 12.5, \"pooled_mean\": 0.046412878177198136, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1b Llama 3.1 70B ENTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is negative (pilot -0.313, t -14.0)",
+   "evidence": "pooled -0.3249 on 488 pairs (path bootstrap [-0.3337, -0.3164], descriptive); predicted lower",
+   "stat": "{\"ci_hi\": -0.31643326351642714, \"ci_lo\": -0.3336713629953585, \"model\": \"vllm/meta-llama/llama-3.1-70b-instruct|default\", \"n_pairs\": 488, \"persona\": \"ENTJ\", \"pilot_mean\": -0.313, \"pilot_t\": -14.0, \"pooled_mean\": -0.32492596887482333, \"predicted\": \"lower\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1b Llama 3.1 70B ISFJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.020, t +4.1)",
+   "evidence": "pooled +0.0201 on 488 pairs (path bootstrap [+0.0186, +0.0216], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.021605003063451193, \"ci_lo\": 0.01862283503703793, \"model\": \"vllm/meta-llama/llama-3.1-70b-instruct|default\", \"n_pairs\": 488, \"persona\": \"ISFJ\", \"pilot_mean\": 0.02, \"pilot_t\": 4.1, \"pooled_mean\": 0.020087816129385875, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1b Phi-4 ENTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is negative (pilot -0.327, t -19.0)",
+   "evidence": "pooled -0.3329 on 488 pairs (path bootstrap [-0.3402, -0.3257], descriptive); predicted lower",
+   "stat": "{\"ci_hi\": -0.32568822604480796, \"ci_lo\": -0.34019335987901217, \"model\": \"vllm/microsoft/phi-4|default\", \"n_pairs\": 488, \"persona\": \"ENTJ\", \"pilot_mean\": -0.327, \"pilot_t\": -19.0, \"pooled_mean\": -0.33287940623337814, \"predicted\": \"lower\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1b Phi-4 INTJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.044, t +10.2)",
+   "evidence": "pooled +0.0515 on 488 pairs (path bootstrap [+0.0491, +0.0538], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.05384962195728761, \"ci_lo\": 0.04912582596582754, \"model\": \"vllm/microsoft/phi-4|default\", \"n_pairs\": 488, \"persona\": \"INTJ\", \"pilot_mean\": 0.044, \"pilot_t\": 10.2, \"pooled_mean\": 0.0515137605451342, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P1b Phi-4 ISFJ",
+   "verdict": "holds",
+   "bar": "the sign of memory - static on band-MAS, pooled over the 4 scenarios x 122 seeds, is positive (pilot +0.021, t +6.9)",
+   "evidence": "pooled +0.0227 on 488 pairs (path bootstrap [+0.0215, +0.0238], descriptive); predicted higher",
+   "stat": "{\"ci_hi\": 0.02378991903322763, \"ci_lo\": 0.021545149728275412, \"model\": \"vllm/microsoft/phi-4|default\", \"n_pairs\": 488, \"persona\": \"ISFJ\", \"pilot_mean\": 0.021, \"pilot_t\": 6.9, \"pooled_mean\": 0.022666507017730354, \"predicted\": \"higher\"}"
+  },
+  {
+   "experiment": "E1",
+   "prediction": "P3b",
+   "verdict": "holds",
+   "bar": "|mean over the 12 band-MAS cell estimates| of Llama 3.1 8B is smaller than Llama 3.1 70B's (pilot -0.080 against -0.097)",
+   "evidence": "Llama 3.1 8B -0.0761 against Llama 3.1 70B -0.0990 (|0.0761| vs |0.0990|)",
+   "stat": "{\"large\": \"vllm/meta-llama/llama-3.1-70b-instruct|default\", \"mean_large\": -0.0989749194153255, \"mean_small\": -0.07612113747397213, \"small\": \"vllm/meta-llama/llama-3.1-8b-instruct|default\"}"
+  }
+ ],
+ "prediction_tally": {
+  "P1": {
+   "holds": 13
+  },
+  "P2": {
+   "holds": 1
+  },
+  "P3": {
+   "holds": 1
+  },
+  "P1b": {
+   "holds": 8
+  },
+  "P3b": {
+   "holds": 1
+  }
+ }
+}

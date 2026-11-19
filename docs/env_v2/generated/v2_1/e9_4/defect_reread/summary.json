@@ -1,6 +1,7 @@
 {
  "basis": "DECISION_LOG P9-58 (3)",
  "experiments": [
+  "E1",
   "E2",
   "E3",
   "E4",
@@ -9,6 +10,38 @@
   "E8",
   "E9"
  ],
+ "experiments_tabled_last": [
+  "E1"
+ ],
+ "rows_kept_from_earlier_tables": {
+  "predictions.csv": [
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E7",
+   "E8",
+   "E9"
+  ],
+  "claims.csv": [
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E7",
+   "E8",
+   "E9"
+  ],
+  "claim_flips.csv": [
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E7",
+   "E8",
+   "E9"
+  ]
+ },
  "variants": {
   "clean": "without vllm/google/gemma-4-e4b-it|default and vllm/meta-llama/llama-3.1-8b-instruct|default",
   "unflagged": "without the runs diag_value_conservation flagged (descriptive only)"
@@ -20,11 +53,12 @@
   "clean": 127390,
   "unflagged": 179163
  },
- "per_run_mech_rows": {
-  "registered": 5903,
-  "clean": 3503,
-  "unflagged": 5736
+ "per_run_rows_earlier": {
+  "registered": 186286,
+  "clean": 127390,
+  "unflagged": 179163
  },
+ "per_run_mech_rows": {},
  "predictions_moved": {
   "clean": [
    {
@@ -56,6 +90,42 @@
     "prediction": "P3",
     "registered": "holds",
     "clean": "fails"
+   },
+   {
+    "experiment": "E1",
+    "prediction": "P1 Gemma 4 E4B INTJ",
+    "registered": "holds",
+    "clean": "unevaluated"
+   },
+   {
+    "experiment": "E1",
+    "prediction": "P3",
+    "registered": "holds",
+    "clean": "unevaluated"
+   },
+   {
+    "experiment": "E1",
+    "prediction": "P1b Llama 3.1 8B ENTJ",
+    "registered": "holds",
+    "clean": "unevaluated"
+   },
+   {
+    "experiment": "E1",
+    "prediction": "P1b Llama 3.1 8B INTJ",
+    "registered": "holds",
+    "clean": "unevaluated"
+   },
+   {
+    "experiment": "E1",
+    "prediction": "P1b Llama 3.1 8B ISFJ",
+    "registered": "holds",
+    "clean": "unevaluated"
+   },
+   {
+    "experiment": "E1",
+    "prediction": "P3b",
+    "registered": "holds",
+    "clean": "unevaluated"
    }
   ],
   "unflagged": [
@@ -85,10 +155,11 @@
    "lost": 0
   },
   "unflagged": {
-   "gained": 22,
-   "lost": 132
+   "gained": 23,
+   "lost": 137
   }
  },
+ "registered_rerun_evidence_text_differs_earlier": [],
  "runs": [
   {
    "experiment": "E5",
@@ -236,7 +307,28 @@
    "rc": 0,
    "seconds": 684.5,
    "analyser_sha256": "dea0ab22f619da540240786aa564e5550a66e8fecc7d60686df86b1f3705ff02"
+  },
+  {
+   "experiment": "E1",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 781.7,
+   "analyser_sha256": "ad4a73bf91937f7c0504f86dc5e52ef3b00e474351a269ef17f946e9e05f98c8"
+  },
+  {
+   "experiment": "E1",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 656.4,
+   "analyser_sha256": "ad4a73bf91937f7c0504f86dc5e52ef3b00e474351a269ef17f946e9e05f98c8"
+  },
+  {
+   "experiment": "E1",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 783.0,
+   "analyser_sha256": "ad4a73bf91937f7c0504f86dc5e52ef3b00e474351a269ef17f946e9e05f98c8"
   }
  ],
- "generated_utc": "2026-11-15T11:07:37Z"
+ "generated_utc": "2026-11-19T11:07:59Z"
 }
