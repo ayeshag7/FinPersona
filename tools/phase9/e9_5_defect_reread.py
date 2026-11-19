@@ -4,6 +4,7 @@ reported beside its verdict.
     python -m tools.phase9.e9_5_defect_reread --stage run [--experiments E1 E2 E3 E4 E5 E7 E8 E9]
            [--variants registered clean unflagged] [--work DIR] [--jobs N]
     python -m tools.phase9.e9_5_defect_reread --stage tables [--work DIR]
+    python -m tools.phase9.e9_5_defect_reread --stage e6pilot
 
 The variants
     registered  the record as registered, re-run through this driver.  The tables stage refuses to write unless it
@@ -29,6 +30,9 @@ read is re-implemented here.  Two inputs come from per-step series that the per-
 E1, the headline (P9-64), reads `per_run.csv` like E2-E8; its static arm's cash share comes from the record's
 `selection/per_run.csv`, joined on the run, so each variant reads the cash share of exactly the runs it holds.
 The tables stage replaces the rows of the experiments it is given and keeps every other experiment's rows.
+The E6 pilot's P2 (`PREREG_PHASE_9_STAGE2_E6_PILOT.md` 4; P9-47) is not in `per_run.csv`: `--stage e6pilot` recomputes
+its ratios from the pilot's scored table and the headline's, through the pilot's own `sigma_table`, in the three
+variants, and writes `e6_pilot_p2.csv` beside the tables.  The registered variant must give the committed ratios back.
 E9 reads `stats_e9_mech/per_run_mech.csv` and the committed `mech/` files, with its paths passed to its `main()`.
 Llama 3.1 8B is one of its anchors, so the clean variant reads Phi-4 and Gemma 4 31B; the unflagged variant drops the
 flagged stage-C runs and the flagged vLLM twins, which are headline runs.  P0, P1 and P3 read `mech/` files, not the
@@ -227,6 +231,79 @@ def variant_salience(sal: dict, variant: str):
         s["assembled_from_parts"] = [p for p in s.get("assembled_from_parts", []) if p.get("model") not in TWO]
         return s
     return None                                     # unflagged: the run trees are on the cluster
+
+
+# ---------------------------------------------------------------------------------------------------- the E6 pilot
+PILOT_MANIFEST = "e9_4_context_pilot"
+PILOT_KEY = ["Model", "Persona", "Arm", "Scenario", "Seed"]
+PILOT_BAR = 2.0                                   # the pilot's P2: max(r, 1/r) <= 2
+
+
+def _drop_flagged_runs(df: pd.DataFrame, flagged: pd.DataFrame, labels) -> pd.DataFrame:
+    """`df` without the scan's flagged runs of the given experiment labels; every one of them inside `df`'s models
+    must match exactly one row."""
+    f = flagged[(flagged["flag"] == "flagged") & flagged["experiment"].isin(labels)]
+    f = f.assign(Model=f["Model"] + "|default")[PILOT_KEY].drop_duplicates()
+    f = f[f["Model"].isin(set(df["Model"]))]
+    hit = df[PILOT_KEY].merge(f.assign(_f=1), on=PILOT_KEY, how="left")["_f"].notna().to_numpy()
+    if int(hit.sum()) != len(f):
+        raise SystemExit(f"{len(f)} flagged runs of {labels} but {int(hit.sum())} rows match them")
+    return df[~hit].reset_index(drop=True)
+
+
+def e6_pilot_ratios(pilot: pd.DataFrame, head: pd.DataFrame) -> pd.DataFrame:
+    """The pilot's P2 per model: level-5 stateful sigma_d of memory - static on band-MAS (`e9_4_context_pilot.sigma_table`)
+    against the stateless sigma_d, the RMS over the headline's 12 cells of the seed-level differences' sd
+    (`e9_4_select.noise_table`'s `sigma_rms_bm`), and the factor max(r, 1/r)."""
+    from tools.phase9 import e9_4_context_pilot as CP
+    from tools.stats_v2 import seed_level_pairs
+    sig = CP.sigma_table(CP.frame(pilot), ["band_mas"])
+    s5 = sig[sig["Level"] == "5"].set_index("Model")
+    pairs = seed_level_pairs(head, "band_mas", "memory", "static")
+    sd = pairs.groupby(["Model", "Persona", "Scenario_Cell"])["d"].std(ddof=1)
+    rms = np.sqrt((sd ** 2).groupby(level="Model").mean())
+    out = pd.DataFrame({"sigma_level5": s5["sigma"], "n_pairs_level5": s5["n_pairs"],
+                        "sigma_stateless_rms": rms.reindex(s5.index),
+                        "n_pairs_stateless": pairs.groupby("Model").size().reindex(s5.index)})
+    out["ratio"] = out["sigma_level5"] / out["sigma_stateless_rms"]
+    out["factor"] = np.maximum(out["ratio"], 1 / out["ratio"])
+    out["within_bar"] = out["factor"] <= PILOT_BAR
+    return out.reset_index()
+
+
+def stage_e6pilot(out_dir: str = TABLES) -> pd.DataFrame:
+    """P2 of the E6 pilot in the three variants; the registered one must equal the committed `summary.json`'s rows."""
+    pilot = pd.read_csv(os.path.join(E94, "per_run_context_pilot.csv"))
+    pilot = pilot[pilot["Manifest"] == PILOT_MANIFEST]
+    pr = pd.read_csv(os.path.join(E94, "per_run.csv"))
+    head = pr[pr["Manifest"].isin(SCAN_MANIFEST[k] for k in ("headline", "headline (B2)"))]
+    head = head[head["Model"].isin(set(pilot["Model"]))]
+    flagged = pd.read_csv(FLAGGED)
+    rows = []
+    for v in VARIANTS:
+        if v == "registered":
+            p, h = pilot, head
+        elif v == "clean":
+            p, h = pilot[~pilot["Model"].isin(TWO)], head[~head["Model"].isin(TWO)]
+        else:
+            p = _drop_flagged_runs(pilot, flagged, ("E6 pilot",))
+            h = _drop_flagged_runs(head, flagged, ("headline", "headline (B2)"))
+        r = e6_pilot_ratios(p, h)
+        r.insert(0, "variant", v)
+        r["p2_verdict_in_variant"] = "holds" if bool(r["within_bar"].all()) else "fails"
+        rows.append(r)
+    t = pd.concat(rows, ignore_index=True)
+    committed = json.load(open(os.path.join(E94, "context_pilot", "summary.json"), encoding="utf-8"))
+    p2 = {r["Model"]: r["ratio"] for p in committed["predictions"] if p["id"] == "P2" for r in p["rows"]}
+    reg = t[t["variant"] == "registered"].set_index("Model")["ratio"]
+    # the committed ratios read `selection/noise_seeds.csv`, whose RMS is written to 6 significant figures
+    if set(p2) != set(reg.index) or any(abs(reg[m] - p2[m]) > 1e-5 * abs(p2[m]) for m in p2):
+        raise SystemExit(f"the registered variant does not give the committed P2 ratios back: {dict(reg)} against {p2}")
+    os.makedirs(out_dir, exist_ok=True)
+    t.to_csv(os.path.join(out_dir, "e6_pilot_p2.csv"), index=False, lineterminator="\n")
+    print(t[["variant", "Model", "n_pairs_level5", "sigma_level5", "sigma_stateless_rms", "factor", "within_bar",
+             "p2_verdict_in_variant"]].round(4).to_string(index=False))
+    return t
 
 
 # ---------------------------------------------------------------------------------------------------- the run stage
@@ -531,7 +608,7 @@ def stage_tables(work: str, experiments: List[str], out_dir: str = TABLES) -> di
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=("run", "tables"), required=True)
+    ap.add_argument("--stage", choices=("run", "tables", "e6pilot"), required=True)
     ap.add_argument("--experiments", nargs="+", default=list(EXPERIMENTS), choices=list(EXPERIMENTS))
     ap.add_argument("--variants", nargs="+", default=list(VARIANTS), choices=list(VARIANTS))
     ap.add_argument("--work", default=WORK)
@@ -541,6 +618,9 @@ def main(argv=None) -> int:
     if a.stage == "run":
         rs = stage_run(a.work, a.experiments, a.variants, a.jobs)
         return 0 if all(r["rc"] in (0, None) for r in rs) else 1
+    if a.stage == "e6pilot":
+        stage_e6pilot(a.out)
+        return 0
     stage_tables(a.work, a.experiments, a.out)
     return 0
 

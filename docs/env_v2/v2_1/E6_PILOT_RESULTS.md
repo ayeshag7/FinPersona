@@ -40,9 +40,19 @@ P9-62):
     one run's share cannot be taken out.
 - **P2, the noise.** It fails in both re-reads, on OLMo (6.17) and Ministral (2.95), whose runs carry no flag.
 
-E4B's σ_d, and with it its factor of 1.88, is still not final. Recomputing it without its flagged runs needs the run
-tree on the cluster, and whatever it gives cannot move P2. E6 proper runs with the defect removed in its run driver
-(J10 (b), P9-58).
+**E4B's and Llama 3.1 8B's own factors without their flagged runs** (19 Nov, `DECISION_LOG.md` P9-65; descriptive):
+* It did not need the run tree after all. The pilot's scored table and the scan's list are both committed, and
+  `e9_5_defect_reread --stage e6pilot` recomputes P2's ratios through the pilot's own `sigma_table`, in all three
+  variants (`defect_reread/e6_pilot_p2.csv`).
+* Its registered variant gives the committed ratios back to six significant figures, the precision at which
+  `noise_seeds.csv` stores the stateless RMS.
+* **E4B: 1.88 becomes 2.17**, above the bar of 2. That is σ_d 0.0991 at level 5 on 53 of its 96 pairs, against a
+  stateless RMS of 0.0456 on 914 of its 1,464 pairs.
+* **Llama 3.1 8B: 3.15 becomes 3.03**, on 94 pairs.
+* P2 fails as registered, so its verdict cannot move. Without the flagged runs it fails on all four models rather than
+  three.
+
+E6 proper runs with the defect removed in its run driver (J10 (b), P9-58).
 
 ---
 
@@ -290,3 +300,4 @@ No number in this document comes from outside the repository, and none is marked
 | `per_run_context_pilot.csv` (3,059 rows), `.meta.json` | 0 score errors | read (the `score_error` column only) | what ran, correction 2 |
 | `verify_context_pilot.json` | 755 of 768 for OLMo, 768 of 768 for the others, 0 mismatched, complete false | read | what ran |
 | `tools/phase9/e9_4_context_pilot.py` at `b5baebb` (`gates_table`, `prediction_p2`) | the NaN count; headroom against `SERVED_MAX_LEN` = 65,536; the symmetric factor | read (code, the committed version the pilot ran) | corrections 2–4 |
+| `defect_reread/e6_pilot_p2.csv` (19 Nov; `e9_5_defect_reread --stage e6pilot`) | P2's ratios in the three variants: E4B 2.17 on 53 pairs and Llama 3.1 8B 3.03 on 94 without the flagged runs | computed from `per_run_context_pilot.csv`, `per_run.csv` and `scan_1115/flagged_runs.csv`; the registered variant equals `summary.json` to six figures | the harness defect |

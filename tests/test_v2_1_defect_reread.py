@@ -348,3 +348,36 @@ def test_tables_keep_the_rows_of_experiments_not_tabled_now(tmp_path, monkeypatc
     assert sorted(q["experiment"]) == ["E2", "E7"] and s["rows_kept_from_earlier_tables"]["predictions.csv"] == ["E7"]
     assert s["experiments"] == ["E2", "E7"] and s["experiments_tabled_last"] == ["E2"]
     assert {"experiment": "E7", "prediction": "P5", "registered": "holds", "clean": "fails"} in s["predictions_moved"]["clean"]
+
+
+def test_e6_pilot_p2_ratio_and_the_flagged_filter():
+    import numpy as np
+    rng = np.random.default_rng(0)
+    pilot, head = [], []
+    for p in ("ISFJ", "ENTJ"):
+        for sc in ("flat", "crash"):
+            for s in range(5001, 5011):
+                base = rng.random()
+                d = 0.2 * rng.standard_normal()
+                pilot += [{"Manifest": D.PILOT_MANIFEST, "Model": E4B, "Persona": p, "Arm": a, "Scenario": sc, "Seed": s,
+                           "band_mas": base + (d if a.endswith("memory") else 0.0)}
+                          for a in ("stateful_r5_static", "stateful_r5_memory")]
+            for s in range(10001, 10011):
+                base = rng.random()
+                d = 0.1 * rng.standard_normal()
+                head += [{"Model": E4B, "Persona": p, "Arm": a, "Scenario": sc, "Seed": s,
+                          "band_mas": base + (d if a == "memory" else 0.0)} for a in ("static", "memory")]
+    pilot, head = pd.DataFrame(pilot), pd.DataFrame(head)
+    r = D.e6_pilot_ratios(pilot, head).iloc[0]
+    from tools.phase9.e9_2_pilot import sigma_r1
+    from tools.phase9 import e9_4_context_pilot as CP
+    s5 = sigma_r1(CP.frame(pilot), "band_mas")["sigma_d_R1"]
+    hd = head.pivot_table(index=["Persona", "Scenario", "Seed"], columns="Arm", values="band_mas")
+    rms = float(np.sqrt(((hd["memory"] - hd["static"]).groupby(level=["Persona", "Scenario"]).std(ddof=1) ** 2).mean()))
+    assert abs(r["sigma_level5"] - s5) < 1e-12 and abs(r["sigma_stateless_rms"] - rms) < 1e-12
+    assert abs(r["factor"] - max(s5 / rms, rms / s5)) < 1e-12 and r["n_pairs_level5"] == 40
+    fl = pd.DataFrame([{"experiment": "E6 pilot", "flag": "flagged", "Model": E4B.split("|")[0], "Persona": "ISFJ",
+                        "Arm": "stateful_r5_memory", "Scenario": "flat", "Seed": 5001}])
+    assert len(D._drop_flagged_runs(pilot, fl, ("E6 pilot",))) == len(pilot) - 1
+    with pytest.raises(SystemExit, match="rows match them"):
+        D._drop_flagged_runs(pilot, fl.assign(Seed=4999), ("E6 pilot",))
