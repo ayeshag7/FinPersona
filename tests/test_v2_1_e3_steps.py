@@ -232,3 +232,37 @@ def test_analyser_end_to_end_with_and_without_the_per_step_files(tmp_path, monke
     pre = pd.read_csv(out / "steps_preconditions.csv")
     assert set(pre["Arm"]) == set(S.ARMS) and pre["retry_day_share"].iloc[0] == pytest.approx(1 / 200)
     assert (out / "p2_swapped_cash_share.csv").exists()
+
+
+def test_variant_split_and_merge(tmp_path, monkeypatch):
+    """The registered and unflagged computations as two jobs, put back together by the merge."""
+    root, out = str(tmp_path / "results"), str(tmp_path / "out")
+    for p in PERSONAS:
+        for arm in S.ARMS:
+            for sc in SCENARIOS:
+                for seed in (10001, 10002):
+                    write_run(root, MODEL, p, arm, sc, seed, {"ISFJ": 0.8, "INTJ": 0.5, "ENTJ": 0.2}[p] + 0.01 * seed % 3)
+    for sc in SCENARIOS:
+        for seed in (10001, 10002):
+            write_run(root, MODEL, "NONE", "trader", sc, seed, 0.5)
+    monkeypatch.setattr(S, "EXPECTED", {"persona_runs": 3 * 3 * 4 * 2, "trader_runs": 4 * 2})
+    monkeypatch.setattr(S, "shares", lambda d, n_boot, n_jobs, tag, model, out_dir: {
+        "identified": True, "tag": tag, "n_runs": int(d.drop_duplicates(S.RUN_ID).shape[0]), "windows": []})
+    fl = tmp_path / "flagged.csv"
+    pd.DataFrame({"experiment": ["E3", "E3"], "Model": ["vllm/x/y"] * 2, "Persona": ["ENTJ", "ISFJ"],
+                  "Arm": ["static", "swapped"], "Scenario": ["flat", "crash"], "Seed": [10001, 10002],
+                  "flag": ["flagged"] * 2, "run": ["a__rep0", "b__rep0"]}).to_csv(fl, index=False)
+    S.stage_model([MODEL], root, 0, 1, out, str(fl), "registered")
+    reg = json.load(open(os.path.join(out, f"{S._slug(MODEL)}_steps.json"), encoding="utf-8"))
+    assert reg["n_flagged"] == 2 and "unflagged" not in reg and reg["shares"]["n_runs"] == 80
+    assert not os.path.exists(os.path.join(out, f"{S._slug(MODEL)}_steps_unflagged.json"))
+    S.stage_model([MODEL], root, 0, 1, out, str(fl), "unflagged")
+    unf = json.load(open(os.path.join(out, f"{S._slug(MODEL)}_steps_unflagged.json"), encoding="utf-8"))
+    assert unf["unflagged"]["n_runs_dropped"] == 2 and unf["unflagged"]["shares"]["n_runs"] == 78
+    assert "shares" not in unf and "gate" not in unf
+    doc = S.stage_merge(out, [MODEL])
+    m = doc["models"][MODEL]
+    assert m["shares"]["tag"] == "" and m["unflagged"]["shares"]["tag"] == "_unflagged"
+    assert m["gate"]["persona_arms"]["n"] == 72 and m["unflagged"]["gate"]["persona_arms"]["n"] == 70
+    runs = pd.read_csv(os.path.join(out, "steps_runs.csv"))
+    assert len(runs) == 80 and int(runs["flagged"].sum()) == 2

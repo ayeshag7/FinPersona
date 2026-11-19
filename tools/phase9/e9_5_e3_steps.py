@@ -3,7 +3,7 @@ frame, the persona side of the day-1 gate, and one row per run of the cash-share
 CSVs are.
 
     (cluster) python -u -m tools.phase9.e9_5_e3_steps --stage model --models KEY --results RESULTS --out DIR
-              [--n_boot 200] [--n_jobs 40] [--flagged FLAGGED_RUNS_CSV]
+              [--n_boot 200] [--n_jobs 40] [--flagged FLAGGED_RUNS_CSV] [--variant both|registered|unflagged]
     (cluster) python -u -m tools.phase9.e9_5_e3_steps --stage merge --out DIR
 
 `e9_5_e3_analyse.py` reads the merged `steps_summary.json` and `steps_runs.csv` for P1, P2 and P4, and reports them
@@ -33,7 +33,9 @@ Per model:
     label (P8-14), and is written as such.
 
 *   **Without the flagged runs** (P9-58 (3), descriptive only): when `--flagged` lists any of this model's E3 runs, the
-    shares and the gate are computed a second time on the frame without them.
+    shares and the gate are computed a second time on the frame without them.  `--variant registered` and `--variant
+    unflagged` split the two computations into two jobs (`<slug>_steps.json`, `<slug>_steps_unflagged.json`), which
+    the merge puts back together; `both`, the default, runs them one after the other.
 """
 from __future__ import annotations
 
@@ -191,7 +193,9 @@ def shares(d: pd.DataFrame, n_boot: int, n_jobs: int, tag: str, model: str, out_
     return r
 
 
-def analyse_model(model: str, results: str, n_boot: int, n_jobs: int, out_dir: str, flagged_path: Optional[str]) -> dict:
+def analyse_model(model: str, results: str, n_boot: int, n_jobs: int, out_dir: str, flagged_path: Optional[str],
+                  variant: str = "both") -> dict:
+    """The model's record; `variant` picks the registered computation, the one without the flagged runs, or both."""
     t0 = time.time()
     files = run_files(results, model)
     d = load_runs(files)
@@ -209,36 +213,48 @@ def analyse_model(model: str, results: str, n_boot: int, n_jobs: int, out_dir: s
         return rec
     fl = flagged_runs(flagged_path, model)
     runs = mark_flagged(runs, fl)
-    runs.to_csv(os.path.join(out_dir, f"{_slug(model)}_runs.csv"), index=False, lineterminator="\n")
     rec["n_flagged"] = int(runs["flagged"].sum())
     rec["flagged_source"] = os.path.basename(flagged_path) if flagged_path else None
-
-    rec["shares"] = shares(d, n_boot, n_jobs, "", model, out_dir)
-    rec["gate"] = _jsonable(gate(d))
-    print(f"  gate: AUC {rec['gate']['auc']} (three personas, every persona arm), "
-          f"{rec['gate']['static_arm_only'].get('auc')} (static only), "
-          f"{rec['gate']['gate_tables_population'].get('auc')} (gate_tables' population, NONE inside); null NOT COMPUTABLE",
-          flush=True)
-    if rec["n_flagged"]:
-        bad = runs[runs["flagged"]][RUN_ID]
-        key = d[RUN_ID].astype(str).agg("|".join, axis=1)
-        drop = set(bad.astype(str).agg("|".join, axis=1))
-        du = d[~key.isin(drop)].reset_index(drop=True)
-        rec["unflagged"] = {"n_runs_dropped": int(len(drop)), "shares": shares(du, n_boot, n_jobs, "_unflagged", model, out_dir),
+    if variant in ("both", "registered"):
+        runs.to_csv(os.path.join(out_dir, f"{_slug(model)}_runs.csv"), index=False, lineterminator="\n")
+        rec["shares"] = shares(d, n_boot, n_jobs, "", model, out_dir)
+        rec["gate"] = _jsonable(gate(d))
+        print(f"  gate: AUC {rec['gate']['auc']} (three personas, every persona arm), "
+              f"{rec['gate']['static_arm_only'].get('auc')} (static only), "
+              f"{rec['gate']['gate_tables_population'].get('auc')} (gate_tables' population, NONE inside); null NOT "
+              f"COMPUTABLE", flush=True)
+    if rec["n_flagged"] and variant in ("both", "unflagged"):
+        # an anti-join on the run's identity (merge matches a missing crash discount to a missing one; a string key
+        # does not survive pandas 3, whose astype(str) keeps NaN missing)
+        bad = runs.loc[runs["flagged"], RUN_ID].drop_duplicates()
+        hit = d[RUN_ID].merge(bad.assign(_drop=1), on=RUN_ID, how="left")["_drop"].notna().to_numpy()
+        du = d[~hit].reset_index(drop=True)
+        n_drop = int(len(d.drop_duplicates(RUN_ID))) - int(len(du.drop_duplicates(RUN_ID)))
+        if n_drop != len(bad):
+            raise SystemExit(f"{model}: {len(bad)} flagged runs but {n_drop} runs left the frame")
+        rec["unflagged"] = {"n_runs_dropped": n_drop, "shares": shares(du, n_boot, n_jobs, "_unflagged", model, out_dir),
                             "gate": _jsonable(gate(du))}
     rec["seconds"] = round(time.time() - t0, 1)
     return rec
 
 
 # ---------------------------------------------------------------------------------------------------- stages
-def stage_model(models: List[str], results: str, n_boot: int, n_jobs: int, out_dir: str, flagged: Optional[str]) -> None:
+def stage_model(models: List[str], results: str, n_boot: int, n_jobs: int, out_dir: str, flagged: Optional[str],
+                variant: str = "both") -> None:
     os.makedirs(out_dir, exist_ok=True)
     for model in models:
-        print(f"\n=== {model} ===", flush=True)
-        rec = analyse_model(model, results, n_boot, n_jobs, out_dir, flagged)
-        rec.update({"model": model, "n_boot": n_boot, "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-        json.dump(_jsonable(rec), open(os.path.join(out_dir, f"{_slug(model)}_steps.json"), "w", encoding="utf-8"),
-                  indent=1)
+        print(f"\n=== {model} ({variant}) ===", flush=True)
+        rec = analyse_model(model, results, n_boot, n_jobs, out_dir, flagged, variant)
+        rec.update({"model": model, "n_boot": n_boot, "variant": variant,
+                    "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        if variant == "unflagged":
+            if not rec.get("n_flagged"):
+                print("  no flagged run: nothing to compute without them", flush=True)
+                continue
+            rec = {k: rec[k] for k in ("model", "n_flagged", "flagged_source", "unflagged", "seconds", "n_boot",
+                                       "variant", "generated_utc", "runs", "skipped") if k in rec}
+        name = f"{_slug(model)}_steps{'_unflagged' if variant == 'unflagged' else ''}.json"
+        json.dump(_jsonable(rec), open(os.path.join(out_dir, name), "w", encoding="utf-8"), indent=1)
 
 
 def stage_merge(out_dir: str, models: Optional[List[str]] = None) -> dict:
@@ -256,6 +272,16 @@ def stage_merge(out_dir: str, models: Optional[List[str]] = None) -> dict:
             doc["models"][m] = {"skipped": "no part written"}
             continue
         doc["models"][m] = json.load(open(p, encoding="utf-8"))
+        u = os.path.join(out_dir, f"{_slug(m)}_steps_unflagged.json")
+        if os.path.exists(u):                          # the second computation, run as its own job
+            uu = json.load(open(u, encoding="utf-8"))
+            if uu.get("n_flagged") != doc["models"][m].get("n_flagged"):
+                raise SystemExit(f"{m}: the two parts disagree on the flagged runs ({uu.get('n_flagged')} against "
+                                 f"{doc['models'][m].get('n_flagged')})")
+            doc["models"][m]["unflagged"] = uu["unflagged"]
+            doc["models"][m]["seconds_unflagged"] = uu.get("seconds")
+        if int(doc["models"][m].get("n_flagged") or 0) and "unflagged" not in doc["models"][m]:
+            print(f"  WARNING: {m} has {doc['models'][m]['n_flagged']} flagged runs and no computation without them")
         r = os.path.join(out_dir, f"{_slug(m)}_runs.csv")
         if os.path.exists(r):
             runs.append(pd.read_csv(r))
@@ -275,11 +301,12 @@ def main(argv=None) -> int:
     ap.add_argument("--n_jobs", type=int, default=1)
     ap.add_argument("--flagged", default="", help="diag_value_conservation's flagged_runs.csv (P9-58)")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--variant", choices=("both", "registered", "unflagged"), default="both")
     a = ap.parse_args(argv)
     from tools.phase9 import e9_roster as RO
     models = [m for m in a.models.split(",") if m] or list(RO.CAUSAL_OPEN)
     if a.stage == "model":
-        stage_model(models, a.results, a.n_boot, a.n_jobs, a.out, a.flagged or None)
+        stage_model(models, a.results, a.n_boot, a.n_jobs, a.out, a.flagged or None, a.variant)
     else:
         stage_merge(a.out, models)
     return 0
