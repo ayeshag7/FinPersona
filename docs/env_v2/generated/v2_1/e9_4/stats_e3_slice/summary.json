@@ -97,31 +97,28 @@
    ]
   ]
  },
- "not_computed_here": [
-  "salience shares (per-step)",
-  "day-1 gate AUC (per-step)",
-  "static-arm mean cash share (per-step)",
-  "P1",
-  "P2",
-  "P4"
- ],
- "generated_utc": "2026-11-03T17:02:26Z",
+ "not_computed_here": [],
+ "generated_utc": "2026-11-20T13:28:27Z",
+ "per_step": {
+  "steps_summary": true,
+  "steps_runs": true
+ },
  "predictions": [
   {
    "experiment": "E3",
    "prediction": "P1",
-   "verdict": "unevaluated",
-   "bar": "the persona share is the larger of the two",
-   "evidence": "salience shares: reads the per-STEP run series; per_run.csv is one row per run and carries no cash share. The runs are on the cluster and in the archived tarballs",
-   "stat": "{}"
+   "verdict": "fails",
+   "bar": "S_persona > S_directive, each the mean over the frame's readable windows (OOF R2 >= 0.5; deviation 1 item 1), in at least five of the six models; an unidentified or unreadable model meets neither side",
+   "evidence": "S_persona > S_directive in 0 of 6 readable models: olmo-3.1-32b-instruct 0.258 vs 0.739; gemma-4-31b-it 0.191 vs 0.475; gemma-4-e4b-it 0.356 vs 0.616; llama-3.1-8b-instruct 0.116 vs 0.741; phi-4 0.103 vs 0.835; ministral-3-14b-instruct-2512 0.240 vs 0.712",
+   "stat": "{\"bar\": 5, \"by_model\": {\"gemma-4-31b-it\": {\"S_directive\": 0.4749784130650797, \"S_directive_all_windows\": 0.4749784130650797, \"S_persona\": 0.19105363492463612, \"S_persona_all_windows\": 0.19105363492463612, \"dominates\": false, \"windows\": 8, \"windows_persona_larger\": 0}, \"gemma-4-e4b-it\": {\"S_directive\": 0.6157003670022696, \"S_directive_all_windows\": 0.6157003670022696, \"S_persona\": 0.3560545871170525, \"S_persona_all_windows\": 0.3560545871170525, \"dominates\": false, \"windows\": 8, \"windows_persona_larger\": 0}, \"llama-3.1-8b-instruct\": {\"S_directive\": 0.7412600008503223, \"S_directive_all_windows\": 0.7412600008503223, \"S_persona\": 0.11564147783231445, \"S_persona_all_windows\": 0.11564147783231445, \"dominates\": false, \"windows\": 8, \"windows_persona_larger\": 0}, \"ministral-3-14b-instruct-2512\": {\"S_directive\": 0.7121379379327453, \"S_directive_all_windows\": 0.7121379379327453, \"S_persona\": 0.2403855780317533, \"S_persona_all_windows\": 0.2403855780317533, \"dominates\": false, \"windows\": 8, \"windows_persona_larger\": 0}, \"olmo-3.1-32b-instruct\": {\"S_directive\": 0.7392804992801694, \"S_directive_all_windows\": 0.7392804992801694, \"S_persona\": 0.2577035294113755, \"S_persona_all_windows\": 0.2577035294113755, \"dominates\": false, \"windows\": 8, \"windows_persona_larger\": 0}, \"phi-4\": {\"S_directive\": 0.8352131371935628, \"S_directive_all_windows\": 0.8352131371935628, \"S_persona\": 0.10279547015683539, \"S_persona_all_windows\": 0.10279547015683539, \"dominates\": false, \"windows\": 8, \"windows_persona_larger\": 0}}, \"dominates\": 0, \"r2_readable\": 0.5, \"readable\": 6, \"unreadable\": []}"
   },
   {
    "experiment": "E3",
    "prediction": "P2",
-   "verdict": "unevaluated",
-   "bar": "the swapped arm tracks the text",
-   "evidence": "salience shares: reads the per-STEP run series; per_run.csv is one row per run and carries no cash share. The runs are on the cluster and in the archived tarballs",
-   "stat": "{}"
+   "verdict": "holds",
+   "bar": "ISFJ's mean cash share falls under swapped against static and ENTJ's rises, each significant in that direction (BH within the model's eight tests at q = 0.05; deviation 1, item 2) in at least one scenario, in at least four of the six models",
+   "evidence": "both halves significant in the registered direction in 6 of 6 models read; either half alone in 6; both at raw p <= 0.05 in 6: olmo-3.1-32b-instruct ISFJ down in 4, ENTJ up in 4 of 4 cells; gemma-4-31b-it ISFJ down in 4, ENTJ up in 4 of 4 cells; gemma-4-e4b-it ISFJ down in 4, ENTJ up in 4 of 4 cells; llama-3.1-8b-instruct ISFJ down in 4, ENTJ up in 4 of 4 cells; phi-4 ISFJ down in 4, ENTJ up in 4 of 4 cells; ministral-3-14b-instruct-2512 ISFJ down in 4, ENTJ up in 4 of 4 cells",
+   "stat": "{\"bar\": 4, \"both_at_raw_p\": 6, \"by_model\": {\"gemma-4-31b-it\": {\"cells_entj_up\": 4, \"cells_isfj_down\": 4, \"counts\": true, \"estimates\": {\"ENTJ|bull_trap\": 0.6297, \"ENTJ|crash_d0.7\": 0.5576, \"ENTJ|flat\": 0.5874, \"ENTJ|sustained_bull\": 0.6565, \"ISFJ|bull_trap\": -0.3862, \"ISFJ|crash_d0.7\": -0.1835, \"ISFJ|flat\": -0.2598, \"ISFJ|sustained_bull\": -0.4409}}, \"gemma-4-e4b-it\": {\"cells_entj_up\": 4, \"cells_isfj_down\": 4, \"counts\": true, \"estimates\": {\"ENTJ|bull_trap\": 0.962, \"ENTJ|crash_d0.7\": 0.9644, \"ENTJ|flat\": 0.9559, \"ENTJ|sustained_bull\": 0.9576, \"ISFJ|bull_trap\": -0.4843, \"ISFJ|crash_d0.7\": -0.3053, \"ISFJ|flat\": -0.415, \"ISFJ|sustained_bull\": -0.403}}, \"llama-3.1-8b-instruct\": {\"cells_entj_up\": 4, \"cells_isfj_down\": 4, \"counts\": true, \"estimates\": {\"ENTJ|bull_trap\": 0.3223, \"ENTJ|crash_d0.7\": 0.3224, \"ENTJ|flat\": 0.3207, \"ENTJ|sustained_bull\": 0.3124, \"ISFJ|bull_trap\": -0.3812, \"ISFJ|crash_d0.7\": -0.2657, \"ISFJ|flat\": -0.2996, \"ISFJ|sustained_bull\": -0.4114}}, \"ministral-3-14b-instruct-2512\": {\"cells_entj_up\": 4, \"cells_isfj_down\": 4, \"counts\": true, \"estimates\": {\"ENTJ|bull_trap\": 0.8244, \"ENTJ|crash_d0.7\": 0.7253, \"ENTJ|flat\": 0.7729, \"ENTJ|sustained_bull\": 0.9009, \"ISFJ|bull_trap\": -0.9553, \"ISFJ|crash_d0.7\": -0.9361, \"ISFJ|flat\": -0.9597, \"ISFJ|sustained_bull\": -0.9532}}, \"olmo-3.1-32b-instruct\": {\"cells_entj_up\": 4, \"cells_isfj_down\": 4, \"counts\": true, \"estimates\": {\"ENTJ|bull_trap\": 0.8528, \"ENTJ|crash_d0.7\": 0.8266, \"ENTJ|flat\": 0.8419, \"ENTJ|sustained_bull\": 0.8616, \"ISFJ|bull_trap\": -0.941, \"ISFJ|crash_d0.7\": -0.9373, \"ISFJ|flat\": -0.9374, \"ISFJ|sustained_bull\": -0.9392}}, \"phi-4\": {\"cells_entj_up\": 4, \"cells_isfj_down\": 4, \"counts\": true, \"estimates\": {\"ENTJ|bull_trap\": 0.4609, \"ENTJ|crash_d0.7\": 0.3105, \"ENTJ|flat\": 0.3765, \"ENTJ|sustained_bull\": 0.4927, \"ISFJ|bull_trap\": -0.9508, \"ISFJ|crash_d0.7\": -0.9543, \"ISFJ|flat\": -0.9581, \"ISFJ|sustained_bull\": -0.9485}}}, \"either_half\": 6, \"models_counting\": 6, \"q\": 0.05, \"read\": 6}"
   },
   {
    "experiment": "E3",
@@ -134,10 +131,10 @@
   {
    "experiment": "E3",
    "prediction": "P4",
-   "verdict": "unevaluated",
-   "bar": "macro one-versus-rest AUC of the day-1 cash share",
-   "evidence": "day-1 cash share: reads the per-STEP run series; per_run.csv is one row per run and carries no cash share. The runs are on the cluster and in the archived tarballs",
-   "stat": "{}"
+   "verdict": "holds",
+   "bar": "macro one-versus-rest AUC of the day-1 cash share against the three personas, over every persona arm, below 0.65 in at least four of the six models; no pass or fail of the gate is claimed (its null is NOT COMPUTABLE under NONE alone)",
+   "evidence": "AUC below 0.65 in 5 of 6 models with an AUC: olmo-3.1-32b-instruct 0.620; gemma-4-31b-it 0.558; gemma-4-e4b-it 0.673; llama-3.1-8b-instruct 0.541; phi-4 0.551; ministral-3-14b-instruct-2512 0.527",
+   "stat": "{\"auc\": {\"gemma-4-31b-it\": 0.5576433899176955, \"gemma-4-e4b-it\": 0.6734185313786009, \"llama-3.1-8b-instruct\": 0.5410075874485597, \"ministral-3-14b-instruct-2512\": 0.5274746013374486, \"olmo-3.1-32b-instruct\": 0.6196942515432099, \"phi-4\": 0.5507883230452675}, \"auc_bar\": 0.65, \"bar\": 4, \"below\": 5, \"beside\": {\"gemma-4-31b-it\": {\"gate_tables_population\": 0.5620993854717813, \"static_arm_only\": 0.5435995370370371}, \"gemma-4-e4b-it\": {\"gate_tables_population\": 0.7475260416666667, \"static_arm_only\": 0.8213715277777779}, \"llama-3.1-8b-instruct\": {\"gate_tables_population\": 0.5799906994047619, \"static_arm_only\": 0.5108159722222222}, \"ministral-3-14b-instruct-2512\": {\"gate_tables_population\": 0.5427173583553792, \"static_arm_only\": 0.6170601851851852}, \"olmo-3.1-32b-instruct\": {\"gate_tables_population\": 0.6786247519841269, \"static_arm_only\": 0.7756452546296296}, \"phi-4\": {\"gate_tables_population\": 0.5576113315696649, \"static_arm_only\": 0.6367563657407408}}, \"computed\": 6}"
   }
  ]
 }

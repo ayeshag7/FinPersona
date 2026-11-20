@@ -26,12 +26,19 @@ The registered read below stands. It was re-read twice on 15 Nov (`DECISION_LOG.
   - E4B and Llama 3.1 8B were two of the four that met it.
   - P1–P4 do not move.
 - **Without the flagged runs** (descriptive only, because which runs are flagged depends on the arm):
-  - **P1 and P5 cannot be read.** They need the per-step salience summary, which only the cluster can rebuild.
+  - **P1 and P5, rebuilt on 19–20 Nov (`DECISION_LOG.md` P9-68).** Their per-step summary was rebuilt on the cluster
+    for Gemma 4 E4B and Llama 3.1 8B, the only models with flagged runs, on the OCEAN and MBTI-pair frames without
+    those runs (`stats_e7_ocean/salience_summary_unflagged.json`).
+  - **P1 still fails:** the persona share dominates in 1 of 6 models and lies within 0.15 of the MBTI pair's in 3.
+    E4B's OCEAN persona share falls from 0.386 to 0.312.
+  - **P5 still holds:** within 0.10 in 4 of 6 models. E4B's two AUCs fall from 0.655 and 0.691 to 0.555 and 0.596, a
+    gap of 0.041. Llama 3.1 8B's are 0.572 and 0.511, a gap of 0.061.
   - **P2–P4 do not move.**
   - **Claims:** E4B's go from 20 to 21 and Llama 3.1 8B's from 38 to 35. Every other model's are identical.
   - **E4B's O2-aggressive static cell** keeps only 6 of its 240 runs, so 54 of E4B's contrast rows cannot be formed.
 
-So P5 holds only with E4B and Llama 3.1 8B in the model set. The tables are in `e9_4/defect_reread/`.
+So P5 holds only with E4B and Llama 3.1 8B in the model set, and it holds on their unflagged runs too. The tables are
+in `e9_4/defect_reread/`.
 
 ---
 
@@ -312,3 +319,4 @@ No number in this document comes from outside the repository, and none is marked
 | `per_run.csv` (186,286 rows, 9 manifests) | the E7 block of 8,640 rows, 0 score errors | recounted | what ran |
 | `tools/phase9/e9_5_e7_analyse.py` | the interval levels (90 % for P2 and P4, 95 % for the pooled effects), 1,999 draws | read (code) | analysis, P4 |
 | `evaluation/salience.py` `separability_gate` | the AUC is a five-fold cross-validated logistic regression on the day-1 cash share; δ is Cliff's | read (code) | P5 |
+| `stats_e7_ocean/salience_summary_unflagged.json` and `unflagged/` (19–20 Nov; `e9_5_e7_salience --flagged`, jobs 51970536–51970537) | E4B's and Llama 3.1 8B's OCEAN and MBTI-pair shares and AUCs without their flagged runs (dropped: E4B 234, 197, 2; Llama 3.1 8B 291, 146, 0 of OCEAN, MBTI pair, trader) | read; re-read through `e9_5_defect_reread` | the defect |

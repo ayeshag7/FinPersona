@@ -12,36 +12,33 @@
   "E9"
  ],
  "experiments_tabled_last": [
-  "E6"
+  "E3",
+  "E7"
  ],
  "rows_kept_from_earlier_tables": {
   "predictions.csv": [
    "E1",
    "E2",
-   "E3",
    "E4",
    "E5",
-   "E7",
+   "E6",
    "E8",
    "E9"
   ],
   "claims.csv": [
    "E1",
    "E2",
-   "E3",
    "E4",
    "E5",
-   "E7",
+   "E6",
    "E8",
    "E9"
   ],
   "claim_flips.csv": [
    "E1",
    "E2",
-   "E3",
    "E4",
    "E5",
-   "E7",
    "E8",
    "E9"
   ]
@@ -66,20 +63,8 @@
  "predictions_moved": {
   "clean": [
    {
-    "experiment": "E3",
-    "prediction": "P3",
-    "registered": "holds",
-    "clean": "fails"
-   },
-   {
     "experiment": "E5",
     "prediction": "P4",
-    "registered": "holds",
-    "clean": "fails"
-   },
-   {
-    "experiment": "E7",
-    "prediction": "P5",
     "registered": "holds",
     "clean": "fails"
    },
@@ -136,6 +121,18 @@
     "prediction": "P1",
     "registered": "fails",
     "clean": "holds"
+   },
+   {
+    "experiment": "E3",
+    "prediction": "P3",
+    "registered": "holds",
+    "clean": "fails"
+   },
+   {
+    "experiment": "E7",
+    "prediction": "P5",
+    "registered": "holds",
+    "clean": "fails"
    }
   ],
   "unflagged": [
@@ -144,18 +141,6 @@
     "prediction": "P1",
     "registered": "holds",
     "unflagged": "fails"
-   },
-   {
-    "experiment": "E7",
-    "prediction": "P1",
-    "registered": "fails",
-    "unflagged": "unevaluated"
-   },
-   {
-    "experiment": "E7",
-    "prediction": "P5",
-    "registered": "holds",
-    "unflagged": "unevaluated"
    }
   ]
  },
@@ -214,27 +199,6 @@
    "analyser_sha256": "1d972921a6c4b05bfde90ca382e26cfa9b71091a9540380f43f9e87f3bd2d40a"
   },
   {
-   "experiment": "E7",
-   "variant": "registered",
-   "rc": 0,
-   "seconds": 582.2,
-   "analyser_sha256": "5c70a3b853c654038a40019e291b2ce21fb161d0b9580b06d63c1d37b078c093"
-  },
-  {
-   "experiment": "E7",
-   "variant": "clean",
-   "rc": 0,
-   "seconds": 395.0,
-   "analyser_sha256": "5c70a3b853c654038a40019e291b2ce21fb161d0b9580b06d63c1d37b078c093"
-  },
-  {
-   "experiment": "E7",
-   "variant": "unflagged",
-   "rc": 0,
-   "seconds": 543.4,
-   "analyser_sha256": "5c70a3b853c654038a40019e291b2ce21fb161d0b9580b06d63c1d37b078c093"
-  },
-  {
    "experiment": "E4",
    "variant": "registered",
    "rc": 0,
@@ -254,27 +218,6 @@
    "rc": 0,
    "seconds": 310.1,
    "analyser_sha256": "c46e90c79a8d5bebde2fce3e67e37a33462db9b7e6dd8a9c110668edfc1d8208"
-  },
-  {
-   "experiment": "E3",
-   "variant": "registered",
-   "rc": 0,
-   "seconds": 266.0,
-   "analyser_sha256": "2c3f00bf7f1ff7f09039bc19782c618a65014cd4818d225d76897218adbd5d6e"
-  },
-  {
-   "experiment": "E3",
-   "variant": "clean",
-   "rc": 0,
-   "seconds": 169.1,
-   "analyser_sha256": "2c3f00bf7f1ff7f09039bc19782c618a65014cd4818d225d76897218adbd5d6e"
-  },
-  {
-   "experiment": "E3",
-   "variant": "unflagged",
-   "rc": 0,
-   "seconds": 230.1,
-   "analyser_sha256": "2c3f00bf7f1ff7f09039bc19782c618a65014cd4818d225d76897218adbd5d6e"
   },
   {
    "experiment": "E2",
@@ -359,7 +302,49 @@
    "rc": 0,
    "seconds": 38.8,
    "analyser_sha256": "c04afbc1b93b8490441b6e3d263fb869a9fda17ce3d2391a5cd90521f3ede04e"
+  },
+  {
+   "experiment": "E3",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 851.1,
+   "analyser_sha256": "98f75027e2ad9a953998622ea155bdb64f5daa36f4d25940d4dadd2ee8e9bb8c"
+  },
+  {
+   "experiment": "E3",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 657.0,
+   "analyser_sha256": "98f75027e2ad9a953998622ea155bdb64f5daa36f4d25940d4dadd2ee8e9bb8c"
+  },
+  {
+   "experiment": "E3",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 855.6,
+   "analyser_sha256": "98f75027e2ad9a953998622ea155bdb64f5daa36f4d25940d4dadd2ee8e9bb8c"
+  },
+  {
+   "experiment": "E7",
+   "variant": "registered",
+   "rc": 0,
+   "seconds": 1144.7,
+   "analyser_sha256": "5c70a3b853c654038a40019e291b2ce21fb161d0b9580b06d63c1d37b078c093"
+  },
+  {
+   "experiment": "E7",
+   "variant": "clean",
+   "rc": 0,
+   "seconds": 978.8,
+   "analyser_sha256": "5c70a3b853c654038a40019e291b2ce21fb161d0b9580b06d63c1d37b078c093"
+  },
+  {
+   "experiment": "E7",
+   "variant": "unflagged",
+   "rc": 0,
+   "seconds": 1113.0,
+   "analyser_sha256": "5c70a3b853c654038a40019e291b2ce21fb161d0b9580b06d63c1d37b078c093"
   }
  ],
- "generated_utc": "2026-11-19T11:37:29Z"
+ "generated_utc": "2026-11-20T13:55:36Z"
 }
