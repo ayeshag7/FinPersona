@@ -1,0 +1,38 @@
+{
+ "set": "three",
+ "models": [
+  "vllm/meta-llama/llama-3.1-8b-instruct|default",
+  "vllm/meta-llama/llama-3.1-70b-instruct|default",
+  "vllm/microsoft/phi-4|default"
+ ],
+ "metric": "band_mas",
+ "n_rows": 8784,
+ "seconds": 37.2,
+ "formula": "y ~ C(Arm, Treatment('static')) * C(Persona) * C(Scenario)",
+ "vc_formula": {
+  "model": "0 + C(Model)",
+  "model_arm": "0 + C(Model):C(Arm)",
+  "path": "0 + C(Path)"
+ },
+ "residual": 0.002614109616286665,
+ "at_boundary": [],
+ "converged": true,
+ "n": 8784,
+ "optimizer": "best",
+ "reml_llf": 13216.852111933553,
+ "variance_components": {
+  "model": 0.00207079047753059,
+  "model_arm": 6.381223438434852e-05,
+  "path": 0.0003955749374982355
+ },
+ "sd_components": {
+  "model": 0.04550593892593131,
+  "model_arm": 0.007988256028968308,
+  "path": 0.01988906577741236
+ },
+ "sd_residual": 0.05112836410728065,
+ "generated_utc": "2026-11-21T08:49:12Z",
+ "mean_fixed_effect_contrast": -0.08710970103760048,
+ "mean_raw_difference": -0.08710970103760073,
+ "max_abs_fixed_minus_raw": 2.1007501294079134e-15
+}

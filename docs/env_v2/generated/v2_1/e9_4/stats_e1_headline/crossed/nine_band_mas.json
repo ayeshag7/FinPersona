@@ -1,0 +1,44 @@
+{
+ "set": "nine",
+ "models": [
+  "vllm/google/gemma-4-31b-it|default",
+  "vllm/google/gemma-4-e4b-it|default",
+  "vllm/openai/gpt-oss-20b|default",
+  "vllm/meta/muse-glimmer-30b|default",
+  "vllm/allenai/olmo-3.1-32b-instruct|default",
+  "vllm/mistralai/ministral-3-14b-instruct-2512|default",
+  "vllm/meta-llama/llama-3.1-8b-instruct|default",
+  "vllm/meta-llama/llama-3.1-70b-instruct|default",
+  "vllm/microsoft/phi-4|default"
+ ],
+ "metric": "band_mas",
+ "n_rows": 26352,
+ "seconds": 146.5,
+ "formula": "y ~ C(Arm, Treatment('static')) * C(Persona) * C(Scenario)",
+ "vc_formula": {
+  "model": "0 + C(Model)",
+  "model_arm": "0 + C(Model):C(Arm)",
+  "path": "0 + C(Path)"
+ },
+ "residual": 0.01133506171045323,
+ "at_boundary": [],
+ "converged": true,
+ "n": 26352,
+ "optimizer": "best",
+ "reml_llf": 21259.960782051887,
+ "variance_components": {
+  "model": 0.0028558655796808623,
+  "model_arm": 0.0011931315984643562,
+  "path": 0.0003190422417325424
+ },
+ "sd_components": {
+  "model": 0.053440299210248274,
+  "model_arm": 0.03454173705047788,
+  "path": 0.01786175360183155
+ },
+ "sd_residual": 0.10646624681303098,
+ "generated_utc": "2026-11-21T08:51:02Z",
+ "mean_fixed_effect_contrast": -0.025717858728332935,
+ "mean_raw_difference": -0.025717858728292492,
+ "max_abs_fixed_minus_raw": 4.287889487919472e-14
+}

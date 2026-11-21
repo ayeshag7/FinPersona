@@ -214,7 +214,51 @@ its band-MAS equals the record's run for run). The range over the four scenarios
 * **Tier S** (turnover, MDD, return): each model's own family of 36, BH within, no claim. q ≤ 0.05 in 25–33 of 36
   per model.
 * **The crossed mixed model** at the better REML optimum is fitted per model by the same call
-  (`*_v21_variance_components.csv`, descriptive, P8-17). Its fit across the models was not run in this read.
+  (`*_v21_variance_components.csv`, descriptive, P8-17). Its fit across the models, computed 21 Nov, follows.
+
+### The crossed mixed model across models (computed 21 Nov, `DECISION_LOG.md` P9-70; exploratory, no claim)
+
+"E1" here is Phase 8's name for the crossed mixed model (`PREREG_PHASE_8.md` 3.2), not this experiment.
+* **The model:** memory − static fixed effects for every persona × scenario cell, plus random effects for the model,
+  for model × arm (how far a model's memory effect sits from the cell means, as one shift per model), and for the
+  path.
+* **The fit:** `tools.stats_v2.crossed_mixed_model(optimizer="best")`, the better of the lbfgs and Powell REML optima,
+  as P8-17 adopted it. It is descriptive: P8-17 records that at six models with a model × arm sd of 0.03 neither this
+  model nor the path bootstrap holds size, so no p-value from it decides anything.
+* **The frames:** the six of the first batch (section 5), the three of the second (B2 section 5), and all nine.
+* **Where it ran:** nine CPU jobs on the cluster, 0.5–3.5 minutes each (`crossed/`). It used the laptop's `statsmodels`
+  (0.15.0), installed beside the cluster's environment. A refit there of OLMo's per-model band-MAS model gave the
+  committed REML log-likelihood (9583.4607236) and its components to about 1 part in 10⁷.
+
+| models | metric | sd model | **sd model × arm** | sd path | sd residual | mean memory − static over the 12 cells |
+|---|---|---|---|---|---|---|
+| six | band-MAS | 0.0645 | **0.0134** | 0.0156 | 0.1091 | +0.0050 |
+| six | D at θ 0.05 | 0 † | 0.0048 | 0.0141 | 0.0524 | +0.0058 |
+| six | D at θ 0.002 | 0 † | 0.0027 | 0.0096 | 0.0360 | +0.0044 |
+| three | band-MAS | 0.0455 | **0.0080** | 0.0199 | 0.0511 | −0.0871 |
+| three | D at θ 0.05 | 0 † | 0.0051 | 0.0262 | 0.0381 | +0.0016 |
+| three | D at θ 0.002 | 0.0018 | 0.0035 | 0.0186 | 0.0265 | +0.0033 |
+| nine | band-MAS | 0.0534 | **0.0345** | 0.0179 | 0.1065 | −0.0257 |
+| nine | D at θ 0.05 | 0 † | 0.0048 | 0.0178 | 0.0501 | +0.0044 |
+| nine | D at θ 0.002 | 0 † | 0.0029 | 0.0124 | 0.0344 | +0.0040 |
+
+† at the zero boundary (below 10⁻⁵).
+
+* **All nine fits converged.** The cell contrasts summed from the fixed effects equal the raw cell means over the set's
+  models, to 4 × 10⁻¹⁴, as they must on a balanced design (`*_cells.csv`). The fixed effects add no information beyond
+  the cell means. What the model adds is the components.
+* **The model × arm sd on band-MAS is 0.013 over the six and 0.008 over the three, but 0.035 over all nine.**
+  - Within each batch the models' overall memory effects sit close to the batch's cell means.
+  - Pooled, the second batch's strongly negative ENTJ cells (−0.24 to −0.33 pooled) pull the cell means away from
+    every model of the first batch.
+  - P8-17's warning applies at the nine: 0.035 is above the 0.03 at which it measured that neither inference holds
+    size.
+* **The persona-dependent heterogeneity is in the residual.** The model has no model × persona term, so a model whose
+  ENTJ effect has the opposite sign to the others' cannot be absorbed by a single model × arm shift. That is the
+  residual's 0.11 on band-MAS over the six and the nine, against 0.05 over the three, whose ENTJ effects agree.
+* **The mean memory − static over the 12 cells** is the average of the models' own means (`summary.json`): +0.0050 over
+  the six, −0.0871 over the three, −0.0257 over the nine. It is not a reading of "the" memory effect, since the persona
+  decides its sign (above).
 * **Tokens and seconds per run:** `cost_per_run.csv`, from the selection's cost table.
 
 ## The harness defect, and the two re-reads (P9-58, item 3)
@@ -277,6 +321,8 @@ It does not settle:
   - `r5_exploratory.csv` and `cost_per_run.csv`;
   - `predictions.csv` and `summary.json`.
 * **The re-reads:** `e9_4/defect_reread/` (E1's rows beside E2–E9's).
+* **The crossed model across models:** `stats_e1_headline/crossed/` (`crossed_summary.csv`, and per model set and metric
+  `*.json`, `*_fixed.csv`, `*_cells.csv`), from `tools/phase9/e9_5_e1_crossed.py`.
 * **Produced by** `tools/phase9/e9_5_e1_analyse.py` (sha256 `ad4a73bf…`).
 
 ## Citation table
@@ -301,3 +347,4 @@ No number in this document comes from outside the repository, and none is marked
 | `HEADLINE_MODEL_SELECTION.md` 3.3 | that the effects had been reported on 30 Oct | read | opening |
 | `defect_reread/predictions.csv`, `claims.csv`, `claim_flips.csv`, `summary.json` | the clean and unflagged verdicts and claims | read | the defect |
 | `diag_conservation/scan_1115/flagged_runs.csv` | 575 and 172 flagged headline runs, by cell | recounted | opening, the defect |
+| `stats_e1_headline/crossed/` (21 Nov; `e9_5_e1_crossed`, jobs 52189856–52189864, the cross-check 52189855) | the nine crossed fits: components, convergence, the cell contrasts against the raw means; the OLMo refit against the committed per-model fit | read | exploratory |
