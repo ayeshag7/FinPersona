@@ -1,0 +1,17 @@
+Model,Level,readable_static,readable_memory,n_paths,n_values,mean,share_positive,p_signflip
+vllm/allenai/olmo-3.1-32b-instruct|default,5,True,False,80,240,-0.002721192466431137,0.4166666666666667,0.2024
+vllm/allenai/olmo-3.1-32b-instruct|default,20,True,False,80,240,0.0028813014068613954,0.6708333333333333,0.0003
+vllm/allenai/olmo-3.1-32b-instruct|default,50,True,False,80,213,0.00024963268966986273,0.5305164319248826,0.2935
+vllm/allenai/olmo-3.1-32b-instruct|default,full,True,False,80,240,0.000827015441291795,0.6208333333333333,0.0001
+vllm/google/gemma-4-e4b-it|default,5,True,True,80,240,0.010936948960900425,0.5875,0.0001
+vllm/google/gemma-4-e4b-it|default,20,True,True,80,240,-5.1051510652810594e-05,0.4666666666666667,0.9428
+vllm/google/gemma-4-e4b-it|default,50,True,True,80,240,-0.0003911124425047077,0.4125,0.2182
+vllm/google/gemma-4-e4b-it|default,full,True,True,80,240,-0.0003727569037069814,0.3958333333333333,0.0992
+vllm/meta-llama/llama-3.1-8b-instruct|default,5,True,False,80,240,-0.020091321368355727,0.26666666666666666,0.0001
+vllm/meta-llama/llama-3.1-8b-instruct|default,20,True,True,80,240,-0.0015082944808524977,0.2791666666666667,0.1107
+vllm/meta-llama/llama-3.1-8b-instruct|default,50,True,True,80,240,-0.00021023221405665709,0.3375,0.5562
+vllm/meta-llama/llama-3.1-8b-instruct|default,full,True,True,80,240,3.333892644535083e-05,0.32083333333333336,0.9033
+vllm/mistralai/ministral-3-14b-instruct-2512|default,5,True,True,80,240,0.009927149995941983,0.6416666666666667,0.0001
+vllm/mistralai/ministral-3-14b-instruct-2512|default,20,True,True,80,240,0.002689955283023986,0.55,0.0001
+vllm/mistralai/ministral-3-14b-instruct-2512|default,50,True,True,80,240,8.237982326515381e-05,0.5333333333333333,0.6895
+vllm/mistralai/ministral-3-14b-instruct-2512|default,full,True,True,80,240,1.615820583322668e-05,0.5416666666666666,0.8971

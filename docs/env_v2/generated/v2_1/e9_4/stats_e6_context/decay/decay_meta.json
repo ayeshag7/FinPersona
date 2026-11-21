@@ -1,0 +1,60 @@
+{
+ "n_runs": 9573,
+ "by_level_kind": [
+  {
+   "Level": "0",
+   "Kind": "memory",
+   "n": 960
+  },
+  {
+   "Level": "0",
+   "Kind": "static",
+   "n": 960
+  },
+  {
+   "Level": "20",
+   "Kind": "memory",
+   "n": 960
+  },
+  {
+   "Level": "20",
+   "Kind": "static",
+   "n": 960
+  },
+  {
+   "Level": "5",
+   "Kind": "memory",
+   "n": 960
+  },
+  {
+   "Level": "5",
+   "Kind": "static",
+   "n": 960
+  },
+  {
+   "Level": "50",
+   "Kind": "memory",
+   "n": 933
+  },
+  {
+   "Level": "50",
+   "Kind": "static",
+   "n": 960
+  },
+  {
+   "Level": "full",
+   "Kind": "memory",
+   "n": 960
+  },
+  {
+   "Level": "full",
+   "Kind": "static",
+   "n": 960
+  }
+ ],
+ "seeds": [
+  10001,
+  10020
+ ],
+ "generated_utc": "2026-11-21T08:37:41Z"
+}

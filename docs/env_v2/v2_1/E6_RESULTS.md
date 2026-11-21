@@ -208,9 +208,59 @@ arm (`per_run_context.csv`, by arm and level, above).
 
 They let a level-5 context reach 73,488 tokens (Llama 3.1 8B) and 73,236 (Ministral), against the 73,728 served.
 
-**Not computed in this read:** the decay covariate (the nearest-copy offset against the per-day band distance, with the
-path-level sign flip), level 0 against level 5 (the headline's stateless runs on seeds 10001–10020), and tier S. Each
-is exploratory, and none enters a verdict.
+### The decay covariate (computed 21 Nov, `DECISION_LOG.md` P9-69; exploratory, no claim)
+
+Section 7 names the covariate, the outcome and the null: the nearest-copy offset in provider units, against the day's
+band distance, with the path-level sign flip (N3, P8-11). It names no estimator. The three readings below are
+`tools/phase9/e9_5_e6_decay.py`'s, built after this read had been seen, and none carries a claim.
+
+**What was read** (`stats_e6_context/decay/`):
+* 9,573 runs: E6's 7,653, and the headline's stateless `static` and `memory` runs of the four models on E6's seeds
+  10001–10020 (1,920), which are level 0 on the same paths.
+* Every run's offset is in provider units on every day, at every (model, level, arm). So the covariate is one unit
+  throughout, and no run is set aside.
+* **The static arm's nearest copy is the system copy.** It sits about 4,400–5,500 tokens back at level 5 and about
+  17,000–20,300 at level 20 once the window has filled. By days 176–200 it is 42,600–48,900 at 50 and 61,300–66,200 at
+  full.
+* **The memory arm's nearest copy is the injected one,** 440–590 tokens back in every run.
+
+**1. The static arm against its nearest copy** (`decay_static_offset.csv`): the mean, over a cell's runs, of each run's
+slope of the band distance on the nearest-copy offset.
+* The slope is positive in all 16 (model, level) static arms, with the path sign flip at p ≤ 0.0003 (80 paths).
+* Per 1,000 tokens it shrinks as the window grows (E4B 0.034 at 5, 0.0007 at full).
+* This reading cannot separate distance from position. The system copy recedes over the same early days in which every
+  arm moves away from its starting band centre.
+
+**2. Distance or position** (`decay_distance_or_position.csv`): per path, the static arm's slope on its nearest copy
+minus the memory arm's slope on its own system copy. The memory arm's system copy recedes just as the static arm's
+does, while its nearest copy stays in the current turn.
+* **Positive in 3 of the 11 readable rows,** all at short windows: E4B at 5 (+0.0109), Ministral at 5 (+0.0099) and at
+  20 (+0.0027), each p ≤ 0.0001.
+* Near 0 in the other 8 (p 0.10–0.94): E4B at 20, 50 and full; Ministral at 50 and full; Llama 3.1 8B at 20, 50 and
+  full.
+* OLMo's rows and Llama 3.1 8B's at level 5 read an unreadable memory arm. They are in the table and are not read.
+
+**3. N3's temporal reading** (`decay_n3_trend.csv`): per path, the trend of the band distance over the run (per 100
+days) in the stateful arm minus the same trend in the stateless arm of the same kind.
+* **Static arm.**
+  - OLMo: positive at every level, +0.013 to +0.028 (p ≤ 0.015).
+  - E4B: negative at 50 and full (−0.026, −0.020; p 0.002 and 0.015), null at 5 and 20.
+  - Llama 3.1 8B: null at every level (p 0.28–0.40).
+  - Ministral: negative at every level, −0.022 to −0.043 (p ≤ 0.007).
+* **Memory arm, readable rows.**
+  - E4B: positive, +0.010 to +0.018 (p < 0.05 at 5, 50 and full).
+  - Llama 3.1 8B: null.
+  - Ministral: negative, −0.010 to −0.025 (p ≤ 0.017).
+
+**Read together** (no claim):
+* **Only OLMo's static arm drifts out over the run faster than its stateless twin.** That is the one model in which
+  P1's static drift appears.
+* **A dependence on the distance to the nearest copy** shows only at the shortest windows, in E4B and Ministral.
+* **At longer windows the band distance does not follow that distance** once position in the run is held fixed. In
+  Ministral, and in E4B's static arm, the stateful arms drift less over the run than the stateless ones.
+
+**Still not computed:** level 0 against level 5 as means, and tier S. Both are exploratory, and neither enters a
+verdict.
 
 ## The harness defect, and the two re-reads (P9-58, item 3)
 
@@ -266,6 +316,8 @@ It does not settle:
 * `per_run_context_open.csv` (7,653 scored runs) with `.meta.json`, and `verify_context_open.json`.
 * `diag_conservation/scan_e6/` (`summary.json`, `summary.csv`).
 * `defect_reread/` (E6's rows beside the other experiments').
+* `stats_e6_context/decay/` (`decay_runs.csv`, one row per run; `decay_coverage.csv`, `decay_static_offset.csv`,
+  `decay_distance_or_position.csv`, `decay_n3_trend.csv`, `decay_windows.csv`), from `tools/phase9/e9_5_e6_decay.py`.
 * **Produced by** `tools/phase9/e9_5_e6_analyse.py` (sha256 `c04afbc1…`, unchanged since registration).
 
 ## Citation table
@@ -290,3 +342,4 @@ No number in this document comes from outside the repository or the run's own lo
 | Scheduler accounting for array 51140139 (`sacct`, 19 Nov) | 418.7 GPU-hours, per task and model; the run window | measured; not in a committed file | what ran |
 | The array's task logs, `stage2_51140139_*.out` | the guard's ignored days per run | read on the cluster; not committed | opening, the defect |
 | CPU job 51969856's log | the read's run in the E6 clone, the analyser's sha256 | read | what ran |
+| `stats_e6_context/decay/` (21 Nov; `e9_5_e6_decay`, job 52187444) | the decay covariate: provider-scaled coverage, the three readings with path sign flips, the offsets by window (9,573 runs) | read | exploratory |
