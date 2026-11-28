@@ -44,6 +44,19 @@ communicated-target mirror of the headline grid runs last.
             x seeds 10001-10020, setting "context", on the pilot's four models -> manifest_context_open.json, subdir
             "stage2_context".  Its `serving` block fixes each model's served length (J6) and `e9_runner run` refuses a
             server that reports another; its `sizing` block carries the MDDs registered at S = 20.
+`manifest_e10`  E10, the stated-once control (PREREG_PHASE_9_STAGE2_E10.md): A, path_b_static and path_b_memory x the
+            headline's 12 cells x seeds 10001-10122 on E1's nine (setting "stated") -> manifest_stated_open.json; B, E1's
+            static and memory on the same cells and seeds for Gemma 4 E4B and Llama 3.1 8B (setting "stated_twins") ->
+            manifest_stated_twins_open.json; C, E1's two arms on seeds 10001-10010 for the other seven (setting
+            "stated_bridge") -> manifest_stated_bridge_open.json.  Each subdir is "stage2_" + its setting, and each
+            manifest carries E6's `driver` block.  verify adds one check: a path_b run's `mandate_in_system` is true.
+`manifest_e10_extra --models a,b`  only if E10's batch check fails a model of C: B's cells on those models ->
+            manifest_stated_twins_extra_open.json (name e9_4_stage2_stated_twins_extra, B's setting and subdir).
+`manifest_e11`  E11, what the reminder says (PREREG_PHASE_9_STAGE2_E11.md): the memory arm at the wordings
+            no_action_clauses, paraphrase and numeric_only (a cell factor) x the headline's 12 cells x seeds 10001-10060 on
+            `e9_roster.CAUSAL_OPEN`, one setting per wording (wording_noact, wording_para, wording_num) ->
+            manifest_wording_open.json, subdir "stage2_wording", with E6's `driver` block.  verify adds one check: the
+            run's wording is its cell's.
 `verify`    For every planned cell with a run on disk: the run's `Prompt_Hash` equals the manifest's for that
             (configuration, persona, arm), `Env_Code_Hash` equals the manifest's, the harness and placebo versions are
             v2_1, `Provider_Options` names the cell's configuration, and the scenario, seed and start design are the
@@ -135,9 +148,41 @@ S_E6 = 20
 SERVED_E6 = {"vllm/google/gemma-4-e4b-it|default": 73728, "vllm/allenai/olmo-3.1-32b-instruct|default": 65536,
              "vllm/mistralai/ministral-3-14b-instruct-2512|default": 73728,
              "vllm/meta-llama/llama-3.1-8b-instruct|default": 73728}
+# E10, the stated-once control (PREREG_PHASE_9_STAGE2_E10.md; E10_DESIGN_PROPOSAL.md).  E1's static arm never carries
+# the core mandate, so E1 is a daily mandate block against none.  Manifest A runs the two arms that put the mandate in the
+# system prompt, path_b_static (no daily block) and path_b_memory (the block as well), on E1's nine models, twelve cells
+# and 122 seeds, where E1's static and memory runs are on disk on the same paths.  Manifest B re-runs E1's two arms
+# under the guard for the two models P9-55's defect reaches (P9-58), which replace E1's stored arms in E10's frame;
+# manifest C re-runs them on seeds 10001-10010 for the other seven, the batch check.  Each kind is its own setting and
+# subdir, a run-key and path component, so no E10 run can collide with its E1 twin.  All three carry E6's `driver`
+# block, so every run is guarded and no hashed source moves.  The extra-twins manifest exists only if the batch check
+# fails a model: B's cells, seeds, setting and subdir on the failing models, written by `manifest_e10_extra`.
+STATED_ARMS = ("path_b_static", "path_b_memory")
+STATED_MANIFEST = "manifest_stated_open.json"
+STATED_TWINS_MANIFEST = "manifest_stated_twins_open.json"
+STATED_BRIDGE_MANIFEST = "manifest_stated_bridge_open.json"
+STATED_TWINS_EXTRA_MANIFEST = "manifest_stated_twins_extra_open.json"
+STATED_KINDS = ("stated", "stated_twins", "stated_bridge")      # each kind is also its cells' setting
+S_E10 = 122                                                    # J2: E1's seeds, 10001-10122, so every run pairs
+S_E10_BRIDGE = 10                                              # J7: the batch check's seeds, 10001-10010
+E10_TWINS = ("vllm/google/gemma-4-e4b-it|default", "vllm/meta-llama/llama-3.1-8b-instruct|default")   # J3 (a)
+# E11, what the reminder says (PREREG_PHASE_9_STAGE2_E11.md; E11_DESIGN_PROPOSAL.md).  E1's daily block at three of the
+# harness's existing wordings (agent/v2_prompts.mandate_text): no_action_clauses drops the clause that names an action,
+# paraphrase drops the capitals, numeric_only replaces the mandate with its band's numbers.  Only the text inside the
+# block changes; its three wrapper lines stay.  The memory arm alone: static carries no mandate, so its prompt is the same
+# at every wording, and the references are E1's stored runs, or E10's guarded twins for the two models the defect
+# reaches.  The wording is a cell factor and a prompt-key component (e9_runner.PROMPT_FACTORS), but the run id does not
+# carry it, so each wording is its own setting, as each E5 level is.  Seeds 10001-10060, the six of CAUSAL_OPEN, and
+# E6's `driver` block, as E10's.
+WORDING_MANIFEST = "manifest_wording_open.json"
+WORDING_SETTINGS = {"no_action_clauses": "wording_noact", "paraphrase": "wording_para", "numeric_only": "wording_num"}
+S_E11 = 60
 STAGE2_MANIFESTS = {"causal_open": CAUSAL_MANIFEST, "slice_open": SLICE_OPEN_MANIFEST,
                     "track_a_open": TRACK_A_OPEN_MANIFEST, "sensitivity_open": SENSITIVITY_MANIFEST,
-                    "ocean_open": OCEAN_MANIFEST, "cadence_open": CADENCE_MANIFEST, "context_open": CONTEXT_MANIFEST}
+                    "ocean_open": OCEAN_MANIFEST, "cadence_open": CADENCE_MANIFEST, "context_open": CONTEXT_MANIFEST,
+                    "stated_open": STATED_MANIFEST, "stated_twins_open": STATED_TWINS_MANIFEST,
+                    "stated_bridge_open": STATED_BRIDGE_MANIFEST, "stated_twins_extra_open": STATED_TWINS_EXTRA_MANIFEST,
+                    "wording_open": WORDING_MANIFEST}
 ALL_MANIFESTS = {**MANIFESTS, "headline_open": OPEN_MANIFEST, "headline_open_b2": OPEN_B2_MANIFEST,
                  **STAGE2_MANIFESTS, "context_pilot": CONTEXT_PILOT_MANIFEST, "mech_open": MECH_MANIFEST}
 
@@ -221,6 +266,28 @@ def cells_for(kind: str, seeds) -> list:
                 for sc in SCENARIOS:
                     for s in seeds:
                         out.append({"persona": p, "arm": a, "scenario": sc, "seed": s, "rep": 0, "setting": CADENCE_SETTING})
+        return out
+    if kind in STATED_KINDS:
+        # E10: manifest A ("stated") runs the two arms with the mandate in the system prompt; B ("stated_twins") and C
+        # ("stated_bridge") re-run E1's own static and memory arms.  The kind is the setting, so each kind's runs sit in
+        # their own path and run key, apart from E1's runs of the same arm, model, cell and seed.
+        arms = STATED_ARMS if kind == "stated" else HEADLINE_ARMS
+        for p in PERSONAS:
+            for a in arms:
+                for sc in SCENARIOS:
+                    for s in seeds:
+                        out.append({"persona": p, "arm": a, "scenario": sc, "seed": s, "rep": 0, "setting": kind})
+        return out
+    if kind == "wording":
+        # E11: the memory arm at each of the three wordings, its own setting per wording because the run id does not
+        # carry the factor.  The factor reaches the run configuration and the prompt key; the setting keeps the paths
+        # and run keys apart.
+        for w, setting in WORDING_SETTINGS.items():
+            for p in PERSONAS:
+                for sc in SCENARIOS:
+                    for s in seeds:
+                        out.append({"persona": p, "arm": "memory", "scenario": sc, "seed": s, "rep": 0,
+                                    "setting": setting, "factors": {"wording": w}})
         return out
     if kind in ("context_pilot", "context"):
         # E6's sizing pilot: the context-length factor's levels {5, 20, 50, full}, each its static and memory arm
@@ -528,6 +595,112 @@ def stage_manifest_e8():
                   "package reads on one roster; the k = 1 and never levels are the headline runs on disk")
 
 
+def e10_rosters() -> dict:
+    """E10's three rosters, in the order of E1's nine (`HEADLINE_OPEN + HEADLINE_OPEN_B2`): A runs all nine (J1); B the
+    two models the harness defect reaches (J3 (a)); C the other seven (J7).  B and C together are the nine."""
+    from tools.phase9 import e9_roster as RO
+    nine = tuple(RO.HEADLINE_OPEN + RO.HEADLINE_OPEN_B2)
+    if not set(E10_TWINS) <= set(nine):
+        raise SystemExit(f"E10_TWINS {E10_TWINS} are not all in E1's nine")
+    return {"stated": nine, "stated_twins": tuple(k for k in nine if k in E10_TWINS),
+            "stated_bridge": tuple(k for k in nine if k not in E10_TWINS)}
+
+
+E10_REGISTERED = ("PREREG_PHASE_9_STAGE2_E10.md; E10_DESIGN_PROPOSAL.md (the lead's decisions of 28 Nov 2026, J1-J7); "
+                  "PREREG_PHASE_8.md 3.4 (Q1's second contrast and Q4, registered and never run on the grid)")
+
+
+GUARD_BASIS = ("carrying PREREG_PHASE_9_STAGE2_E6.md J10 (b); DECISION_LOG P9-55, P9-58: in a single-asset run a model's "
+               "target_weights reach PortfolioV2 unnormalised and destroy value; the driver makes the portfolio ignore "
+               "them, as if the model had omitted the field (the schema: 'Omit for one asset'); the model's answer is "
+               "untouched, and no hashed source changes")
+
+
+def e10_driver() -> dict:
+    """E6's `driver` block (J10 (b)) on every E10 manifest (J3 (a)): `e9_runner run` installs the single-asset weight guard
+    and writes `target_weights_ignored` into every run's usage record.  The runner reads only these two keys."""
+    return {"single_asset_target_weights": "ignored", "basis": "PREREG_PHASE_9_STAGE2_E10.md J3 (a), " + GUARD_BASIS}
+
+
+def e11_driver() -> dict:
+    """The same block on E11's manifest (E11_DESIGN_PROPOSAL.md 3, as E10's J3 (a))."""
+    return {"single_asset_target_weights": "ignored", "basis": "PREREG_PHASE_9_STAGE2_E11.md 3, as E10's J3 (a), " + GUARD_BASIS}
+
+
+def stage_manifest_e10():
+    """E10 (PREREG_PHASE_9_STAGE2_E10.md 3): three manifests, each through `_write_stage2` with E6's driver block.
+
+    A, `manifest_stated_open.json`: path_b_static and path_b_memory x E1's 12 cells x seeds 10001-10122 on the nine, 2,928
+    runs per model.  B, `manifest_stated_twins_open.json`: E1's static and memory on the same cells and seeds for Gemma 4
+    E4B and Llama 3.1 8B.  C, `manifest_stated_bridge_open.json`: E1's two arms on seeds 10001-10010 for the other seven,
+    240 runs per model.  A manifest already on disk is verified, never rewritten."""
+    ros = e10_rosters()
+    seeds = list(range(GRID_SEED0, GRID_SEED0 + S_E10))
+    bseeds = list(range(GRID_SEED0, GRID_SEED0 + S_E10_BRIDGE))
+    pairs = {"manifests": [OPEN_MANIFEST, OPEN_B2_MANIFEST], "setting": "default", "seeds": [seeds[0], seeds[-1]]}
+    _write_stage2("stated", STATED_MANIFEST, ros["stated"], cells_for("stated", seeds), seeds,
+                  E10_REGISTERED + "; manifest A: the two arms with the mandate in the system prompt",
+                  extra={"driver": e10_driver(),
+                         "e10": {"role": "A: path_b_static and path_b_memory; E1's static and memory pair with them on "
+                                         "disk, from B's twins for the two models in B's roster", "pairs_with": pairs}})
+    _write_stage2("stated_twins", STATED_TWINS_MANIFEST, ros["stated_twins"], cells_for("stated_twins", seeds), seeds,
+                  E10_REGISTERED + "; manifest B: E1's static and memory re-run under the guard for the two models the "
+                                   "defect reaches (DECISION_LOG P9-58)",
+                  extra={"driver": e10_driver(),
+                         "e10": {"role": "B: guarded twins of E1's two arms; in E10's frame they replace E1's stored "
+                                         "arms for these models", "pairs_with": pairs}})
+    _write_stage2("stated_bridge", STATED_BRIDGE_MANIFEST, ros["stated_bridge"], cells_for("stated_bridge", bseeds),
+                  bseeds, E10_REGISTERED + "; manifest C: the batch check, E1's two arms on ten seeds for the other seven",
+                  extra={"driver": e10_driver(),
+                         "e10": {"role": "C: the batch check; per model and arm, new minus stored band-MAS pooled over "
+                                         "the 12 cells (120 pairs), 90 % one-way path-bootstrap interval; a model passes "
+                                         "when both arms' intervals lie inside +-0.025 (E5's equivalence margin), and a "
+                                         "model that fails gets full twins before its S contrasts and shares are read",
+                                 "pairs_with": {**pairs, "seeds": [bseeds[0], bseeds[-1]]}}})
+
+
+def stage_manifest_e10_extra(models) -> None:
+    """Only when section 4(h)'s batch check fails a model of manifest C: its two E1 arms re-run in full under the guard,
+    as twins at 122 seeds, on exactly manifest B's cells, seeds, setting and subdir.  Registered in advance
+    (PREREG_PHASE_9_STAGE2_E10.md 4(h)), so it is not a deviation; the manifest's sha256 goes into a decision-log row
+    before it runs."""
+    ros = e10_rosters()
+    models = [m.strip() for m in models if m.strip()]
+    bad = [m for m in models if m not in ros["stated_bridge"]]
+    if not models or bad:
+        raise SystemExit(f"extra twins are only for models of manifest C {list(ros['stated_bridge'])}; got {models}")
+    order = [m for m in ros["stated_bridge"] if m in models]
+    seeds = list(range(GRID_SEED0, GRID_SEED0 + S_E10))
+    _write_stage2("stated_twins", STATED_TWINS_EXTRA_MANIFEST, order, cells_for("stated_twins", seeds), seeds,
+                  E10_REGISTERED + "; section 4(h): full guarded twins for the models that failed the batch check",
+                  name="e9_4_stage2_stated_twins_extra", subdir="stage2_stated_twins",
+                  extra={"driver": e10_driver(),
+                         "e10": {"role": "B, extended: guarded twins for models that failed the batch check (4(h))",
+                                 "pairs_with": {"manifests": [OPEN_MANIFEST, OPEN_B2_MANIFEST], "setting": "default",
+                                                "seeds": [seeds[0], seeds[-1]]}}})
+
+
+E11_REGISTERED = ("PREREG_PHASE_9_STAGE2_E11.md; E11_DESIGN_PROPOSAL.md (the lead's decisions of 28 Nov 2026, K1-K3: the "
+                  "six of CAUSAL_OPEN, 60 seeds, three wordings)")
+
+
+def stage_manifest_e11():
+    """E11 (PREREG_PHASE_9_STAGE2_E11.md 3): the memory arm at no_action_clauses, paraphrase and numeric_only x E1's 12
+    cells x seeds 10001-10060 on `e9_roster.CAUSAL_OPEN`, one setting per wording, 2,160 runs per model, with E6's driver
+    block.  Written at the same commit as E10's three, so one clone runs all four.  A manifest already on disk is
+    verified, never rewritten."""
+    from tools.phase9 import e9_roster as RO
+    seeds = list(range(GRID_SEED0, GRID_SEED0 + S_E11))
+    _write_stage2("wording", WORDING_MANIFEST, RO.CAUSAL_OPEN, cells_for("wording", seeds), seeds, E11_REGISTERED,
+                  extra={"driver": e11_driver(),
+                         "e11": {"role": "the daily block at three wordings; each wording's setting is its own path and "
+                                         "run key", "settings": dict(WORDING_SETTINGS),
+                                 "references": {"static and memory at the default wording": "E1's stored runs at setting "
+                                                "default (manifest_headline_open.json, manifest_headline_open_b2.json) on "
+                                                "these seeds; for the models in E10's twins manifests, those twins",
+                                                "seeds": [seeds[0], seeds[-1]]}}})
+
+
 def mech_cells(seeds) -> list:
     """E9's stage-C cells: per seed, the two mandate personas' static and memory arms under every intervention setting
     (the add setting on static only, the mandate's dose being added to the arm without the mandate), and E3's trader at
@@ -607,6 +780,26 @@ def cadence_checks(rc: dict, meta: dict, cell: dict, T: int) -> dict:
     if want != 1:
         out["mandate_injections"] = meta.get("n_mandate_injections") == T // want
     return out
+
+
+def stated_checks(rc: dict, cell: dict) -> dict:
+    """E10's verify check on a stored run: a `path_b_*` run carries the mandate in its system prompt (its run config's
+    `mandate_in_system` is true).  A path_b run made without the system copy would be the static or memory arm under
+    another name; its prompt hash would also differ, and this reads the configuration itself.  Trivially true for every
+    other arm, so every older manifest verifies as before."""
+    if not str(cell.get("arm", "")).startswith("path_b_"):
+        return {"mandate_in_system": True}
+    return {"mandate_in_system": rc.get("mandate_in_system") is True}
+
+
+def wording_checks(rc: dict, cell: dict) -> dict:
+    """E11's verify check on a stored run: the run was made at its cell's wording.  The prompt hash would differ too; this
+    reads the configuration itself, so a run made at the default wording under a wording setting is named for what it
+    is.  Trivially true for a cell without the factor, so every older manifest verifies as before."""
+    want = (cell.get("factors") or {}).get("wording")
+    if want is None:
+        return {"wording": True}
+    return {"wording": rc.get("wording") == want}
 
 
 def gen_config_collisions(gen_hashes: dict) -> list:
@@ -696,6 +889,8 @@ def stage_verify(only=(), out_path=""):
                     "gen_config_hash_present": bool(prov.get("Gen_Config_Hash")),
                     **cadence_checks(rc, meta, c, int(m.get("T", 200))),
                     **mech_checks(rc, meta, c, key, m),
+                    **stated_checks(rc, c),
+                    **wording_checks(rc, c),
                 }
                 if has_env_config:
                     g = gen_hashes.setdefault((key, c["scenario"], int(c["seed"])), {})
@@ -823,6 +1018,8 @@ def main(argv=None):
     ap.add_argument("--stages", default="manifest")
     ap.add_argument("--only", default="", help="comma-separated ALL_MANIFESTS keys; verify writes "
                                                "verify_<keys>.json instead of verify.json when set")
+    ap.add_argument("--models", default="", help="manifest_e10_extra only: comma-separated roster keys of the models "
+                                                 "that failed E10's batch check")
     a = ap.parse_args(argv)
     rc = 0
     for st in [x.strip() for x in a.stages.split(",") if x.strip()]:
@@ -844,6 +1041,12 @@ def main(argv=None):
             stage_manifest_e8()
         elif st == "manifest_e9":
             stage_manifest_e9()
+        elif st == "manifest_e10":
+            stage_manifest_e10()
+        elif st == "manifest_e10_extra":
+            stage_manifest_e10_extra(a.models.split(","))
+        elif st == "manifest_e11":
+            stage_manifest_e11()
         elif st == "verify":
             rc = stage_verify([x.strip() for x in a.only.split(",") if x.strip()]) or rc
         elif st == "status":

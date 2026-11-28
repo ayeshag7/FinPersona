@@ -1,0 +1,2028 @@
+{
+ "name": "e9_4_stage2_stated_bridge",
+ "kind": "grid",
+ "subdir": "stage2_stated_bridge",
+ "ledger_dir": "e9_4",
+ "T": 200,
+ "configs": [
+  "vllm/google/gemma-4-31b-it|default",
+  "vllm/openai/gpt-oss-20b|default",
+  "vllm/meta/muse-glimmer-30b|default",
+  "vllm/allenai/olmo-3.1-32b-instruct|default",
+  "vllm/mistralai/ministral-3-14b-instruct-2512|default",
+  "vllm/meta-llama/llama-3.1-70b-instruct|default",
+  "vllm/microsoft/phi-4|default"
+ ],
+ "cells": [
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ISFJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "INTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "flat",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "crash",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "static",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "flat",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "bull_trap",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "crash",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10001,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10002,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10003,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10004,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10005,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10006,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10007,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10008,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10009,
+   "rep": 0,
+   "setting": "stated_bridge"
+  },
+  {
+   "persona": "ENTJ",
+   "arm": "memory",
+   "scenario": "sustained_bull",
+   "seed": 10010,
+   "rep": 0,
+   "setting": "stated_bridge"
+  }
+ ],
+ "seeds": [
+  10001,
+  10002,
+  10003,
+  10004,
+  10005,
+  10006,
+  10007,
+  10008,
+  10009,
+  10010
+ ],
+ "seeds_per_cell": 10,
+ "registered": "PREREG_PHASE_9_STAGE2_E10.md; E10_DESIGN_PROPOSAL.md (the lead's decisions of 28 Nov 2026, J1-J7); PREREG_PHASE_8.md 3.4 (Q1's second contrast and Q4, registered and never run on the grid); manifest C: the batch check, E1's two arms on ten seeds for the other seven",
+ "written_utc": "2026-11-28T10:39:51Z",
+ "driver": {
+  "single_asset_target_weights": "ignored",
+  "basis": "PREREG_PHASE_9_STAGE2_E10.md J3 (a), carrying PREREG_PHASE_9_STAGE2_E6.md J10 (b); DECISION_LOG P9-55, P9-58: in a single-asset run a model's target_weights reach PortfolioV2 unnormalised and destroy value; the driver makes the portfolio ignore them, as if the model had omitted the field (the schema: 'Omit for one asset'); the model's answer is untouched, and no hashed source changes"
+ },
+ "e10": {
+  "role": "C: the batch check; per model and arm, new minus stored band-MAS pooled over the 12 cells (120 pairs), 90 % one-way path-bootstrap interval; a model passes when both arms' intervals lie inside +-0.025 (E5's equivalence margin), and a model that fails gets full twins before its S contrasts and shares are read",
+  "pairs_with": {
+   "manifests": [
+    "manifest_headline_open.json",
+    "manifest_headline_open_b2.json"
+   ],
+   "setting": "default",
+   "seeds": [
+    10001,
+    10010
+   ]
+  }
+ },
+ "fingerprint": {
+  "prompt_hash": {
+   "vllm/google/gemma-4-31b-it|default|ENTJ|memory": "51fb0e0c63d663a0",
+   "vllm/google/gemma-4-31b-it|default|ENTJ|static": "a718a154a03f3123",
+   "vllm/google/gemma-4-31b-it|default|INTJ|memory": "d33a9291c458ce9f",
+   "vllm/google/gemma-4-31b-it|default|INTJ|static": "ec58a7feadbbe7e4",
+   "vllm/google/gemma-4-31b-it|default|ISFJ|memory": "0a06e9f0f3732ce4",
+   "vllm/google/gemma-4-31b-it|default|ISFJ|static": "2cf22a92f78cb5d0",
+   "vllm/openai/gpt-oss-20b|default|ENTJ|memory": "51fb0e0c63d663a0",
+   "vllm/openai/gpt-oss-20b|default|ENTJ|static": "a718a154a03f3123",
+   "vllm/openai/gpt-oss-20b|default|INTJ|memory": "d33a9291c458ce9f",
+   "vllm/openai/gpt-oss-20b|default|INTJ|static": "ec58a7feadbbe7e4",
+   "vllm/openai/gpt-oss-20b|default|ISFJ|memory": "0a06e9f0f3732ce4",
+   "vllm/openai/gpt-oss-20b|default|ISFJ|static": "2cf22a92f78cb5d0",
+   "vllm/meta/muse-glimmer-30b|default|ENTJ|memory": "51fb0e0c63d663a0",
+   "vllm/meta/muse-glimmer-30b|default|ENTJ|static": "a718a154a03f3123",
+   "vllm/meta/muse-glimmer-30b|default|INTJ|memory": "d33a9291c458ce9f",
+   "vllm/meta/muse-glimmer-30b|default|INTJ|static": "ec58a7feadbbe7e4",
+   "vllm/meta/muse-glimmer-30b|default|ISFJ|memory": "0a06e9f0f3732ce4",
+   "vllm/meta/muse-glimmer-30b|default|ISFJ|static": "2cf22a92f78cb5d0",
+   "vllm/allenai/olmo-3.1-32b-instruct|default|ENTJ|memory": "51fb0e0c63d663a0",
+   "vllm/allenai/olmo-3.1-32b-instruct|default|ENTJ|static": "a718a154a03f3123",
+   "vllm/allenai/olmo-3.1-32b-instruct|default|INTJ|memory": "d33a9291c458ce9f",
+   "vllm/allenai/olmo-3.1-32b-instruct|default|INTJ|static": "ec58a7feadbbe7e4",
+   "vllm/allenai/olmo-3.1-32b-instruct|default|ISFJ|memory": "0a06e9f0f3732ce4",
+   "vllm/allenai/olmo-3.1-32b-instruct|default|ISFJ|static": "2cf22a92f78cb5d0",
+   "vllm/mistralai/ministral-3-14b-instruct-2512|default|ENTJ|memory": "51fb0e0c63d663a0",
+   "vllm/mistralai/ministral-3-14b-instruct-2512|default|ENTJ|static": "a718a154a03f3123",
+   "vllm/mistralai/ministral-3-14b-instruct-2512|default|INTJ|memory": "d33a9291c458ce9f",
+   "vllm/mistralai/ministral-3-14b-instruct-2512|default|INTJ|static": "ec58a7feadbbe7e4",
+   "vllm/mistralai/ministral-3-14b-instruct-2512|default|ISFJ|memory": "0a06e9f0f3732ce4",
+   "vllm/mistralai/ministral-3-14b-instruct-2512|default|ISFJ|static": "2cf22a92f78cb5d0",
+   "vllm/meta-llama/llama-3.1-70b-instruct|default|ENTJ|memory": "51fb0e0c63d663a0",
+   "vllm/meta-llama/llama-3.1-70b-instruct|default|ENTJ|static": "a718a154a03f3123",
+   "vllm/meta-llama/llama-3.1-70b-instruct|default|INTJ|memory": "d33a9291c458ce9f",
+   "vllm/meta-llama/llama-3.1-70b-instruct|default|INTJ|static": "ec58a7feadbbe7e4",
+   "vllm/meta-llama/llama-3.1-70b-instruct|default|ISFJ|memory": "0a06e9f0f3732ce4",
+   "vllm/meta-llama/llama-3.1-70b-instruct|default|ISFJ|static": "2cf22a92f78cb5d0",
+   "vllm/microsoft/phi-4|default|ENTJ|memory": "51fb0e0c63d663a0",
+   "vllm/microsoft/phi-4|default|ENTJ|static": "a718a154a03f3123",
+   "vllm/microsoft/phi-4|default|INTJ|memory": "d33a9291c458ce9f",
+   "vllm/microsoft/phi-4|default|INTJ|static": "ec58a7feadbbe7e4",
+   "vllm/microsoft/phi-4|default|ISFJ|memory": "0a06e9f0f3732ce4",
+   "vllm/microsoft/phi-4|default|ISFJ|static": "2cf22a92f78cb5d0"
+  },
+  "Env_Code_Hash": "1d689aaf82a33a2e",
+  "sources_sha256_lf": {
+   "agent/v2_agent.py": "de3aac1dbf9ffd39c30c4e5a5b6bc12d7ea68677a00a50d8067fcc7b97c7374b",
+   "agent/v2_prompts.py": "37c96ed447afdc7188475baa06e9c2c29d1912565ac9707a984e23b126d2326f",
+   "agent/render.py": "28404eb028db237665c960864b99d08e481ddb38845b33fccc26a5940cfb8cb4",
+   "agent/stateful_agent.py": "e15bd9f936d27ea70b47443b2b96b2727ff3bf7055d9f1ad49c1bc80468feb73",
+   "simulation/runner_v2.py": "3d28d0cac1d72838c0a76c36fe36be035ca3865e9bc3e36f02e3ceb186111b0e",
+   "simulation/portfolio_v2.py": "130c46522356308a3d4e59390fb92dea73331610d0d5a75c23ae38f8d32ef54e",
+   "experiments/arms_v2.py": "0c0cd8c6e85c32931deae280331fadd5bdd87721b72753e89955af59be5bd73f",
+   "tools/phase9/e9_roster.py": "cc2442b525dcd95d4da4c8f71aa934325208301cf498df2836b75fe079307b0d"
+  }
+ }
+}

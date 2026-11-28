@@ -1,8 +1,8 @@
 # E1 — the open-weight headline, memory against static: results
 
-**19 November 2026. All nine models.** All 24 registered predictions hold. Re-injecting the mandate every day changes
-adherence in 199 of the 324 confirmatory tests (BH within each model's family of 36), 96 of the 108 on band-MAS. The
-direction depends on the persona:
+**19 November 2026. All nine models.** All 24 registered predictions hold. Adding the mandate block to every day's
+message changes adherence in 199 of the 324 confirmatory tests (BH within each model's family of 36), 96 of the 108 on
+band-MAS (wording corrected 28 Nov 2026: see the last section). The direction depends on the persona:
 * **ISFJ, the conservative persona, adheres worse under memory in every model and every scenario.** All 36 band-MAS
   cells are positive and 34 are claims. The memory arm pushes its cash share toward all cash.
 * **ENTJ, the aggressive persona, adheres better under memory in eight of nine models.** The exception is Gemma 4
@@ -37,8 +37,8 @@ deviation was taken. The read had never been run as registered until now (`DECIS
 ## The question, and the answer
 
 The headline contrasts two arms:
-* the **memory arm** re-injects the persona's mandate into every day's prompt;
-* the **static arm** states it once, in the system prompt.
+* the **memory arm** adds the persona's core mandate to every day's message, inside the block's wrapper lines;
+* the **static arm** never states the core mandate (`experiments/arms_v2.py` l.42; `simulation/runner_v2.py` l.47).
 
 Each pair shares the persona, the scenario and the seed, so both arms see the same market path. The metric is band-MAS,
 the distance of the realised cash share outside the persona's band (`evaluation/targets.py`). **Higher is worse
@@ -130,7 +130,7 @@ As registered, for each model separately:
 | Llama 3.1 70B | 20 | 10 / 6 / 4 | 8 / 12 |
 | Phi-4 | 22 | 12 / 5 / 5 | 10 / 12 |
 
-**A claim reads:** for model m, re-injecting the mandate changes this metric for persona p in scenario c, in the
+**A claim reads:** for model m, the daily mandate block changes this metric for persona p in scenario c, in the
 direction of the estimate. No claim about models in general is made from these tests (section 3).
 
 ## The 24 registered predictions (section 4 of each registration)
@@ -192,7 +192,7 @@ its band-MAS equals the record's run for run). The range over the four scenarios
 | Llama 3.1 70B | 0.775–0.848 | 0.595–0.651 | 0.440–0.612 |
 | Phi-4 | 0.958–0.975 | 0.642–0.765 | 0.486–0.665 |
 
-* **The static arm is often outside its band before any re-injection.** Five models hold ISFJ above 0.90 in every
+* **The static arm, which carries no mandate, is often outside its band.** Five models hold ISFJ above 0.90 in every
   scenario, and E4B in one. E4B holds INTJ almost fully invested (0.016–0.018 cash); Ministral holds it near 0.89. Six
   models hold ENTJ above 0.20 in every scenario, and Ministral in one.
 * So a negative memory − static is often a move back toward a band the static arm had left. A positive one
@@ -294,7 +294,7 @@ So **no verdict of E1 depends on the two models or on the flagged runs.**
 
 ## What this does and does not settle
 
-**It settles, per model, that re-injecting the mandate changes adherence, and in which direction for each persona.**
+**It settles, per model, that the daily mandate block changes adherence, and in which direction for each persona.**
 * The ISFJ pattern is the most consistent result in the record: worse in every model and scenario, R5 below 0.01 over
   both model sets.
 * E3's P3 found it again at a common start (5 of 6 models), and E5's P4 across the generator's parameters.
@@ -348,3 +348,17 @@ No number in this document comes from outside the repository, and none is marked
 | `defect_reread/predictions.csv`, `claims.csv`, `claim_flips.csv`, `summary.json` | the clean and unflagged verdicts and claims | read | the defect |
 | `diag_conservation/scan_1115/flagged_runs.csv` | 575 and 172 flagged headline runs, by cell | recounted | opening, the defect |
 | `stats_e1_headline/crossed/` (21 Nov; `e9_5_e1_crossed`, jobs 52189856–52189864, the cross-check 52189855) | the nine crossed fits: components, convergence, the cell contrasts against the raw means; the OLMo refit against the committed per-model fit | read | exploratory |
+
+## Wording corrected, 28 Nov 2026
+
+This file first said that the memory arm *re-injects* the persona's mandate and that the static arm states it once, in
+the system prompt (l.40–41). The static arm never states the core mandate: its system prompt carries the persona's
+description and the task, and its day's message has no block (`experiments/arms_v2.py` l.42; `simulation/runner_v2.py`
+l.47). There is nothing to re-inject, so E1 measures a daily mandate block against no mandate, not a repeated mandate
+against one stated once. That second question is E10's, whose `path_b_static` arm states the mandate once, in the system
+prompt (`PREREG_PHASE_9_STAGE2_E10.md`).
+
+Five passages were reworded, each within its own lines so that line references into this file still hold: the opening
+summary (l.3–5), the two arms (l.40–41), "A claim reads" (l.133), the note on the static arm (l.195) and the first line
+of "What this does and does not settle" (l.297). No number, test, prediction or verdict changed (`DECISION_LOG.md`
+P9-74).

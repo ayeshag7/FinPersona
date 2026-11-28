@@ -1629,3 +1629,44 @@ idle from 06:11 UTC and all four from 08:02 UTC.
 * By 08:54 UTC tasks 0 and 1 (OLMo 3.1 32B at the full and 50-day levels) had passed the served-length check at
   65,536 and started their runners with the guard on ("single-asset target_weights ignored"), 480 runs pending
   each, and a third task was starting. No refusal.
+
+## 16. E10, E11 and the collapse read: designed and built 28 Nov, REGISTERED 28 Nov, nothing submitted
+
+**State.** `PREREG_PHASE_9_STAGE2_E10.md` (P9-71), `PREREG_PHASE_9_STAGE2_E11.md` (P9-72) and
+`PREREG_PHASE_9_COLLAPSE_READ.md` (P9-73) are **registered** at one commit, with the four manifests written at that
+commit: `e9_4/manifest_stated_open.json` (`cb55f940…`, 26,352 runs), `manifest_stated_twins_open.json`
+(`d46e273e…`, 5,856), `manifest_stated_bridge_open.json` (`66144a4b…`, 1,680) and `manifest_wording_open.json`
+(`43a10708…`, 12,960), each with E6's guard. `stage2_b200.sbatch`, `pack_stage.sbatch` and `post_stage.sbatch`
+carry the stages `stated_bridge`, `stated`, `stated_twins`, `stated_twins_extra`, `wording` and `collapse`.
+**Nothing has been submitted: the lead says when to begin.**
+
+**Before the first submission.**
+1. Muse Glimmer 30B's Hugging Face id is read from the stage-1 batch script
+   (`$BASE/repo/tools/cluster/headline_b200.sbatch`), and the `llama70` block is checked against
+   `$BASE/repo_b2/tools/cluster/headline_b2_b200.sbatch`. The laptop's tree has neither, and `stage2_b200.sbatch`
+   refuses `muse` while its id is a placeholder.
+2. A new clone, `$BASE/repo_s5`: `origin` holds f1e3272, and the registration commit comes from the laptop by a bundle.
+   `repo_s2`, `repo_s3` and `repo_s4` are not moved.
+3. The three batch scripts uploaded into `repo_s5/tools/cluster/`, git-ignored there as here.
+
+**The chain**, one array at a time on four B200s, each `--dependency=afterany:` on the one before, each followed by
+`pack_stage.sbatch` and `post_stage.sbatch` with its `STAGE` and `REPO=$BASE/repo_s5`:
+
+| stage | tasks | `--array` | projected B200 GPU-hours |
+|---|---|---|---|
+| `stated_bridge` (E10 C, the batch check) | 8 | `0-7%4` | 9.78 |
+| `stated` (E10 A) | 14 | `0-13%4` | 127.21, about 33 h |
+| `stated_twins` (E10 B) | 2 | `0-1%4` | 7.94 |
+| `wording` (E11) | 7 | `0-6%4` | 35.28, about 10 h |
+
+About 180.2 in all. The post job runs `e9_4_grid --stages verify,score --only <key>` and the per-run script
+(`e9_5_collapse_steps`) on the same manifest. The batch check's post job runs on its own, so the check is read on the
+laptop while A runs. A model that fails it gets `e9_4_grid --stages manifest_e10_extra --models <keys>`, a decision-log
+row with the new manifest's sha256, and `STAGE=stated_twins_extra` (up to 119.27 GPU-hours if all seven fail).
+
+**The collapse read** is one CPU job on the burst QOS, `STAGE=collapse`, from `repo_s5`, reading each experiment where
+it ran: E1 from `$BASE/stage1_view`; E2, E3, E4 and E7 from `repo_s2`; E8 from `repo_s3`; E6 from `repo_s4`.
+
+**After.** The scored blocks and `stats_collapse/runs_*.csv` are pulled as small packs; on the laptop the blocks are
+appended to `per_run.csv`, then `e9_5_e10_analyse` (the batch check first), `e9_5_e11_analyse` and
+`e9_5_collapse_analyse` run in that order. New files under `generated/v2_1/` need `git add -f`, then `git show --stat`.

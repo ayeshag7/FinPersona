@@ -34,10 +34,13 @@ def main(argv=None) -> int:
     m = R.load_manifest(a.manifest)
     mc = RO.by_key(a.config)
     client = RO.make_client(mc)
+    # one cell per (persona, arm, setting): E11's three wordings are one arm under three settings, and each wording's
+    # block must parse on the model before GPU hours are spent on it
     picks, seen = [], set()
     for c in m["cells"]:
-        if (c["persona"], c["arm"]) not in seen:
-            seen.add((c["persona"], c["arm"]))
+        k = (c["persona"], c["arm"], c.get("setting", "default"))
+        if k not in seen:
+            seen.add(k)
             picks.append(c)
 
     counts = {"ok": 0, "retry": 0, "fallback": 0}
