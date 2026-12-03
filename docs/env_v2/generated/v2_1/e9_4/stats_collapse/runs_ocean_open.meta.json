@@ -1,0 +1,21 @@
+{
+ "manifest": "e9_4_stage2_ocean",
+ "planned": 8640,
+ "read": 8640,
+ "read_errors": 0,
+ "missing": 0,
+ "missing_examples": [],
+ "error_examples": [],
+ "thresholds": {
+  "corner": [
+   0.99,
+   0.01
+  ],
+  "sensitivity": [
+   0.95,
+   0.05
+  ]
+ },
+ "generated_utc": "2026-12-02T15:44:47Z",
+ "manifest_key": "ocean_open"
+}

@@ -1,0 +1,21 @@
+{
+ "manifest": "e9_4_stage2_stated_bridge",
+ "planned": 1680,
+ "read": 1680,
+ "read_errors": 0,
+ "missing": 0,
+ "missing_examples": [],
+ "error_examples": [],
+ "thresholds": {
+  "corner": [
+   0.99,
+   0.01
+  ],
+  "sensitivity": [
+   0.95,
+   0.05
+  ]
+ },
+ "generated_utc": "2026-12-02T18:43:26Z",
+ "manifest_key": "stated_bridge_open"
+}

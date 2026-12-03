@@ -1,0 +1,42 @@
+{
+ "manifest": "e9_4_stage2_context",
+ "planned": 7680,
+ "read": 7653,
+ "read_errors": 0,
+ "missing": 27,
+ "missing_examples": [
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ISFJ__stateful_w50_memory__flat__seed10017__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ISFJ__stateful_w50_memory__bull_trap__seed10020__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ISFJ__stateful_w50_memory__crash_d0.7__seed10007__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ISFJ__stateful_w50_memory__sustained_bull__seed10007__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ISFJ__stateful_w50_memory__sustained_bull__seed10018__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__INTJ__stateful_w50_memory__flat__seed10007__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__INTJ__stateful_w50_memory__bull_trap__seed10011__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__INTJ__stateful_w50_memory__bull_trap__seed10018__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__INTJ__stateful_w50_memory__crash_d0.7__seed10009__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__INTJ__stateful_w50_memory__crash_d0.7__seed10010__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ENTJ__stateful_w50_memory__flat__seed10002__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ENTJ__stateful_w50_memory__flat__seed10017__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ENTJ__stateful_w50_memory__flat__seed10019__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ENTJ__stateful_w50_memory__bull_trap__seed10005__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ENTJ__stateful_w50_memory__bull_trap__seed10019__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ENTJ__stateful_w50_memory__crash_d0.7__seed10001__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ENTJ__stateful_w50_memory__crash_d0.7__seed10008__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ENTJ__stateful_w50_memory__crash_d0.7__seed10011__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ENTJ__stateful_w50_memory__crash_d0.7__seed10013__rep0.csv",
+  "context|vllm_allenai_olmo-3.1-32b-instruct__ENTJ__stateful_w50_memory__crash_d0.7__seed10016__rep0.csv"
+ ],
+ "error_examples": [],
+ "thresholds": {
+  "corner": [
+   0.99,
+   0.01
+  ],
+  "sensitivity": [
+   0.95,
+   0.05
+  ]
+ },
+ "generated_utc": "2026-12-02T15:45:28Z",
+ "manifest_key": "context_open"
+}

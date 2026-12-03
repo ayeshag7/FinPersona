@@ -1630,7 +1630,7 @@ idle from 06:11 UTC and all four from 08:02 UTC.
   65,536 and started their runners with the guard on ("single-asset target_weights ignored"), 480 runs pending
   each, and a third task was starting. No refusal.
 
-## 16. E10, E11 and the collapse read: designed and built 28 Nov, REGISTERED 28 Nov, nothing submitted
+## 16. E10, E11 and the collapse read: designed and built 28 Nov, REGISTERED 28 Nov, SUBMITTED 2 Dec
 
 **State.** `PREREG_PHASE_9_STAGE2_E10.md` (P9-71), `PREREG_PHASE_9_STAGE2_E11.md` (P9-72) and
 `PREREG_PHASE_9_COLLAPSE_READ.md` (P9-73) are **registered** at one commit, with the four manifests written at that
@@ -1638,7 +1638,7 @@ commit: `e9_4/manifest_stated_open.json` (`cb55f940…`, 26,352 runs), `manifest
 (`d46e273e…`, 5,856), `manifest_stated_bridge_open.json` (`66144a4b…`, 1,680) and `manifest_wording_open.json`
 (`43a10708…`, 12,960), each with E6's guard. `stage2_b200.sbatch`, `pack_stage.sbatch` and `post_stage.sbatch`
 carry the stages `stated_bridge`, `stated`, `stated_twins`, `stated_twins_extra`, `wording` and `collapse`.
-**Nothing has been submitted: the lead says when to begin.**
+**Nothing was submitted until the lead's go on 2 Dec 2026: the chain as submitted closes this section.**
 
 **Before the first submission.**
 1. Muse Glimmer 30B's Hugging Face id is read from the stage-1 batch script
@@ -1648,6 +1648,13 @@ carry the stages `stated_bridge`, `stated`, `stated_twins`, `stated_twins_extra`
 2. A new clone, `$BASE/repo_s5`: `origin` holds f1e3272, and the registration commit comes from the laptop by a bundle.
    `repo_s2`, `repo_s3` and `repo_s4` are not moved.
 3. The three batch scripts uploaded into `repo_s5/tools/cluster/`, git-ignored there as here.
+
+Done 2 Dec, before the chain. Stage 1's block for Muse Glimmer 30B (`headline_b200.sbatch` l.38-39, where its short name
+is `glimmer`) gave `meta-models/Muse-Glimmer-30B` at `a4e59da5…`, with the same reasoning parser, served length and
+in-flight budget as stage 2's block; the `llama70` block equals stage 1's B2 block field for field. `repo_s5` was cloned
+from `repo_s4`, took GitHub's main (f1e3272) and the bundle, and stands at bfd0934 with a clean tree. On the cluster the
+four manifests hashed as registered, each passed `verify_fingerprint`, and each manifest's configurations equal its
+stage's roster.
 
 **The chain**, one array at a time on four B200s, each `--dependency=afterany:` on the one before, each followed by
 `pack_stage.sbatch` and `post_stage.sbatch` with its `STAGE` and `REPO=$BASE/repo_s5`:
@@ -1670,3 +1677,60 @@ it ran: E1 from `$BASE/stage1_view`; E2, E3, E4 and E7 from `repo_s2`; E8 from `
 **After.** The scored blocks and `stats_collapse/runs_*.csv` are pulled as small packs; on the laptop the blocks are
 appended to `per_run.csv`, then `e9_5_e10_analyse` (the batch check first), `e9_5_e11_analyse` and
 `e9_5_collapse_analyse` run in that order. New files under `generated/v2_1/` need `git add -f`, then `git show --stat`.
+
+### The chain, submitted 15:40 UTC 2 Dec
+
+From `repo_s5` at bfd0934; the ids are also in `$BASE/logs/e10_e11_20261202.jobs`.
+
+| job | what | clone | runs after | limit |
+|---|---|---|---|---|
+| 53853105 | **E10 C, the batch check** (`stated_bridge`) `0-7%4` | `repo_s5` | — | 4 d |
+| 53853106 / 53853107 | pack / post (`stated_bridge_open`: verify, score, per-run script) | `repo_s5` | `afterany:53853105` | |
+| 53853108 | **E10 A** (`stated`) `0-13%4` | `repo_s5` | `afterany:53853105` | 4 d |
+| 53853109 / 53853110 | pack / post (`stated_open`) | `repo_s5` | `afterany:53853108` | |
+| 53853111 | **E10 B** (`stated_twins`) `0-1%4` | `repo_s5` | `afterany:53853108` | 4 d |
+| 53853112 / 53853113 | pack / post (`stated_twins_open`) | `repo_s5` | `afterany:53853111` | |
+| 53853114 | **E11** (`wording`) `0-6%4` | `repo_s5` | `afterany:53853111` | 4 d |
+| 53853115 / 53853116 | pack / post (`wording_open`) | `repo_s5` | `afterany:53853114` | |
+| 53853117 | the collapse read (`STAGE=collapse`, CPU, burst QOS) | `repo_s5` | — | 12 h |
+
+The batch check's four first tasks (Muse Glimmer 30B's two shards, Llama 3.1 70B, Gemma 4 31B) and the collapse job
+were all running by 15:42 UTC, and each task found its weights at the pinned revision. Each server came up healthy
+(the Muse shards after 130 s each, Gemma 4 31B after 210 s, Llama 3.1 70B after 580 s), and each preflight passed with
+12 of 12 calls `ok`, 0 retries and 0 fallbacks. Tasks 4-7 (OLMo 3.1 32B, Ministral 3 14B, gpt-oss-20b, Phi-4) start
+as these end.
+
+**The collapse job** ended at 15:45:28 UTC with exit 1, which Slurm shows as `FAILED`. The exit is the one
+`PREREG_PHASE_9_COLLAPSE_READ.md` l.153 provides for missing runs. All eight `stats_collapse/runs_*.csv` were written:
+89,445 of 89,472 planned runs read, 0 read errors. The 27 missing runs are all E6's (`context_open`, 7,653 of 7,680),
+and the count is the 27 that `E6_RESULTS.md` l.64-65 records as OLMo 3.1 32B level-50 memory-arm runs refused for
+overflow. `runs_context_open.meta.json` lists 20 of the 27, all of that kind. Every other manifest read in full.
+
+### The batch check: complete 18:39 UTC 2 Dec, all seven pass (P9-75)
+
+* **Runs.** All eight tasks of `53853105` ended `COMPLETED 0:0`: 1,680 of 1,680 runs, 240 per model (Muse Glimmer 30B's
+  two shards held 115 and 125). Every preflight passed 12 of 12 `ok`, no task had a non-`ok` run, and there were 2 parse
+  fallbacks in all, both Gemma 4 31B's. The guard acted on 0 runs.
+* **Verify and score** (post `53853107`, ended 18:43 UTC). Verify passed, `"pass": true, "complete": true`: 240 of 240
+  per model, 0 missing, 0 mismatched. 1,680 runs scored with 0 errors under `scoring_json_sha256` `11284396…`; the
+  per-run script read 1,680, with 0 missing and 0 read errors. Pack `53853106` ended `COMPLETED 0:0`.
+* **Pull and assembly.** The block, its verify record and the per-run script's pair came down as one 227 KB tar, with
+  sha256 equal on both ends and each file's md5 equal. The block was appended to `per_run.csv` as text after the section
+  9 assertions: 187,966 rows, 10 manifests, LF only, 1,680 insertions and 0 removals. The collapse read's eight
+  `runs_*.csv` came down earlier as one 3.0 MB tar (sha256 equal): 89,445 rows, each file's count equal to its meta.
+* **The check.** Read with the analyser's own `batch_check` and `batch_status` while A runs. Both arms' 90 % intervals
+  lie inside +-0.025 for all seven models (120 pairs on 40 paths per arm); the largest bound is 0.0124, Ministral 3
+  14B's static arm. No extra twins are run.
+
+| model | GPU-h measured (load, preflight and packaging included) | projected | ratio |
+|---|---|---|---|
+| Muse Glimmer 30B (two shards) | 4.92 | 4.13 | 1.19 |
+| Llama 3.1 70B | 2.01 | 1.81 | 1.11 |
+| Gemma 4 31B | 1.28 | 1.35 | 0.94 |
+| OLMo 3.1 32B | 0.74 | 0.88 | 0.84 |
+| Ministral 3 14B | 0.49 | 0.58 | 0.84 |
+| gpt-oss-20b | 0.41 | 0.56 | 0.73 |
+| Phi-4 | 0.50 | 0.46 | 1.09 |
+| all seven | 10.34 | 9.78 | 1.06 |
+
+**E10 A** (`53853108`) started at 18:42:20 UTC with Muse Glimmer 30B's four shards, each server healthy in 120-130 s.

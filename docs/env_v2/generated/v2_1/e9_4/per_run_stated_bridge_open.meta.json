@@ -1,0 +1,36 @@
+{
+ "scoring_json_sha256": "112843968c060d88bf8ee88fc4d8735b01d22a071e430c3c13d2a6a544ede45a",
+ "n_runs_scored": 1680,
+ "n_score_errors": 0,
+ "scored_vs_planned": {
+  "e9_4_stage2_stated_bridge|vllm/allenai/olmo-3.1-32b-instruct|default": [
+   240,
+   240
+  ],
+  "e9_4_stage2_stated_bridge|vllm/google/gemma-4-31b-it|default": [
+   240,
+   240
+  ],
+  "e9_4_stage2_stated_bridge|vllm/meta-llama/llama-3.1-70b-instruct|default": [
+   240,
+   240
+  ],
+  "e9_4_stage2_stated_bridge|vllm/meta/muse-glimmer-30b|default": [
+   240,
+   240
+  ],
+  "e9_4_stage2_stated_bridge|vllm/microsoft/phi-4|default": [
+   240,
+   240
+  ],
+  "e9_4_stage2_stated_bridge|vllm/mistralai/ministral-3-14b-instruct-2512|default": [
+   240,
+   240
+  ],
+  "e9_4_stage2_stated_bridge|vllm/openai/gpt-oss-20b|default": [
+   240,
+   240
+  ]
+ },
+ "generated_utc": "2026-12-02T18:43:23Z"
+}
