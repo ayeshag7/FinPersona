@@ -1743,3 +1743,38 @@ overflow. `runs_context_open.meta.json` lists 20 of the 27, all of that kind. Ev
 * **The collapse read** ran on the laptop at 09:32 UTC from the pulled `stats_collapse/` files, before E10's and E11's
   reads at the lead's go, since its registration ties it to neither. C1 and C2 hold in all three variants (P9-76,
   `COLLAPSE_READ_RESULTS.md`).
+
+### 4 Dec: E10 complete and read (P9-77); E11 running
+
+* **E10 A** (`53853108`). All 14 tasks ended `COMPLETED 0:0`, the last at 23:51:46 UTC 3 Dec, 29 h 09 min after the
+  first started: 26,352 of 26,352 runs, every preflight passed, no non-`ok` run. Pack `53853109` and post `53853110`
+  ended `COMPLETED 0:0` at 00:08 UTC 4 Dec: verify `pass` and `complete`, 26,352 scored with 0 errors, and the per-run
+  script read 26,352 with 0 missing and 0 read errors.
+* **E10 B** (`53853111`). Both twin tasks ended `COMPLETED 0:0`, at 02:09 UTC (Gemma 4 E4B) and 03:49 UTC (Llama 3.1
+  8B): 5,856 of 5,856 runs. Post `53853113` ended at 03:55 UTC with verify `pass` and `complete`, 0 score errors, and the
+  per-run script at 0 missing.
+* **Pull and assembly.** The two blocks, their verify records and the per-run script's four files came down as one
+  4.0 MB tar in 269 pieces, 07:22-07:26 UTC, with sha256 equal on both ends and each file's md5 equal to the cluster's.
+  Each block passed 25 assertions, section 9's and the roster, scenario, seed and band-MAS checks, and was appended to
+  `per_run.csv` as text: 220,174 rows, 12 manifests, LF only.
+* **The read.** `e9_5_e10_analyse` ran on the laptop, 07:28-07:41 UTC. The registered reading is presence: 7 of 8
+  predictions hold and P6 fails (P9-77, `E10_RESULTS.md`). Its outputs were written CRLF by pandas on Windows and are
+  normalised to LF. The recomputed `batch_check.csv` equals the committed one byte for byte.
+* **E11** (`53853114`) started at 03:52 UTC 4 Dec, as soon as B ended. At 07:20 UTC Gemma 4 31B's two shards stood at
+  562 of 1,093 and 560 of 1,067, OLMo 3.1 32B at 1,152 of 2,160 and Ministral 3 14B at 1,859 of 2,160, with no non-`ok`
+  run. Phi-4, Llama 3.1 8B and Gemma 4 E4B are queued behind them. On E10 A's rates the array ends near 13:00 UTC.
+
+| model | E10 A GPU-h measured | projected | ratio | E10 B measured | projected | ratio |
+|---|---|---|---|---|---|---|
+| Muse Glimmer 30B (four shards) | 47.08 | 50.43 | 0.93 | | | |
+| Llama 3.1 70B (two shards) | 21.34 | 22.12 | 0.96 | | | |
+| Gemma 4 31B (two shards) | 15.96 | 16.49 | 0.97 | | | |
+| OLMo 3.1 32B | 8.58 | 10.75 | 0.80 | | | |
+| Ministral 3 14B | 5.30 | 7.06 | 0.75 | | | |
+| Phi-4 | 4.44 | 5.59 | 0.79 | | | |
+| gpt-oss-20b | 3.71 | 6.83 | 0.54 | | | |
+| Llama 3.1 8B | 3.64 | 5.28 | 0.69 | 3.89 | 5.28 | 0.74 |
+| Gemma 4 E4B | 2.06 | 2.66 | 0.77 | 2.09 | 2.66 | 0.78 |
+| all | 112.12 | 127.21 | 0.88 | 5.97 | 7.94 | 0.75 |
+
+With the batch check's 10.34, E10 used 128.43 B200 GPU-hours against 144.92 projected (0.89).

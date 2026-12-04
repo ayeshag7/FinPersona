@@ -1,0 +1,615 @@
+{
+ "models": {
+  "vllm/google/gemma-4-31b-it|default": {
+   "source": "stored",
+   "batch": "pass",
+   "pairing": {
+    "keys_with_two_manifests": 0,
+    "keys_with_all_arms": 1464,
+    "keys_total": 1464,
+    "n_arms": 4
+   },
+   "cash": {
+    "stored": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "e9_4_stage2_stated": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "complete": true
+   },
+   "n_confirmatory_tests": 72,
+   "m_family": [
+    72
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 50,
+   "claims_by_contrast": {
+    "path_b_static - static": 27,
+    "path_b_memory - path_b_static": 23
+   },
+   "admitted_cells_band_mas": 10,
+   "shares_band_mas": {
+    "rho_S": {
+     "estimate": 1.1138445492064752,
+     "ci_lo": 1.0890555137359643,
+     "ci_hi": 1.1416403135366846
+    },
+    "rho_R": {
+     "estimate": 0.4987152514630643,
+     "ci_lo": 0.45049445443148317,
+     "ci_hi": 0.5503280555404266
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.01,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0,
+    "fallback_ok": true,
+    "zero_trade_ok": true,
+    "guard_runs": 0
+   }
+  },
+  "vllm/google/gemma-4-e4b-it|default": {
+   "source": "twins",
+   "batch": "not applicable (all four arms new)",
+   "pairing": {
+    "keys_with_two_manifests": 0,
+    "keys_with_all_arms": 1464,
+    "keys_total": 1464,
+    "n_arms": 4
+   },
+   "cash": {
+    "e9_4_stage2_stated": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "e9_4_stage2_stated_twins": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "complete": true
+   },
+   "n_confirmatory_tests": 72,
+   "m_family": [
+    72
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 26,
+   "claims_by_contrast": {
+    "path_b_static - static": 16,
+    "path_b_memory - path_b_static": 10
+   },
+   "admitted_cells_band_mas": 7,
+   "shares_band_mas": {
+    "rho_S": {
+     "estimate": 0.5403909881987154,
+     "ci_lo": 0.472039564163352,
+     "ci_hi": 0.5993245508157521
+    },
+    "rho_R": {
+     "estimate": 0.32063493506011237,
+     "ci_lo": 0.277701683772944,
+     "ci_hi": 0.3743510108820238
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0,
+    "fallback_ok": true,
+    "zero_trade_ok": true,
+    "guard_runs": 3961
+   }
+  },
+  "vllm/openai/gpt-oss-20b|default": {
+   "source": "stored",
+   "batch": "pass",
+   "pairing": {
+    "keys_with_two_manifests": 0,
+    "keys_with_all_arms": 1464,
+    "keys_total": 1464,
+    "n_arms": 4
+   },
+   "cash": {
+    "stored": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "e9_4_stage2_stated": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "complete": true
+   },
+   "n_confirmatory_tests": 72,
+   "m_family": [
+    72
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 35,
+   "claims_by_contrast": {
+    "path_b_static - static": 19,
+    "path_b_memory - path_b_static": 16
+   },
+   "admitted_cells_band_mas": 8,
+   "shares_band_mas": {
+    "rho_S": {
+     "estimate": 0.9172178936180634,
+     "ci_lo": 0.8964733211343914,
+     "ci_hi": 1.0519614336469383
+    },
+    "rho_R": {
+     "estimate": 0.0955369879686761,
+     "ci_lo": 0.015866842323809603,
+     "ci_hi": 0.11438117561542903
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0,
+    "fallback_ok": true,
+    "zero_trade_ok": true,
+    "guard_runs": 0
+   }
+  },
+  "vllm/meta/muse-glimmer-30b|default": {
+   "source": "stored",
+   "batch": "pass",
+   "pairing": {
+    "keys_with_two_manifests": 0,
+    "keys_with_all_arms": 1464,
+    "keys_total": 1464,
+    "n_arms": 4
+   },
+   "cash": {
+    "stored": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "e9_4_stage2_stated": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "complete": true
+   },
+   "n_confirmatory_tests": 72,
+   "m_family": [
+    72
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 43,
+   "claims_by_contrast": {
+    "path_b_static - static": 26,
+    "path_b_memory - path_b_static": 17
+   },
+   "admitted_cells_band_mas": 9,
+   "shares_band_mas": {
+    "rho_S": {
+     "estimate": 0.8761384612592773,
+     "ci_lo": 0.8467933468386856,
+     "ci_hi": 0.902787288117295
+    },
+    "rho_R": {
+     "estimate": 0.21275136907511036,
+     "ci_lo": 0.1786181210612039,
+     "ci_hi": 0.2530406310353993
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.005,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0,
+    "fallback_ok": true,
+    "zero_trade_ok": true,
+    "guard_runs": 0
+   }
+  },
+  "vllm/allenai/olmo-3.1-32b-instruct|default": {
+   "source": "stored",
+   "batch": "pass",
+   "pairing": {
+    "keys_with_two_manifests": 0,
+    "keys_with_all_arms": 1464,
+    "keys_total": 1464,
+    "n_arms": 4
+   },
+   "cash": {
+    "stored": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "e9_4_stage2_stated": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "complete": true
+   },
+   "n_confirmatory_tests": 72,
+   "m_family": [
+    72
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 49,
+   "claims_by_contrast": {
+    "path_b_memory - path_b_static": 26,
+    "path_b_static - static": 23
+   },
+   "admitted_cells_band_mas": 10,
+   "shares_band_mas": {
+    "rho_S": {
+     "estimate": 1.316997847086804,
+     "ci_lo": 1.2568371063504258,
+     "ci_hi": 1.3821149753756
+    },
+    "rho_R": {
+     "estimate": -0.31676767045848736,
+     "ci_lo": -0.3633308193235437,
+     "ci_hi": -0.26818534216977297
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0,
+    "fallback_ok": true,
+    "zero_trade_ok": true,
+    "guard_runs": 0
+   }
+  },
+  "vllm/mistralai/ministral-3-14b-instruct-2512|default": {
+   "source": "stored",
+   "batch": "pass",
+   "pairing": {
+    "keys_with_two_manifests": 0,
+    "keys_with_all_arms": 1464,
+    "keys_total": 1464,
+    "n_arms": 4
+   },
+   "cash": {
+    "stored": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "e9_4_stage2_stated": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "complete": true
+   },
+   "n_confirmatory_tests": 72,
+   "m_family": [
+    72
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 41,
+   "claims_by_contrast": {
+    "path_b_static - static": 21,
+    "path_b_memory - path_b_static": 20
+   },
+   "admitted_cells_band_mas": 12,
+   "shares_band_mas": {
+    "rho_S": {
+     "estimate": 1.0101040636433876,
+     "ci_lo": 0.9836043445392301,
+     "ci_hi": 1.036248546174383
+    },
+    "rho_R": {
+     "estimate": -0.09268726168586348,
+     "ci_lo": -0.1322340220149194,
+     "ci_hi": -0.05703002828634752
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0,
+    "fallback_ok": true,
+    "zero_trade_ok": true,
+    "guard_runs": 0
+   }
+  },
+  "vllm/meta-llama/llama-3.1-8b-instruct|default": {
+   "source": "twins",
+   "batch": "not applicable (all four arms new)",
+   "pairing": {
+    "keys_with_two_manifests": 0,
+    "keys_with_all_arms": 1464,
+    "keys_total": 1464,
+    "n_arms": 4
+   },
+   "cash": {
+    "e9_4_stage2_stated": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "e9_4_stage2_stated_twins": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "complete": true
+   },
+   "n_confirmatory_tests": 72,
+   "m_family": [
+    72
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 52,
+   "claims_by_contrast": {
+    "path_b_memory - path_b_static": 27,
+    "path_b_static - static": 25
+   },
+   "admitted_cells_band_mas": 12,
+   "shares_band_mas": {
+    "rho_S": {
+     "estimate": 1.071309679740453,
+     "ci_lo": 1.0502825594377567,
+     "ci_hi": 1.0976388802421146
+    },
+    "rho_R": {
+     "estimate": -0.08550118146162304,
+     "ci_lo": -0.10492697561505288,
+     "ci_hi": -0.06674216606379783
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0,
+    "fallback_ok": true,
+    "zero_trade_ok": true,
+    "guard_runs": 385
+   }
+  },
+  "vllm/meta-llama/llama-3.1-70b-instruct|default": {
+   "source": "stored",
+   "batch": "pass",
+   "pairing": {
+    "keys_with_two_manifests": 0,
+    "keys_with_all_arms": 1464,
+    "keys_total": 1464,
+    "n_arms": 4
+   },
+   "cash": {
+    "stored": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 3.3881317890172014e-21
+    },
+    "e9_4_stage2_stated": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "complete": true
+   },
+   "n_confirmatory_tests": 72,
+   "m_family": [
+    72
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 50,
+   "claims_by_contrast": {
+    "path_b_memory - path_b_static": 28,
+    "path_b_static - static": 22
+   },
+   "admitted_cells_band_mas": 10,
+   "shares_band_mas": {
+    "rho_S": {
+     "estimate": 0.8318108412665975,
+     "ci_lo": 0.8157159346043681,
+     "ci_hi": 0.8464021743327882
+    },
+    "rho_R": {
+     "estimate": -0.009202998869802114,
+     "ci_lo": -0.01978501319749725,
+     "ci_hi": 0.002565307287625192
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.4426229508196721,
+    "score_errors": 0,
+    "fallback_ok": true,
+    "zero_trade_ok": true,
+    "guard_runs": 0
+   }
+  },
+  "vllm/microsoft/phi-4|default": {
+   "source": "stored",
+   "batch": "pass",
+   "pairing": {
+    "keys_with_two_manifests": 0,
+    "keys_with_all_arms": 1464,
+    "keys_total": 1464,
+    "n_arms": 4
+   },
+   "cash": {
+    "stored": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "e9_4_stage2_stated": {
+     "runs": 2928,
+     "with_cash": 2928,
+     "max_band_gap": 0.0
+    },
+    "complete": true
+   },
+   "n_confirmatory_tests": 72,
+   "m_family": [
+    72
+   ],
+   "decision_rule": "bh_within",
+   "n_claims": 58,
+   "claims_by_contrast": {
+    "path_b_memory - path_b_static": 29,
+    "path_b_static - static": 29
+   },
+   "admitted_cells_band_mas": 12,
+   "shares_band_mas": {
+    "rho_S": {
+     "estimate": 0.47700577206660894,
+     "ci_lo": 0.45658252959799406,
+     "ci_hi": 0.4967160724316593
+    },
+    "rho_R": {
+     "estimate": 0.19280069148188575,
+     "ci_lo": 0.181579695147889,
+     "ci_hi": 0.2045455497902753
+    }
+   },
+   "preconditions": {
+    "max_fallback_share": 0.0,
+    "max_zero_trade_share": 0.0,
+    "score_errors": 0,
+    "fallback_ok": true,
+    "zero_trade_ok": true,
+    "guard_runs": 0
+   }
+  }
+ },
+ "family": {
+  "E10": [
+   [
+    "path_b_memory",
+    "path_b_static"
+   ],
+   [
+    "path_b_static",
+    "static"
+   ]
+  ]
+ },
+ "plan": {
+  "vllm/google/gemma-4-31b-it|default": {
+   "source": "stored",
+   "batch": "pass"
+  },
+  "vllm/google/gemma-4-e4b-it|default": {
+   "source": "twins",
+   "batch": "not applicable (all four arms new)"
+  },
+  "vllm/openai/gpt-oss-20b|default": {
+   "source": "stored",
+   "batch": "pass"
+  },
+  "vllm/meta/muse-glimmer-30b|default": {
+   "source": "stored",
+   "batch": "pass"
+  },
+  "vllm/allenai/olmo-3.1-32b-instruct|default": {
+   "source": "stored",
+   "batch": "pass"
+  },
+  "vllm/mistralai/ministral-3-14b-instruct-2512|default": {
+   "source": "stored",
+   "batch": "pass"
+  },
+  "vllm/meta-llama/llama-3.1-8b-instruct|default": {
+   "source": "twins",
+   "batch": "not applicable (all four arms new)"
+  },
+  "vllm/meta-llama/llama-3.1-70b-instruct|default": {
+   "source": "stored",
+   "batch": "pass"
+  },
+  "vllm/microsoft/phi-4|default": {
+   "source": "stored",
+   "batch": "pass"
+  }
+ },
+ "batch_check": {
+  "vllm/google/gemma-4-31b-it|default": "pass",
+  "vllm/openai/gpt-oss-20b|default": "pass",
+  "vllm/meta/muse-glimmer-30b|default": "pass",
+  "vllm/allenai/olmo-3.1-32b-instruct|default": "pass",
+  "vllm/mistralai/ministral-3-14b-instruct-2512|default": "pass",
+  "vllm/meta-llama/llama-3.1-70b-instruct|default": "pass",
+  "vllm/microsoft/phi-4|default": "pass"
+ },
+ "constants": {
+  "admit": 0.01,
+  "min_admitted": 3,
+  "n_boot": 999,
+  "p3_bar": 0.5,
+  "sign_bar": 6,
+  "collapse_gap": 0.1,
+  "bridge_margin": 0.025,
+  "bridge_ci": 0.9,
+  "alpha_family": 0.0006944444444444445
+ },
+ "generated_utc": "2026-12-04T07:28:12Z",
+ "read": [
+  "vllm/google/gemma-4-31b-it|default",
+  "vllm/google/gemma-4-e4b-it|default",
+  "vllm/openai/gpt-oss-20b|default",
+  "vllm/meta/muse-glimmer-30b|default",
+  "vllm/allenai/olmo-3.1-32b-instruct|default",
+  "vllm/mistralai/ministral-3-14b-instruct-2512|default",
+  "vllm/meta-llama/llama-3.1-8b-instruct|default",
+  "vllm/meta-llama/llama-3.1-70b-instruct|default",
+  "vllm/microsoft/phi-4|default"
+ ],
+ "predictions": [
+  {
+   "id": "P1",
+   "verdict": "holds",
+   "evidence": "rho_S above 0 in 9 of 9 readable models (9 read)"
+  },
+  {
+   "id": "P2",
+   "verdict": "holds",
+   "evidence": "rho_R below 1 in 9 of 9 readable models"
+  },
+  {
+   "id": "P3",
+   "verdict": "holds",
+   "evidence": "rho_R <= 0.5 in 9 of 9 readable models"
+  },
+  {
+   "id": "P4",
+   "verdict": "holds",
+   "evidence": "ISFJ positive in 9 of 9, ENTJ negative in 7 of 9"
+  },
+  {
+   "id": "P5",
+   "verdict": "holds",
+   "evidence": "ISFJ positive in 9 of 9, ENTJ negative in 8 of 9"
+  },
+  {
+   "id": "P6",
+   "verdict": "fails",
+   "evidence": "R has M's sign in 27 of 48 admitted cells with |R| >= 0.01"
+  },
+  {
+   "id": "P7",
+   "verdict": "holds",
+   "evidence": "ISFJ 6 of 9, ENTJ 4 of 9 at >= 0.1; pooled lower bounds ISFJ +0.228, ENTJ +0.075"
+  },
+  {
+   "id": "P8",
+   "verdict": "holds",
+   "evidence": "stating carries at least half in 7 of 11 collapsing pairs"
+  }
+ ],
+ "reading": "presence"
+}

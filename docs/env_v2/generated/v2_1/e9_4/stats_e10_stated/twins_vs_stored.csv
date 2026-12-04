@@ -1,0 +1,25 @@
+Model,label,Persona,what,estimate,ci_lo,ci_hi,n_pairs,stored_flagged_dropped
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,"twin - stored, static",8.325057877884169e-06,-1.4572849698358957e-05,3.537713594118371e-05,120,575
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,"twin - stored, static",-0.0014778383247826279,-0.0026389550187578357,-0.00027141225154847715,403,575
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,"twin - stored, static",-0.006390879010973829,-0.013831884019330975,0.0005541467985293534,487,575
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,"twin - stored, memory",8.19672131147541e-06,0.0,2.459016393442623e-05,488,575
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,"twin - stored, memory",-0.0011736198003917035,-0.0013125119004177687,-0.001047946292105788,367,575
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,"twin - stored, memory",-2.0398704625909527e-05,-6.393139865091989e-05,2.6013086136178444e-05,488,575
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,M from the twins,-0.00012734410124117462,-0.00015293453951496566,-9.907634442399864e-05,488,0
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,M from the twins,0.016922493910249824,0.01569220615007047,0.018110136179380728,488,0
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,M from the twins,0.023681145003892592,0.018531053849257472,0.028783646263113596,488,0
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,M from E1's stored runs (registered),-0.000154016873815625,-0.00017970021721058763,-0.0001292882455252907,488,0
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,M from E1's stored runs (registered),0.016770230915706758,0.015540780443437163,0.018006513548676332,488,0
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,M from E1's stored runs (registered),0.01778764267311448,0.01056152286018515,0.024365020051904777,488,0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,"twin - stored, static",-0.002734969880896859,-0.007093231119911035,0.0017344837239802104,486,172
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,"twin - stored, static",-0.0006264512056483034,-0.004171205259022509,0.003027755113033503,488,172
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,"twin - stored, static",-0.0010886494629885092,-0.0027788887816122083,0.00047655296872423536,485,172
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,"twin - stored, memory",-0.0008728946179901073,-0.0037955217969911905,0.001885870407191525,326,172
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,"twin - stored, memory",-0.0008436290085411061,-0.005055418754401124,0.003651069385161586,484,172
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,"twin - stored, memory",-0.00024076371609954304,-0.0010688660385666808,0.0006394048400212865,487,172
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,M from the twins,-0.23906911350575838,-0.24757143768636436,-0.23040586914483036,488,0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,M from the twins,-0.034021364359189836,-0.03795685952681864,-0.029992598281105187,488,0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,M from the twins,0.04717055364823844,0.04583037741861061,0.048486010922038685,488,0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,M from E1's stored runs (registered),-0.24057576471477463,-0.24891277588204377,-0.23202013729552265,488,0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,M from E1's stored runs (registered),-0.03420052588433998,-0.03859925170523103,-0.029928619377346,488,0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,M from E1's stored runs (registered),0.046412878177198136,0.04492327255309021,0.04792077593636559,488,0

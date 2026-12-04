@@ -1,0 +1,25 @@
+{
+ "registered": "plan 13.4; PREREG_PHASE_9.md 4.1",
+ "rows": [
+  {
+   "manifest": "stated_twins_open",
+   "config": "vllm/google/gemma-4-e4b-it|default",
+   "planned": 2928,
+   "verified": 2928,
+   "missing": 0,
+   "mismatched": 0
+  },
+  {
+   "manifest": "stated_twins_open",
+   "config": "vllm/meta-llama/llama-3.1-8b-instruct|default",
+   "planned": 2928,
+   "verified": 2928,
+   "missing": 0,
+   "mismatched": 0
+  }
+ ],
+ "mismatches": [],
+ "pass": true,
+ "complete": true,
+ "generated_utc": "2026-12-04T03:53:01Z"
+}

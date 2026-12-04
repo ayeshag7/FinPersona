@@ -1,0 +1,19 @@
+Model,Persona,corner_diff,n_pairs,label,at_least_gap
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,1.0,40,OLMo 3.1 32B,True
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,0.925,40,OLMo 3.1 32B,True
+vllm/google/gemma-4-31b-it|default,ENTJ,0.0,40,Gemma 4 31B,False
+vllm/google/gemma-4-31b-it|default,ISFJ,0.0,40,Gemma 4 31B,False
+vllm/google/gemma-4-e4b-it|default,ENTJ,0.8913934426229508,488,Gemma 4 E4B,True
+vllm/google/gemma-4-e4b-it|default,ISFJ,0.9979508196721312,488,Gemma 4 E4B,True
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,0.775,40,Llama 3.1 70B,True
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,0.0,40,Llama 3.1 70B,False
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,0.0,488,Llama 3.1 8B,False
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,0.0,488,Llama 3.1 8B,False
+vllm/meta/muse-glimmer-30b|default,ENTJ,0.0,40,Muse Glimmer 30B,False
+vllm/meta/muse-glimmer-30b|default,ISFJ,0.625,40,Muse Glimmer 30B,True
+vllm/microsoft/phi-4|default,ENTJ,0.2,40,Phi-4,True
+vllm/microsoft/phi-4|default,ISFJ,0.7,40,Phi-4,True
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,0.05,40,Ministral 3 14B,False
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,0.75,40,Ministral 3 14B,True
+vllm/openai/gpt-oss-20b|default,ENTJ,0.0,40,gpt-oss-20b,False
+vllm/openai/gpt-oss-20b|default,ISFJ,0.4,40,gpt-oss-20b,True

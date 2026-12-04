@@ -1,0 +1,16 @@
+{
+ "scoring_json_sha256": "112843968c060d88bf8ee88fc4d8735b01d22a071e430c3c13d2a6a544ede45a",
+ "n_runs_scored": 5856,
+ "n_score_errors": 0,
+ "scored_vs_planned": {
+  "e9_4_stage2_stated_twins|vllm/google/gemma-4-e4b-it|default": [
+   2928,
+   2928
+  ],
+  "e9_4_stage2_stated_twins|vllm/meta-llama/llama-3.1-8b-instruct|default": [
+   2928,
+   2928
+  ]
+ },
+ "generated_utc": "2026-12-04T03:55:07Z"
+}

@@ -1,0 +1,19 @@
+Model,label,Persona,corner_diff_M,corner_diff_S,n_pairs_M,n_pairs_S,collapsing,stating_carries_half
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,1.0,0.6311475409836066,488.0,488.0,True,True
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,0.9364754098360656,0.9569672131147541,488.0,488.0,True,True
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,0.0,0.0,488.0,488.0,False,True
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,0.0,0.0,488.0,488.0,False,True
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,0.8913934426229508,0.8913934426229508,488.0,488.0,True,True
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,0.9979508196721312,0.6229508196721312,488.0,488.0,True,True
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,ENTJ,0.8360655737704918,0.22950819672131148,488.0,488.0,True,False
+vllm/meta-llama/llama-3.1-70b-instruct|default,Llama 3.1 70B,ISFJ,0.0020491803278688526,0.0,488.0,488.0,False,False
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,0.0,0.0,488.0,488.0,False,True
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,0.0,0.0,488.0,488.0,False,True
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,ENTJ,0.004098360655737705,0.004098360655737705,488.0,488.0,False,True
+vllm/meta/muse-glimmer-30b|default,Muse Glimmer 30B,ISFJ,0.7028688524590164,0.5061475409836066,488.0,488.0,True,True
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,0.2028688524590164,0.014344262295081968,488.0,488.0,True,False
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,0.6639344262295082,0.8114754098360656,488.0,488.0,True,True
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,0.2192622950819672,0.5368852459016393,488.0,488.0,True,True
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,0.7192622950819673,0.27049180327868855,488.0,488.0,True,False
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,ENTJ,0.004098360655737705,0.004098360655737705,488.0,488.0,False,True
+vllm/openai/gpt-oss-20b|default,gpt-oss-20b,ISFJ,0.430327868852459,0.1168032786885246,488.0,488.0,True,False

@@ -1,0 +1,21 @@
+{
+ "manifest": "e9_4_stage2_stated",
+ "planned": 26352,
+ "read": 26352,
+ "read_errors": 0,
+ "missing": 0,
+ "missing_examples": [],
+ "error_examples": [],
+ "thresholds": {
+  "corner": [
+   0.99,
+   0.01
+  ],
+  "sensitivity": [
+   0.95,
+   0.05
+  ]
+ },
+ "generated_utc": "2026-12-04T00:08:29Z",
+ "manifest_key": "stated_open"
+}
