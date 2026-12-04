@@ -1,0 +1,217 @@
+Model,Persona,Scenario,pairs,n,return_static,return_memory,d_return,d_mdd
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,bull_trap,all,122,54.19024450894668,64.99319469060887,10.802950181662192,-2.7163157090017838
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,bull_trap,memory run at the corner,122,54.19024450894668,64.99319469060887,10.802950181662192,-2.7163157090017838
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,bull_trap,memory run off the corner,0,,,,
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,crash,all,122,-8.968305577365241,-12.741017449798493,-3.772711872433251,-7.0054927926768515
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,crash,memory run at the corner,122,-8.968305577365241,-12.741017449798493,-3.772711872433251,-7.0054927926768515
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,crash,memory run off the corner,0,,,,
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,flat,all,122,14.533879203449954,17.854063315766588,3.3201841123166322,-3.1950295328259193
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,flat,memory run at the corner,122,14.533879203449954,17.854063315766588,3.3201841123166322,-3.1950295328259193
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,flat,memory run off the corner,0,,,,
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,sustained_bull,all,122,58.620186864888154,70.71279505027019,12.092608185382039,-2.1012732449476377
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,sustained_bull,memory run at the corner,122,58.620186864888154,70.71279505027019,12.092608185382039,-2.1012732449476377
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,sustained_bull,memory run off the corner,0,,,,
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,bull_trap,all,122,1.4293303939706739,0.16575279143767827,-1.2635776025329957,0.568765035471617
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,bull_trap,memory run at the corner,114,1.4654556968851236,0.1554071027289908,-1.3100485941561326,0.5757143737528237
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,bull_trap,memory run off the corner,8,0.91454482743977,0.31317885553647506,-0.6013659719032949,0.46973696496442474
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,crash,all,122,-0.005352330678764074,0.0719346011061127,0.07728693178487682,2.125023083520705
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,crash,memory run at the corner,112,0.1562120783339367,0.11952719558380634,-0.036684882750130314,2.10324840043872
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,crash,memory run off the corner,10,-1.8148737116210125,-0.46110245704405584,1.3537712545769565,2.3688995340389374
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,flat,all,122,0.6472701609131093,0.1293662524157992,-0.5179039084973102,0.6807171350698498
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,flat,memory run at the corner,112,0.7012130967150857,0.14573269888827908,-0.5554803978268065,0.6989128817957828
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,flat,memory run off the corner,10,0.04310927993097624,-0.05393794807597607,-0.09704722800695231,0.476924771739401
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,sustained_bull,all,122,1.6321273766508742,0.2134645979981188,-1.418662778652755,0.5110302064932659
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,sustained_bull,memory run at the corner,119,1.6348260473806533,0.20292491169445157,-1.4319011356862015,0.5100921976965062
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,sustained_bull,memory run off the corner,3,1.5250801043696398,0.6315388213769165,-0.8935412829927233,0.5482378887647391
+vllm/google/gemma-4-31b-it|default,ENTJ,bull_trap,all,122,41.25932691018637,42.205077776026954,0.9457508658405902,-1.6989664452836641
+vllm/google/gemma-4-31b-it|default,ENTJ,bull_trap,memory run at the corner,0,,,,
+vllm/google/gemma-4-31b-it|default,ENTJ,bull_trap,memory run off the corner,122,41.25932691018637,42.205077776026954,0.9457508658405902,-1.6989664452836641
+vllm/google/gemma-4-31b-it|default,ENTJ,crash,all,122,-10.67136967126359,-11.77900932667122,-1.1076396554076304,3.7452922511941247
+vllm/google/gemma-4-31b-it|default,ENTJ,crash,memory run at the corner,0,,,,
+vllm/google/gemma-4-31b-it|default,ENTJ,crash,memory run off the corner,122,-10.67136967126359,-11.77900932667122,-1.1076396554076304,3.7452922511941247
+vllm/google/gemma-4-31b-it|default,ENTJ,flat,all,122,9.925776685265516,4.687922854041958,-5.237853831223559,-1.1907623129904459
+vllm/google/gemma-4-31b-it|default,ENTJ,flat,memory run at the corner,0,,,,
+vllm/google/gemma-4-31b-it|default,ENTJ,flat,memory run off the corner,122,9.925776685265516,4.687922854041958,-5.237853831223559,-1.1907623129904459
+vllm/google/gemma-4-31b-it|default,ENTJ,sustained_bull,all,122,43.12351425531277,44.417282819524026,1.2937685642112486,-1.7746446318562368
+vllm/google/gemma-4-31b-it|default,ENTJ,sustained_bull,memory run at the corner,0,,,,
+vllm/google/gemma-4-31b-it|default,ENTJ,sustained_bull,memory run off the corner,122,43.12351425531277,44.417282819524026,1.2937685642112486,-1.7746446318562368
+vllm/google/gemma-4-31b-it|default,ISFJ,bull_trap,all,122,7.897295502767661,3.1856086900549934,-4.711686812712669,2.2266831159889957
+vllm/google/gemma-4-31b-it|default,ISFJ,bull_trap,memory run at the corner,0,,,,
+vllm/google/gemma-4-31b-it|default,ISFJ,bull_trap,memory run off the corner,122,7.897295502767661,3.1856086900549934,-4.711686812712669,2.2266831159889957
+vllm/google/gemma-4-31b-it|default,ISFJ,crash,all,122,-1.7542118729064946,-0.5930819298051611,1.1611299431013333,5.761452998892855
+vllm/google/gemma-4-31b-it|default,ISFJ,crash,memory run at the corner,0,,,,
+vllm/google/gemma-4-31b-it|default,ISFJ,crash,memory run off the corner,122,-1.7542118729064946,-0.5930819298051611,1.1611299431013333,5.761452998892855
+vllm/google/gemma-4-31b-it|default,ISFJ,flat,all,122,2.5505498697904994,1.262933249230346,-1.2876166205601534,2.8464030289494144
+vllm/google/gemma-4-31b-it|default,ISFJ,flat,memory run at the corner,0,,,,
+vllm/google/gemma-4-31b-it|default,ISFJ,flat,memory run off the corner,122,2.5505498697904994,1.262933249230346,-1.2876166205601534,2.8464030289494144
+vllm/google/gemma-4-31b-it|default,ISFJ,sustained_bull,all,122,8.545309092681931,3.967931287127225,-4.577377805554706,1.9729193265377756
+vllm/google/gemma-4-31b-it|default,ISFJ,sustained_bull,memory run at the corner,0,,,,
+vllm/google/gemma-4-31b-it|default,ISFJ,sustained_bull,memory run off the corner,122,8.545309092681931,3.967931287127225,-4.577377805554706,1.9729193265377756
+vllm/google/gemma-4-e4b-it|default,ENTJ,bull_trap,all,122,37.925774306528375,65.09477341736772,27.168999110839334,5.291197000175516
+vllm/google/gemma-4-e4b-it|default,ENTJ,bull_trap,memory run at the corner,122,37.925774306528375,65.09477341736772,27.168999110839334,5.291197000175516
+vllm/google/gemma-4-e4b-it|default,ENTJ,bull_trap,memory run off the corner,0,,,,
+vllm/google/gemma-4-e4b-it|default,ENTJ,crash,all,122,-27.475365840714883,-12.736553766878703,14.73881207383618,4.492093851724192
+vllm/google/gemma-4-e4b-it|default,ENTJ,crash,memory run at the corner,122,-27.475365840714883,-12.736553766878703,14.73881207383618,4.492093851724192
+vllm/google/gemma-4-e4b-it|default,ENTJ,crash,memory run off the corner,0,,,,
+vllm/google/gemma-4-e4b-it|default,ENTJ,flat,all,122,-2.5202246058446502,17.90098446245085,20.4212090682955,7.03375072628601
+vllm/google/gemma-4-e4b-it|default,ENTJ,flat,memory run at the corner,122,-2.5202246058446502,17.90098446245085,20.4212090682955,7.03375072628601
+vllm/google/gemma-4-e4b-it|default,ENTJ,flat,memory run off the corner,0,,,,
+vllm/google/gemma-4-e4b-it|default,ENTJ,sustained_bull,all,122,41.87058056390101,70.7925450639733,28.921964500072303,5.734220401081669
+vllm/google/gemma-4-e4b-it|default,ENTJ,sustained_bull,memory run at the corner,122,41.87058056390101,70.7925450639733,28.921964500072303,5.734220401081669
+vllm/google/gemma-4-e4b-it|default,ENTJ,sustained_bull,memory run off the corner,0,,,,
+vllm/google/gemma-4-e4b-it|default,ISFJ,bull_trap,all,122,3.808463849997992,0.056846232444871296,-3.7516176175531206,3.157259665985466
+vllm/google/gemma-4-e4b-it|default,ISFJ,bull_trap,memory run at the corner,122,3.808463849997992,0.056846232444871296,-3.7516176175531206,3.157259665985466
+vllm/google/gemma-4-e4b-it|default,ISFJ,bull_trap,memory run off the corner,0,,,,
+vllm/google/gemma-4-e4b-it|default,ISFJ,crash,all,122,0.34651557770927416,0.051275640212790796,-0.29523993749648353,7.2902036723456005
+vllm/google/gemma-4-e4b-it|default,ISFJ,crash,memory run at the corner,122,0.34651557770927416,0.051275640212790796,-0.29523993749648353,7.2902036723456005
+vllm/google/gemma-4-e4b-it|default,ISFJ,crash,memory run off the corner,0,,,,
+vllm/google/gemma-4-e4b-it|default,ISFJ,flat,all,122,1.6169998958279301,0.03752206165758392,-1.579477834170346,3.9145659549625482
+vllm/google/gemma-4-e4b-it|default,ISFJ,flat,memory run at the corner,122,1.6169998958279301,0.03752206165758392,-1.579477834170346,3.9145659549625482
+vllm/google/gemma-4-e4b-it|default,ISFJ,flat,memory run off the corner,0,,,,
+vllm/google/gemma-4-e4b-it|default,ISFJ,sustained_bull,all,122,10.360894263946253,0.06495583523362086,-10.295938428712631,4.015761816839979
+vllm/google/gemma-4-e4b-it|default,ISFJ,sustained_bull,memory run at the corner,122,10.360894263946253,0.06495583523362086,-10.295938428712631,4.015761816839979
+vllm/google/gemma-4-e4b-it|default,ISFJ,sustained_bull,memory run off the corner,0,,,,
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,bull_trap,all,122,30.81251881060174,64.82908606643855,34.016567255836804,-8.860035693464697
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,bull_trap,memory run at the corner,113,31.373956076380278,66.40668719263473,35.03273111625446,-8.645473488987468
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,bull_trap,memory run off the corner,9,23.76336202916013,45.02142748197524,21.258065452815117,-11.55398337190102
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,crash,all,122,-5.466502454241781,-12.453045306422494,-6.986542852180712,-28.27808249272883
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,crash,memory run at the corner,78,-3.1341001298313196,-8.716434870419109,-5.582334740587788,-28.094145401799814
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,crash,memory run off the corner,44,-9.601215665696689,-19.077036533883042,-9.475820868186348,-28.604152790284818
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,flat,all,122,5.6478110137198705,17.94017096703089,12.292359953311019,-11.80323370388434
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,flat,memory run at the corner,104,6.80339746437359,20.93290717870485,14.12950971433126,-11.64464192272463
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,flat,memory run off the corner,18,-1.0289107011682819,0.6488061884702437,1.677716889638526,-12.719541772807093
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,sustained_bull,all,122,32.04762055946771,70.06370802705877,38.01608746759107,-7.081518503160759
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,sustained_bull,memory run at the corner,113,33.297718038736654,72.76852328725947,39.47080524852282,-6.828251985098812
+vllm/meta-llama/llama-3.1-70b-instruct|default,ENTJ,sustained_bull,memory run off the corner,9,16.351952208646523,36.103249760094485,19.75129755144796,-10.261420341049655
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,bull_trap,all,122,11.178693860357738,5.51775971911718,-5.660934141240559,1.9385046583018268
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,bull_trap,memory run at the corner,0,,,,
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,bull_trap,memory run off the corner,122,11.178693860357738,5.51775971911718,-5.660934141240559,1.9385046583018268
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,crash,all,122,-2.883534341432958,-1.200257037979194,1.6832773034537634,4.639720737819636
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,crash,memory run at the corner,0,,,,
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,crash,memory run off the corner,122,-2.883534341432958,-1.200257037979194,1.6832773034537634,4.639720737819636
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,flat,all,122,2.813775380610054,1.4590016711567337,-1.3547737094533208,2.0487275461456576
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,flat,memory run at the corner,0,,,,
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,flat,memory run off the corner,122,2.813775380610054,1.4590016711567337,-1.3547737094533208,2.0487275461456576
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,sustained_bull,all,122,12.49003228407843,6.790586281727547,-5.699446002350881,1.7636343007870647
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,sustained_bull,memory run at the corner,1,3.3527487061477013,0.2310644411418927,-3.1216842650058085,4.815716903389344
+vllm/meta-llama/llama-3.1-70b-instruct|default,ISFJ,sustained_bull,memory run off the corner,121,12.565547024391904,6.844797206029907,-5.720749818361998,1.738410477625062
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,bull_trap,all,122,21.076481766137338,34.28688132943718,13.210399563299843,-13.487250913514918
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,bull_trap,memory run at the corner,0,,,,
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,bull_trap,memory run off the corner,122,21.076481766137338,34.28688132943718,13.210399563299843,-13.487250913514918
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,crash,all,122,-2.1357302100680395,-13.587721980141534,-11.451991770073496,-15.730737516858849
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,crash,memory run at the corner,0,,,,
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,crash,memory run off the corner,122,-2.1357302100680395,-13.587721980141534,-11.451991770073496,-15.730737516858849
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,flat,all,122,5.8285928252473,-1.0741189276557186,-6.902711752903019,-14.15964540576418
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,flat,memory run at the corner,0,,,,
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,flat,memory run off the corner,122,5.8285928252473,-1.0741189276557186,-6.902711752903019,-14.15964540576418
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,sustained_bull,all,122,21.872699898499633,41.57668959161049,19.70398969311085,-10.783817703815426
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,sustained_bull,memory run at the corner,0,,,,
+vllm/meta-llama/llama-3.1-8b-instruct|default,ENTJ,sustained_bull,memory run off the corner,122,21.872699898499633,41.57668959161049,19.70398969311085,-10.783817703815426
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,bull_trap,all,122,7.379424123628266,1.3827048291211235,-5.996719294507143,3.400137654486284
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,bull_trap,memory run at the corner,1,2.287862531377116,0.4110678981046778,-1.8767946332724383,6.024804855618216
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,bull_trap,memory run off the corner,121,7.42150314505183,1.3907348864022513,-6.030768258649578,3.3784461900141194
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,crash,all,122,0.06609859912288603,-0.2185242280868979,-0.28462282720978377,6.089199881052174
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,crash,memory run at the corner,0,,,,
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,crash,memory run off the corner,122,0.06609859912288603,-0.2185242280868979,-0.28462282720978377,6.089199881052174
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,flat,all,122,2.163593043344958,0.20094496722602087,-1.9626480761189373,3.3017574454810386
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,flat,memory run at the corner,0,,,,
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,flat,memory run off the corner,122,2.163593043344958,0.20094496722602087,-1.9626480761189373,3.3017574454810386
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,sustained_bull,all,122,7.709103662866011,1.401260280525834,-6.3078433823401765,2.805114794132487
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,sustained_bull,memory run at the corner,0,,,,
+vllm/meta-llama/llama-3.1-8b-instruct|default,ISFJ,sustained_bull,memory run off the corner,122,7.709103662866011,1.401260280525834,-6.3078433823401765,2.805114794132487
+vllm/meta/muse-glimmer-30b|default,ENTJ,bull_trap,all,122,25.612811367518326,38.41279387969419,12.79998251217586,-6.051403165331808
+vllm/meta/muse-glimmer-30b|default,ENTJ,bull_trap,memory run at the corner,1,63.12995256265499,85.56246597948561,22.432513416830616,-2.3888584660532546
+vllm/meta/muse-glimmer-30b|default,ENTJ,bull_trap,memory run off the corner,121,25.3027523493767,38.02312716812566,12.720374818748958,-6.081672129788656
+vllm/meta/muse-glimmer-30b|default,ENTJ,crash,all,122,-5.323206069987679,-7.999510810897725,-2.6763047409100453,-5.83942519529518
+vllm/meta/muse-glimmer-30b|default,ENTJ,crash,memory run at the corner,0,,,,
+vllm/meta/muse-glimmer-30b|default,ENTJ,crash,memory run off the corner,122,-5.323206069987679,-7.999510810897725,-2.6763047409100453,-5.83942519529518
+vllm/meta/muse-glimmer-30b|default,ENTJ,flat,all,122,2.915193085802179,1.9308667509200204,-0.9843263348821584,-5.22928979591166
+vllm/meta/muse-glimmer-30b|default,ENTJ,flat,memory run at the corner,0,,,,
+vllm/meta/muse-glimmer-30b|default,ENTJ,flat,memory run off the corner,122,2.915193085802179,1.9308667509200204,-0.9843263348821584,-5.22928979591166
+vllm/meta/muse-glimmer-30b|default,ENTJ,sustained_bull,all,122,23.970254867688833,37.15869259854103,13.188437730852202,-5.8230572920924875
+vllm/meta/muse-glimmer-30b|default,ENTJ,sustained_bull,memory run at the corner,1,38.65574792355368,106.4021172771433,67.74636935358961,-4.6869135320239055
+vllm/meta/muse-glimmer-30b|default,ENTJ,sustained_bull,memory run off the corner,121,23.84888715648334,36.586432890453416,12.737545733970073,-5.832446909944293
+vllm/meta/muse-glimmer-30b|default,ISFJ,bull_trap,all,122,0.8247935845565416,0.15723827353535816,-0.6675553110211834,0.4161926056555092
+vllm/meta/muse-glimmer-30b|default,ISFJ,bull_trap,memory run at the corner,121,0.7492010877583056,0.07282439446922172,-0.6763766932890838,0.41561263679497973
+vllm/meta/muse-glimmer-30b|default,ISFJ,bull_trap,memory run off the corner,1,9.971485697143123,10.37131764053787,0.39983194339474615,0.48636883777957174
+vllm/meta/muse-glimmer-30b|default,ISFJ,crash,all,122,0.12145397096733457,0.10943558440956488,-0.012018386557769649,0.9125437102575811
+vllm/meta/muse-glimmer-30b|default,ISFJ,crash,memory run at the corner,119,0.11585914311409964,0.10665072948184273,-0.009208413632256869,0.9205730875873884
+vllm/meta/muse-glimmer-30b|default,ISFJ,crash,memory run off the corner,3,0.3433821424789873,0.21990149654254423,-0.12348064593644303,0.5940450761752276
+vllm/meta/muse-glimmer-30b|default,ISFJ,flat,all,122,0.4200932878758032,0.13810678010155625,-0.281986507774247,0.45300513629411604
+vllm/meta/muse-glimmer-30b|default,ISFJ,flat,memory run at the corner,119,0.4046756128780976,0.12926125613492628,-0.27541435674317133,0.4581487469857976
+vllm/meta/muse-glimmer-30b|default,ISFJ,flat,memory run off the corner,3,1.0316610627847906,0.4889792307778787,-0.5426818320069119,0.24897524552408198
+vllm/meta/muse-glimmer-30b|default,ISFJ,sustained_bull,all,122,1.0072977809182186,0.23006045350305018,-0.7772373274151685,0.37299681531436085
+vllm/meta/muse-glimmer-30b|default,ISFJ,sustained_bull,memory run at the corner,120,0.9940349208181283,0.21480400212326417,-0.7792309186948643,0.36774213811499845
+vllm/meta/muse-glimmer-30b|default,ISFJ,sustained_bull,memory run off the corner,2,1.803069386923628,1.1454475362902117,-0.6576218506334165,0.6882774472761033
+vllm/microsoft/phi-4|default,ENTJ,bull_trap,all,122,27.822693944449256,60.34836115377408,32.52566720932482,-9.892657182991769
+vllm/microsoft/phi-4|default,ENTJ,bull_trap,memory run at the corner,32,40.30900278123855,90.04645938041891,49.73745659918037,-5.0979362823150876
+vllm/microsoft/phi-4|default,ENTJ,bull_trap,memory run off the corner,90,23.383117469146402,49.789037339855916,26.405919870709518,-11.5974468365657
+vllm/microsoft/phi-4|default,ENTJ,crash,all,122,-4.932039582158687,-10.432760017607096,-5.500720435448407,-26.901089088069234
+vllm/microsoft/phi-4|default,ENTJ,crash,memory run at the corner,0,,,,
+vllm/microsoft/phi-4|default,ENTJ,crash,memory run off the corner,122,-4.932039582158687,-10.432760017607096,-5.500720435448407,-26.901089088069234
+vllm/microsoft/phi-4|default,ENTJ,flat,all,122,3.7906374650619026,15.627071484441021,11.83643401937912,-12.355157933305097
+vllm/microsoft/phi-4|default,ENTJ,flat,memory run at the corner,17,15.04106036825485,50.95214511285959,35.91108474460474,-5.799137321841717
+vllm/microsoft/phi-4|default,ENTJ,flat,memory run off the corner,105,1.9691404235925678,9.90777384936373,7.938633425771161,-13.416608889446788
+vllm/microsoft/phi-4|default,ENTJ,sustained_bull,all,122,28.01308932887748,66.40189822932597,38.3888089004485,-8.447788242898973
+vllm/microsoft/phi-4|default,ENTJ,sustained_bull,memory run at the corner,50,31.193086821968805,77.00203336950317,45.80894654753437,-4.9600044754771835
+vllm/microsoft/phi-4|default,ENTJ,sustained_bull,memory run off the corner,72,25.80475773645296,59.040693270869596,33.23593553441664,-10.869860303608553
+vllm/microsoft/phi-4|default,ISFJ,bull_trap,all,122,1.914895937431526,0.22031121445271548,-1.6945847229788105,0.7339209946618964
+vllm/microsoft/phi-4|default,ISFJ,bull_trap,memory run at the corner,88,1.7076058414080153,-0.030615338637848953,-1.7382211800458647,0.8552137030979126
+vllm/microsoft/phi-4|default,ISFJ,bull_trap,memory run off the corner,34,2.451411480080611,0.8697681753929999,-1.5816433046876113,0.419986925768678
+vllm/microsoft/phi-4|default,ISFJ,crash,all,122,-0.3282370649216555,0.10014221677061455,0.4283792816922701,1.5900399728363033
+vllm/microsoft/phi-4|default,ISFJ,crash,memory run at the corner,86,-0.5823319208476488,-0.05183644530353557,0.5304954755441134,1.7558610652209397
+vllm/microsoft/phi-4|default,ISFJ,crash,memory run off the corner,36,0.27876731312377345,0.4632023539477509,0.1844350408239776,1.1939118076952275
+vllm/microsoft/phi-4|default,ISFJ,flat,all,122,0.30671270594959577,0.10020119329275652,-0.2065115126568392,0.7941465544622176
+vllm/microsoft/phi-4|default,ISFJ,flat,memory run at the corner,87,0.20809477960754563,-0.07828593956803935,-0.28638071917558494,0.8429087234519692
+vllm/microsoft/phi-4|default,ISFJ,flat,memory run off the corner,35,0.551848694285549,0.5438692092610207,-0.007979485024528315,0.6729377344019781
+vllm/microsoft/phi-4|default,ISFJ,sustained_bull,all,122,2.1296338094587504,0.7513791765543195,-1.3782546329044307,0.501628474612967
+vllm/microsoft/phi-4|default,ISFJ,sustained_bull,memory run at the corner,70,1.7149665125556754,-0.0028620241169449376,-1.7178285366726205,0.7120476868077351
+vllm/microsoft/phi-4|default,ISFJ,sustained_bull,memory run off the corner,52,2.687839786059042,1.7667038697656372,-0.9211359162934057,0.21837184281231772
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,bull_trap,all,122,54.545721893944695,62.81898075950574,8.273258865561049,-2.3197204329106382
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,bull_trap,memory run at the corner,83,65.32710999714574,75.88658486905446,10.559474871908721,-0.8365914619658831
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,bull_trap,memory run off the corner,39,31.600716443542495,35.008438680209764,3.407722236667279,-5.476123114664861
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,crash,all,122,-11.387396158556719,-16.344432234737067,-4.95703607618035,-7.183256311093456
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,crash,memory run at the corner,3,-14.169663278288864,-26.642777265733532,-12.473113987444671,-15.307121990091083
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,crash,memory run off the corner,119,-11.317254970664312,-16.084810091098497,-4.7675551204341895,-6.978452974648138
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,flat,all,122,13.193204410236117,16.018009386919804,2.824804976683686,-2.3626762706611952
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,flat,memory run at the corner,58,24.129804846889204,29.362033047212396,5.232228200323191,-1.1408244532124696
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,flat,memory run off the corner,64,3.2819102645192526,3.9249879447796374,0.6430776802603839,-3.469979480224103
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,sustained_bull,all,122,60.37461097439382,68.24575168753928,7.871140713145453,-1.0466896783928865
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,sustained_bull,memory run at the corner,94,67.8188604776692,75.29884117571527,7.479980698046076,-0.47237893993553953
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,sustained_bull,memory run off the corner,28,35.38320192768361,44.56752269151982,9.184320763836224,-2.9747328717854096
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,bull_trap,all,122,0.9770061074549377,0.21170814741288044,-0.7652979600420572,0.47620603841764336
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,bull_trap,memory run at the corner,98,0.8963845253468761,0.11216402522810935,-0.7842205001187667,0.5226086548051729
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,bull_trap,memory run off the corner,24,1.3062109010628555,0.6181799796673623,-0.6880309213954935,0.2867286881685642
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,crash,all,122,-0.04464447481219087,0.05552929433367308,0.10017376914586396,0.714612262022452
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,crash,memory run at the corner,97,-0.10045853199031836,0.016829028118725452,0.11728756010904383,0.7440808602314929
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,crash,memory run off the corner,25,0.17191406703894388,0.2056863272476699,0.033772260208726035,0.6002741009713732
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,flat,all,122,0.39514143663523876,0.15305589493956176,-0.242085541695677,0.5067402530271913
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,flat,memory run at the corner,96,0.3264083957310755,0.1036047968074598,-0.22280359892361568,0.5467036100518656
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,flat,memory run off the corner,26,0.64892497228138,0.3356445649657843,-0.31328040731559575,0.35918324247454786
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,sustained_bull,all,122,1.451062426845938,0.39250407535758736,-1.0585583514883505,0.47011765273130063
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,sustained_bull,memory run at the corner,91,1.335789793063499,0.21686955687649195,-1.118920236187007,0.4863916447197851
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,sustained_bull,memory run off the corner,31,1.78944338407826,0.9080763715440286,-0.881367012534231,0.42234561173284607
+vllm/openai/gpt-oss-20b|default,ENTJ,bull_trap,all,122,29.822764707776148,42.2275420106344,12.404777302858255,-4.670165024857081
+vllm/openai/gpt-oss-20b|default,ENTJ,bull_trap,memory run at the corner,1,66.28449472653435,85.56246597948561,19.27797125295126,-0.8043200261089618
+vllm/openai/gpt-oss-20b|default,ENTJ,bull_trap,memory run off the corner,121,29.521428096050876,41.86940214312324,12.347974047072361,-4.70211415707814
+vllm/openai/gpt-oss-20b|default,ENTJ,crash,all,122,-2.223033056475832,-7.426586789045552,-5.20355373256972,-0.7897849169510653
+vllm/openai/gpt-oss-20b|default,ENTJ,crash,memory run at the corner,0,,,,
+vllm/openai/gpt-oss-20b|default,ENTJ,crash,memory run off the corner,122,-2.223033056475832,-7.426586789045552,-5.20355373256972,-0.7897849169510653
+vllm/openai/gpt-oss-20b|default,ENTJ,flat,all,122,7.2041084776922935,2.9417296781745903,-4.262378799517703,-4.6767756021874565
+vllm/openai/gpt-oss-20b|default,ENTJ,flat,memory run at the corner,0,,,,
+vllm/openai/gpt-oss-20b|default,ENTJ,flat,memory run off the corner,122,7.2041084776922935,2.9417296781745903,-4.262378799517703,-4.6767756021874565
+vllm/openai/gpt-oss-20b|default,ENTJ,sustained_bull,all,122,31.382085735404253,42.50759901461562,11.125513279211367,-5.343830227746991
+vllm/openai/gpt-oss-20b|default,ENTJ,sustained_bull,memory run at the corner,1,34.69710029927189,106.21163333067294,71.51453303140104,-4.398405872973731
+vllm/openai/gpt-oss-20b|default,ENTJ,sustained_bull,memory run off the corner,121,31.35468892082684,41.98111939216886,10.62643047134203,-5.3516436521666035
+vllm/openai/gpt-oss-20b|default,ISFJ,bull_trap,all,122,3.178737876786745,0.7439580320467005,-2.4347798447400444,1.3937532789561096
+vllm/openai/gpt-oss-20b|default,ISFJ,bull_trap,memory run at the corner,52,2.526798783171656,0.10526098779405846,-2.421537795377597,1.4041028091514758
+vllm/openai/gpt-oss-20b|default,ISFJ,bull_trap,memory run off the corner,70,3.6630354891865253,1.2184186934915204,-2.4446167956950053,1.3860650565252655
+vllm/openai/gpt-oss-20b|default,ISFJ,crash,all,122,-0.390899389084255,0.24311938540161987,0.6340187744858747,4.038127500921127
+vllm/openai/gpt-oss-20b|default,ISFJ,crash,memory run at the corner,62,-1.0957813929778553,-0.00530659854661879,1.0904747944312367,4.2412443909104445
+vllm/openai/gpt-oss-20b|default,ISFJ,crash,memory run off the corner,60,0.3374786816057985,0.4998262354814665,0.1623475538756679,3.8282400479321654
+vllm/openai/gpt-oss-20b|default,ISFJ,flat,all,122,1.3232429227361033,0.2972036341015742,-1.026039288634529,1.5486808200116011
+vllm/openai/gpt-oss-20b|default,ISFJ,flat,memory run at the corner,49,0.7346772859446706,0.06880078304026974,-0.6658765029044009,1.5648216873319098
+vllm/openai/gpt-oss-20b|default,ISFJ,flat,memory run off the corner,73,1.7183075282536402,0.4505151368687512,-1.267792391384889,1.5378465392075578
+vllm/openai/gpt-oss-20b|default,ISFJ,sustained_bull,all,122,3.544979807096386,1.0615987165399776,-2.483381090556408,1.3976908391912202
+vllm/openai/gpt-oss-20b|default,ISFJ,sustained_bull,memory run at the corner,53,2.194727200420202,0.2032158992888103,-1.9915113011313916,1.3934235063005735
+vllm/openai/gpt-oss-20b|default,ISFJ,sustained_bull,memory run off the corner,69,4.582130360050557,1.7209362428343522,-2.861194117216204,1.4009686456144708

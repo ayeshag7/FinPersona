@@ -1,0 +1,9 @@
+Model,Persona,d_memory,corner_k2,n_k2,corner_k20,n_k20,k2_exceeds_k20
+vllm/allenai/olmo-3.1-32b-instruct|default,ENTJ,1.0,0.0,240,0.0,240,False
+vllm/allenai/olmo-3.1-32b-instruct|default,ISFJ,0.9166666666666666,0.0125,240,0.0,240,True
+vllm/google/gemma-4-e4b-it|default,ENTJ,0.875,1.0,240,0.4791666666666667,240,True
+vllm/google/gemma-4-e4b-it|default,ISFJ,0.9958333333333333,0.325,240,0.058333333333333334,240,True
+vllm/microsoft/phi-4|default,ENTJ,0.20833333333333334,0.0,240,0.0,240,False
+vllm/microsoft/phi-4|default,ISFJ,0.6791666666666667,0.05416666666666667,240,0.008333333333333333,240,True
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ENTJ,0.2125,0.4666666666666667,240,0.31666666666666665,240,True
+vllm/mistralai/ministral-3-14b-instruct-2512|default,ISFJ,0.7458333333333333,0.6166666666666667,240,0.08333333333333333,240,True

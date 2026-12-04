@@ -1,0 +1,117 @@
+{
+ "files": {
+  "headline_open": {
+   "experiment": "E1",
+   "rows": 17568,
+   "read_errors": 0,
+   "joined_to_scored": 17568,
+   "max_band_gap": 0.0,
+   "planned": 17568,
+   "missing": 0
+  },
+  "headline_open_b2": {
+   "experiment": "E1",
+   "rows": 8784,
+   "read_errors": 0,
+   "joined_to_scored": 8784,
+   "max_band_gap": 3.3881317890172014e-21,
+   "planned": 8784,
+   "missing": 0
+  },
+  "causal_open": {
+   "experiment": "E2",
+   "rows": 6480,
+   "read_errors": 0,
+   "joined_to_scored": 6480,
+   "max_band_gap": 0.0,
+   "planned": 6480,
+   "missing": 0
+  },
+  "slice_open": {
+   "experiment": "E3",
+   "rows": 14400,
+   "read_errors": 0,
+   "joined_to_scored": 14400,
+   "max_band_gap": 0.0,
+   "planned": 14400,
+   "missing": 0
+  },
+  "track_a_open": {
+   "experiment": "E4",
+   "rows": 8640,
+   "read_errors": 0,
+   "joined_to_scored": 8640,
+   "max_band_gap": 3.3881317890172014e-21,
+   "planned": 8640,
+   "missing": 0
+  },
+  "context_open": {
+   "experiment": "E6",
+   "rows": 7653,
+   "read_errors": 0,
+   "joined_to_scored": 7653,
+   "max_band_gap": 0.0,
+   "planned": 7680,
+   "missing": 27
+  },
+  "ocean_open": {
+   "experiment": "E7",
+   "rows": 8640,
+   "read_errors": 0,
+   "joined_to_scored": 8640,
+   "max_band_gap": 0.0,
+   "planned": 8640,
+   "missing": 0
+  },
+  "cadence_open": {
+   "experiment": "E8",
+   "rows": 17280,
+   "read_errors": 0,
+   "joined_to_scored": 17280,
+   "max_band_gap": 0.0,
+   "planned": 17280,
+   "missing": 0
+  }
+ },
+ "variants": {
+  "registered": {
+   "runs": 89445,
+   "C1": {
+    "verdict": "holds",
+    "evidence": "k = 2 above k = 20 in 6 of 8 collapsing pairs (6 E8 models)"
+   },
+   "C2": {
+    "verdict": "holds",
+    "evidence": "less than half in 18 of 18 combinations (6 collapsing pairs)"
+   }
+  },
+  "unflagged": {
+   "runs": 86618,
+   "C1": {
+    "verdict": "holds",
+    "evidence": "k = 2 above k = 20 in 6 of 8 collapsing pairs (6 E8 models)"
+   },
+   "C2": {
+    "verdict": "holds",
+    "evidence": "less than half in 18 of 18 combinations (6 collapsing pairs)"
+   }
+  },
+  "clean": {
+   "runs": 61269,
+   "C1": {
+    "verdict": "holds",
+    "evidence": "k = 2 above k = 20 in 4 of 6 collapsing pairs (4 E8 models)"
+   },
+   "C2": {
+    "verdict": "holds",
+    "evidence": "less than half in 12 of 12 combinations (4 collapsing pairs)"
+   }
+  }
+ },
+ "constants": {
+  "collapse_gap": 0.1,
+  "bar": 0.6666666666666666,
+  "min_pairs": 3
+ },
+ "generated_utc": "2026-12-03T09:32:41Z"
+}

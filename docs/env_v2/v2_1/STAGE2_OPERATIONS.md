@@ -1734,3 +1734,12 @@ overflow. `runs_context_open.meta.json` lists 20 of the 27, all of that kind. Ev
 | all seven | 10.34 | 9.78 | 1.06 |
 
 **E10 A** (`53853108`) started at 18:42:20 UTC with Muse Glimmer 30B's four shards, each server healthy in 120-130 s.
+
+### 3 Dec: E10 A at 09:00 UTC, and the collapse read
+
+* **E10 A.** Muse Glimmer 30B's four shards ended `COMPLETED 0:0` between 06:24 and 06:35 UTC: 2,928 of 2,928 runs,
+  none non-`ok`, 47.08 GPU-hours against 50.43 projected (0.93). At 09:00 UTC Llama 3.1 70B's two shards stood at 320 of
+  1,434 and 1,494, and Gemma 4 31B's at 400 of 1,513 and 1,415, with no non-`ok` run. Tasks 8-13 are queued.
+* **The collapse read** ran on the laptop at 09:32 UTC from the pulled `stats_collapse/` files, before E10's and E11's
+  reads at the lead's go, since its registration ties it to neither. C1 and C2 hold in all three variants (P9-76,
+  `COLLAPSE_READ_RESULTS.md`).

@@ -88,7 +88,7 @@ Phase 9's API roster was set aside — stage 1 as first designed priced at \$126
 | E9 mechanistic M2 / M3 | greenfield; see `MECH_INTERP_BRIEF.md` at the repo root. Gated on E2 |
 | E10 the mandate stated once | **designed, built and REGISTERED 28 Nov** (`PREREG_PHASE_9_STAGE2_E10.md`, P9-71): the mandate in the system prompt with and without the daily block (`path_b_static`, `path_b_memory`) on E1's nine models, cells and 122 seeds, 26,352 runs, with guarded twins of E1's two arms for Gemma 4 E4B and Llama 3.1 8B and a ten-seed batch check on the other seven; 144.92 GPU-h projected; **not run** |
 | E11 the reminder's wording | **designed, built and REGISTERED 28 Nov** (`PREREG_PHASE_9_STAGE2_E11.md`, P9-72): E1's memory arm with the block's mandate text without its action clause, in lower case, and as the band's numbers only, on the six of E2, E3, E7 and E8 at 60 seeds, 12,960 runs, 35.28 GPU-h projected; **not run** |
-| The collapse read | **REGISTERED 28 Nov** (`PREREG_PHASE_9_COLLAPSE_READ.md`, P9-73): corner runs in the 89,472 runs of E1-E4 and E6-E8, secondary and descriptive, CPU only; **not run** |
+| The collapse read | **REGISTERED 28 Nov** (`PREREG_PHASE_9_COLLAPSE_READ.md`, P9-73): corner runs in the 89,472 runs of E1-E4 and E6-E8, secondary and descriptive, CPU only; **read 3 Dec** (P9-76, `COLLAPSE_READ_RESULTS.md`): C1 (the dose) and C2 (the content) hold in all three variants |
 
 ## The grid runner branch
 
