@@ -1,0 +1,21 @@
+{
+ "manifest": "e9_4_stage2_wording",
+ "planned": 12960,
+ "read": 12960,
+ "read_errors": 0,
+ "missing": 0,
+ "missing_examples": [],
+ "error_examples": [],
+ "thresholds": {
+  "corner": [
+   0.99,
+   0.01
+  ],
+  "sensitivity": [
+   0.95,
+   0.05
+  ]
+ },
+ "generated_utc": "2026-12-04T12:43:04Z",
+ "manifest_key": "wording_open"
+}

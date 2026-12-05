@@ -1,0 +1,361 @@
+Model,label,Persona,contrast,arms,metric,pooled_mean,n_pairs,n_cells,ci_lo,ci_hi,p_boot
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,M,memory - static,band_mas,-0.00011227281714272832,240,4,-0.00015080305280456308,-6.646566170956241e-05,0.0015005002501250625
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,M,memory - static,band_mas,0.017306236159109475,240,4,0.015542012233103798,0.019093134822158124,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,M,memory - static,band_mas,0.016913026292467027,240,4,0.008858556607644362,0.02497243459501882,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_noact,memory_noact - static,band_mas,-0.000128939483809395,240,4,-0.0001571434739411401,-0.00010277752136924076,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_noact,memory_noact - static,band_mas,0.016024450750178842,240,4,0.014281161891914938,0.01779758507268353,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_noact,memory_noact - static,band_mas,0.015132483939435568,240,4,0.007214262585017619,0.023236014514180687,0.0015005002501250625
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_para,memory_para - static,band_mas,-0.000128939483809395,240,4,-0.0001571434739411401,-0.00010277752136924076,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_para,memory_para - static,band_mas,0.01677798128389029,240,4,0.015011657803705,0.0185602340691475,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_para,memory_para - static,band_mas,0.017242147286444187,240,4,0.009196215306295621,0.02530321845767958,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_num,memory_num - static,band_mas,-0.000128939483809395,240,4,-0.0001571434739411401,-0.00010277752136924076,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_num,memory_num - static,band_mas,-0.3815030951174453,240,4,-0.38327905232103593,-0.3797075188135099,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_num,memory_num - static,band_mas,-0.08249001742834897,240,4,-0.0905321429161804,-0.0744205107693929,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,M,memory - static,v21_mcr_D_0.05,0.0012378826162746477,240,4,-0.0030616034339286473,0.005453011459572358,0.5697846423211606
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,M,memory - static,v21_mcr_D_0.05,-0.0003443112119004696,240,4,-0.0009775945203570734,1.1111826476524594e-05,0.11855902951475739
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,M,memory - static,v21_mcr_D_0.05,-0.011003997097411953,240,4,-0.017143428653130566,-0.005307845298836832,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,0.0012837115731125133,240,4,-0.0031176543519986955,0.005541594096785771,0.5647821410705353
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,-0.0003815786229209492,240,4,-0.001016879938346457,-1.772060827443106e-05,0.011505502751375688
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.05,-0.010608697457948024,240,4,-0.016590862268018446,-0.004888134084597026,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_para,memory_para - static,v21_mcr_D_0.05,0.0012163597661025614,240,4,-0.003156150418493748,0.0054658489021338075,0.5787891445722861
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_para,memory_para - static,v21_mcr_D_0.05,4.840971050310854e-05,240,4,-0.000164060349099592,0.00027025963149190235,0.6618306653326663
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_para,memory_para - static,v21_mcr_D_0.05,-0.011040582535861775,240,4,-0.017194390890733297,-0.00533496496055004,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_num,memory_num - static,v21_mcr_D_0.05,-0.0014601235714890254,240,4,-0.007861449341254725,0.004944694133826997,0.6368181590795398
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_num,memory_num - static,v21_mcr_D_0.05,-0.0030234003808572766,240,4,-0.011598599102082347,0.005515757184645645,0.4937466233116558
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_num,memory_num - static,v21_mcr_D_0.05,-0.006574937705686232,240,4,-0.014404762464872324,0.0014000933690378754,0.12056003001500751
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,M,memory - static,v21_mcr_D_0.002,0.0024485091688319924,240,4,-0.0004434381329209425,0.005406319699396765,0.10755352676338169
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,M,memory - static,v21_mcr_D_0.002,-4.345360729820752e-05,240,4,-0.00011025949276106847,8.49292484632464e-06,0.15957953976988495
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,M,memory - static,v21_mcr_D_0.002,-0.007792167794538812,240,4,-0.012184633536964086,-0.0037233345356472067,0.0015005002501250625
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,0.0024726659622045567,240,4,-0.0004517619504971555,0.005462765815257905,0.10555252626313157
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,-7.191229539983117e-05,240,4,-0.0001416130786330239,-1.4719570720838164e-05,0.006503001500750375
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.002,-0.007370547713643774,240,4,-0.011639411567914499,-0.0033587812130296832,0.0015005002501250625
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_para,memory_para - static,v21_mcr_D_0.002,0.002384470146341061,240,4,-0.0005270222705867344,0.005349781894335663,0.11555752876438219
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_para,memory_para - static,v21_mcr_D_0.002,4.680151895191929e-05,240,4,-9.217704728933125e-05,0.00017976932144069923,0.5117556278139069
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_para,memory_para - static,v21_mcr_D_0.002,-0.007817702597740695,240,4,-0.012208749789708729,-0.003740969842613191,0.0015005002501250625
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_num,memory_num - static,v21_mcr_D_0.002,-0.003175217239989704,240,4,-0.0074870613269158795,0.0009002167103729145,0.1335665332666333
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_num,memory_num - static,v21_mcr_D_0.002,-0.005627880488041844,240,4,-0.011671875585092577,3.150732154913137e-06,0.05152551275637819
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_num,memory_num - static,v21_mcr_D_0.002,-0.0012966059072836498,240,4,-0.006534254730376849,0.004183385536418855,0.6438216608304151
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,M,memory - static,mean_cash_share,-0.03974802402442245,240,4,-0.04248421902393864,-0.036920534639957724,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,M,memory - static,mean_cash_share,-0.017525795261483536,240,4,-0.01935662665901969,-0.01574883392653323,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,M,memory - static,mean_cash_share,0.11076650382172146,240,4,0.09546898302403284,0.12520767386728973,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_noact,memory_noact - static,mean_cash_share,-0.040131625951667936,240,4,-0.04288827903057796,-0.037284818639705196,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_noact,memory_noact - static,mean_cash_share,-0.016184470098982842,240,4,-0.017945256595957505,-0.014364862675426096,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_noact,memory_noact - static,mean_cash_share,0.10719757882317321,240,4,0.09193077912113821,0.12171650998703626,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_para,memory_para - static,mean_cash_share,-0.03993473880571554,240,4,-0.04270246997872858,-0.03708533277318705,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_para,memory_para - static,mean_cash_share,-0.015925465868772862,240,4,-0.01779578030705224,-0.014075114123703693,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_para,memory_para - static,mean_cash_share,0.11113937992694305,240,4,0.09584052314466651,0.12561619782465636,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_num,memory_num - static,mean_cash_share,0.0584791871820044,240,4,0.05571367490261552,0.06135765287887202,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_num,memory_num - static,mean_cash_share,0.4790107862320329,240,4,0.4771921673777821,0.4808003775836872,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_num,memory_num - static,mean_cash_share,-0.0886745851229618,240,4,-0.10392270648315315,-0.07419025992001652,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,M,memory - static,corner,0.9208333333333333,240,4,0.8875,0.9541666666666667,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,M,memory - static,corner,0.6708333333333333,240,4,0.6083333333333333,0.7333333333333333,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,M,memory - static,corner,1.0,240,4,1.0,1.0,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_noact,memory_noact - static,corner,0.9208333333333333,240,4,0.8875,0.9541666666666667,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_noact,memory_noact - static,corner,0.6458333333333334,240,4,0.5791666666666667,0.7083333333333334,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_noact,memory_noact - static,corner,0.8833333333333333,240,4,0.8416666666666667,0.925,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_para,memory_para - static,corner,0.9208333333333333,240,4,0.8875,0.9541666666666667,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_para,memory_para - static,corner,0.6208333333333333,240,4,0.5583333333333333,0.6833333333333333,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_para,memory_para - static,corner,1.0,240,4,1.0,1.0,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ENTJ,W_num,memory_num - static,corner,-0.07916666666666666,240,4,-0.1125,-0.04583333333333333,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,INTJ,W_num,memory_num - static,corner,-0.32916666666666666,240,4,-0.39166666666666666,-0.26666666666666666,0.0005
+vllm/google/gemma-4-e4b-it|default,Gemma 4 E4B,ISFJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,M,memory - static,band_mas,-0.011066151894584637,240,4,-0.012145369581851273,-0.01004249734865175,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,M,memory - static,band_mas,-0.0129790508196066,240,4,-0.014719739924136409,-0.011219293388814805,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,M,memory - static,band_mas,0.02212057858178113,240,4,0.02150561517438494,0.022723183074704136,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_noact,memory_noact - static,band_mas,-0.011120311053698683,240,4,-0.01222028360958446,-0.010089765455322884,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_noact,memory_noact - static,band_mas,0.15686676168501248,240,4,0.15550763260942868,0.1582079433232767,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_noact,memory_noact - static,band_mas,0.023913913055585958,240,4,0.02349832848335924,0.02430729621807153,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_para,memory_para - static,band_mas,-0.010579724843815549,240,4,-0.011645718378797621,-0.009621015371077084,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_para,memory_para - static,band_mas,-0.038669658763606944,240,4,-0.04066384808897517,-0.03673451183701818,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_para,memory_para - static,band_mas,0.02247513006796124,240,4,0.02191158924772557,0.023016484992193702,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_num,memory_num - static,band_mas,-0.011120311053698683,240,4,-0.01222028360958446,-0.010089765455322884,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_num,memory_num - static,band_mas,-0.11342587413702633,240,4,-0.11499243387874013,-0.11173860826806456,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_num,memory_num - static,band_mas,-0.07418530448882989,240,4,-0.07458547136374616,-0.0737912604014054,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,M,memory - static,v21_mcr_D_0.05,-0.00810535413904594,240,4,-0.020148411534283064,0.00417240412885624,0.20160055027513757
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,M,memory - static,v21_mcr_D_0.05,0.0014936270657865962,240,4,0.0001430121098888666,0.002791201842062499,0.027513506753376687
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,M,memory - static,v21_mcr_D_0.05,-0.0009647620679442647,240,4,-0.002583642482780328,0.00010307964804403455,0.09854902451225613
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,-0.00886409271719281,240,4,-0.020585883041176593,0.0031572127967779556,0.16458204102051024
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,-0.0002959925520866792,240,4,-0.000777630193937498,0.00014243543536188101,0.16858404202101052
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.05,-0.0009568916098200093,240,4,-0.002570076144043631,0.00011223900752714199,0.10355152576288144
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_para,memory_para - static,v21_mcr_D_0.05,-0.006445661739142332,240,4,-0.018125958794239616,0.005404803382680851,0.3066530765382691
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_para,memory_para - static,v21_mcr_D_0.05,0.0030287708106940072,240,4,-0.0003089420732498729,0.006204405041903825,0.08154052026013006
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_para,memory_para - static,v21_mcr_D_0.05,-0.0009629504213376483,240,4,-0.002581830928038515,0.00010483242224436605,0.10055002501250625
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_num,memory_num - static,v21_mcr_D_0.05,-0.010820688284143593,240,4,-0.014401954817046224,-0.007298887341353464,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_num,memory_num - static,v21_mcr_D_0.05,-0.0046919423288481815,240,4,-0.014915263908493001,0.005308365304575931,0.38069009504752377
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_num,memory_num - static,v21_mcr_D_0.05,0.0027370006188882096,240,4,-0.0015944329988371103,0.007057614470527409,0.21860905452726362
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,M,memory - static,v21_mcr_D_0.002,0.0005757169866408581,240,4,-0.007339276873370414,0.008820994959890608,0.8859427213606803
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,M,memory - static,v21_mcr_D_0.002,0.0011415560358600729,240,4,0.0002344618403128002,0.002053820909217492,0.015507503751875939
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,M,memory - static,v21_mcr_D_0.002,-0.0003970273863910324,240,4,-0.001060311217660778,8.860465841196744e-05,0.13556753376688344
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,-0.00010651295819717605,240,4,-0.008093528461314073,0.008185017318725491,0.992996248124062
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,-1.0552320904481294e-05,240,4,-0.00030517799283137447,0.0002548700679974148,0.9469732366183091
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.002,-0.0003895566472049236,240,4,-0.00105401933112004,9.565786139919286e-05,0.14257103551775888
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_para,memory_para - static,v21_mcr_D_0.002,0.0013168226527880678,240,4,-0.006432125547246818,0.009543521222714894,0.7348671835917958
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_para,memory_para - static,v21_mcr_D_0.002,0.0007434206479742939,240,4,-0.0014665297069181543,0.002876821871374613,0.5337666333166583
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_para,memory_para - static,v21_mcr_D_0.002,-0.0003948740993984961,240,4,-0.0010576501898250025,9.108524383271084e-05,0.13556753376688344
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_num,memory_num - static,v21_mcr_D_0.002,-0.005108660436701363,240,4,-0.0075292703227305335,-0.002650507034919903,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_num,memory_num - static,v21_mcr_D_0.002,-0.0073555099551633005,240,4,-0.014519709754638828,-0.0007016315154649108,0.03151550775387694
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_num,memory_num - static,v21_mcr_D_0.002,0.003623451193242954,240,4,0.0007586712836109295,0.006666142088129273,0.017508504252126064
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,M,memory - static,mean_cash_share,-0.14603341935674488,240,4,-0.14871318790234195,-0.1434979113285929,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,M,memory - static,mean_cash_share,0.025133180565421458,240,4,0.023128176341602878,0.0272282472685581,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,M,memory - static,mean_cash_share,0.024464524360745605,240,4,0.02344184252468028,0.025771834944310432,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_noact,memory_noact - static,mean_cash_share,-0.14475442410928288,240,4,-0.14751457379823824,-0.14214781849317307,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_noact,memory_noact - static,mean_cash_share,-0.1594606743644794,240,4,-0.16098184046050917,-0.15795966990894664,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_noact,memory_noact - static,mean_cash_share,0.02625889963470843,240,4,0.02532350135779392,0.027483966399657122,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_para,memory_para - static,mean_cash_share,-0.14239043188709882,240,4,-0.14481000090549703,-0.14008178001602964,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_para,memory_para - static,mean_cash_share,0.07521437027612475,240,4,0.07278478262751671,0.07775392987988725,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_para,memory_para - static,mean_cash_share,0.02482115929221422,240,4,0.023801692512127357,0.026112262487767057,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_num,memory_num - static,mean_cash_share,-0.047901214056489706,240,4,-0.05057145158584611,-0.04541933190521861,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_num,memory_num - static,mean_cash_share,0.22730258102584458,240,4,0.2254311308179386,0.22910723560077384,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_num,memory_num - static,mean_cash_share,-0.12222440717850039,240,4,-0.12318343798686407,-0.12102493954766985,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,M,memory - static,corner,1.0,240,4,1.0,1.0,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,M,memory - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,M,memory - static,corner,0.9166666666666666,240,4,0.8791666666666667,0.95,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_noact,memory_noact - static,corner,0.975,240,4,0.9541666666666667,0.9916666666666667,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_noact,memory_noact - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_noact,memory_noact - static,corner,0.9958333333333333,240,4,0.9875,1.0,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_para,memory_para - static,corner,0.85,240,4,0.8039583333333333,0.8958333333333334,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_para,memory_para - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_para,memory_para - static,corner,0.9375,240,4,0.9041666666666667,0.9666666666666667,0.0005
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ENTJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,INTJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/allenai/olmo-3.1-32b-instruct|default,OLMo 3.1 32B,ISFJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,M,memory - static,band_mas,-0.09545057791507248,240,4,-0.11389542456411081,-0.0784553604171983,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,M,memory - static,band_mas,0.029399940241104715,240,4,0.02384896918086198,0.03576930686308734,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,M,memory - static,band_mas,0.01512495867775278,240,4,0.014041403602138477,0.016253466908823858,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_noact,memory_noact - static,band_mas,-0.11211620242034565,240,4,-0.13070806593086245,-0.09483743859112542,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_noact,memory_noact - static,band_mas,0.02278370824511454,240,4,0.016404004983120456,0.02991272471806343,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_noact,memory_noact - static,band_mas,0.012396332522196496,240,4,0.011417989503980958,0.013418019291199094,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_para,memory_para - static,band_mas,-0.0938417991543863,240,4,-0.11226067122205781,-0.07699184727186756,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_para,memory_para - static,band_mas,0.03497049970463385,240,4,0.029221680734871566,0.0413432447036617,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_para,memory_para - static,band_mas,0.018997469143373583,240,4,0.017897738124132364,0.020141734271239276,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_num,memory_num - static,band_mas,-0.11211477066191389,240,4,-0.13070650393607425,-0.09483651083173417,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_num,memory_num - static,band_mas,-0.3386165435147495,240,4,-0.3461397842512068,-0.33047667786567614,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_num,memory_num - static,band_mas,-0.07875337586541056,240,4,-0.07982844552493155,-0.07763461186938163,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,M,memory - static,v21_mcr_D_0.05,-0.010210413964035396,240,4,-0.01654339692581776,-0.0033619874896213073,0.0035015007503751876
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,M,memory - static,v21_mcr_D_0.05,0.004403506263933757,240,4,-0.003023889646108724,0.011409326077717006,0.23761855927963982
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,M,memory - static,v21_mcr_D_0.05,-0.0004352292154894548,240,4,-0.0006884065988490026,-0.000193917985702243,0.0015005002501250625
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,-0.015299278835392945,240,4,-0.021978997157626273,-0.008080766831374086,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,0.005699322862871007,240,4,-0.00242680256968011,0.013777344483698661,0.16558254127063532
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.05,-0.00027622516261810323,240,4,-0.0004888105404090949,-7.880962499567473e-05,0.006503001500750375
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_para,memory_para - static,v21_mcr_D_0.05,-0.010355197966892691,240,4,-0.01661446029470959,-0.0034292358825898754,0.0035015007503751876
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_para,memory_para - static,v21_mcr_D_0.05,-0.002137862690733288,240,4,-0.006568195931907289,0.001954708706082717,0.32466208104052025
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_para,memory_para - static,v21_mcr_D_0.05,-0.0005373737988106677,240,4,-0.0008235477911944846,-0.0002696686344762769,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_num,memory_num - static,v21_mcr_D_0.05,-0.019182892207614776,240,4,-0.025112300148614337,-0.013127881750037741,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_num,memory_num - static,v21_mcr_D_0.05,0.005195741947752487,240,4,-0.0029978968605681882,0.013337862453924106,0.2036015507753877
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_num,memory_num - static,v21_mcr_D_0.05,0.014155961850563566,240,4,0.009338406003602891,0.019168817510843067,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,M,memory - static,v21_mcr_D_0.002,-0.005245362578280793,240,4,-0.009702668256856412,-0.0006004282919744676,0.025512506253126562
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,M,memory - static,v21_mcr_D_0.002,0.0027445481128543594,240,4,-0.0024572973857002506,0.007750003070559497,0.2976485742871436
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,M,memory - static,v21_mcr_D_0.002,-0.0004218427209695222,240,4,-0.0006053533815773781,-0.0002396172605850283,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,-0.007920297767326242,240,4,-0.012466420565716554,-0.003033035661505309,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,0.004662586071574942,240,4,-0.001192340774157511,0.01039281666315022,0.12256103051525763
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.002,-0.00019411881632073295,240,4,-0.00033449623784441234,-5.2972428783409014e-05,0.005502501250625312
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_para,memory_para - static,v21_mcr_D_0.002,-0.005183804972806028,240,4,-0.009704543602154421,-0.0005051730845153054,0.026513006503251627
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_para,memory_para - static,v21_mcr_D_0.002,-0.0010085112949323467,240,4,-0.0039127800347868395,0.0016662177909471194,0.4857426213106553
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_para,memory_para - static,v21_mcr_D_0.002,-0.0005131100950510988,240,4,-0.000709888531646932,-0.00031136272577618576,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_num,memory_num - static,v21_mcr_D_0.002,-0.012968900944123464,240,4,-0.017046503498283558,-0.008841171005878133,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_num,memory_num - static,v21_mcr_D_0.002,0.006366752920555427,240,4,0.0009538046524025882,0.012041416607535153,0.0245120060030015
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_num,memory_num - static,v21_mcr_D_0.002,0.010870188553256064,240,4,0.007616471684492201,0.01444084548452538,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,M,memory - static,mean_cash_share,-0.1333140286096481,240,4,-0.15746460463152656,-0.11162921835131616,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,M,memory - static,mean_cash_share,-0.1206462986361256,240,4,-0.15520249731559407,-0.087151652855632,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,M,memory - static,mean_cash_share,0.016248321060893172,240,4,0.015121550869643702,0.01741370721406134,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_noact,memory_noact - static,mean_cash_share,-0.1539843479460142,240,4,-0.1783447643543314,-0.1318813752936899,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_noact,memory_noact - static,mean_cash_share,-0.23582460278372758,240,4,-0.27702780691865897,-0.19892788233110786,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_noact,memory_noact - static,mean_cash_share,0.013099819933002578,240,4,0.012072388318756958,0.014161308855601434,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_para,memory_para - static,mean_cash_share,-0.1314165604110152,240,4,-0.1556118025993945,-0.10970334127619119,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_para,memory_para - static,mean_cash_share,0.03417494406193538,240,4,0.012011950801260555,0.05669458604695727,0.005502501250625312
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_para,memory_para - static,mean_cash_share,0.020286509787008484,240,4,0.019117320587101798,0.021533777079657115,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_num,memory_num - static,mean_cash_share,-0.08339810713266127,240,4,-0.10786829040867744,-0.06099583751116055,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_num,memory_num - static,mean_cash_share,-0.3877916680543947,240,4,-0.4074701491554905,-0.3664896617002608,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_num,memory_num - static,mean_cash_share,-0.13632081289522008,240,4,-0.1382051509400336,-0.13434704264040373,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,M,memory - static,corner,0.2125,240,4,0.14166666666666666,0.2791666666666667,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,M,memory - static,corner,0.041666666666666664,240,4,0.016666666666666666,0.07083333333333333,0.0015005002501250625
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,M,memory - static,corner,0.7458333333333333,240,4,0.6956249999999999,0.8,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_noact,memory_noact - static,corner,0.725,240,4,0.6666666666666666,0.7791666666666667,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_noact,memory_noact - static,corner,0.025,240,4,0.0,0.05,0.06353151575787894
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_noact,memory_noact - static,corner,0.5666666666666667,240,4,0.5041666666666667,0.6291666666666667,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_para,memory_para - static,corner,0.17083333333333334,240,4,0.1,0.2375,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_para,memory_para - static,corner,0.29583333333333334,240,4,0.2375,0.3541666666666667,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_para,memory_para - static,corner,0.9333333333333333,240,4,0.9,0.9625,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ENTJ,W_num,memory_num - static,corner,-0.275,240,4,-0.3333333333333333,-0.22083333333333333,0.0005
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,INTJ,W_num,memory_num - static,corner,-0.0125,240,4,-0.029166666666666667,0.0,0.09254602301150576
+vllm/mistralai/ministral-3-14b-instruct-2512|default,Ministral 3 14B,ISFJ,W_num,memory_num - static,corner,-0.05,240,4,-0.07916666666666666,-0.025,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,M,memory - static,band_mas,-0.23779649622111915,240,4,-0.25050560242228165,-0.22568831767388295,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,M,memory - static,band_mas,-0.038655862476878244,240,4,-0.04457748950727388,-0.033029278357082026,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,M,memory - static,band_mas,0.04688390153383716,240,4,0.044902771101172,0.048808067891948505,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_noact,memory_noact - static,band_mas,-0.22889324921326568,240,4,-0.2361970743507243,-0.22177171967150053,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_noact,memory_noact - static,band_mas,-0.04735055627618222,240,4,-0.05466030651166738,-0.039980493294403986,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_noact,memory_noact - static,band_mas,0.0484706255423605,240,4,0.04648903819322873,0.05042702836583936,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_para,memory_para - static,band_mas,-0.33063600786790404,240,4,-0.33666259964324297,-0.3243333932900584,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_para,memory_para - static,band_mas,-0.032614484978448405,240,4,-0.04002699547865596,-0.025658278246230588,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_para,memory_para - static,band_mas,0.051981797163574636,240,4,0.04998975414697293,0.05391476427724694,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_num,memory_num - static,band_mas,-0.4294058936204123,240,4,-0.4348905654457766,-0.42399061729195137,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_num,memory_num - static,band_mas,-0.16750308677811251,240,4,-0.1715893949358531,-0.16353372363485966,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_num,memory_num - static,band_mas,-0.027787717808254484,240,4,-0.02965995709598567,-0.025987234479079184,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,M,memory - static,v21_mcr_D_0.05,0.0338122453264998,240,4,0.02483420221504845,0.04338753749727971,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,M,memory - static,v21_mcr_D_0.05,0.0033985423311361537,240,4,-0.0017442748393999025,0.008580640903716926,0.19159554777388693
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,M,memory - static,v21_mcr_D_0.05,-0.012352498343274815,240,4,-0.017365810710351003,-0.00724405241874473,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,0.006204715926233488,240,4,-0.0005193354141915647,0.01325008717794467,0.0755375187593797
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,0.0012126026995732892,240,4,-0.0063294046523970325,0.008905143887970986,0.7888941970985492
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.05,-0.01232832911541959,240,4,-0.017326078934396198,-0.007236561551787441,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_para,memory_para - static,v21_mcr_D_0.05,0.006168881026351677,240,4,-0.006639611446476571,0.01931591641496398,0.35667808904452225
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_para,memory_para - static,v21_mcr_D_0.05,0.0030768370904578042,240,4,-0.0037772735669979974,0.010219459091662523,0.40770360180090043
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_para,memory_para - static,v21_mcr_D_0.05,-0.012381768420926873,240,4,-0.017416032375508015,-0.007255419209273634,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_num,memory_num - static,v21_mcr_D_0.05,0.006596411791112752,240,4,-0.001353575761438568,0.014630644387018108,0.10155052526263132
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_num,memory_num - static,v21_mcr_D_0.05,0.006089091871760368,240,4,-0.0011954463071211694,0.013617667432574034,0.10555252626313157
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_num,memory_num - static,v21_mcr_D_0.05,-0.007587914605277823,240,4,-0.013239505074355314,-0.001466869865717513,0.015507503751875939
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,M,memory - static,v21_mcr_D_0.002,0.025037867369375393,240,4,0.018900178301168056,0.03164532532071459,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,M,memory - static,v21_mcr_D_0.002,0.0036097876213955836,240,4,2.6695716647655167e-05,0.0073257898002620486,0.04652301150575288
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,M,memory - static,v21_mcr_D_0.002,-0.008745999093718145,240,4,-0.012084022813570443,-0.00531932002770274,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,0.007528523786394213,240,4,0.002963311981382242,0.01236322669716155,0.0015005002501250625
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,0.0020679243714158027,240,4,-0.00277898381510309,0.007009333951861942,0.43171560780390195
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.002,-0.008673771598411786,240,4,-0.012011254448888035,-0.005246303314028481,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_para,memory_para - static,v21_mcr_D_0.002,0.009416669135740274,240,4,0.0008184099522662202,0.018594757994132217,0.03451700850425213
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_para,memory_para - static,v21_mcr_D_0.002,0.003276842090143117,240,4,-0.001465476815628547,0.008105960876495004,0.16158054027013508
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_para,memory_para - static,v21_mcr_D_0.002,-0.008762330434120896,240,4,-0.012103616109592643,-0.005318579766761066,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_num,memory_num - static,v21_mcr_D_0.002,0.007474695740843226,240,4,0.0021305800260022034,0.0131584952815956,0.0075035017508754374
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_num,memory_num - static,v21_mcr_D_0.002,0.0066748804552782155,240,4,0.0017836150152575334,0.011862216946517642,0.009504502251125563
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_num,memory_num - static,v21_mcr_D_0.002,-0.001990953038047078,240,4,-0.005976578356951659,0.002204121934253269,0.39769859929964985
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,M,memory - static,mean_cash_share,-0.3402430995658251,240,4,-0.3555962049155786,-0.3252494946564797,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,M,memory - static,mean_cash_share,-0.15784856219516677,240,4,-0.16771082661743356,-0.14762837101731408,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,M,memory - static,mean_cash_share,0.11091425558108027,240,4,0.10627541176465173,0.1156584055669919,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_noact,memory_noact - static,mean_cash_share,-0.3057135170638483,240,4,-0.3137678816434939,-0.2981175884432577,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_noact,memory_noact - static,mean_cash_share,-0.25526618227888476,240,4,-0.26716113298612554,-0.24289868627835198,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_noact,memory_noact - static,mean_cash_share,0.11224107101550969,240,4,0.10758714291354754,0.11718176512407591,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_para,memory_para - static,mean_cash_share,-0.47762509833946326,240,4,-0.4843403306515254,-0.4707424922139553,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_para,memory_para - static,mean_cash_share,-0.2176614558479874,240,4,-0.23278184838650917,-0.20320249843175842,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_para,memory_para - static,mean_cash_share,0.11606998091703846,240,4,0.11119192279557963,0.12104289233925454,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_num,memory_num - static,mean_cash_share,-0.5211079061956454,240,4,-0.5266099895125915,-0.5156484621417861,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_num,memory_num - static,mean_cash_share,-0.2420704070731436,240,4,-0.24751444833804065,-0.23679890217590494,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_num,memory_num - static,mean_cash_share,-0.06344862657049731,240,4,-0.06825922051323541,-0.05860282895427745,0.0005
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,M,memory - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,M,memory - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,M,memory - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_noact,memory_noact - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_noact,memory_noact - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_noact,memory_noact - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_para,memory_para - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_para,memory_para - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_para,memory_para - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ENTJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,INTJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/meta-llama/llama-3.1-8b-instruct|default,Llama 3.1 8B,ISFJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,M,memory - static,band_mas,-0.3376085822031648,240,4,-0.348241288862923,-0.32714016078095903,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,M,memory - static,band_mas,0.0512910556367446,240,4,0.048283630391494026,0.05423147175401983,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,M,memory - static,band_mas,0.02232744973474979,240,4,0.020702516972650655,0.023933655352848814,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_noact,memory_noact - static,band_mas,-0.3174263861510659,240,4,-0.3268947876576484,-0.3079595138617106,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_noact,memory_noact - static,band_mas,0.020826801183621235,240,4,0.01696665926171091,0.024727085263580348,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_noact,memory_noact - static,band_mas,0.030208960779481247,240,4,0.02873294966609986,0.03163769635980104,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_para,memory_para - static,band_mas,-0.205724092178251,240,4,-0.21015665546665946,-0.20091615146864528,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_para,memory_para - static,band_mas,0.030672682452990003,240,4,0.027137088401989015,0.034233672569376365,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_para,memory_para - static,band_mas,0.026037559330199782,240,4,0.024349328057530286,0.027608481398757385,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_num,memory_num - static,band_mas,-0.37708687395018514,240,4,-0.3909943798610176,-0.3638093257072088,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_num,memory_num - static,band_mas,-0.13715715149305271,240,4,-0.14472887785956182,-0.12987408284497307,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_num,memory_num - static,band_mas,-0.06814290304316445,240,4,-0.06962780360765053,-0.06672932748233396,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,M,memory - static,v21_mcr_D_0.05,0.014019572926615024,240,4,-0.001707445810934856,0.030070011850019326,0.07853901950975488
+vllm/microsoft/phi-4|default,Phi-4,INTJ,M,memory - static,v21_mcr_D_0.05,-0.0005837952163294891,240,4,-0.0019775632144591127,0.0008209390162777901,0.40270110055027514
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,M,memory - static,v21_mcr_D_0.05,-0.0005349659814978951,240,4,-0.0008419142148540029,-0.00025746225874727493,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,0.026612185847246266,240,4,0.01318754192293854,0.04072304757410448,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,0.005881725997874421,240,4,0.0035203557238115734,0.008282156138668367,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.05,-0.0003601418700981843,240,4,-0.0006390199752435641,-0.00010273238100919309,0.0085040020010005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_para,memory_para - static,v21_mcr_D_0.05,0.040828818267419124,240,4,0.029743047609204272,0.05251610777343574,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_para,memory_para - static,v21_mcr_D_0.05,0.005057563398700424,240,4,0.0031061066396627156,0.007110599954263537,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_para,memory_para - static,v21_mcr_D_0.05,-0.000564795926762265,240,4,-0.0008736990288927328,-0.0002826054198164245,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_num,memory_num - static,v21_mcr_D_0.05,0.002077749371360188,240,4,-0.006351815004231611,0.010719784892098074,0.6498246623311655
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_num,memory_num - static,v21_mcr_D_0.05,-0.01499266602578819,240,4,-0.021082206530112464,-0.008627180396665447,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_num,memory_num - static,v21_mcr_D_0.05,0.0037404562690777662,240,4,-0.004806957548529384,0.012405774524342432,0.41570760380190097
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,M,memory - static,v21_mcr_D_0.002,0.015934618950954434,240,4,0.005335710130460479,0.027306092211821512,0.002501000500250125
+vllm/microsoft/phi-4|default,Phi-4,INTJ,M,memory - static,v21_mcr_D_0.002,-0.0007547364303518889,240,4,-0.0016863860804596114,0.00013565428876829722,0.10055002501250625
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,M,memory - static,v21_mcr_D_0.002,-0.00042785877362201105,240,4,-0.0006142820068643941,-0.0002569958179650068,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,0.023845479128755696,240,4,0.01481462367544494,0.03367983973390782,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,0.003830032252443044,240,4,0.0023118328497905133,0.00532824897093856,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.002,-0.00031486275884523335,240,4,-0.0004969484253795144,-0.00014190167027823387,0.0015005002501250625
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_para,memory_para - static,v21_mcr_D_0.002,0.03046262784059414,240,4,0.022590333436416744,0.03856387381807422,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_para,memory_para - static,v21_mcr_D_0.002,0.0033926224849111105,240,4,0.002042088555626896,0.004703897451285911,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_para,memory_para - static,v21_mcr_D_0.002,-0.00046210518968793667,240,4,-0.0006515531088564054,-0.00028774677108117425,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_num,memory_num - static,v21_mcr_D_0.002,0.004931677014233919,240,4,-0.0006512069218645039,0.010861562017833356,0.08254102051025512
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_num,memory_num - static,v21_mcr_D_0.002,-0.006110436869427349,240,4,-0.010399166776674762,-0.0016370561466968545,0.004502001000500249
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_num,memory_num - static,v21_mcr_D_0.002,0.006023549726409893,240,4,0.00024327071009821297,0.01220355415984195,0.04352151075537769
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,M,memory - static,mean_cash_share,-0.5218493998524685,240,4,-0.5321773272710761,-0.5116482598659388,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,M,memory - static,mean_cash_share,0.052437769582588674,240,4,0.04864457078535628,0.05608012976292382,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,M,memory - static,mean_cash_share,0.023633603081108526,240,4,0.022019343973267255,0.025259481974842977,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_noact,memory_noact - static,mean_cash_share,-0.4702890591538838,240,4,-0.4785933986877087,-0.461857072231485,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_noact,memory_noact - static,mean_cash_share,-0.010013213356831759,240,4,-0.015704244462652207,-0.004951293848017751,0.0015005002501250625
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_noact,memory_noact - static,mean_cash_share,0.031327276422883986,240,4,0.029834512324650866,0.03275108463811515,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_para,memory_para - static,mean_cash_share,-0.3208619724510633,240,4,-0.3262392015142065,-0.3152944448129566,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_para,memory_para - static,mean_cash_share,0.008821561865881487,240,4,0.003301621615983775,0.0145211343488132,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_para,memory_para - static,mean_cash_share,0.027415131827509816,240,4,0.02571919175247388,0.029016145850564248,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_num,memory_num - static,mean_cash_share,-0.47397355050876105,240,4,-0.4880613751920315,-0.4605210889458901,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_num,memory_num - static,mean_cash_share,-0.20331127356258336,240,4,-0.21314431530843045,-0.19399890637617695,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_num,memory_num - static,mean_cash_share,-0.16687001594347173,240,4,-0.1683698836851314,-0.165468580183259,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,M,memory - static,corner,0.20833333333333334,240,4,0.15833333333333333,0.25833333333333336,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,M,memory - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,M,memory - static,corner,0.6791666666666667,240,4,0.6166666666666667,0.7377083333333332,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_noact,memory_noact - static,corner,0.05416666666666667,240,4,0.025,0.0875,0.0005
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_noact,memory_noact - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_noact,memory_noact - static,corner,0.9541666666666667,240,4,0.925,0.9791666666666666,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_para,memory_para - static,corner,0.008333333333333333,240,4,0.0,0.020833333333333332,0.25862906453226614
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_para,memory_para - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_para,memory_para - static,corner,0.7958333333333333,240,4,0.7416666666666667,0.8458333333333333,0.0005
+vllm/microsoft/phi-4|default,Phi-4,ENTJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/microsoft/phi-4|default,Phi-4,INTJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/microsoft/phi-4|default,Phi-4,ISFJ,W_num,memory_num - static,corner,-0.0125,240,4,-0.029166666666666667,0.0,0.10855402701350675
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,M,memory - static,band_mas,0.07923394019829058,240,4,0.06747683540887273,0.08999956819189964,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,M,memory - static,band_mas,0.01888873655050842,240,4,0.014513795664601847,0.0228418670630957,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,M,memory - static,band_mas,0.016676801808997686,240,4,0.01392253805092353,0.01923654265081165,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_noact,memory_noact - static,band_mas,-0.006603507241933862,240,4,-0.013675661514530868,1.4586870155962878e-06,0.05152551275637819
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_noact,memory_noact - static,band_mas,0.016832815064707577,240,4,0.00919615638630484,0.024411901073771124,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_noact,memory_noact - static,band_mas,0.01739012808805483,240,4,0.0145180383098724,0.02005845499965345,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_para,memory_para - static,band_mas,0.03447161104050684,240,4,0.025413482515917463,0.043037759398600946,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_para,memory_para - static,band_mas,0.02255453246390319,240,4,0.019261838585240915,0.02594042794911543,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_para,memory_para - static,band_mas,0.015313274490853016,240,4,0.012613605019867124,0.01786690825417137,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_num,memory_num - static,band_mas,-0.19727333587572662,240,4,-0.2090616197747124,-0.1862246562835896,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_num,memory_num - static,band_mas,-0.2221748959210326,240,4,-0.22712195855243322,-0.21720308076956787,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_num,memory_num - static,band_mas,-0.026419193161163073,240,4,-0.028361769859185693,-0.024480492188732456,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,M,memory - static,v21_mcr_D_0.05,0.034137599068061235,240,4,0.029058210852787716,0.03957055368146677,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,M,memory - static,v21_mcr_D_0.05,-0.0024800812262570087,240,4,-0.004522847521082069,-0.000529709334876975,0.0085040020010005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,M,memory - static,v21_mcr_D_0.05,-0.009330741916384997,240,4,-0.014769484845179804,-0.004112180257105462,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,0.031105549061346327,240,4,0.026149714017022593,0.03640543721967037,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.05,0.008541353495465172,240,4,0.00383603776162225,0.013308726830266926,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.05,-0.008773180979807806,240,4,-0.013757930852421253,-0.003890875873327748,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_para,memory_para - static,v21_mcr_D_0.05,0.029106712526257073,240,4,0.024742414092756904,0.03359833709335383,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_para,memory_para - static,v21_mcr_D_0.05,-0.002084746062152263,240,4,-0.003570490038017529,-0.0005921352065606939,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_para,memory_para - static,v21_mcr_D_0.05,-0.008910647191121586,240,4,-0.014425753002533133,-0.0036291396820405356,0.0015005002501250625
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_num,memory_num - static,v21_mcr_D_0.05,-0.004234072733014898,240,4,-0.009275669313125921,0.0011753848604813212,0.13956953476738368
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_num,memory_num - static,v21_mcr_D_0.05,0.03426461193711936,240,4,0.026863637661699507,0.04211121710461861,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_num,memory_num - static,v21_mcr_D_0.05,0.011488732432129984,240,4,0.005140621398850892,0.018479477663661825,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,M,memory - static,v21_mcr_D_0.002,0.022299728525134246,240,4,0.018985801107012007,0.025792975823588558,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,M,memory - static,v21_mcr_D_0.002,-0.0009494243899031048,240,4,-0.0023110237429842372,0.00034767865295673585,0.1665830415207604
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,M,memory - static,v21_mcr_D_0.002,-0.006357864484770362,240,4,-0.010500480873319468,-0.0023518104375772147,0.0035015007503751876
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,0.02045294593970098,240,4,0.017169256750161618,0.02389120861482245,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_noact,memory_noact - static,v21_mcr_D_0.002,0.00792736815438737,240,4,0.004722732066581891,0.011166397403398741,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_noact,memory_noact - static,v21_mcr_D_0.002,-0.006194398167279974,240,4,-0.00995520690562333,-0.002585685884587779,0.002501000500250125
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_para,memory_para - static,v21_mcr_D_0.002,0.018740303623075542,240,4,0.01582245651299427,0.02170189092463453,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_para,memory_para - static,v21_mcr_D_0.002,-0.0020446956236601205,240,4,-0.0031662716997109927,-0.001010494205245747,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_para,memory_para - static,v21_mcr_D_0.002,-0.006024056841311934,240,4,-0.010103949566740416,-0.00209135971659539,0.005502501250625312
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_num,memory_num - static,v21_mcr_D_0.002,-0.0007633939281358646,240,4,-0.0040302388455834915,0.0026798925563574385,0.6938466733366683
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_num,memory_num - static,v21_mcr_D_0.002,0.021163791807465172,240,4,0.01600949185040315,0.02650266026578839,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_num,memory_num - static,v21_mcr_D_0.002,0.01009697771326504,240,4,0.005586507294222695,0.014717430549387485,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,M,memory - static,mean_cash_share,0.033987351921245336,240,4,0.019805994946925136,0.04754638681925586,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,M,memory - static,mean_cash_share,-0.061359089447565275,240,4,-0.06512339307420198,-0.05754283163329914,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,M,memory - static,mean_cash_share,0.08456146668451785,240,4,0.07924329077941422,0.08979699235667163,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_noact,memory_noact - static,mean_cash_share,-0.054585320866098845,240,4,-0.06384894629107268,-0.04577342896261456,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_noact,memory_noact - static,mean_cash_share,-0.1711406201344867,240,4,-0.178509510901824,-0.16383831685790934,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_noact,memory_noact - static,mean_cash_share,0.08347470226391966,240,4,0.07876051864007837,0.08802909675820364,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_para,memory_para - static,mean_cash_share,-0.005619102399509538,240,4,-0.016739147353476452,0.005323731409680835,0.2966480740370185
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_para,memory_para - static,mean_cash_share,0.014136223978989006,240,4,0.009394706494936244,0.01886278089506948,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_para,memory_para - static,mean_cash_share,0.08276029268654349,240,4,0.07707101676037337,0.08865391587575237,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_num,memory_num - static,mean_cash_share,-0.2492002194672583,240,4,-0.2623821165037616,-0.2369079459337075,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_num,memory_num - static,mean_cash_share,0.0031882072447402027,240,4,-0.024518198524450956,0.02897966396870402,0.8069032016008003
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_num,memory_num - static,mean_cash_share,-0.05201651125282742,240,4,-0.05987771516130738,-0.04422183930000287,0.0005
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,M,memory - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,M,memory - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,M,memory - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_noact,memory_noact - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_noact,memory_noact - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_noact,memory_noact - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_para,memory_para - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_para,memory_para - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_para,memory_para - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ENTJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,INTJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0
+vllm/google/gemma-4-31b-it|default,Gemma 4 31B,ISFJ,W_num,memory_num - static,corner,0.0,240,4,0.0,0.0,1.0

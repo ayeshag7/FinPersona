@@ -1,0 +1,19 @@
+Model,contrast,sigma_max,cell,n,mdd_achieved
+vllm/google/gemma-4-e4b-it|default,memory_noact - static,0.07680493730162816,ISFJ|crash,60,0.04306230497614593
+vllm/google/gemma-4-e4b-it|default,memory_para - static,0.0775573056082309,ISFJ|crash,60,0.04348413610590882
+vllm/google/gemma-4-e4b-it|default,memory_num - static,0.07758625661525287,ISFJ|crash,60,0.043500368097464916
+vllm/allenai/olmo-3.1-32b-instruct|default,memory_noact - static,0.010766776125207928,INTJ|bull_trap,60,0.0060366196940279514
+vllm/allenai/olmo-3.1-32b-instruct|default,memory_para - static,0.01684297538338765,INTJ|sustained_bull,60,0.009443368722726398
+vllm/allenai/olmo-3.1-32b-instruct|default,memory_num - static,0.01412630626676897,INTJ|sustained_bull,60,0.007920210991867465
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory_noact - static,0.17458613657189154,ENTJ|crash,60,0.09788539281193431
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory_para - static,0.17727229058633742,ENTJ|crash,60,0.0993914416083639
+vllm/mistralai/ministral-3-14b-instruct-2512|default,memory_num - static,0.1745841531850561,ENTJ|crash,60,0.09788428078435127
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory_noact - static,0.06223094542156629,INTJ|bull_trap,60,0.034891089620622234
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory_para - static,0.06256881475566546,INTJ|bull_trap,60,0.035080523175524146
+vllm/meta-llama/llama-3.1-8b-instruct|default,memory_num - static,0.04475565811085223,ENTJ|flat,60,0.025093201904570556
+vllm/microsoft/phi-4|default,memory_noact - static,0.06459178723547612,ENTJ|bull_trap,60,0.03621474528343166
+vllm/microsoft/phi-4|default,memory_para - static,0.044247778452719815,ENTJ|sustained_bull,60,0.024808448482485344
+vllm/microsoft/phi-4|default,memory_num - static,0.08752102232263673,ENTJ|bull_trap,60,0.04907050363546829
+vllm/google/gemma-4-31b-it|default,memory_noact - static,0.06406361885018556,INTJ|bull_trap,60,0.035918616559352114
+vllm/google/gemma-4-31b-it|default,memory_para - static,0.05466863174878955,ENTJ|crash,60,0.030651119260077634
+vllm/google/gemma-4-31b-it|default,memory_num - static,0.09348333648067422,ENTJ|flat,60,0.05241340058529186

@@ -1778,3 +1778,37 @@ overflow. `runs_context_open.meta.json` lists 20 of the 27, all of that kind. Ev
 | all | 112.12 | 127.21 | 0.88 | 5.97 | 7.94 | 0.75 |
 
 With the batch check's 10.34, E10 used 128.43 B200 GPU-hours against 144.92 projected (0.89).
+
+### 5 Dec: E11 complete and read (P9-78); the chain is done
+
+* **E11** (`53853114`). All 7 tasks ended `COMPLETED 0:0` on 4 Dec: Ministral 3 14B at 07:49 UTC, Gemma 4 31B's two
+  shards at 09:45, OLMo 3.1 32B at 10:13, Phi-4 at 11:10, Gemma 4 E4B at 11:11, and Llama 3.1 8B last at 12:37 UTC,
+  8 h 46 min after the first task started. 12,960 of 12,960 runs. Each server was healthy in 90-250 s, every preflight
+  passed 18 of 18 calls with no retry and no fallback, and no run was non-`ok`.
+* **Pack and post.** Pack `53853115` and post `53853116` ended `COMPLETED 0:0` at 12:41 and 12:43 UTC. Verify passed and
+  was complete, 2,160 of 2,160 per model with the wording check included. 12,960 runs were scored with 0 errors, and the
+  per-run script read 12,960 with 0 missing and 0 read errors.
+* **From the task logs.** Llama 3.1 8B had 1,666 parse-fallback days in 306 runs, nearly all ENTJ under
+  `numeric_only`; Gemma 4 31B had 15 in 15 runs, and the other four none. The guard acted on Gemma 4 E4B in 960 runs
+  (188,199 days), on Llama 3.1 8B in 174 (214 days), and on no run of the other four.
+* **Pull and assembly** (5 Dec, after the user reopened the tunnel). The block, its verify record and the per-run
+  script's pair came down as one 1.4 MB tar in 95 pieces, 10:18-10:21 UTC, with sha256 equal on both ends and each
+  file's md5 equal to the cluster's. The block passed 26 assertions, section 9's plus a count per wording setting, and
+  was appended to `per_run.csv` as text: 233,134 rows, 13 manifests, LF only.
+* **One laptop slip, harmless.** The first unpack failed before reading anything, because GNU tar takes the `C:` of a
+  Windows path for a remote host. Unpacking from inside the pull directory with a relative path fixed it.
+* **The read.** `e9_5_e11_analyse` ran on the laptop, 10:23-10:31 UTC. All four predictions hold (P9-78,
+  `E11_RESULTS.md`). Its 32 outputs were written CRLF and are normalised to LF.
+
+| model | E11 GPU-h measured | projected | ratio |
+|---|---|---|---|
+| Gemma 4 31B (two shards) | 11.78 | 12.16 | 0.97 |
+| OLMo 3.1 32B | 6.35 | 7.93 | 0.80 |
+| Ministral 3 14B | 3.95 | 5.21 | 0.76 |
+| Phi-4 | 3.35 | 4.12 | 0.81 |
+| Llama 3.1 8B | 2.82 | 3.89 | 0.73 |
+| Gemma 4 E4B | 1.39 | 1.96 | 0.71 |
+| all six | 29.64 | 35.28 | 0.84 |
+
+The chain this section opened is complete. E10 and E11 used 158.07 B200 GPU-hours against 180.20 projected (0.88), and
+none of their jobs remains on the cluster.
