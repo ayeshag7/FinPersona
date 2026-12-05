@@ -5,6 +5,13 @@ up and what has appeared since August 2026, which framings the results support, 
 recommended framing needs. No runs were made and no run data were pulled. Every figure comes from a file committed
 in this repository or from a source listed in section 8.
 
+**Updated 5 December 2026.** The three pieces of work section 7 called for have run and been read: E10, E11 and the
+collapse read. Section 4.7 reports them, and sections 1, 2, 6 and 7 are revised to match. The literature sections
+are as of 28 November. The guide to writing the paper from this memo is `docs/paper/PAPER_WRITING_GUIDE.md`.
+
+**Updated again on 5 December 2026.** A targeted literature pass was made for the claim as it now stands. Section
+5.5 reports it. Sections 5.3, 5.4, 6.2, 6.4 and 8 are revised to match, and section 8 has a new table.
+
 ## Sources and conventions
 
 Paths are relative to the repository root. Three prefixes keep the references short.
@@ -33,18 +40,26 @@ mandate block with no mandate block; it does not compare "stated once" with "re-
 comparison, and none of its three predictions holds. Section 3 gives the evidence. The cycle-2 reviews named
 "re-grounding vocabulary for a mandate-absent baseline" as grounds for rejection whatever else is added.
 
-**Recommended framing, as agreed with the lead on 28 November.** Over-compliance: a qualitative mandate drives the
-agent to an extreme, a daily reminder of it drives it there far more often, and stating the target range prevents
-it. With the daily block, 53.6 % of conservative runs average 99 % cash or more, against 4.2 % without it (4,392 runs
-each; derived). The causal decomposition is the evidence for it: content against form, directive against persona
+**Recommended framing, agreed on 28 November and now supported by the added experiments.** Over-compliance: given a
+qualitative mandate, the agent goes to the extreme of what the mandate names, and stating the target range in numbers
+prevents it. The causal decomposition is the evidence for it: content against form, directive against persona
 description, stated against unstated target. E6 and E9 are reported as registered negative results, and E8 as an
 extension of Li et al. (COLM 2024). Section 6 sets out what this framing may and may not claim.
 
-**Experiments.** Two are needed, about 180 B200 GPU-hours together. E10, a stated-once control, shows whether the
-collapse needs the daily reminder or only the mandate's presence. E11 runs the reminder at three other wordings and
-answers the objection that the agent only did what it was told. A third piece needs no runs: the same corner measures
-read on the experiments already done. The known option, E6 at 60 seeds on two models for about 487 GPU-hours, is not
-needed. Section 7 gives the reasons.
+**What the added experiments changed (section 4.7).**
+- **The collapse is real and replicates.** It was re-measured on fresh runs and found across the earlier experiments.
+- **Its cause is the mandate, not the reminder.** Stating the mandate once in the system prompt takes 40.6 % of
+  conservative runs to all cash, against 4.1 % with no mandate and 53.6 % under the daily block (4,392 runs each).
+  The paper's subject is therefore the qualitative mandate, and the daily block is one way of delivering it.
+- **It is not obedience to the block's wording.** Without the clause "Keep a large cash cushion", 57.7 % of
+  conservative runs still end at all cash (1,440 runs).
+- **Numbers prevent it.** When the block states only the band, no run reaches either corner (0 of 2,880).
+- **One qualification.** The "stated once is enough" result is for agents that carry no history. In E6, where
+  history accumulates, the system-prompt mandate alone gives few conservative corner runs and the daily block many.
+  That comparison is descriptive, on four models.
+
+**Experiments.** E10, E11 and the collapse read are done: 158 B200 GPU-hours against 180 projected, with no deviation
+from any registration. Nothing further is needed for the framing. Section 7 lists what remains optional.
 
 **The literature.** All 47 entries of the existing review exist, and 24 need a correction, mostly a venue.
 Two papers posted in the last five weeks bear directly on the paper: THEATRON, a persona-persistence benchmark for
@@ -65,7 +80,18 @@ trading agents, and version 3 of ContextEcho, which now has a placebo-controlled
 | E8 | cadence | the block on every k-th day, k = 2, 5, 10, 20; stateless | 6 | 60 | 17,280 | 4 / 0 / 0 |
 | E9 | an activation direction | extraction, then ablation and addition, in process | 3 | 30 | 1,920 per model (623 for Gemma 4 31B) | 2 / 2 / 3 |
 
-The nine prediction tables (`T/stats_*/predictions.csv`) hold 59 predictions: 43 hold, 12 fail, 4 are degenerate.
+Added after 28 November, each registered before its runs or its read existed:
+
+| | question | design | models | seeds per cell | runs | predictions: hold / fail / degenerate |
+|---|---|---|---|---|---|---|
+| E10 | does the collapse need the daily block, or only the mandate? | the mandate in the system prompt, with and without the daily block; guarded re-runs of E1's arms for two models; a ten-seed batch check on the other seven | 9 | 122 | 33,888 | 7 / 1 / 0 |
+| E11 | is the collapse obedience to the block's wording? | the daily block without its action clause, in lower case, and as the band's numbers only | 6 | 60 | 12,960 | 4 / 0 / 0 |
+| Collapse read | do corner runs scale with the reminder's frequency, and need its content? | no new runs: corner measures on the daily series of E1–E4 and E6–E8 | — | — | 89,445 read | 2 / 0 / 0 |
+
+With these the record holds 73 predictions: 56 hold, 13 fail, 4 are degenerate (75 with the E6 pilot's two).
+
+For E1–E9 alone: the nine prediction tables (`T/stats_*/predictions.csv`) hold 59 predictions: 43 hold, 12 fail, 4
+are degenerate.
 The total of 61 (44 / 13 / 4) quoted in the brief is reached by adding the E6 pilot's two predictions, of which one
 holds and one fails (`V/E6_PILOT_RESULTS.md` l.242–245).
 
@@ -275,6 +301,8 @@ through a band the agent was not shown, and the results do not support a mandate
 
 ### 4.3 Failed and degenerate predictions, with their power
 
+This section covers E1–E9 and the E6 pilot. E10's one failure is in section 4.7.
+
 Each of the 13 failures and 4 degenerate predictions is one of four kinds. **Against** means the data show the
 opposite with an interval that excludes the prediction. **Null** means no effect was resolved. **Unreadable** means a
 registered gate blocked the read. **Operational** means the prediction was about cost or noise, not behaviour.
@@ -399,6 +427,90 @@ explain this itself, because v1 is public and a reader will compare the two.
 **What v1 said that still stands:** the effect of the block is not uniformly positive; it is content, not position; a
 stated numeric target saturates adherence; the effect depends on the model. No v1 number carries over.
 
+### 4.7 The three additional experiments (added 5 December)
+
+All three were registered on 28 November, before any of their runs or reads existed, and no deviation was taken.
+Sources: `V/COLLAPSE_READ_RESULTS.md`, `V/E10_RESULTS.md`, `V/E11_RESULTS.md`, and the `predictions.csv` under
+`T/stats_collapse_read/`, `T/stats_e10_stated/` and `T/stats_e11_wording/`.
+
+**The collapse read: the corners are not E1's alone.** It is secondary and descriptive, on 89,445 existing runs.
+- **It reproduces section 4.1's corner figures exactly**, so they are no longer only this memo's computation.
+- **Dose (C1, holds).** With the block every second day, more runs reach the corner than with it every twentieth
+  day, in 6 of 8 collapsing pairs. The other two have no corner run at either cadence.
+- **Content (C2, holds).** A block without the mandate's content raises the corner share by less than half of what
+  the mandate block does, in 18 of 18 combinations.
+- **Both hold without the flagged runs and without the two defect-affected models.** In the last, C1 sits exactly on
+  its bar (4 of 6).
+- **Described, with no reading fixed in advance:**
+  - With the band stated, no conservative run reaches the corner (E4: 0 of 1,440 in either arm).
+  - A swapped mandate takes the run to the injected mandate's corner: 62.3 % of ENTJ's 1,440 runs reach the all-cash
+    corner under ISFJ's mandate (E3).
+  - The OCEAN conservative description alone takes 47.6 % of its 1,440 static runs to the corner (E7).
+
+**E10: the cause is the mandate's presence.** Nine models, 33,888 runs. Seven of eight predictions hold.
+
+| | no mandate | daily block only | stated once only | stated once and daily block |
+|---|---|---|---|---|
+| ISFJ runs at the all-cash corner | 4.1 % | 53.6 % | 40.6 % | 59.9 % |
+| ENTJ runs at the fully invested corner | 4.2 % | 39.3 % | 29.9 % | 21.2 % |
+
+Each entry is a share of 4,392 runs (`V/E10_RESULTS.md` l.114–125).
+
+- **Stating once does most of it.** On band-MAS, the mandate in the system prompt gives 0.48 to 1.32 of the daily
+  block's effect in all nine models, and all of it or more in four.
+- **The daily block then adds little.** Once the mandate is stated, the block adds less than half of its effect in
+  all nine models. In three it moves adherence back.
+- **Stating once is enough to collapse (P8).** It carries at least half of the block's rise in corner runs in 7 of
+  11 collapsing pairs.
+- **The collapse replicates on fresh runs (P7):** in 6 of 9 models for ISFJ and 4 of 9 for ENTJ.
+- **P6 fails, as evidence against.** What the block still adds has the block's own direction in 27 of 48 cells,
+  against a bar of 32: 9 of 9 for ISFJ, 12 of 24 for ENTJ, 6 of 15 for INTJ. For ENTJ the two deliveries together
+  reach the corner less often than either alone.
+- **The batch check passed for all seven models**, so runs made in December pair with E1's from October.
+- **The registered reading:** "the paper's subject is the qualitative mandate itself, and the daily block is one way
+  of delivering it."
+
+**E11: it is not obedience to the wording, and numbers prevent it.** Six models, 12,960 runs. All four predictions
+hold.
+
+| the daily block says | ISFJ runs at the all-cash corner (of 1,440) |
+|---|---|
+| nothing (no mandate) | 1.0 % |
+| the default mandate | 56.7 % |
+| the mandate without "Keep a large cash cushion" | 57.7 % |
+| only the band's numbers | 0 % |
+
+- **Not the capitals (P1).** In lower case the block keeps at least 0.62 of its band-MAS effect in 6 of 6 models.
+- **Not only the action clause (P2).** Without it the block keeps 0.90 to 1.05 of the effect in 4 of 6 models. It
+  misses in Gemma 4 31B (0.34) and OLMo 3.1 32B.
+- **The collapse does not need the clause (P3).** The rise in corner runs survives in 7 of 8 collapsing pairs.
+- **Numbers prevent it (P4).** No run reaches either corner (0 of 2,880), band-MAS is below the no-mandate arm's in
+  72 of 72 cells, and the mean run spends 198.8 to 199.9 of its 200 days in band.
+- **Two caveats.** Without the two defect-affected models, P2 sits exactly on its bar. Two precondition checks fail
+  under the numbers-only wording: Llama 3.1 8B's parse-fallback share in its ENTJ cells (0.031–0.036 against 0.01),
+  and Gemma 4 31B making no trade in more than half the runs of 8 of its 12 cells.
+
+**One qualification from E6, which the paper has to state.** E10's agents carry no history, so the system prompt is
+always next to the decision. E6's agents do carry history, and there the picture differs (collapse read, four
+models, 320 runs per entry, descriptive):
+
+| ISFJ runs at the all-cash corner, by context window | 5 days | 20 days | 50 days | full |
+|---|---|---|---|---|
+| mandate in the system prompt only | 5.0 % | 10.0 % | 8.7 % | 7.8 % |
+| mandate in the system prompt and daily block | 53.7 % | 70.9 % | 67.6 % | 71.9 % |
+
+So "stated once is enough to collapse" is established where nothing separates the mandate from the decision. Where
+history accumulates, the daily block is what produces the conservative collapse. ENTJ reverses in E6: its
+system-prompt-only arm reaches the corner more often (3.7–14.4 %) than the arm with the block (1.3–5.9 %).
+
+**The cost of collapse** is exploratory in every registration. In E1, the aggressive agent under the block gains
+return in the bull scenarios (+16.9 and +19.0 points) and falls 9.3 points further in the crash; the conservative
+agent gives up 3.0 to 3.8 points in the bull scenarios (`V/COLLAPSE_READ_RESULTS.md` l.181–195; 1,098 pairs each).
+
+**Taken together.** The corner collapse comes from a qualitative mandate being in front of the agent when it decides.
+It is not obedience to an action clause or to capitals, it fades when the mandate is absent on most days, and a
+mandate given as numbers does not produce it.
+
 ## 5. Literature
 
 Every work named in this section is in the citation table of section 8, with the record it was checked against.
@@ -476,6 +588,11 @@ same: "a replication, not a contribution", measuring "a different quantity from 
   - It has no numeric mandate, no reminder arm, no synthetic market and no registered predictions.
   - Effect: "the first persona benchmark for trading agents" can no longer be claimed. Its action-collapse finding
     supports reading ISFJ's move to all-cash as collapse onto the persona's most salient action.
+  - **Read in full on 5 December (section 5.5).** It is precedent for the corner itself, on the aggressive side:
+    "Overconfidence produces non-hold rates of 83.0–100.0%, with Qwen3-8B and Gemini selecting buy at every step"
+    (its appendix G), a pattern it calls "consistent with a semantic shortcut in which the persona is mapped to its
+    most salient action tendency" (its section 4.5). Its actions are buy, hold and sell with no cash or allocation
+    variable, and its personas are behavioural biases, not mandates.
 - **ContextEcho version 3** (Ding et al., arXiv 2605.24279, 29 October 2026, under review at ICLR 2027) now has the
   design the August report called open.
   - A structure-matched placebo: the anchor beats it by +0.91 [+0.79, +1.02], "indicating that what the anchor says,
@@ -564,6 +681,133 @@ may have been missed.
   benchmark for long-horizon trading (THEATRON); cadence of reminders (ContextEcho version 3, Leins et al.).
 - **Never ours:** the concept of drift or decay; cadence sweeps (Li et al.); linear directions for behaviour (Arditi
   et al.).
+- **Added on 5 December (section 5.5).** Not ours either: the observation that a worded instruction can push a model
+  to an extreme, and the principle that an instruction matters by being present. Still open: the same mandate in
+  words and as a numeric target with a band; the corner of a continuous allocation as the outcome; the two-by-two of
+  system-prompt statement by daily block.
+
+### 5.5 The targeted pass of 5 December
+
+The searches of 28 November predate the claim of section 6.2. On 5 December four research agents searched for the
+claim as it now stands, on four topics: over-following of a legitimate instruction and its terminology; words
+against numbers in an instruction; where an instruction sits and how often it is stated; finance agents, with a
+sweep of work since 20 November. Their notes, with quotes, sections and search logs, are in
+`docs/reviews/litpass_dec2026/`. The records are in section 8.
+
+**Coverage.** About 260 arXiv queries and 115 web searches, and about 70 papers read in full or in their relevant
+sections.
+- **Checked directly for this memo:** 37 records against the arXiv API, and 15 quoted passages found in the full
+  texts. Section 8 marks which.
+- **Still unreachable:** SSRN (HTTP 403), OpenReview full texts (abstracts can now be searched), Semantic Scholar
+  (rate-limited) and Google Scholar.
+- **Now reachable:** the ICAIF 2026 list, 215 main-track and 113 workshop papers. It was scanned by title only, and
+  nothing on this topic was found.
+
+**What is not new.**
+
+1. **A worded instruction pushing a model to an extreme.**
+   - Safety prompts make models refuse harmless requests: XSTest (Röttger et al.), OR-Bench (Cui et al.), Zheng et
+     al.
+   - Persona prompts produce caricature: CoMPosT (Cheng et al.), Xiao et al., Michailidis et al.
+   - Agents go to a boundary action: Bajrami et al. classify "refusing all movement when 30% speed is permitted" as
+     "overcompliance".
+2. **The same in finance.**
+   - FinMem (Yu et al., 2023): its risk-averse character "maintained a more conservative stance, often opting to
+     hold positions", "reflecting a degree of overcaution".
+   - THEATRON: section 5.3.
+   - Chen et al., "A Financial Brain Scan of the LLM": "Explicitly instructing the model to become less optimistic
+     produces an abrupt and excessive response: under negative prompt steering, the share of positive
+     classifications falls from 67.6% to between 0.0% and 0.2%."
+   - Ouyang, Yun and Zheng: a risk-averse label in the prompt gives an allocation of 0.10 on a scale of 0 to 10 in
+     one aligned model (n = 100; the agents' reading of its table 4).
+3. **"Presence, not repetition" as a principle.** Fraile Navarro: "The manipulation that changed it was whether the
+   system-level persona anchor was present; increasing the number of repeated exchanges from 1 to 15 did not
+   increase the probability of failure." Kirste and Kropiunig, ContextEcho version 3, Leins et al., Robinette et
+   al. and Laban et al. each show that one statement captures most of a reminder's benefit. All of them keep
+   history.
+4. **Numeric limits being followed** when there is one target and the model outputs the number: OpenPM,
+   ComboShoppingBench (caps met in 85 % of tasks, ranges in 87 %; the agents' reading), rta-bench.
+
+**What no search found.**
+- The same mandate in words and as an absolute target with a band, on the same models and cells.
+- A boundary allocation of a continuous position as the measured outcome of a mandate.
+- A form-matched placebo together with a swapped instruction, in any agent study. The nearest are Michailidis et
+  al., who ablate persona statements against a neutral control, and Ling et al. (EMNLP 2026, abstract only), who
+  find that the form of an instruction, not its content, drives abstention. That is the opposite of E2.
+- A two-by-two of system-prompt statement by per-turn block with a no-instruction cell, or any of it in calls
+  without history.
+- A cadence sweep, or ablations of an action clause and of capitals, for over-following.
+- A remedy shown to remove the extreme. By the agents' reading, THEATRON's one-shot examples, chain of thought and
+  fine-tuning do not.
+
+**What this changes in the paper.**
+
+1. **The symptom is not claimed as a discovery.** Others saw it and called it "overcaution", "action collapse" or a
+   "semantic shortcut", and none isolated its cause. The paper's claim is the controlled account: how often it
+   happens, from what cause, and what removes it.
+2. **THEATRON goes in the introduction as precedent for the corner**, not only as a persona benchmark. What it
+   cannot show is the conservative corner as an effect of the instruction: its no-persona baseline already holds on
+   75 % to 97 % of days (the agents' reading), and it has four models with five runs per cell.
+3. **"Numbers prevent it" becomes "an absolute target with a two-sided band prevented it".** Other numeric forms do
+   not behave this way.
+   - A relative percentage over-responds as words do (Chen et al.).
+   - A one-sided cap still allows the extreme (Bajrami et al.: a 30 % speed cap, and the robot refuses all
+     movement).
+   - A fuzzy target, "around N", is met in 49 % of tasks (ComboShoppingBench; the agents' reading).
+   - What E11 tested reads: "Your target cash allocation is 80 % (acceptable band 70 %–90 %). Keep your cash share
+     inside this band" (`agent/v2_prompts.py` l.91).
+   - Under it the agents go to the stated centre, not to an edge of the band: 55.7 % of the conservative persona's
+     1,440 runs have a mean cash share within 0.01 of 0.80, and none within 0.01 of 0.70 or 0.90 (derived from
+     `T/stats_collapse/runs_wording_open.csv`).
+4. **"Presence, not repetition" is claimed as a controlled separation, not as a principle.** The system prompt and
+   the daily block differ in both role and position. Ni: a comparison "that moves the text from before the question
+   to after the options measures, mostly, position". So the gap between 40.6 % and 53.6 % is not to be attributed
+   to the system role.
+5. **E6's qualification has support.** IHEval, ContextEcho's appendix I and Fraile Navarro each show a
+   system-prompt instruction losing force as history grows while a recent copy holds (the first two by the agents'
+   reading). E6's table is consistent with them; what is new there is that the outcome is over-compliance, not
+   drift.
+6. **Worded risk appetite does not always give a corner.** In one-shot advice, Khetan and Balasubramanian get about
+   33 %, 49 % and 78 % equity for conservative, moderate and aggressive (the agents' reading). The paper's result is
+   for a 200-step agent under an imperative mandate, and it says so.
+7. **The term "over-compliance" is crowded.** The agents found at least ten uses.
+   - Most mean going along with what should have been declined: Gao et al. define it as "the model's tendency to
+     satisfy user requests even when doing so compromises truthfulness, safety, or integrity", and Gupta (TMLR 2026)
+     is a whole paper on that sense.
+   - Two papers use it close to our sense: Bajrami et al., above, and Jiang et al. for coding agents "editing code
+     to satisfy a request rather than improve it".
+   - "Overshoot" appears only informally in the papers the agents found, and no paper defines it as a term.
+   - Recommendation: name the phenomenon "mandate overshoot" in the title and as the defined term, with the corner
+     run as its measure. If "over-compliance" is kept, always write "over-compliance with a qualitative mandate",
+     define it against Gao et al. and Gupta in the first paragraph, and cite Bajrami et al. for the same sense. The
+     decision is the lead's.
+8. **v1 saw it and scored it as success.** The public paper wrote that "memory agents over-apply their conservative
+   mandate throughout" (`docs/paper/paper_text_april.txt` l.522–523) and set the conservative ideal at 100 % cash
+   (l.394–395). Section 4.6 explains the change of target. The paper can cite its own earlier observation.
+
+**Corrections to earlier entries.**
+- **Kruthof** is now version 4 (2 December 2026) under the title "Constraint Adherence in Multi-Turn LLM Ideation".
+- **ContextEcho version 3:** neither the arXiv record nor the text states a venue, so "under review at ICLR 2027"
+  could not be confirmed. It is still version 3.
+- **Kirste and Kropiunig** is a poster at the NeurIPS 2026 FAST workshop. Only its abstract can be read, and no
+  ICLR 2027 submission could be confirmed. It bears on E10 as well as E8: "One mid-trajectory restatement raises
+  τ-bench adherence by 5.6 percentage points (95% CI [+0.9, +10.1]); further restatements add nothing" (abstract,
+  the agents' reading).
+- **Gamage:** by the agents' reading of version 1, re-injection is a fix it recommends, with no experiment testing
+  it. Section 5.2's E2 row and section 5.4 cite it for a placebo-controlled test. Re-read it before citing it for
+  that.
+- **Park et al.** ("Your AI, On a Dial") and **Khetan and Balasubramanian** are on the ICAIF 2026 lists, the second
+  under a new title (the agents' reading).
+- **Tabach** cites a "Zhang et al., npj Complexity" that does not match the record the agents found. Do not copy
+  that reference from it.
+
+**Still owed.**
+- **RISCTrade** (Huang, Li, Yu and Kong, ICIC 2026), "A Dynamic Multi-Market Benchmark for Risk-Mandate Compliance
+  of Large Language Models in Closed-Loop Trading". Only its Crossref record was reached. By its title it is the
+  nearest neighbour not yet read, and it has to be read through a library before submission.
+- **ICLR 2027 submissions** are known by abstract only.
+- **SSRN** was not searched, so finance working papers may be missing.
+- **Entries marked "agents' reading"** in section 8 have not been checked first-hand.
 
 ## 6. Positioning
 
@@ -615,22 +859,38 @@ advance, and that most of the headline does not survive.
 **As agreed with the lead on 28 November: lead with over-compliance.** It is framing A with the phenomenon in front
 of the method.
 
-- **The claim.** Given a qualitative mandate, the agent goes to the extreme of what the mandate names. A daily
-  reminder makes that far more frequent: corner runs rise from about 4 % to 54 % for the conservative mandate and to
-  39 % for the aggressive one (section 4.1, point 1). Told its range in numbers, the agent stays inside it (E4).
+- **The claim, as revised on 5 December.** Given a qualitative mandate, the agent goes to the extreme of what the
+  mandate names. This happens whether the mandate is stated once in the system prompt or repeated every day: 40.6 %
+  and 53.6 % of conservative runs end at all cash, against 4.1 % with no mandate (E10). Given its range in numbers,
+  the agent stays inside it (E4, E11).
+- **What changed from 28 November.** The earlier wording said a daily reminder "makes it far more frequent". E10
+  shows the reminder is one way of delivering the mandate, not the cause. The paper should not say that reminders
+  make over-compliance worse, except where history accumulates (section 4.7, the E6 table), and there only
+  descriptively.
 - **Why it is the strongest option.**
   - It inverts the standard advice. The literature treats reminders as the remedy for drift; this says the risk is
     that the agent over-obeys.
-  - The searches found no precedent. The nearest work reports agents collapsing onto one action under a persona
-    (THEATRON) or in advice (Ross and Lo), with no reminder as the cause and no stated range as the remedy.
+  - The symptom has precedent and the account of it does not (revised 5 December; section 5.5). FinMem noted
+    "overcaution" in 2023, THEATRON reports collapse onto one action, and Chen et al. report an "abrupt and
+    excessive response" to a worded instruction. None isolates the cause with a placebo and a swap, separates
+    presence from repetition, or tests the same mandate as a numeric target. An earlier version of this bullet said
+    the searches found no precedent.
   - A run sitting at 100 % cash is a fact about behaviour. It does not depend on where the scoring band sits.
   - It explains the rest: the v1 reversal, the swap, the placebo result, the cadence result, and why there was no
     decay to find.
-- **Its limits.** One domain and two directional mandates. The corner figures are derived from a committed table,
-  not registered; E10 registers their replication on fresh runs. The objection that the agent merely did what the
-  block's action clause told it is open until E11 is read.
-- **What it must not claim.** That reminders are harmful in general; anything outside allocation decisions; that the
-  agent "knows" the band and ignores it.
+- **What the added experiments settled.** The corner figures replicate on fresh runs (E10 P7) and are reproduced by
+  the collapse read. The objection that the agent merely did what the block's action clause told it is answered:
+  without the clause the collapse is unchanged (E11 P2, P3).
+- **Its limits.** One domain and two directional mandates. Nine open-weight models and no API model. The collapse is
+  model-dependent: Gemma 4 31B and Llama 3.1 8B reach a corner in almost no run of any arm. The aggressive corner
+  lies inside the aggressive band, so band-MAS counts that collapse as adherence; only the conservative collapse is
+  a violation
+  of the band.
+- **What it must not claim.** That reminders are harmful in general, or that they cause the collapse; anything
+  outside allocation decisions; that the agent "knows" the band and ignores it; that a mandate stated once is enough
+  in agents that carry history. Since the pass of 5 December (section 5.5), also: that the symptom is a discovery;
+  that "numbers" in general prevent it, since what was tested is an absolute target with a two-sided band; that
+  "presence, not repetition" is a new principle.
 
 **The structure is unchanged: framing A as the spine, with framing B as its second section and framing C as a
 section on the earlier version.** B explains why A's adherence sign is what it is and answers the band objection
@@ -662,16 +922,21 @@ The reasons, against the cycle-2 novelty-shrinkage report
 - Title: "Told to be careful, the agent holds only cash: over-compliance with qualitative mandates in LLM trading
   agents", or "What a daily mandate does to an LLM trading agent: content, not persona or repetition".
 - Abstract, in five moves:
-  1. Persona-conditioned trading agents are evaluated on whether they keep a mandate, and daily reminders are the
-     standard remedy.
-  2. We decompose what a daily mandate block does, in nine open-weight models and about 200,000 runs with
-     predictions registered in advance.
-  3. The block moves the allocation toward its own text, often all the way to an all-cash or fully-invested corner;
-     content-free blocks do not; a swapped mandate does; the persona description matters less than the block.
-  4. Scored against a band the agent is not shown, the same push worsens adherence for a conservative persona and
-     improves it for an aggressive one; stating the band removes the gap.
+  1. Persona-conditioned trading agents are evaluated on whether they keep a mandate, and the usual worry is that
+     they drift away from it.
+  2. We test what a qualitative mandate does, in nine open-weight models and about 240,000 runs with predictions
+     registered in advance.
+  3. The agent over-complies: stated once or repeated daily, the mandate takes a large share of runs to an all-cash
+     or fully-invested corner. Content-free text does not, a swapped mandate takes the run to the swapped corner,
+     and removing the mandate's action clause changes nothing.
+  4. A mandate given as numbers prevents it: no run reaches a corner and nearly every day is spent in band.
   5. A once-stated mandate drifts in one model of four, and we find no activation direction that carries the effect;
      both are reported as registered negative results.
+
+  The run count is 239,973: E1–E8's 193,125, E10's 33,888 and E11's 12,960. E9's runs are of another kind and are
+  not counted. `T/per_run.csv` has 233,134 rows: it leaves out E6's 7,653 runs and includes 814 rows of an API
+  headline run that was set aside (P9-12), which belong to no read. An earlier version of this memo said "about
+  250,000".
 
 ### 6.3 Wording
 
@@ -680,6 +945,8 @@ The reasons, against the cycle-2 novelty-shrinkage report
 | a daily mandate block against none | re-injection, re-grounding, memory, "stated once" (for E1–E5, E7, E8) |
 | the allocation moves toward the directive's text | adherence improves, the mandate is restored |
 | over-compliance; a corner run (at least 99 % cash, or at most 1 %, on average over the run) | the agent forgets, drifts or decays |
+| a qualitative mandate, stated once or repeated daily, drives the agent to the corner | the reminder causes the collapse; reminders make it worse |
+| a mandate given as numbers keeps the agent in its band | the agent cannot follow a mandate |
 | distance from the practitioner band for the persona's risk category, a band the agent is not shown | mandate adherence, unqualified |
 | persona description | psychometric persona, psychometric stability |
 | drift in one model of four; a drift of size Δ excluded in three | decay, no decay, compounding |
@@ -690,8 +957,8 @@ The reasons, against the cycle-2 novelty-shrinkage report
 
 ### 6.4 Objections the paper has to answer itself
 
-1. **The baseline has no mandate.** Say so in the design section, and either run the stated-once control (section 7)
-   or make no claim about repetition.
+1. **The baseline has no mandate.** Say so in the design section. E10 now supplies the stated-once comparison, so the
+   paper reports all four arms: no mandate, stated once, daily block, and both.
 2. **The sign is the band's.** Report the cash share beside band-MAS, show the static arm's position against the
    band, and state that ISFJ's band-MAS is capped at 0.10 on the cash side.
 3. **ISFJ's effect is below the registered Δ in every model.** Claim the direction and its consistency, not its size.
@@ -705,8 +972,41 @@ The reasons, against the cycle-2 novelty-shrinkage report
 8. **E8's bars are met exactly**, and two of its verdicts depend on the two defect-affected models.
 9. **v1 is public and says the opposite.** Section 4.6 is the answer, and it should be in the paper.
 10. **Open-weight models only.** State the scope; do not generalise.
+11. **"Stated once is enough" is shown only without history.** E6's agents carry history, and there the
+    system-prompt mandate alone gives 5–10 % conservative corner runs against 54–72 % with the daily block (section
+    4.7). Report both, and do not present E10's result as holding for long-running agents.
+12. **The aggressive collapse is inside the aggressive band.** Band-MAS scores it as adherence. Present the corner
+    share as the behavioural measure and band-MAS as the practitioner reference.
+13. **The numbers-only result has two failed preconditions**, in Llama 3.1 8B and Gemma 4 31B (section 4.7). Report
+    them beside the result, as registered.
+14. **The conservative corner figure depends on its threshold** (added 5 December). At a run-mean cash share of 0.99
+    the conservative share goes from 4.2 % to 53.6 %; at 0.95 it goes from 52.4 % to 81.1 %
+    (`V/COLLAPSE_READ_RESULTS.md` l.58). The conservative agent with no mandate already holds 0.92 cash on average,
+    above its band (derived from `T/stats_e10_stated/collapse_by_arm.csv`, 4,392 runs). Report both thresholds and
+    show the distribution of run-mean cash by arm. The aggressive figures depend on it less: 4.3 % to 39.3 % at
+    0.01, and 11.7 % to 49.5 % at 0.05.
+15. **Others have seen the symptom** (added after the pass of 5 December; section 5.5). FinMem, THEATRON, Chen et
+    al. and the over-refusal literature each report a worded instruction pushing a model to an extreme. Cite them in
+    the introduction and claim the controlled account, not the observation.
+16. **The term is taken.** "Over-compliance" mostly means complying with what should be declined. Either rename the
+    phenomenon "mandate overshoot" or define the term against that usage in the first paragraph (section 5.5).
+17. **Numbers do not always work.** Relative percentages, one-sided caps and fuzzy targets fail in other studies.
+    Say what was tested: an absolute target with a two-sided band.
 
 ## 7. Experiments
+
+**Status, 5 December.** X1 (E10), X1b (E11) and A1 (the collapse read) are done and read; section 4.7 has the
+results. They used 158.07 B200 GPU-hours against 180.20 projected (`V/STAGE2_OPERATIONS.md` l.1813). The table and
+the reasoning below are kept as written on 28 November.
+
+**What remains, all optional.**
+- **API models (X4).** Still the largest gap a reviewer will see. Deferred by the lead on 28 November pending budget.
+- **E2 on the other two scenarios (X2).** Cheap; less important now that the collapse read's content reading holds
+  in 18 of 18 combinations.
+- **A registered test of stated-once against daily block in agents with history.** E6's descriptive figures say the
+  daily block matters there. E6 has four models and 20 seeds, and two models' memory arms are unreadable, so a claim
+  about long-running agents would need a new registration. It is needed only if the paper wants to say something
+  about reminders in agents that carry history.
 
 Any experiment below needs a pre-registration and the project lead's approval before it runs. Costs are B200
 GPU-hours. Stateless costs come from E1's measured hours per run (`T/selection/cost.csv`): 0.0009 for Gemma 4 E4B up
@@ -769,7 +1069,7 @@ first posting. An entry marked "search only" was not re-fetched for this memo.
 | work | record | re-fetched |
 |---|---|---|
 | Li, Liu, Bashkansky et al. (7 authors), "Measuring and Controlling Instruction (In)Stability in Language Model Dialogs" | COLM 2024; arXiv 2402.10962, 13 Feb 2024 | arXiv |
-| Ding, Yu, Liu et al. (6 in version 3), "ContextEcho: A Benchmark for Persona Drift in Long Agentic-Coding Sessions" | arXiv 2605.24279, 22 May 2026; version 3, 29 Oct 2026; under review at ICLR 2027 | arXiv; full text read for the placebo passages |
+| Ding, Yu, Liu et al. (6 in version 3), "ContextEcho: A Benchmark for Persona Drift in Long Agentic-Coding Sessions" | arXiv 2605.24279, 22 May 2026; version 3, 29 Oct 2026, still the latest on 5 Dec; "under review at ICLR 2027" could not be confirmed on 5 Dec | arXiv; full text read for the placebo passages |
 | Gamage, "Omission Constraints Decay While Commission Constraints Persist in Long-Context LLM Agents" | arXiv 2604.20911, 22 Apr 2026 | arXiv, abstract read |
 | Leins, Haase, Geronimus et al. (5), "Prompting Against Persona Drift: Comparing Intervention Timing and Content in LLM-Simulated Conversations" | arXiv 2609.24532, 21 Sep 2026 | arXiv |
 | Arike, Donoway, Bartsch et al. (4), "Technical Report: Evaluating Goal Drift in Language Model Agents" | arXiv 2505.02709, 5 May 2025; AIES 2025, 8(1):192–203 | arXiv; venue search only |
@@ -779,7 +1079,7 @@ first posting. An entry marked "search only" was not re-fetched for this memo.
 | Zhu and Yuan, "When LLMs Forget What They Believe: Characterizing State Integrity Collapse in Long-Horizon Dialogues" | EMNLP 2026, pp. 13334–13350; arXiv 2610.31314 | arXiv, ACL |
 | Zhang et al. (9), "TriggerBench: Investigating Prospective Memory for Large Language Models" | EMNLP 2026, pp. 30034–30068 | ACL |
 | Canaverde, Alves, Pombal et al. (5), "SEQUOR: A Multi-Turn Benchmark for Realistic Constraint Following" | arXiv 2605.06353, 7 May 2026; COLM 2026 | arXiv; venue search only |
-| Kruthof, "Models Recall What They Violate: Constraint Adherence in Multi-Turn LLM Ideation" | arXiv 2604.28031, 30 Apr 2026; version 3, 6 Nov 2026; NeurIPS 2026 Evaluations and Datasets track | arXiv |
+| Kruthof, "Models Recall What They Violate: Constraint Adherence in Multi-Turn LLM Ideation" | arXiv 2604.28031, 30 Apr 2026; version 3, 6 Nov 2026; NeurIPS 2026 Evaluations and Datasets track; version 4, 2 Dec 2026, retitled "Constraint Adherence in Multi-Turn LLM Ideation" (arXiv, 5 Dec) | arXiv |
 | Kirste and Kropiunig, "What Compression Preserves…" | NeurIPS 2026 FAST workshop; ICLR 2027 submission | search only, abstract |
 | Laban, Hayashi, Zhou et al. (4), "LLMs Get Lost In Multi-Turn Conversation" | arXiv 2505.06120, 9 May 2025; ICLR 2026 | arXiv; venue search only |
 | Ko and Geiping, "Attractor States Emerge in Multi-Turn LLM Conversations" | arXiv 2606.30571, 29 Jun 2026; COLM 2026 | arXiv; venue search only |
@@ -809,7 +1109,7 @@ first posting. An entry marked "search only" was not re-fetched for this memo.
 
 | work | record | re-fetched |
 |---|---|---|
-| Wang, Jiang, Liu et al. (5), "THEATRON: A Benchmark for Evaluating Persona Persistence in Long-Horizon LLM Decision-Making" | arXiv 2611.11487, 8 Nov 2026 | arXiv, abstract read |
+| Wang, Jiang, Liu et al. (5), "THEATRON: A Benchmark for Evaluating Persona Persistence in Long-Horizon LLM Decision-Making" | arXiv 2611.11487, 8 Nov 2026 | arXiv, abstract read on 28 Nov; full text read by two agents on 5 Dec, and two quoted passages found in it for this memo |
 | Qu and Chen, "CLQT: A Closed-Loop, Cost-Aware, Strategy-Consistent Benchmark for Diagnostic Evaluation of LLM Portfolio-Management Agents" | arXiv 2606.29771, 29 Jun 2026; version 3, 12 Sep 2026 | arXiv |
 | Zhu, Zhao, Sun et al. (10), "From Knowing to Doing: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets" | arXiv 2605.28359, 27 May 2026 | arXiv |
 | Fan, Yang, Jiang et al. (6), "AI-Trader: Benchmarking Autonomous Agents in Real-Time Financial Markets" | arXiv 2512.10971, 1 Dec 2025 | arXiv |
@@ -850,6 +1150,51 @@ first posting. An entry marked "search only" was not re-fetched for this memo.
 | Moskvoretskii, Glandorf, Medina Moreira et al. (5), "Tracing Persona Vectors Through LLM Pretraining" | arXiv 2605.13329, 13 May 2026; NeurIPS 2026 | arXiv; venue search only |
 | Dongre, Hsieh, Lai et al. (6), "When Attention Closes: How LLMs Lose the Thread in Multi-Turn Interaction" | arXiv 2605.12922, 13 May 2026; version 2, 6 Oct 2026; NeurIPS 2026 | arXiv; venue search only |
 
+### Added by the targeted pass of 5 December
+
+Each record was found by a research agent on 5 December 2026. The last column says what was checked directly for
+this memo: "arXiv" is the arXiv API record; "quote" means the passage quoted in section 5.5 was found in the full
+text. "Agents' reading" means nothing was checked directly. Further neighbours are in the notes under
+`docs/reviews/litpass_dec2026/`.
+
+| work | record | checked directly |
+|---|---|---|
+| Gao, Chen, Xiao et al. (6), "H-Neurons: On the Existence, Impact, and Origin of Hallucination-Associated Neurons in LLMs" | arXiv 2512.01797, 1 Dec 2025; version 2 | arXiv; quote |
+| Gupta, "A Cross-Model Study of Over-Compliance in Large Language Models" | TMLR 2026 | agents' reading, abstract only |
+| Brahman, Kumar, Balachandran et al. (14), "The Art of Saying No: Contextual Noncompliance in Language Models" | arXiv 2407.12043, 2 Jul 2024; version 2 | arXiv |
+| Bajrami, Elshamouty and Kraus, "How Long Until Your Robot Ignores You? A Safety Benchmark for LLM Orchestrators in Human-Humanoid Collaboration" | arXiv 2609.07288, 7 Sep 2026 | arXiv; quote |
+| Jiang, Sabouri, Haghighi and Chattopadhyay, "Your Wish Is My Commit: Over-Compliant Refactoring in AI Coding Agents" | arXiv 2610.36346, 26 Oct 2026 | arXiv; quote |
+| Röttger, Kirk, Vidgen et al. (6), "XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models" | arXiv 2308.01263, 2 Aug 2023; NAACL 2024 by the agents' reading | arXiv |
+| Cui, Chiang, Stoica and Hsieh, "OR-Bench: An Over-Refusal Benchmark for Large Language Models" | arXiv 2405.20947, 31 May 2024; ICML 2025 by the agents' reading | arXiv |
+| Zheng, Yin, Zhou et al. (8), "On Prompt-Driven Safeguarding for Large Language Models" | arXiv 2401.18018, 31 Jan 2024; ICML 2024 by the agents' reading | arXiv |
+| Cheng, Piccardi and Yang, "CoMPosT: Characterizing and Evaluating Caricature in LLM Simulations" | arXiv 2310.11501, 17 Oct 2023; EMNLP 2023 by the agents' reading | arXiv |
+| Xiao, Zhang, Yang et al. (5), "The Chameleon's Limit: Investigating Persona Collapse and Homogenization in Large Language Models" | arXiv 2604.24698, 27 Apr 2026; version 2, 16 Oct 2026 | arXiv |
+| Michailidis, Törnberg and Santos, "From Caricature to Collective Artifact: How Persona Construction Drives Polarization in Generative Social Simulations" | arXiv 2610.16498, 12 Oct 2026 | arXiv |
+| Ling, Liu, Tang et al. (11), "LLM Abstention Can Be a Prompt Artifact, in Addition to Genuine…" (title as far as the notes give it) | EMNLP 2026, pp. 12612–12633 | agents' reading, abstract only |
+| Tabach, "Does Slightly Mean Somewhat? Measuring Vague Intensity Words in LLM Numeric Actions" | arXiv 2605.21827, 20 May 2026 | arXiv; two passages found |
+| Chen, Didisheim, Pourmohammadi, Somoza et al. (5), "A Financial Brain Scan of the LLM" | arXiv 2508.21285, 29 Aug 2025; version 4, 4 Nov 2026 | arXiv; quote |
+| Li, Mao, Guo et al. (10), "ComboShoppingBench: Evaluating LLM Agents for Budget-Constrained Basket Shopping with Coupons" | arXiv 2608.09282, 10 Aug 2026 | arXiv; one passage found; the percentages are the agents' reading |
+| Wang, Li and Chen, "Risk Profiling and Modulation for LLMs" | arXiv 2509.23058, 27 Sep 2025; version 3 | arXiv; one passage found |
+| Pihlakas and Kuriakose, "BioBlue: Systematic runaway-optimiser-like LLM failure modes on biologically and economically aligned AI safety benchmarks for LLMs with simplified observation format" | arXiv 2509.02655, 2 Sep 2025; version 3, 3 Jun 2026 | arXiv |
+| Yuan, Kulikov, Yu et al. (7), "Following Length Constraints in Instructions" | EMNLP 2025; arXiv 2406.17744 | agents' reading |
+| Yang, Shi, Ma et al. (6), "What Prompts Don't Say: Understanding and Managing Underspecification in LLM Prompts" | Findings of ACL 2026; arXiv 2505.13360 | agents' reading |
+| Fraile Navarro, "The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents" | arXiv 2610.01490, 1 Oct 2026 | arXiv; quote |
+| Luz de Araujo, Hedderich, Modarressi, Schuetze et al. (5), "Persistent Personas? Role-Playing, Instruction Following, and Safety in Extended Interactions" | arXiv 2512.12775, 14 Dec 2025; version 2, 20 Jan 2026 | arXiv, abstract |
+| Robinette et al. (title in the notes) | Findings of EACL 2026, pp. 4855–4884 | agents' reading |
+| Ni, "Position Matters More Than Channel: Talking a Language Model Out of a Correct Answer" | arXiv 2610.34809, 26 Oct 2026 | arXiv; quote |
+| Laddha, Pradhan and Srivastava, "Position, Role or Label? A Controlled Study of Instruction Conflicts in LLM Agents" | arXiv 2610.33201, 23 Oct 2026 | arXiv |
+| Chu, "When Do Summaries Become Instructions? Unsupported Policy in LLM Agents' Self-Written Handoff Summaries" | arXiv 2611.06545, 4 Nov 2026 | arXiv |
+| IHEval | NAACL 2025, pp. 8374–8398; arXiv 2502.08745 | agents' reading |
+| Yu, Li, Chen et al. (9), "FinMem: A Performance-Enhanced LLM Trading Agent with Layered Memory and Character Design" | arXiv 2311.13743, 23 Nov 2023; version 2 | arXiv; quote |
+| Ouyang, Yun and Zheng, "AI as Decision-Maker: Ethics and Risk Preferences of LLMs" | arXiv 2406.01168, 3 Jun 2024; version 3, 10 Jun 2025 | arXiv; the figures are the agents' reading |
+| Zhao, Lyu, Jones et al. (6), "AlphaAgents: Large Language Model based Multi-Agents for Equity Portfolio Constructions" | arXiv 2508.11152, 15 Aug 2025 | arXiv |
+| Zhao, Fu, Wen et al. (12), "LiveMACE: Process-Aware Evaluation of LLM Agent Capabilities in Evolving Markets" | arXiv 2610.09872, 7 Oct 2026 | arXiv; one passage found |
+| Kim, Choi, Kang and Hwang, "EvolveTrade: Experience-Driven Policy Refinement for Self-Evolving LLM Trading Agents" | arXiv 2609.17632, 15 Sep 2026 | arXiv |
+| Sun, Min, Wang et al. (6), "Some Large Language Models Exhibit Consistent Risk Attitudes" | arXiv 2607.16197; the record's first version is dated 24 Apr 2026 | arXiv |
+| Zhang, "Unanimously Bullish: Correlated Bias Among Independent LLM Trading Signals, and Why Per-Call and Portfolio Scoring Disagree" | arXiv 2611.38503, 28 Nov 2026 | arXiv, abstract |
+| Khetan and Balasubramanian, "Thin Evidence, Thick Priors: How Language Models Substitute Identity for Missing Financial Facts" | arXiv 2610.07798, 6 Oct 2026; on the ICAIF 2026 list under a new title by the agents' reading | arXiv |
+| Huang, Li, Yu and Kong, "RISCTrade: A Dynamic Multi-Market Benchmark for Risk-Mandate Compliance of Large Language Models in Closed-Loop Trading" | ICIC 2026, Lecture Notes in Computer Science, pp. 360–370, 14 Jul 2026; DOI 10.1007/978-981-92-3400-4_30 | Crossref record only. **Not read** |
+
 ## 9. Corrections for other documents
 
 Found while preparing this memo. None of these files was edited.
@@ -886,6 +1231,13 @@ Found while preparing this memo. None of these files was edited.
   - the reviewers' and the novelty report's wording quoted in sections 3 and 6;
   - 109 arXiv records and 16 ACL Anthology records, the abstracts of eight of them, and the full text of ContextEcho
     version 3.
+- **The 5 December update** was made from `V/E10_RESULTS.md`, `V/E11_RESULTS.md` and `V/COLLAPSE_READ_RESULTS.md`.
+  Checked directly: the three prediction tables, and each document's summary, tables and limits. No new literature
+  search was made.
+- **The literature pass of 5 December** was made by four research agents, one per topic of section 5.5. Checked
+  directly afterwards: 37 arXiv records and 15 quoted passages, the Crossref record of RISCTrade, and the v1 paper's
+  own wording in `docs/paper/paper_text_april.txt`. Everything else in section 5.5 is the agents' reading and is
+  marked so.
 - **Derived for this memo:** the cash-share contrasts, the corner shares and the band-placement approximation
   (section 4.1); the pooled
   minimum detectable effects (section 4.3); the per-persona E6 means (section 7); the classification of E7's
