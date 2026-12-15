@@ -1,0 +1,48 @@
+% -------------
+\section{Models and Serving}
+\label{appendix:models}
+
+% Supports the design section's models. The table and the numbers: model_facts, table_models and
+% phrases_models in tools/paper/paper_numbers.py. Revisions from tools/phase9/e9_roster.py. The GPU:
+% the activation experiment's environment files name it, and every batch script that the decision
+% log and the operations record name is a B200 one. The temperature is the design section's.
+
+This section supports the models of~\autoref{sec:design}: it gives the revision of each model and
+the compute we can account for.
+\autoref{tab:models} gives each model's repository and the revision that every run used.
+We serve each model with vLLM on one NVIDIA B200 graphics processing unit (GPU), and the model's own
+generation configuration sets every sampling parameter but the temperature.
+
+% BEGIN GENERATED tab:models (tools/paper/paper_numbers.py --write)
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Developer & Repository & Revision \\
+\midrule
+\texttt{Gemma 4 31B} & Google & {\scriptsize\repo{google/gemma-4-31B-it}} & {\scriptsize\repo{842da3794eaa0b77d5f08bae87a17459d91ff475}} \\
+\texttt{Gemma 4 E4B} & Google & {\scriptsize\repo{google/gemma-4-E4B-it}} & {\scriptsize\repo{ee0ef6023621cff504d758262d4e04895a5af4a2}} \\
+\texttt{gpt-oss-20b} & OpenAI & {\scriptsize\repo{openai/gpt-oss-20b}} & {\scriptsize\repo{6cee5e81ee83917806bbde320786a8fb61efebee}} \\
+\texttt{Llama 3.1 70B} & Meta & {\scriptsize\repo{meta-llama/Llama-3.1-70B-Instruct}} & {\scriptsize\repo{1605565b47bb9346c5515c34102e054115b4f98b}} \\
+\texttt{Llama 3.1 8B} & Meta & {\scriptsize\repo{meta-llama/Llama-3.1-8B-Instruct}} & {\scriptsize\repo{0e9e39f249a16976918f6564b8830bc894c89659}} \\
+\texttt{Ministral 3 14B} & Mistral AI & {\scriptsize\repo{mistralai/Ministral-3-14B-Instruct-2512-BF16}} & {\scriptsize\repo{3cea74c1ebaf5ce5f5a2553de470e2ceab825142}} \\
+\texttt{Muse Glimmer 30B} & Meta & {\scriptsize\repo{meta-models/Muse-Glimmer-30B}} & {\scriptsize\repo{a4e59da52a7bc87ae7251dd5545c0dd437c44b68}} \\
+\texttt{OLMo 3.1 32B} & Ai2 & {\scriptsize\repo{allenai/Olmo-3.1-32B-Instruct}} & {\scriptsize\repo{ac0587e4a7744a551c059d8cd17ba220bc940dae}} \\
+\texttt{Phi-4} & Microsoft & {\scriptsize\repo{microsoft/phi-4}} & {\scriptsize\repo{2db69c1c3e91a05d2c64a3185acfbaf36f744e25}} \\
+\bottomrule
+\end{tabular}
+\caption{The nine models, each served from its repository at the revision shown.
+\texttt{Llama 3.1 70B} loads its files from the public copy
+\repo{NousResearch/Meta-Llama-3.1-70B-Instruct} and \texttt{Llama 3.1 8B} from
+\repo{NousResearch/Meta-Llama-3.1-8B-Instruct}; both copies match the developer's files, and both
+models use the developer's own tokenizer configuration.}
+\label{tab:models}
+\end{table*}
+% END GENERATED tab:models
+
+\paragraph{Compute.} The daily-block experiment's 26,352 runs took 127.2 GPU-hours of serving, from
+0.0009 per run for \texttt{Gemma 4 E4B} to 0.0172 for \texttt{Muse Glimmer 30B}.
+The activation experiment took 197.7 GPU-hours on its three models.
+We have no comparable measure of the other experiments' GPU time, so we give no total.

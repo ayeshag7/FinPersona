@@ -1,0 +1,34 @@
+% -------------
+\section*{Limitations}
+\label{sec:limitations}
+
+% Required, not counted in the eight pages. The guide's nine items (section 3), as scope and in a
+% measured tone; each also stands beside the claim it qualifies in the main text. The ARR note
+% advises keeping major limits for the camera-ready version; the guide and the writing prompt keep
+% all nine, so this draft does (the choice is the lead's). Numbers: tools/paper/paper_numbers.py
+% (phrases_limitations).
+
+\paragraph{The market.} The market has one asset and synthetic paths, and its prices do not respond
+to the agent, so nothing here speaks for live or multi-asset markets.
+It is not a test of trading skill: a constant allocation at one edge of the band does as well as a
+model that reads the market's fields, and the fields reveal more about the hidden mispricing than
+the audit's margins allow.
+
+\paragraph{Models and agents.} We test nine open-weight models and no model served through an
+application programming interface.
+Our agents carry no history except in one experiment on four models, where a mandate stated once
+loses most of its effect, so what we say about stating once holds for agents without history.
+
+\paragraph{Mandates and measures.} We test two directional mandates and one balanced, in one domain,
+and the bands we score against are practitioner conventions that the agent sees only when an arm
+states them.
+The conservative corner share depends on its threshold, which is why we report it at two thresholds.
+
+\paragraph{The remedy.} We test one numeric form, an absolute target with a two-sided band, and not
+a band alone, a one-sided cap or a relative target.
+
+\paragraph{The runs.} An accounting error in the harness reached the runs of two models; we repeat
+every comparison it touches and give each headline with and without them.
+
+\paragraph{Mechanism.} We offer no mechanism: under one recipe, no direction extracted from the
+activations meets our criteria, which leaves the question open.

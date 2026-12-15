@@ -1,0 +1,139 @@
+% The paper, in the ACL format. Preamble taken from the official template (acl_latex.tex,
+% github.com/acl-org/acl-style-files, master at d5adc82, 29 June 2026, still its latest commit on
+% 13 December 2026). acl.sty and acl_natbib.bst in this folder are that repository's files,
+% unmodified.
+%
+% "review" gives the anonymous version with line numbers. "preprint" gives a named version with page
+% numbers, and "final" the camera-ready version.
+%
+% Compile with pdfLaTeX through latexmk, as Overleaf does (tools/paper/paper_build.py). The review
+% line numbers need it: lineno puts each number in the margin of the column that the previous pass
+% recorded for its line, so a fixed number of passes can end with numbers printed over the text.
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+
+% Added to the template's packages.
+\usepackage{xspace}
+\usepackage{booktabs}
+% \FloatBarrier between appendix sections (appendices/7_appendix.tex) keeps each section's tables with it
+\usepackage{placeins}
+\usepackage{tcolorbox}     % the prompt boxes of appendices/prompts.tex
+\tcbuselibrary{breakable}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{etoolbox}      % \apptocmd, for the repair to \@doclearpage below
+
+% Model names are set in \texttt and never break across lines (WRITING_RULES.md), so \texttt is
+% made unbreakable here rather than at each use.
+\DeclareRobustCommand{\texttt}[1]{\mbox{\ttfamily #1}}
+
+% The prompts of appendices/prompts.tex, written by tools/paper/paper_numbers.py, a grey box each. The
+% box's title is the prompt's label, with where in the call its text goes on the right; as the title
+% is part of the box, a break never leaves a label at the foot of a column without its box. A long
+% box breaks across columns and pages, never after its first line, before its last, or after a line
+% that ends in a colon; a short one is kept whole ([unbreakable]). The text is set ragged right with
+% even spaces, a line of the prompt a paragraph, and the box holds no markup but the commands below,
+% through which the script reads every printed box back to the text the runs used:
+%   \promptgap              a blank line
+%   \plabel{...}            the label a line opens with, in bold (Communication Style:, REMINDER:, TASK.)
+%   \pbold{...}             markdown's **bold**
+%   promptlist, \pitem      a run of "- " lines, as a list
+%   promptfields, \pfield   the observed fields of the day's message, a "- " line each: the field's
+%                           name, and its value set to the right
+%   \pval{}                 the placeholder for an observed value
+%   \pcode{...}             JSON within a line, in typewriter
+%   promptcode, \pbr{d}     a fenced block of JSON, in typewriter, broken at its structure: \pbr{d}
+%                           starts a line d steps in, where the prompt has none
+%   \pkeep                  no break after this line
+\newenvironment{prompttext}[3][]
+  {\begin{tcolorbox}[colback=gray!5, colframe=gray!40, boxrule=0.4pt, arc=2pt, left=6pt, right=6pt,
+     top=4pt, bottom=5pt, toptitle=1.5pt, bottomtitle=1.5pt, titlerule=0.4pt, colbacktitle=gray!15,
+     coltitle=black, fonttitle=\footnotesize\bfseries,
+     title={#2\hfill{\mdseries\itshape\color{black!60}#3}}, breakable, lines before break=3, #1]
+   \footnotesize\parindent=0pt\relax\parskip=0.9ex plus 0.3ex\relax\rightskip=0pt plus 3em\relax
+   \spaceskip=\fontdimen2\font plus 0.1\fontdimen3\font minus \fontdimen4\font\relax
+   \uchyph=0\relax\clubpenalty=10000\relax\widowpenalty=10000\relax}
+  {\end{tcolorbox}}
+\newcommand{\promptgap}{\par\vskip 0.4ex plus 0.2ex\relax}
+\newcommand{\pkeep}{\par\nobreak}
+\newcommand{\plabel}[1]{\textbf{#1}}
+\newcommand{\pbold}[1]{\textbf{#1}}
+\newcommand{\pval}{\textit{value}}
+\newcommand{\pcode}[1]{{\ttfamily\spaceskip=\fontdimen2\font\relax#1}}
+\newcommand{\pbullet}{\hbox to 1em{\textbullet\hfil}}
+\newenvironment{promptlist}{\par\parskip=0.25ex plus 0.1ex\relax}{\par}
+\newcommand{\pitem}{\par\hangindent=1em\hangafter=1\noindent\pbullet}
+\newenvironment{promptfields}{\par\parskip=0pt\relax}{\par}
+\newcommand{\pfield}[2]{\par\hangindent=1em\hangafter=1\noindent\pbullet#1\hfill#2}
+\newenvironment{promptcode}
+  {\par\nobreak\vskip 0.3ex\relax\scriptsize\ttfamily\spaceskip=\fontdimen2\font\relax
+   \parskip=0pt\relax\rightskip=0pt plus 1fil\relax\hangindent=2em\hangafter=1\noindent\ignorespaces}
+  {\par}
+\newcommand{\pbr}[1]{\par\hangindent=\dimexpr#1em+2em\relax\hangafter=1\noindent\hbox to #1em{}}
+
+% A repair to LaTeX itself (latex.ltx, \@doclearpage, as of LaTeX2e 2025-11-01). When a
+% \clearpage, here the \FloatBarrier of appendices/7_appendix.tex, starts a page whose top holds a
+% full-width table, LaTeX moves the table to a float page and restores the height of the columns
+% but not their free room, so the next column is filled only to the old room and then stretched to
+% the full height. The free room is restored here.
+\makeatletter
+\apptocmd{\@doclearpage}{\global\@colroom\@colht}{}
+  {\PackageWarning{main}{\string\@doclearpage\space has changed; its repair is not applied}}
+\makeatother
+
+% A model's repository or revision (appendices/models.tex); \texttt is kept for model names.
+\newcommand{\repo}[1]{{\ttfamily #1}}
+
+% The phenomenon's name. The lead has not fixed it (docs/paper/PAPER_WRITING_GUIDE.md, section 7,
+% decision 1), so the text never types it: it writes \overshoot, and the name changes here alone.
+\newcommand{\overshoot}{mandate overshoot\xspace}
+\newcommand{\Overshoot}{Mandate overshoot\xspace}
+\newcommand{\OvershootTitle}{Mandate Overshoot\xspace}   % in title case, for headings
+
+% The instrument has no proper name yet (decision 7). Until it has one the text says "the market" or
+% "the instrument". When it is named, define \ourbench here with \xspace and use it everywhere.
+% \newcommand{\ourbench}{\textsc{Name}\xspace}
+
+% The public preprint of this title is the team's own earlier release of this same project, which the
+% paper continues with more work (the lead's decision; guide section 7, decisions 4 and 7): it keeps the
+% title and never cites the preprint. The draft's working title, kept in case the lead changes it:
+% \title{Told to Be Careful, the Agent Holds Only Cash:\\ \OvershootTitle in LLM Trading Agents}
+\title{FinPersona-Bench: A Benchmark for Longitudinal Psychometric Stability of Autonomous Financial Agents}
+
+% The review version is anonymous: acl.sty replaces this block. Names go here only for "preprint" or
+% "final".
+\author{Anonymous}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/0_abstract}
+\end{abstract}
+
+\input{sections/1_intro}
+\input{sections/2_relatedwork}
+\input{sections/3_instrument}
+\input{sections/4_design}
+\input{sections/5_results}
+\input{sections/conclusion}
+
+\input{sections/limitations}
+\input{sections/ethics}
+
+\bibliography{custom}
+
+% The appendices hold boxes kept whole (the short prompts of appendices/prompts.tex): a column that
+% ends before one of them is left short, where the template's \flushbottom would stretch its spacing.
+\raggedbottom
+\input{appendices/7_appendix}
+
+\end{document}

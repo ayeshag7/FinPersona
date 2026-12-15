@@ -1,0 +1,113 @@
+% -------------
+\section{Statistical Procedure}
+\label{appendix:statistics}
+
+% Supports the design section's statistics. Numbers: tools/paper/paper_numbers.py (phrases_design,
+% which may stand here; MOVED; and phrases_statistics with the two tables, from each experiment's
+% contrasts, families and preconditions files, T/selection/noise_seeds.csv, the mdd_achieved files,
+% and e8_3/ for the tests of the procedure).
+
+This section supports the statistics of~\autoref{sec:design}.
+
+\paragraph{Tests and families.} Within a model, each experiment tests each of its contrasts between
+arms in every cell of persona and scenario, on band distance and on the direction term at two
+thresholds of the mispricing (\autoref{appendix:instrument}); the history experiment tests band
+distance alone, and the activation experiment the cash share and band distance.
+These tests form the model's family for the experiment, which holds from 32 tests in the activation
+experiment to 144 in the dose experiment, and the Benjamini--Hochberg correction acts within it at
+a false discovery rate of 0.05.
+Each test takes its significance from the bootstrap over paths, with 1,999 resamples.
+Turnover, drawdown and return form a second family, which carries no claim.
+We also compute the Benjamini--Yekutieli correction across a model's families, and no claim rests
+on it.
+
+\paragraph{Tests of the procedure.} We test the procedure on simulated data.
+Across models we use a two-way cluster bootstrap over models and paths, which in simulation rejects
+a true null in 2\% to 12\% of datasets, against 36\% to 58\% for a mixed model.
+With the measures correlated as in our cells (0.066 to 0.069 between band distance and the
+direction terms, 0.992 between the two direction terms), correcting only within a cell lets the
+false discovery rate reach 0.431 on 36 tests with no true effect, over 5,000 replications; the
+correction within the family holds it at 0.042, and the correction across families at 0.012.
+For a trend within a run, only a sign flip of paired differences between runs on the same path
+keeps its size: 4.3\% at a nominal 5\%, against 7.1\% to 12.0\% for three tests that shift or
+permute windows of a run, on 36 simulated runs with a lag-one autocorrelation of 0.92, the median
+over 36 runs of the agent, in 1,000 replications.
+
+% BEGIN GENERATED tab:mdd (tools/paper/paper_numbers.py --write)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& Daily & Stated & Block & & \\
+Model & block & once & added & Wording & History \\
+\midrule
+\texttt{Gemma 4 31B} & 0.030 & 0.033 & 0.008 & \textbf{0.052} & -- \\
+\texttt{Gemma 4 E4B} & 0.034 & 0.027 & 0.005 & 0.044 & \textbf{0.152} \\
+\texttt{gpt-oss-20b} & \textbf{0.062} & \textbf{0.062} & 0.010 & -- & -- \\
+\texttt{Llama 3.1 70B} & 0.031 & 0.027 & 0.015 & -- & -- \\
+\texttt{Llama 3.1 8B} & 0.028 & 0.023 & 0.023 & 0.035 & \textbf{0.253} \\
+\texttt{Ministral 3 14B} & \textbf{0.065} & \textbf{0.069} & 0.020 & \textbf{0.099} & \textbf{0.069} \\
+\texttt{Muse Glimmer 30B} & 0.044 & 0.042 & 0.013 & -- & -- \\
+\texttt{OLMo 3.1 32B} & 0.005 & 0.011 & 0.011 & 0.009 & \textbf{0.084} \\
+\texttt{Phi-4} & 0.027 & 0.019 & 0.018 & 0.049 & -- \\
+\bottomrule
+\end{tabular}
+\caption{The smallest difference in band distance that one cell detects, by model and experiment,
+with power 0.80 at a Bonferroni level over the model's family of tests (36 tests in the daily-block
+experiment, 72 in placement, 108 in wording and 36 in history); bold marks a value above 0.05, the
+smallest effect of interest.
+The daily-block, placement and wording columns use each experiment's own runs, at 122, 122 and 60
+seeds; the history column gives the values of its design's power calculation, at 20 seeds, for its
+least precise interaction.
+A dash marks a model that the experiment does not run.}
+\label{tab:mdd}
+\end{table}
+% END GENERATED tab:mdd
+
+\paragraph{The smallest detectable difference.} A null in one cell says little about a difference
+below the smallest one that the cell detects with power 0.80 at a Bonferroni level over the model's
+family, given the standard deviation of the paired differences in the model's noisiest cell and the
+number of seeds (\autoref{tab:mdd}).
+At 0.05 of band distance, a single cell cannot detect a difference in \texttt{gpt-oss-20b} and
+\texttt{Ministral 3 14B} for the daily block or for stating once, in \texttt{Gemma 4 31B} and
+\texttt{Ministral 3 14B} for the wordings, or in any model of the history experiment.
+It can detect the block added to a mandate stated once in every model.
+
+% BEGIN GENERATED tab:preconditions (tools/paper/paper_numbers.py --write)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Unparsed days} & No trade & Scoring \\
+\cmidrule(lr){2-3}
+Experiment & Run & Cell & Cell & errors \\
+\midrule
+Daily block & 1.0 & 0.04 & 44.3 & 0 \\
+Placement & 1.0 & 0.04 & 44.3 & 0 \\
+Content & 64.5 & 49.95 & 8.3 & 0 \\
+Swap & 7.5 & 0.68 & 0.0 & 0 \\
+Wording & 10.5 & 3.57 & 90.0 & 0 \\
+Dose & 1.0 & 0.05 & 0.0 & 0 \\
+Stated band & 0.5 & 0.01 & 0.0 & 0 \\
+Vocabulary & 7.5 & 0.68 & 0.0 & 0 \\
+History & 3.0 & 0.18 & 8.8 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{The worst value of each validity check over an experiment's models and cells (\%): the
+largest share of one run's days whose answer the harness cannot parse, the largest such share over a
+cell's runs, and the largest share of a cell's runs that never trade.
+Placement's values include the daily-block experiment's runs, which it reuses.}
+\label{tab:preconditions}
+\end{table}
+% END GENERATED tab:preconditions
+
+\paragraph{Validity checks.} Each experiment checks its runs for days whose answer the harness
+cannot parse, for runs that never trade and for scoring errors (\autoref{tab:preconditions}).
+No experiment has a scoring error.
+Only the content and wording experiments have a cell in which the harness cannot parse more than
+1\% of days or in which more than half of the runs never trade; \autoref{subsec:remedy}
+and~\autoref{appendix:results} report both where they give those experiments' results.

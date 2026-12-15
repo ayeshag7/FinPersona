@@ -1,0 +1,20 @@
+% Abstract: at most 200 words, no citations, no references to sections, figures or tables.
+% Six moves: guide section 2.6. Numbers: tools/paper/paper_numbers.py (phrases_abstract). No
+% percentage appears here, so no headline needs its version without the two models.
+Agents built on large language models (LLMs) trade under risk mandates, and the usual worry is that
+they drift.
+We test what a mandate in words does in eleven experiments with nine open-weight models and 239,973
+runs, on a single-asset synthetic market with a stated basis for each parameter and an audited
+prompt.
+Instead of drifting, the agent overshoots.
+Without history, stated once or repeated daily, the mandate takes a large share of runs to a
+corner: all cash for a conservative mandate, no cash for an aggressive one.
+A block of the same form without the mandate does not, and a swapped mandate takes the agent to the
+other corner.
+Given as a numeric target with a two-sided band, the mandate keeps every run off both corners,
+so limits belong in that form.
+A score of adherence against a band the agent never sees counts one overshoot as failure and the
+other as success.
+With history, a mandate stated once loses most of its effect at once rather than fading as history
+grows, and no activation direction we extract meets our criteria.
+We release the market and the scored runs.

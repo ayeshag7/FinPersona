@@ -1,0 +1,23 @@
+% -------------
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+% The account in three sentences and the two consequences (guide section 2.1, step 6), in the past
+% tense as the ARR note asks, with the contributions restated; no number the results do not state.
+% Numbers: tools/paper/paper_numbers.py (phrases_conclusion).
+
+We asked what a risk mandate in words did to an LLM trading agent, and found that the agent carried
+it to the boundary of its action space: told to be careful, it held only cash, and told to chase
+gains, it held none.
+The cause lay in what the mandate said; without history, stating it once did most of what repeating
+it daily did; and given as a numeric target with a two-sided band, it kept every run off both
+corners.
+Eleven experiments supported this account, and their negative results marked its edges: a mandate
+stated once lost most of its effect as soon as the calls carried history, rather than fading as
+history grew.
+Two consequences followed: a score against a band that the agent never saw needed the corner share
+beside it, and a deployed agent's limits should take the form of a numeric target with a two-sided
+band.
+
+Future work can test models served through an application programming interface, agents that carry
+their history, other numeric forms of a limit, and markets with several assets and price impact.

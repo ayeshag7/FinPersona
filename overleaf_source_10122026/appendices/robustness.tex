@@ -1,0 +1,56 @@
+% -------------
+\section{Robustness}
+\label{appendix:robustness}
+
+% Supports sections 5.1 and 5.5: the corner threshold, the second run under the corrected
+% harness (E10 P7), runs made weeks apart (the batch check), and the results that change without
+% the two models (T/defect_reread/predictions.csv, beside each experiment's own read with all
+% models). Numbers: tools/paper/paper_numbers.py (the phrases of sections 5.1 and 5.5, which may
+% stand here; MOVED; the corner threshold's own phrases, phrases_threshold, on the wording
+% experiment's frame). The cost of overshoot is in appendices/results_models.tex.
+
+This section supports~\autoref{subsec:overshoot} and~\autoref{subsec:null}: how the corner share
+depends on its threshold, a second run under the corrected harness, runs made weeks apart, and how
+the results change without the two models that the accounting error reached.
+
+
+\paragraph{The corner threshold.} On the six models and 60 seeds of the wording experiment, 1,440
+runs per persona and arm, we count runs by their mean cash share.
+With no mandate, 436 conservative runs hold a mean inside the band of 0.70 to 0.90, 174 a mean
+between 0.90 and 0.95, 789 between 0.95 and 0.99 and 15 at least 0.99, and 26 hold less than 0.70.
+Under the daily block, 29 stay in the band, and 147, 447 and 817 hold means in the same ranges above
+it.
+Stated once, the mandate leaves none in the band or below it and puts 211, 568 and 661 in those
+ranges.
+The daily block thus takes runs out of the band and from just below the corner into it: runs at 0.99
+or more go from 15 to 817, and runs at 0.95 or more from 804 to 1,264.
+Runs of the aggressive persona at 0.01 cash or less go from 85 with no mandate to 592 stated once
+and 647 under the daily block, and runs above its band, which ends at 0.20, go from 787 to 576 and
+396.
+A numeric target with a two-sided band keeps all 1,440 runs of each persona in its band, and every
+aggressive run's mean above 0.05, so no run reaches either corner at either threshold
+(\autoref{subsec:remedy}).
+
+\paragraph{A second run under the corrected harness.} Under the corrected harness, a second run of
+the comparison reproduces the rise: it is at least 0.10 in 6 of 9 models
+for the conservative persona and in 4 of 9 for the aggressive, and pooled over the nine models on 40
+shared paths it is 0.489 (95\% interval 0.228 to 0.744) and 0.319 (0.075 to 0.606), 360 pairs each.
+
+\paragraph{Runs made weeks apart.} The placement experiment pairs new runs with runs stored weeks
+earlier: re-running both stored arms on 40 paths in each of its seven models keeps every 90\%
+interval of the difference in band distance inside $\pm$0.025 (the widest bound 0.012), and the
+corrected harness never has to correct an answer in these 1,680 runs.
+
+\paragraph{The accounting error.} Leaving out the two models that the accounting error reached,
+some results hold in a smaller share of the models.
+A block every fifth day keeps at least half of the daily block's effect on band distance in 3 of 6
+models, and in 1 of 4 without the two; a block every $k$-th day keeps more than $1/k$ of it, the
+share of days that carry it, at $k = 5$, 10 and 20 in 4 of 6, and in 2 of 4 without them.
+The first day's cash share tells the conservative and aggressive personas apart about as well under
+the Big Five descriptions as under the Myers--Briggs ones, within 0.10 of the area under the curve,
+in 4 of 6 models, and in 2 of 4 without the two.
+Two results hold in every model that remains: the conservative persona's band distance rises under
+the daily block at every level of the market-fit test in 5 of 6 models and in 4 of 4 without the
+two, and in every cell of the swap experiment in 5 of 6 and in 4 of 4.
+Without them the history experiment keeps two of its models: band distance with the mandate stated
+once rises from 5 days of history to full history in 1 of 2, against 1 of 4 with them.

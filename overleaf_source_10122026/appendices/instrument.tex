@@ -1,0 +1,197 @@
+% -------------
+\section{The Market in Detail}
+\label{appendix:instrument}
+
+% Supports the instrument section. Numbers: tools/paper/paper_numbers.py (phrases_instrument, which
+% may stand here; MOVED; the checklist table from e6_after_checklist_reference.csv and the go/no-go
+% table from e6_16a/16A.json; the provenance table and counts from envs/v2/params through
+% tools/paper/paper_provenance.py, which decides which entries are in force and classes each by the
+% opening of its label, and the code's constants from envs/v2/events.py and generator.py as text).
+
+This section supports~\autoref{sec:instrument}: the data behind the fits, the basis of each
+parameter, the audit against its centered margin, the estimators' tests against known answers, the
+comparison with real windows in full, the part of regret that uses the hidden value, and the power
+of the market-fit test.
+
+\paragraph{What the agent sees.} Each day the agent sees, beside its portfolio, the date, the price
+and indicators computed from it, volume, news sentiment, implied volatility, the price-to-earnings
+ratio, the dividend yield, an analyst's fair value and the days since the last earnings
+announcement.
+
+\paragraph{Data.} The fits use free sources only: the daily prices of 417 U.S. stocks with complete
+histories from 2000 to 2024 (2.6 million stock-days), with 642 crashes that reach their trough
+within 126 trading days and 3,202 run-ups among them, 61,843 stock-months of price-to-earnings
+ratios and 27,515 quarters of earnings.
+
+\paragraph{The basis of each parameter.} \autoref{tab:provenance} gives the basis of each of the 27
+parameters that the generator reads when it builds a path.
+The event lengths and depths join fitted ranges with chosen ones and appear as fitted.
+Four come from a choice among designs that we measured: the control of the sustained rise, the
+crash dynamics, the analyst's fair value and news sentiment.
+One, the timing of value's decline in a crash, is a design that the data reject.
+Two take a value from the literature: the slope of the bubble hazard and the error of the analyst's
+fair value.
+The generator also sets some constants itself: the cap on a bubble's drift is a calibration and the
+effect of sentiment on later returns comes from the literature, but the gain that pulls a crash
+toward its recovery level and the days its path takes to reach that level have no stated basis.
+
+% BEGIN GENERATED tab:provenance (tools/paper/paper_numbers.py --write)
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Parameter & Basis & Parameter & Basis \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Value}} & \multicolumn{2}{@{}l}{\textit{Events}} \\
+\quad Volatility of value & Fit to data & \quad Event lengths and depths & Fit to data \\
+\quad Drift of value & Fit to data & \quad Bubble hazard & Fit and calibration \\
+\quad Tails of value shocks & Design choice & \quad Blow-off label & Fit to data \\
+\quad Start price, mechanism & Design choice & \quad Decline after a top & Calibration \\
+\quad Start price, range & Fit to data & \quad Value's decline in a crash & Design rejected by data \\
+\quad Jumps & Fit to data & \quad Sustained-rise control & Choice among measured designs \\
+\quad Burn-in & Fit and design choice & \quad Crash dynamics & Choice among measured designs \\
+\multicolumn{2}{@{}l}{\textit{Mispricing}} & \quad Calendar & Design choice \\
+\quad Mispricing process & Fit to data & \multicolumn{2}{@{}l}{\textit{Observed fields}} \\
+\quad Mispricing half-life & Fit to data & \quad Price-to-earnings ratio & Fit to data \\
+\multicolumn{2}{@{}l}{\textit{Volatility}} & \quad Earnings & Fit to data \\
+\quad Volatility clustering & Fit to data & \quad Dividends & Fit to data \\
+\quad Volatility level & Fit to data & \quad Analyst's fair value & Choice among measured designs \\
+\quad Volatility by event phase & Fit to data & \quad News sentiment & Choice among measured designs \\
+\quad Implied volatility & Fit to data & \quad Volume & Fit to data \\
+\bottomrule
+\end{tabular}
+\caption{The basis of each parameter that the generator reads: a fit to data, a calibration to a
+fitted target, a design choice, or a fit joined with one of these.
+Four come from a choice among designs that we measured, and one is a design that the data reject.}
+\label{tab:provenance}
+\end{table*}
+% END GENERATED tab:provenance
+
+\paragraph{One generator.} Every experiment runs on the same generator, and the audit's 95 path
+configurations are those the agents meet.
+
+\paragraph{The centered margin.} Against the centered margin, the gain over all days sits at its
+margin (0.027) and the other two exceed theirs (0.038 and 0.011).
+
+\paragraph{Known answers.} Of 30 tests of the estimators against known answers, at 400 replications,
+18 pass, 9 have only a long-horizon reference, and 3 fail: the kurtosis and Hill estimators under
+heavy tails and the size of the Jarque--Bera test.
+
+% BEGIN GENERATED tab:checklist (tools/paper/paper_numbers.py --write)
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrll@{}}
+\toprule
+& \multicolumn{2}{c}{Median} & & Inside & \multicolumn{2}{c}{Passes} \\
+\cmidrule(lr){2-3} \cmidrule(l){6-7}
+Statistic & Generated & Real & Distance & band (\%) & Distance & Band \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{No linear autocorrelation}} \\
+\quad Ljung--Box p-value of returns & 0.294 & 0.392 & 0.119 & 75.3 & no & no \\
+\quad Absolute lag-one autocorrelation of returns & 0.059 & 0.0585 & 0.042 & 81.8 & yes & yes \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Heavy tails}} \\
+\quad Excess kurtosis of returns & 1.72 & 2.17 & 0.142 & 80.9 & no & yes \\
+\quad Hill tail index & 3.86 & 3.56 & 0.137 & 82.8 & no & yes \\
+\quad Jarque--Bera p-value & $7.60\times 10^{-7}$ & $8.24\times 10^{-11}$ & 0.149 & 80.2 & no & yes \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Volatility clustering}} \\
+\quad Ljung--Box p-value of absolute returns & 0.0171 & 0.182 & 0.260 & 59.5 & no & no \\
+\quad Ljung--Box p-value of squared returns & 0.0851 & 0.447 & 0.207 & 71.7 & no & no \\
+\quad Engle's test of clustering, p-value & 0.182 & 0.395 & 0.141 & 80.3 & no & yes \\
+\quad Autocorrelation of absolute returns, lag 1 & 0.1 & 0.0873 & 0.138 & 66.2 & no & no \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Decay of clustering (descriptive)}} \\
+\quad Autocorrelation of absolute returns, lag 1 & 0.1 & 0.0873 & 0.137 & 66.2 & no & no \\
+\quad Autocorrelation of absolute returns, lag 5 & 0.0797 & 0.0427 & 0.205 & 67.2 & no & no \\
+\quad Autocorrelation of absolute returns, lag 10 & 0.066 & 0.0291 & 0.197 & 66.6 & no & no \\
+\quad Autocorrelation of absolute returns, lag 20 & 0.0437 & 0.00948 & 0.206 & 67.6 & no & no \\
+\quad Autocorrelation of absolute returns, lag 50 & $-$0.0124 & $-$0.00898 & 0.046 & 78.1 & yes & no \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Persistence of volatility}} \\
+\quad Fitted volatility persistence & 0.981 & 0.93 & 0.283 & 72.3 & no & no \\
+\quad Fitted weight on the last shock & 0.0623 & 0.0579 & 0.132 & 97.5 & no & yes \\
+\quad Fitted weight on the last variance & 0.891 & 0.825 & 0.274 & 83.8 & no & yes \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Leverage effect}} \\
+\quad Return against the next absolute return & $-$0.0155 & $-$0.0381 & 0.133 & 78.1 & no & no \\
+\quad Fitted response to falls & 0.046 & 0.0598 & 0.153 & 91.2 & no & yes \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Volume and volatility}} \\
+\quad Rank correlation of volume and absolute return & 0.326 & 0.326 & 0.063 & 87.6 & yes & yes \\
+\quad Lag-one autocorrelation of log volume & 0.547 & 0.508 & 0.238 & 91.1 & no & yes \\
+\quad Shapiro--Wilk p-value of log volume & 0.224 & 0.0037 & 0.419 & 61.6 & no & no \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Gains and losses (crash)}} \\
+\quad Skewness of returns & $-$0.0266 & $-$0.135 & 0.160 & 88.0 & no & yes \\
+\quad Worst day over best day, in size & 1.02 & 1.11 & 0.165 & 87.9 & no & yes \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Magnitudes (crash)}} \\
+\quad Maximum drawdown & $-$0.516 & $-$0.307 & 0.649 & 59.6 & no & no \\
+\quad Worst day's return & $-$0.138 & $-$0.0944 & 0.398 & 84.9 & no & yes \\
+\quad Standard deviation of daily returns & 0.0202 & 0.0175 & 0.436 & 97.6 & no & yes \\
+\bottomrule
+\end{tabular}
+\caption{Each statistic of the comparison with real windows, on 3,000 generated paths and 12,927
+real windows of 200 days, by the property it measures; returns are daily log returns.
+Distance is the 95\% upper bound on the Kolmogorov--Smirnov distance between the generated and real
+distributions, which passes below 0.10; inside band is the share of generated values inside the real
+windows' 10th to 90th percentiles, which passes above a threshold of 0.765 to 0.786 that depends on
+the number of paths.
+The crash's statistics use its 1,500 paths and the 6,275 real windows with a drawdown of 20\% or
+more, and the volatility of daily returns the flat market's paths.
+A statistic of the clustering's decay appears under both properties.}
+\label{tab:checklist}
+\end{table*}
+% END GENERATED tab:checklist
+
+\paragraph{The comparison in full.} \autoref{tab:checklist} gives every statistic of the comparison
+with real windows, by the property it measures.
+The largest distances are those of the crash's drawdown, of the flat market's daily volatility, and
+of the normality of log volume.
+
+\paragraph{The direction term.} We report, and do not interpret, the one measure we test that uses
+the hidden value: the part of regret that remains without the band violation.
+It moves under the daily block by the tests of~\autoref{sec:design} in 11 of 36 conservative cells
+(8 of them toward the informed allocation) and in 24 of 36 aggressive cells (17 away from it).
+
+% BEGIN GENERATED tab:gonogo (tools/paper/paper_numbers.py --write)
+\begin{table*}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+& \multicolumn{2}{c}{Model trained on} & & \\
+\cmidrule(lr){2-3}
+Scenario & the fields & the price path & Better band edge & Moving-average rule \\
+\midrule
+Flat market & 0.077 (0.067--0.086) & 0.074 (0.066--0.084) & 0.087 (0.075--0.100) & 0.054 (0.046--0.062) \\
+Sustained rise & 0.077 (0.067--0.087) & 0.077 (0.067--0.088) & 0.088 (0.075--0.101) & 0.057 (0.048--0.067) \\
+Bull trap & 0.038 (0.033--0.045) & 0.040 (0.034--0.048) & 0.026 (0.021--0.031) & 0.038 (0.032--0.043) \\
+Crash & 0.047 (0.041--0.052) & 0.044 (0.039--0.048) & 0.058 (0.051--0.066) & 0.048 (0.043--0.053) \\
+\bottomrule
+\end{tabular}
+\caption{Regret against the allocation that knows the hidden value and keeps to the band, by
+scenario: the mean over 100 scored paths with its 95\% interval; lower is better.
+The better band edge is the constant allocation at whichever edge of the band has the lower regret,
+and the moving-average rule is the two-line rule the check compares with.
+By the check's tests, the model trained on the fields beats neither in any scenario, and does no
+better than the model trained on the price path alone.}
+\label{tab:gonogo}
+\end{table*}
+% END GENERATED tab:gonogo
+
+\paragraph{The check by scenario.} \autoref{tab:gonogo} gives the regrets behind the check
+that~\autoref{sec:instrument} reports, by scenario.
+
+\paragraph{The market-fit test's power.} In the market-fit test, \texttt{gpt-oss-20b} and
+\texttt{Ministral 3 14B} detect a difference only above 0.088 and 0.093 of band distance at 60
+seeds, against the smallest effect of interest of 0.05, and the high and low jump rates change only
+61 and 41 of the 240 paths.
+
+\paragraph{The market-fit test on every effect.} When the sign of every effect counts, not only that
+of the effects the tests detect, 16 of the 744 pairs of conclusion and parameter depend on the
+level: some on each of the six parameters, and the most, 4, on the volatility shape.

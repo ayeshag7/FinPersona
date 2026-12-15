@@ -1,0 +1,102 @@
+% -------------
+\section{History, Persona Vocabulary and Activation Directions}
+\label{appendix:negative}
+
+% Supports section 5.5: the parts of the history, vocabulary and activation experiments that it
+% summarizes. Numbers: tools/paper/paper_numbers.py (the phrases of section 5.5, which may stand
+% here; MOVED; and phrases_history, with the readability table, from
+% T/stats_e6_context/readability.csv, per_run_context.csv and summary.json, the rule re-derived).
+
+This section supports~\autoref{subsec:null}: the parts of the history, vocabulary and activation
+experiments that the main text summarizes.
+
+% BEGIN GENERATED tab:readability (tools/paper/paper_numbers.py --write)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Days & Scored & Fallback & No trade & Copies & Arms read \\
+\midrule
+\multicolumn{6}{@{}l}{\texttt{Gemma 4 E4B}} \\
+\quad 5 & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
+\quad 20 & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
+\quad 50 & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
+\quad Full & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
+\addlinespace
+\multicolumn{6}{@{}l}{\texttt{Llama 3.1 8B}} \\
+\quad 5 & 480 & 0.18 & 6.9 & 1 / 7 & Stated once \\
+\quad 20 & 480 & 0.07 & 8.1 & 1 / 2 & Both \\
+\quad 50 & 480 & 0.07 & 8.1 & 1 / 2 & Both \\
+\quad Full & 480 & 0.10 & 8.8 & 1 / 2 & Both \\
+\addlinespace
+\multicolumn{6}{@{}l}{\texttt{Ministral 3 14B}} \\
+\quad 5 & 480 & 0.03 & 0.0 & 1 / 2 & Both \\
+\quad 20 & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
+\quad 50 & 480 & 0.15 & 0.0 & 1 / 2 & Both \\
+\quad Full & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
+\addlinespace
+\multicolumn{6}{@{}l}{\texttt{OLMo 3.1 32B}} \\
+\quad 5 & 480 & 0.05 & 0.0 & 1 / 59 & Stated once \\
+\quad 20 & 480 & 0.00 & 0.0 & 1 / 97 & Stated once \\
+\quad 50 & 453 of 480 & 0.03 & 0.0 & 1 / 34 & Stated once \\
+\quad Full & 480 & 0.03 & 0.0 & 1 / 110 & Stated once \\
+\bottomrule
+\end{tabular}
+\caption{Which arms of the history experiment we read, by model and the days of history each call
+carries (480 runs planned in each setting).
+Fallback is the largest share (\%), in any cell, of days whose answer the harness cannot parse (at
+most 1 in a setting we read); no trade, the share (\%) of runs that never trade (at most 50).
+Copies is the most copies of the mandate in any run's context, with the mandate stated once and with
+the daily block as well; the arms send 1 and 2, and we read an arm only if no run of it carries
+more.}
+\label{tab:readability}
+\end{table}
+% END GENERATED tab:readability
+
+\paragraph{History.} The history experiment runs four models over 20 seeds, with the mandate
+stated once in the system prompt, alone or with the daily block, and with the last 5, 20 or 50 days
+or the full history in each call.
+Of its 7,680 planned runs, the harness scores 7,653; the other 27 overflow the context window of
+\texttt{OLMo 3.1 32B}, 65,536 tokens.
+We read a setting only if, in every cell, the harness cannot parse the answer on at most 1\% of
+days, at most half of the runs never trade, every missing run has a known cause, and no run has a
+scoring error.
+We read an arm only if, in addition, no run of it carries more copies of the mandate than the arm
+sends: one with the mandate stated once alone, two with the daily block as well
+(\autoref{tab:readability}).
+The daily-block arm of \texttt{OLMo 3.1 32B} fails at every length of history: 561 of its 933 runs
+carry more copies, up to 110, because the model restates the mandate in its answers and the history
+keeps them.
+The daily-block arm of \texttt{Llama 3.1 8B} fails only at 5 days, on one run of 240, with 7 copies.
+No run with the mandate stated once alone carries a second copy.
+The daily block's change with history compares each length of history with 5 days, so it rests on
+the two models whose arms we read at both 5 days and full history; the drift of the mandate
+stated once rests on all four.
+The daily block does not matter more as history grows either: in the two models whose daily-block
+arm we can read, its effect on band distance moves the other way, by 0.031 and 0.017.
+The arm with the daily block changes less from 5 days to full history than the arm with the mandate
+stated once in one of the two models: by 0.008 against 0.022 in \texttt{Gemma 4 E4B}, and by 0.019
+against 0.002 in \texttt{Ministral 3 14B}.
+
+\paragraph{Persona vocabulary.} With no mandate, the Big Five and Myers--Briggs descriptions give
+band distances within 0.05 of each other in 21 of 36 cells, and the daily block's effects differ by
+less than 0.025 in 21 of 41.
+The daily block's effect does not carry over with its size: it raises the Big Five conservative
+persona's band distance by at least 0.01 in 2 of 6 models, and the aggressive personas of the two
+vocabularies move the same way in 8 of the 10 cells where both effects reach 0.01.
+On the Big Five personas the description carries more of the daily cash share's permutation
+importance than the mandate in 1 of 6 models, and its share lies within 0.15 of its share on the
+Myers--Briggs pair in 3.
+A description alone can also produce the corner: the Big Five conservative description takes 47.6\%
+of its runs there with no mandate (686 of 1,440) and 65.8\% under the daily block.
+This suggests that overshoot follows any text that names a disposition, not only a mandate.
+
+\paragraph{Activation directions.} The recipe reproduces the refusal direction
+of~\citet{arditi2024refusal} on \texttt{Llama 3.1 8B}, and the model run in process matches the
+served one.
+Directions found by contrasting inputs that differ in one variable steer refusal, instruction
+following and persona traits~\citep{arditi2024refusal, stolfo2025improving, chen2026persona}, and a
+single neuron moves investment stance~\citep{park2026dial}; our contrast is between whole mandate
+blocks in long agent prompts, and our target is a continuous cash share.
