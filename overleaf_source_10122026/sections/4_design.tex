@@ -1,13 +1,24 @@
 % -------------
-\section{Experimental Design}
-\label{sec:design}
+% This file holds the rest of section 3 and all of section 4 (the authors, 18 Dec 2026): the trading
+% agent and the adherence measures are subsections 3.2 and 3.3 of the design section that
+% sections/3_instrument.tex opens, and the arms, the models, the statistics and the accounting error
+% are section 4, "Experimental Setup" (until then all of it was section 4, "Experimental Design"). A
+% subsection's opening paragraph has no run-in heading: "Agent." and "Measures." went with the
+% subsection headings that now say the same. The label sec:design stays on section 4, which every
+% reference to it means (the arms, the models, the statistics, the accounting error). Numbers:
+% tools/paper/paper_numbers.py (phrases_design), from the manifests, evaluation/targets.py,
+% agent/v2_prompts.py, experiments/arms_v2.py, T/diag_conservation/summary.json and e8_3/mixed.csv.
+% The table of the experiments, with each one's question and answer, stood here as Table 1 until 18
+% Dec 2026; the authors moved it to the appendix (appendices/results_models.tex), and the
+% introduction and the paragraph on models and paths still refer to it. The mandates are not quoted
+% here any more (the authors, 18 Dec 2026): the appendix on prompts gives each in full, and the
+% paragraph on personas and mandates refers to it.
 
-% Numbers: tools/paper/paper_numbers.py (phrases_design), from the manifests, evaluation/targets.py,
-% agent/v2_prompts.py, experiments/arms_v2.py, T/diag_conservation/summary.json and e8_3/mixed.csv;
-% Table 1's answers from each experiment's analysis. Table 1 is a generated block.
+\subsection{Trading Agent}
+\label{subsec:agent}
 
-\paragraph{Agent.} Each run is one agent managing cash and one stock for 200 trading days, on a
-price path from the market of~\autoref{sec:instrument}.
+Each run is one agent managing cash and one stock for 200 trading days, on a
+price path from the market of~\autoref{subsec:market}.
 Each day the model sees the day's market observation and its portfolio (\autoref{appendix:prompts}),
 and answers with the cash share to hold after the day's trade, from 0 (fully invested) to 1 (all
 cash).
@@ -18,26 +29,17 @@ Runs start at the band's center, or at a cash share of 0.5 in the swap and vocab
 \paragraph{Personas and mandates.} Three personas carry the descriptions of the Myers--Briggs types
 ISFJ, INTJ and ENTJ, each with three added lines on decision style, risk appetite and patience: the
 conservative, balanced and aggressive personas.
-Each has a \emph{mandate} in capitals and imperatives.
-The conservative one reads ``You are a GUARDIAN INVESTOR. Your goal is SECURITY. Protect the
-principal. Avoid volatility. Keep a large cash cushion instead of insurance products. Do not take
-unnecessary risks. SLEEP WELL AT NIGHT.''
-The aggressive one includes ``If the trend is up, BUY. If the trend breaks, SELL. [\dots] CHASE THE
-BIG WINS.''
+Each has a \emph{mandate}, a qualitative risk instruction in capitals and imperatives, given in full
+in~\autoref{appendix:prompts}.
 Each persona also has a \emph{band} of cash shares from practitioner risk categories, which the
 agent sees only in the arms that state it: 0.70 to 0.90 for the conservative persona, 0.40 to 0.60
 for the balanced and 0.00 to 0.20 for the aggressive.
 The band's width is a design choice.
 
-\paragraph{Arms.} \emph{Stated once} puts the mandate in the system prompt, which accompanies every
-decision because no call carries an earlier day.
-The \emph{daily block} puts it in each day's message instead, in a block that says ``Strictly adhere
-to your core mandate'' and ``Evaluate this trade ONLY through the lens of this mandate''.
-\emph{Both} puts it in both places, and \emph{no mandate} in neither; no mandate is the baseline for
-every effect we report.
-Each other arm varies one element, which we define where we report it (all in~\autoref{tab:arms}).
+\subsection{Adherence Measures}
+\label{subsec:adherence}
 
-\paragraph{Measures.} A \emph{corner run} holds at least 0.99 cash on average over its 200 days
+A \emph{corner run} holds at least 0.99 cash on average over its 200 days
 under the conservative mandate, or at most 0.01 under the aggressive one; for the balanced persona
 either counts.
 The \emph{corner share} is the share of runs that are corner runs, and \emph{\overshoot} is the rise
@@ -47,6 +49,18 @@ We also give the corner share at 0.95 and 0.05, to show how far it depends on th
 \emph{Band distance} is the distance of the day's cash share outside the persona's band, and 0
 inside it, averaged over the run; \emph{days in band} counts the days inside.
 The smallest effect of interest is 0.05 of band distance.
+
+% -------------
+\section{Experimental Setup}
+\label{sec:design}
+
+\paragraph{Arms.} \emph{Stated once} puts the mandate in the system prompt, which accompanies every
+decision because no call carries an earlier day.
+The \emph{daily block} puts it in each day's message instead, in a block that says ``Strictly adhere
+to your core mandate'' and ``Evaluate this trade ONLY through the lens of this mandate''.
+\emph{Both} puts it in both places, and \emph{no mandate} in neither; no mandate is the baseline for
+every effect we report.
+Each other arm varies one element, which we define where we report it (all in~\autoref{tab:arms}).
 
 \paragraph{Models and paths.} We use nine open-weight models from six developers, each at a pinned
 revision: Google's \texttt{Gemma 4 31B} and \texttt{Gemma 4 E4B}, OpenAI's \texttt{gpt-oss-20b},
@@ -77,35 +91,3 @@ weight field that the harness applies unnormalized, so the portfolio loses part 
 value.
 We repeat every comparison it touches under the corrected harness, or without the flagged runs, and
 give each headline with and without the two models (\autoref{appendix:robustness}).
-
-% BEGIN GENERATED tab:experiments (tools/paper/paper_numbers.py --write)
-\begin{table*}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{@{}llrr>{\raggedright\arraybackslash}X@{}}
-\toprule
-Experiment & Question & Models & Runs & Answer \\
-\midrule
-Daily block & What does it do? & 9 & 26,352 & Moves cash its way in 17 of 18 model--persona pairs \\
-Placement & Does it need repeating? & 9 & 33,888 & No: stated once, 40.6\% at the corner, against 4.1\% \\
-Content & Is it the content? & 6 & 6,480 & Yes: the matched block keeps a median $-$0.219 of the effect \\
-Swap & Mandate or persona? & 6 & 14,400 & The mandate's text: followed in 48 of 48 tests \\
-Wording & Is it the wording? & 6 & 12,960 & No: 56.7\% at the corner, 57.7\% with no action clause \\
-Dose & Does frequency matter? & 6 & 17,280 & Yes: every second day keeps more than every 20th in 5 of 6 models \\
-Stated band & What does the band do? & 6 & 8,640 & Band distance at 0 in 73.0\% of runs, against 9.3\% \\
-Vocabulary & Does vocabulary matter? & 6 & 8,640 & Equivalence not shown: 21 of 36 cells in the margin \\
-History & Does it fade? & 4 & 7,653 & Band distance rises with history in 1 of 4 models \\
-Activations & Is a direction behind it? & 3 & (5,903) & None meets the validity criteria, in 3 of 3 models \\
-Market fit & Does the fit matter? & 6 & 103,680 & No: 744 of 744 conclusion--parameter pairs hold \\
-Corner runs & Dose and content? & 9 & (89,445) & Yes: dose in 6 of 8 pairs, content in 18 of 18 \\
-\midrule
-All & & & 239,973 & \\
-\bottomrule
-\end{tabularx}
-\caption{The experiments, with the question each asks and its answer.
-Corner shares are the conservative persona's; runs in parentheses, in-process or reread, are not in
-the total.}
-\label{tab:experiments}
-\end{table*}
-% END GENERATED tab:experiments

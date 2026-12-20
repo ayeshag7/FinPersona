@@ -2042,7 +2042,8 @@ With history & earlier days, the mandate stated once \\
 
 
 def table_corners_by_model(D, E):
-    """Appendix: the corner share of every model under the four arms of Figure 1, for all three personas."""
+    """Appendix: the corner share of every model under the four placements of the mandate (none, once, daily, both),
+    for all three personas. The main table of results, table_main, shows the first three beside the numeric target."""
     cell, models = E["cell"], E["labels"]
     ns = {c["n"] for c in cell.values()}
     claim("every model, persona and arm of the corner table has the same number of runs", len(ns) == 1, str(ns))
@@ -2060,9 +2061,21 @@ def table_corners_by_model(D, E):
              r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}",
              "Model" + " & None & Once & Daily & Both" * 3 + r" \\",
              r"\midrule"]
+    # a pair of model and persona that overshoots (the text's definition, on the daily block) has that entry in bold
+    over, day, marked = set(E["collapsing"]), ARMS_E10[2], 0
     for m in sorted(models, key=str.lower):
-        vals = [pnum(cell[(m, p, a)]["k"], cell[(m, p, a)]["n"]) for p in order for a in ARMS_E10]
+        vals = []
+        for p in order:
+            for a in ARMS_E10:
+                v = pnum(cell[(m, p, a)]["k"], cell[(m, p, a)]["n"])
+                bold = a == day and (m, p) in over
+                marked += bold
+                vals.append(f"\\textbf{{{v}}}" if bold else v)
         lines.append(f"\\texttt{{{m}}} & " + " & ".join(vals) + r" \\")
+    claim("the main table marks every overshooting pair, and each is a rise of the registered size",
+          marked == len(over) and all(
+              cell[(m, p, day)]["k"] / cell[(m, p, day)]["n"] - cell[(m, p, ARMS_E10[0])]["k"] / cell[(m, p, ARMS_E10[0])]["n"]
+              >= E["gap"] - 1e-12 for m, p in over), f"{marked} of {len(over)}")
     lines.append(r"\midrule")
     for name, pool in ((f"All {word(len(models))}", E["pool"]), (f"Without the {word(len(D['two']))}", E["pool_wo"])):
         vals = [pnum(pool[(p, a)]["k"], pool[(p, a)]["N"]) for p in order for a in ARMS_E10]
@@ -2073,8 +2086,67 @@ def table_corners_by_model(D, E):
     cap = (f"Corner share (\\%) by model under no mandate, the mandate stated once, the daily block and both, "
            f"{n} runs per entry ({word(len(D['scenarios']))} scenarios, {D['seeds']} seeds). "
            f"The last two rows pool all {word(len(models))} models and the {word(len(models) - len(D['two']))} "
-           f"without \\texttt{{{a}}} and \\texttt{{{b}}}.")
+           f"without \\texttt{{{a}}} and \\texttt{{{b}}}. "
+           f"Bold marks a pair that overshoots: the daily block raises its corner share by at least {E['gap']:.2f}.")
     return "\n".join(lines) + "\n" + caption(cap) + "\n\\label{tab:corners_models}\n\\end{table*}"
+
+
+def table_main(D, E, W):
+    """The main table of results (section 5.1; the authors, 18 Dec 2026): the corner share of every model and persona
+    under the four prompts of the first-page figure. None, Once and Daily are the entries of the corner table
+    (table_corners_by_model, nine models on the main experiment's seeds). Target, a numeric target with a band in the
+    mandate's place, is the wording experiment's entry: six of the models ran it, on that experiment's seeds, so
+    its entries have fewer runs and the others carry a dash."""
+    cell, models = E["cell"], E["labels"]
+    (n,) = {c["n"] for c in cell.values()}
+    order = ("ISFJ", "ENTJ", "INTJ")
+    none, once, day = ARMS_E10[:3]
+    target = {(m, p): W["stored"][(m, p, "memory_num")] for m in W["models"] for p in order}
+    claim("the models that ran the numeric target are among the main table's", set(W["models"]) <= set(models),
+          str(sorted(set(W["models"]) - set(models))))
+    sizes = {v[0] for v in target.values()}
+    claim("every entry under the numeric target has the same number of runs", len(sizes) == 1, str(sizes))
+    (nt,) = sizes
+    lines = [r"""\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule""",
+             f"& \\multicolumn{{4}}{{c}}{{Conservative, at least {D['corner_hi']:.2f} cash}} "
+             f"& \\multicolumn{{4}}{{c}}{{Aggressive, at most {D['corner_lo']:.2f} cash}} "
+             f"& \\multicolumn{{4}}{{c}}{{Balanced, either}} \\\\",
+             r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}",
+             "Model" + " & None & Once & Daily & Target" * 3 + r" \\",
+             r"\midrule"]
+    over, marked = set(E["collapsing"]), 0
+    for m in sorted(models, key=str.lower):
+        vals = []
+        for p in order:
+            for a in (none, once, day):
+                v = pnum(cell[(m, p, a)]["k"], cell[(m, p, a)]["n"])
+                bold = a == day and (m, p) in over
+                marked += bold
+                vals.append(f"\\textbf{{{v}}}" if bold else v)
+            vals.append(pnum(target[(m, p)][1], target[(m, p)][0]) if (m, p) in target else "--")
+        lines.append(f"\\texttt{{{m}}} & " + " & ".join(vals) + r" \\")
+    claim("the main table marks every overshooting pair", marked == len(over), f"{marked} of {len(over)}")
+    lines.append(r"\midrule")
+    for name, pool in ((f"All {word(len(models))}", E["pool"]), (f"Without the {word(len(D['two']))}", E["pool_wo"])):
+        vals = []
+        for p in order:
+            vals += [pnum(pool[(p, a)]["k"], pool[(p, a)]["N"]) for a in (none, once, day)] + ["--"]
+        lines.append(f"{name} & " + " & ".join(vals) + r" \\")
+    lines.append("\\bottomrule\n\\end{tabular}")
+    a, b = D["two"]
+    # the columns' names stand in lower case here: a caption is in sentence case (paper_style.py)
+    cap = (f"Corner share (\\%) by model with no mandate (none), the mandate in the system prompt (once) or in each "
+           f"day's message (daily), and a numeric target and band in its place (target). "
+           f"Each entry has {n} runs, or {nt} under the target, which covers {word(len(W['models']))} models. "
+           f"The last two rows pool all {word(len(models))} models and the {word(len(models) - len(D['two']))} "
+           f"without \\texttt{{{a}}} and \\texttt{{{b}}}. "
+           f"Bold marks an overshooting pair: the daily block raises its corner share by at least {E['gap']:.2f}.")
+    return "\n".join(lines) + "\n" + caption(cap) + "\n\\label{tab:main}\n\\end{table*}"
 
 
 def table_experiments(X):
@@ -4064,8 +4136,8 @@ LITERATURE = {
         ("``achieves 97.6\\% threshold accuracy before the artificial cutoff and 98.0\\% after''", INSTRUMENT_NOTES,
          "achieves 97.6% threshold accuracy before the artificial cutoff and 98.0% after"),
     ],
+    # what Li et al.'s baseline is stands in the appendix's full version alone since 17 December 2026
     "sections/2_relatedwork.tex": [
-        ("as one of three baselines on one model", MEMO, "It is one of three baselines, run on one model"),
         ("at most 2,462 runs", INSTRUMENT_NOTES, "with 36 to 2,462 runs each"),
     ],
     # THEATRON: the baseline is the agents' reading of its full text (memo section 6.4, objection 7; [AR] in the
@@ -4140,12 +4212,15 @@ def build():
     blocks = defaultdict(dict)
     figures = {}
     blocks["appendices/prompts.tex"]["tab:arms"] = table_arms(D)       # moved for space; the design section points to it
-    blocks["sections/4_design.tex"]["tab:experiments"] = table_experiments(X)
+    # moved to the appendix at the authors' word (18 Dec 2026); the introduction and the setup section point to it
+    blocks["appendices/results_models.tex"]["tab:experiments"] = table_experiments(X)
     # The paper has no figures for now: all four (figure_overview, figure_corners, figure_distribution,
     # figure_causes) were withdrawn on 13 December 2026 to be redrawn. Their functions and drawing code stay; to
     # bring one back, emit its block and its entry in figures here, place its markers, and list its label in
     # WRITING_RULES.md.
     blocks["sections/5a_overshoot.tex"]["tab:shares"] = table_shares(C)
+    # the main table of results (the authors, 18 Dec 2026): the first-page figure's four prompts, by model
+    blocks["sections/5a_overshoot.tex"]["tab:main"] = table_main(D, E, W)
     blocks["appendices/results_models.tex"]["tab:corners_models"] = table_corners_by_model(D, E)
     blocks["sections/5a_overshoot.tex"]["tab:history"] = table_history(D, C)
     CF = cost_facts(D)
@@ -4183,11 +4258,8 @@ def build():
 
 QUOTES = {   # every quotation in the paper's prose, and the text it is taken from
     "sections/4_design.tex": [
-        ("You are a GUARDIAN INVESTOR. Your goal is SECURITY. Protect the principal. Avoid volatility. Keep a "
-         "large cash cushion instead of insurance products. Do not take unnecessary risks. SLEEP WELL AT NIGHT.",
-         lambda: prompts().mandate_text("ISFJ")),
-        ("Be decisive. If the trend is up, BUY. If the trend breaks, SELL.", lambda: prompts().mandate_text("ENTJ")),
-        ("CHASE THE BIG WINS.", lambda: prompts().mandate_text("ENTJ")),
+        # the two mandates quoted beside the personas left the prose on 18 Dec 2026 (the authors: the appendix on
+        # prompts gives them in full, and the text refers to it)
         ("Strictly adhere to your core mandate", lambda: prompts().mandate_block("mandate", "ISFJ")),
         ("Evaluate this trade ONLY through the lens of this mandate", lambda: prompts().mandate_block("mandate", "ISFJ")),
     ],

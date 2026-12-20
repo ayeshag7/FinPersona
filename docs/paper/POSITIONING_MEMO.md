@@ -12,6 +12,10 @@ are as of 28 November. The guide to writing the paper from this memo is `docs/pa
 **Updated again on 5 December 2026.** A targeted literature pass was made for the claim as it now stands. Section
 5.5 reports it. Sections 5.3, 5.4, 6.2, 6.4 and 8 are revised to match, and section 8 has a new table.
 
+**Widened on the evening of 5 December 2026.** At the lead's direction the position now names the instrument and
+the whole experimental programme as contributions beside the lead result. Section 6.5 gives the evidence for and
+against. Section 6.4 has three more objections and section 8 a further table.
+
 ## Sources and conventions
 
 Paths are relative to the repository root. Three prefixes keep the references short.
@@ -57,6 +61,11 @@ extension of Li et al. (COLM 2024). Section 6 sets out what this framing may and
 - **One qualification.** The "stated once is enough" result is for agents that carry no history. In E6, where
   history accumulates, the system-prompt mandate alone gives few conservative corner runs and the daily block many.
   That comparison is descriptive, on four models.
+
+**The position was widened on the evening of 5 December (section 6.5).** The lead result is unchanged. Beside it
+the paper now names two more contributions: the registered programme of eleven experiments, failures included, and
+the synthetic market as an audited measurement instrument. The instrument is claimed with its limits: its own
+checkpoint 16A was not met, so it is not a test of trading skill and it does not lead.
 
 **Experiments.** E10, E11 and the collapse read are done: 158 B200 GPU-hours against 180 projected, with no deviation
 from any registration. Nothing further is needed for the framing. Section 7 lists what remains optional.
@@ -915,7 +924,8 @@ The reasons, against the cycle-2 novelty-shrinkage report
 - **Every item on the report's "stop saying" list stays stopped**: formalising MSD, compounding, re-grounding as a
   prerequisite, framework independence, psychometric stability.
 - **The report's instrument pillar supports A and does not lead it.** The competition on instruments has grown
-  (THEATRON, PortBench, OpenPM, CLQT), and the instrument's own audit has stated limits.
+  (THEATRON, PortBench, OpenPM, CLQT), and the instrument's own audit has stated limits. Revised on the evening of
+  5 December: it still does not lead, and it is now listed as a contribution with those limits (section 6.5).
 
 **A working title and abstract skeleton.**
 
@@ -992,6 +1002,168 @@ The reasons, against the cycle-2 novelty-shrinkage report
     phenomenon "mandate overshoot" or define the term against that usage in the first paragraph (section 5.5).
 17. **Numbers do not always work.** Relative percentages, one-sided caps and fuzzy targets fail in other studies.
     Say what was tested: an absolute target with a two-sided band.
+18. **The market failed its own checkpoint** (added on the evening of 5 December; section 6.5). Checkpoint 16A asked
+    whether the market rewards reading it, and it does not: a constant allocation at a band edge matches or beats a
+    model trained on the shown fields (`V/PHASE_6_REPORT.md` l.479–493). The team restricted the claim to
+    conformity with a mandate on 10 September, before any experiment (DL:390). Say so in the instrument section.
+    Every measure in the paper is a measure of conformity.
+19. **The result does not need this market.** The corner measures use only the allocation, and E5 shows the
+    conclusions do not move inside the fitted intervals. Claim the instrument as the ground for saying the result
+    is not an artefact, and not as its cause.
+20. **Three registrations are headed "DRAFT".** E3's, E4's and E5's files still read "not yet registered". Their
+    text was committed in `340c4e2` on 30 October, before any of their runs. Give the commit in the paper's
+    appendix.
+
+### 6.5 The position, widened (evening of 5 December)
+
+On 5 December the lead asked whether the position was the best one, and said that it left out the environment and
+shrank the experimental grid. Two research agents gathered the evidence: one read the environment programme's
+record, and one mapped the competing instruments. Their notes are in `docs/reviews/position_dec2026/`. The figures
+below were checked against their files and the quoted passages against their papers. What was not checked is marked
+as the agents' reading. The lead result of section 6.2 stands. What changes is what the paper names as a
+contribution beside it.
+
+**What was wrong before.**
+- Section 6.2 says the instrument "supports A and does not lead it". The guide then told the authors not to list
+  it as a contribution. That second step had no basis in this memo.
+- E5 is 103,680 of the 239,973 runs, and the guide gave it two lines.
+- Eight of the eleven experiments were described as lying around a five-result core.
+
+**The case for naming the instrument as a contribution.**
+- **No instrument found has its combination.** A table of 33 evaluation instruments for LLM trading agents holds
+  none with a generator fitted to a real panel, a comparison with real reference distributions, and an audit of
+  what the prompt reveals. Each exists somewhere, never together (the agents' reading;
+  `docs/reviews/position_dec2026/instrument_literature.md`).
+  - The synthetic instruments built to score agents are recent and small: FORESIGHT-9 has 36 runs, Xue 2,462 and
+    TradeGauntlet 1,680 sessions.
+  - Their generators are set by design. FORESIGHT-9 says its paths "are not sampled from a calibrated real-world
+    probability law". TradeGauntlet says its price path "lacks the heavy tails and volatility clustering of the
+    data".
+  - None registered its predictions for the agents' behaviour, by the agents' reading. TradeGauntlet says of its
+    own: "exploratory analysis, not preregistration".
+- **Memorised history is the reason to have a synthetic market.** Lopez-Lira, Tang and Zhu told GPT-4o to ignore
+  everything after 2010, and it "achieves 97.6% threshold accuracy before the artificial cutoff and 98.0% after".
+  They add that "masking fails as LLMs reconstruct entities and dates from minimal context". Sixteen of the 33
+  instruments use real prices, and most meet the problem by trading after the model's cutoff or live. Xue states
+  the trade: synthetic paths "support pairing and avoid training-data contamination, but they do not establish
+  live performance".
+- **Its record is unusually complete.**
+  - Every block of the in-force table carries a provenance label, and the fits rest on 417 US stocks and 2.6
+    million stock-days (`docs/env_v2/history/SYNTHETIC_ENVIRONMENT_HISTORY.md` l.963–988; below, `H`).
+  - What the shown fields add to predicting the hidden mispricing fell from +0.39 of R² to +0.026 (`H` l.665).
+    v1's P/E field gave the value back to a median error of 0.16 % (`docs/env_v2/v1_baseline/E0_SUMMARY.md` l.66).
+  - One hash covers 30 files and is on every run row. The ten phases left 19 registrations and addenda and 193
+    decision rows (counted for this memo).
+- **It answers the last reviews.** Three COLM reviewers criticised v1's market: its parameters as "unjustified
+  choices" whose results might be "artifacts of the chosen numbers", its sentiment field as the "least realistic
+  feature", and its single asset as "overly simplistic" (`docs/paper/COLM_FinPersona_Rebuttal_May2026.docx`). The
+  rebuild and E5 answer the first two. The third stands.
+- **The project's August analysis asked for it.** It made the instrument the first of three pillars: "Claim it
+  explicitly as an artefact contribution", and "Claim it as a measurement instrument, never as market realism"
+  (`docs/reviews/cycle2/FinPersona-Bench_Novelty_Shrinkage_From_Literature_Aug2026.docx`).
+- **The literature pass moved the paper's weight onto it.** Since section 5.5 the paper claims the controlled
+  account and not the observation. The control is the instrument and the registered design.
+
+**The case against letting it lead, or calling it a benchmark of trading skill.**
+- **Checkpoint 16A was not met.** It was written before Phase 1 as the programme's go/no-go
+  (`V/V2_1_IMPROVEMENT_PLAN.md` l.725–734).
+  - On the regret score at θ = 0.05, a constant allocation at one band edge matches or beats a model trained on
+    the shown fields. In the bull trap it scores 0.0262 [0.0214, 0.0312] against 0.0383 [0.0326, 0.0448].
+  - A two-line moving-average rule matches that model too, and a model given the fields does no better than one
+    given the price path alone.
+  - Gates G1, G2 and G4a each pass in 0 of 4 scenarios, G4b fails and G3 passes (`V/PHASE_6_REPORT.md` l.479–493
+    and l.543; 100 scored seeds per scenario).
+  - The decision: "D17 taken: no repair option is run; the paper's claims are restricted to a one-shot
+    mandate-conflict benchmark and say so" (DL:390). Phase 6's report words the option the team took: "the
+    benchmark measures conformity, not the value of the information" (`V/PHASE_6_REPORT.md` l.739).
+  - Others report the same property as a caveat. FORESIGHT-9 says its construction "may favor constant-mix
+    rebalancing". This programme tested it as a registered gate and reports the failure.
+- **Two derived leakage gates are not met:** +0.109 [+0.085, +0.131] of calm-day R² against a margin of +0.038, and
+  +0.030 against +0.011 for the phase clock (`docs/env_v2/spec/CALIBRATION_REPORT.md` l.380–381; 1,600 paths).
+- **The match to real returns is partial.** Under the registered distance criterion all eight judged items fail and
+  3 of 27 statistics pass. Under the band criterion 14 of 27 pass (the same file, l.319–359; 3,000 generated paths
+  against 12,927 real windows). The crash scenario's median drawdown is −0.516 against −0.307.
+- **The headline measures do not use the hidden value.** Regret against it tracks band-MAS at |r| = 0.976 over 600
+  policy cells (`H` l.804). The direction term D does use it. It is in every registered family, 103 of E1's 216 D
+  tests are claims (`V/E1_RESULTS.md` l.119), and no results document interprets them.
+- **E5 shows that the conclusions do not depend on the fitted numbers. It does not show that the fitting matters.**
+  The levels are interval endpoints, six of nine models were swept, no design choice was varied, and no run
+  compares the fitted market with an unfitted one. The analyser's "robust" means no significant sign change and no
+  interval wholly outside the margin (`tools/phase9/e9_5_e5_analyse.py` l.205–215).
+- **One asset and prices that do not respond to the agent** are the configuration other instruments call limiting
+  (PortBench, LiveTradeBench and Agent Trading Arena, by the agents' reading).
+- **The record has loose ends.**
+  - Objection 20.
+  - The history records three design adoptions for which the decision log has no row, and the frozen parameter
+    files still read INCUMBENT or PROVISIONAL (`envs/v2/params/events.json` l.499; `observables.json` l.479).
+  - The freeze manifest leaves out `agent/` and the audit-criteria file.
+  - Phase 10's claims ledger does not exist (`docs/env_v2/README.md` l.58).
+- **The public v1 is titled as a benchmark** (arXiv 2606.31522: "A Benchmark for Longitudinal Psychometric
+  Stability of Autonomous Financial Agents"). A benchmark-first paper would be read as its second edition, and
+  section 4.6 shows which of its claims survive.
+
+**What the build produced that other studies can use.** These are results in their own right, and none is in the
+paper's plan yet. Each was checked at the line given.
+
+| finding | figure and n | source |
+|---|---|---|
+| A mixed model with seeds nested in models rejects a true null far too often once the arm effect varies by model | 36 to 58 % of datasets, 300 per condition | `H` l.840 |
+| Correcting for multiplicity within a cell only is not enough | a false-discovery rate of 0.431 on 36 tests and 0.996 on 360, over 5,000 replications | `H` l.846 |
+| Common nulls for a trend within a run reject too often | 7.1, 11.9 and 12.0 % at a nominal 5 %; a path-level sign flip 4.3 % | `H` l.848 |
+| Stylised-fact estimators are biased on 200-day windows | the sample excess kurtosis of a t(5) has median 1.77 for a true 6.0; the Hill index reads 3.19 on a t(4) tail (400 replications) | `H` l.715 |
+| A distance criterion can have no size | at 200 paths it passes a sample drawn from the reference itself 2 to 8 % of the time, and 94 % at 500 | `H` l.721 |
+| A fixed start price is an answer key | with the start fixed at 100 the price level predicts the mispricing, R² near 0.3 at day 200 under a 150-day half-life | `H` l.396 |
+| The null for "R² added by a feature set" sits below zero | all 40 permutation draws negative, so a margin built on it cannot be passed | `H` l.737 |
+| A published model's units | the Franke–Westerhoff model reproduces its paper's coverage at a price scale of 1 (10.0 % [6.6, 14.9] against 10.1) and gives 0.0 % at 100, over 200 runs | `H` l.441 |
+| Asked for a valuation, LLMs read it off one field | five models at chance (0.475 to 0.530 on 200 probes); 93 to 99 % of answers follow "over-valued if the price is above the analyst estimate" | `H` l.864 |
+| A mandate-adherence market need not reward reading it | checkpoint 16A, above | `V/PHASE_6_REPORT.md` l.479–493 |
+
+**The position as revised.** The paper is a registered study of what a standing mandate does to an LLM trading
+agent. It makes three contributions.
+1. **The account, which leads.** Mandate overshoot: what a mandate in words does, why, and what prevents it
+   (section 6.2, unchanged).
+2. **The programme.** Eleven experiments registered before they ran or were read; 56 predictions hold, 13 fail and
+   4 are degenerate, and each failure is reported. It carries framing B of section 6.1, the mandate against the
+   persona description, and the two negative results. The statistics were chosen by simulation before any contrast
+   was read.
+3. **The instrument.** An audited synthetic market, claimed as a measurement instrument with its limits stated,
+   and tested against its own fitted parameters in 103,680 runs.
+
+Every one of the eleven experiments has a named place (guide sections 3 and 4.3).
+
+**Two outputs, not one.** The ten phases do not fit in a conference paper's appendix: the history document is 63
+pages. The recommendation is a companion technical report on the instrument, cited by the paper. A full methods
+paper on building and auditing such a market is a third course. Its material would be the table above and the
+audit, not realism.
+
+**Where each framing has precedent** (the agents' reading, except where a quote is given).
+- **Finding first, the environment as one contribution:** "LLMs Get Lost In Multi-Turn Conversation" (Laban et
+  al.), where the simulation environment is the method, and "The Illusion of Thinking". The second drew a published
+  comment attacking its testbed, so the instrument's validation has to be visible even when the finding leads.
+- **Instrument first, findings after:** FINSABER and DeepFund in finance, on dataset-and-benchmark tracks.
+- **Venues.** The NeurIPS 2026 Evaluations and Datasets track names "Data generators and reinforcement learning
+  environments" in its scope and requires hosting, documentation and executable code at submission. ICAIF 2026
+  allowed eight pages and "will not accept any supplementary materials/appendices". Both passages were checked on
+  the official pages.
+
+**What would let the instrument carry more.**
+1. **A registered comparison of the fitted market with an unfitted one, through the agents.** If behaviour differs,
+   the calibration matters and can be claimed. If it does not, the finding is shown to be independent of the
+   market, which is a stronger statement about the finding. It needs the lead's approval.
+2. **Read the direction term D.** Tabulated for this memo from E1's nine per-model contrast tables (derived): at
+   θ = 0.05 the conservative persona has 11 claims in 36 cells, 3 up and 8 down, and the aggressive has 24, 17 up
+   and 7 down. Higher is worse.
+3. **Close the loose ends above**, and count the parameters by label from the parameter files. No file states that
+   count.
+
+**Checked directly for this section.**
+- In the repository: checkpoint 16A's definition and tables, decision D17, the calibration report's checklist and
+  gates, the in-force parameter table, the history's lines cited above, E5's registration, predictions and
+  analyser, the freeze manifest, and the commit dates of the E2 to E5 registrations.
+- Outside it: 19 arXiv records, 12 quoted passages in five full texts, and five passages on the NeurIPS and ICAIF
+  call pages.
+- **The agents' reading, not re-checked:** the 33-row table of instruments apart from the passages quoted, the
+  venue of each precedent, and the environment inventory's count of parameters by label.
 
 ## 7. Experiments
 
@@ -1195,6 +1367,27 @@ text. "Agents' reading" means nothing was checked directly. Further neighbours a
 | Khetan and Balasubramanian, "Thin Evidence, Thick Priors: How Language Models Substitute Identity for Missing Financial Facts" | arXiv 2610.07798, 6 Oct 2026; on the ICAIF 2026 list under a new title by the agents' reading | arXiv |
 | Huang, Li, Yu and Kong, "RISCTrade: A Dynamic Multi-Market Benchmark for Risk-Mandate Compliance of Large Language Models in Closed-Loop Trading" | ICIC 2026, Lecture Notes in Computer Science, pp. 360–370, 14 Jul 2026; DOI 10.1007/978-981-92-3400-4_30 | Crossref record only. **Not read** |
 
+### Added on the evening of 5 December: instruments, memorised history and registration
+
+Found by a research agent for section 6.5. The last column reads as in the table above.
+- FORESIGHT-9, Xue, TradeGauntlet, KTD-Fin, Zhang's audit and Laban et al. are already listed in this section.
+  Passages of the first three and of Laban et al. were found in their full texts on 5 December.
+- Further rows are in `docs/reviews/position_dec2026/instrument_literature.md`.
+
+| work | record | checked directly |
+|---|---|---|
+| Lopez-Lira, Tang and Zhu, "The Memorization Problem: Can We Trust LLMs' Economic Forecasts?" | arXiv 2504.14765, 20 Apr 2025; version 2, 15 Dec 2025 | arXiv; quote |
+| Li, Zeng, Xing, Xu et al. (5), "Profit Mirage: Revisiting Information Leakage in LLM-based Financial Agents" | arXiv 2510.07920, 9 Oct 2025 | arXiv, abstract |
+| Li, Kim, Cucuringu and Ma, "Can LLM-based Financial Investing Strategies Outperform the Market in Long Run?" (FINSABER) | arXiv 2505.07078, 11 May 2025; version 6, 26 Jun 2026; KDD 2026 by the agents' reading | arXiv, abstract |
+| Li, Shi, Wang, Duan et al. (10), "Time Travel is Cheating: Going Live with DeepFund for Real-Time Fund Investment Benchmarking" | arXiv 2505.11065, 16 May 2025; NeurIPS 2025 by the agents' reading | arXiv, abstract |
+| Li, Liu, Liu, Fang et al. (7), "MarS: a Financial Market Simulation Engine Powered by Generative Foundation Model" | arXiv 2409.07486, 4 Sep 2024; ICLR 2025 by the agents' reading | arXiv |
+| Cao, Wang, Wei, Zhang et al. (10), "Shared Perception, Individual Decisions: A Controllable and Scalable Financial Market Simulation" | arXiv 2611.18613; version 2, 29 Nov 2026 | arXiv |
+| Saxena, Pangallo, Hommes, Caccioli et al. (5), "Machine Spirits: Speculation and Adaptation of LLM Agents in Asset Markets" | arXiv 2604.18602, 9 Apr 2026; version 2 | arXiv |
+| Vaccaro, "Preregistration for Experiments with AI Agents" | arXiv 2606.11217, 3 May 2026 | arXiv |
+| The public v1 preprint of this project, "FinPersona-Bench: A Benchmark for Longitudinal Psychometric Stability of Autonomous Financial Agents" | arXiv 2606.31522, 30 Jun 2026; version 2, 1 Jul 2026 | arXiv |
+| NeurIPS 2026, call for the Evaluations and Datasets track | neurips.cc/Conferences/2026/CallForEvaluationsDatasets | page; quote |
+| ICAIF 2026, call for papers | icaif2026.org/call-for-papers.html | page; quote |
+
 ## 9. Corrections for other documents
 
 Found while preparing this memo. None of these files was edited.
@@ -1238,6 +1431,10 @@ Found while preparing this memo. None of these files was edited.
   directly afterwards: 37 arXiv records and 15 quoted passages, the Crossref record of RISCTrade, and the v1 paper's
   own wording in `docs/paper/paper_text_april.txt`. Everything else in section 5.5 is the agents' reading and is
   marked so.
+- **The widening of the evening of 5 December** (section 6.5) was made with two research agents, one on the
+  environment programme's record and one on competing instruments. Checked directly afterwards: the files and
+  lines cited in section 6.5, 19 arXiv records, 12 quoted passages in five full texts and two venue calls. The
+  33-row table of instruments and the count of parameters by label are the agents' reading.
 - **Derived for this memo:** the cash-share contrasts, the corner shares and the band-placement approximation
   (section 4.1); the pooled
   minimum detectable effects (section 4.3); the per-persona E6 means (section 7); the classification of E7's

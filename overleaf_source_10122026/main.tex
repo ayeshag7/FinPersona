@@ -98,9 +98,12 @@
 \newcommand{\Overshoot}{Mandate overshoot\xspace}
 \newcommand{\OvershootTitle}{Mandate Overshoot\xspace}   % in title case, for headings
 
-% The instrument has no proper name yet (decision 7). Until it has one the text says "the market" or
-% "the instrument". When it is named, define \ourbench here with \xspace and use it everywhere.
-% \newcommand{\ourbench}{\textsc{Name}\xspace}
+% The benchmark's name, as the abstract introduces it and the title gives it. The body still says
+% "the market" or "the instrument" (decision 7 is open); where it names the benchmark, it uses this.
+% The \mbox keeps the name from breaking at its hyphen at the end of a line.
+\newcommand{\ourbench}{\mbox{\textsc{FinPersona-Bench}}\xspace}
+% The other works' names in small caps are never hyphenated either.
+\hyphenation{PortBench OpenPM THEATRON FinMem}
 
 % The public preprint of this title is the team's own earlier release of this same project, which the
 % paper continues with more work (the lead's decision; guide section 7, decisions 4 and 7): it keeps the

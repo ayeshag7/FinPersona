@@ -1,0 +1,735 @@
+[
+ {
+  "key": "menon2026inherited",
+  "arxiv_id": "2603.03258",
+  "arxiv_title": "Inherited Goal Drift: Contextual Pressure Can Undermine Agentic Goals",
+  "arxiv_latest_version": "v1, 3 Mar 2026",
+  "title_matches_bib": true,
+  "status": "workshop_only",
+  "workshop_versions": [
+   {
+    "workshop": "Lifelong Agents: Learning, Aligning, Evolving",
+    "host": "ICLR 2026",
+    "form": "poster",
+    "record": "https://iclr.cc/virtual/2026/10012476",
+    "openreview": "https://openreview.net/forum?id=r5qVTotjgH (venue 'LLA 2026 Poster', ICLR.cc/2026/Workshop/LLA)"
+   },
+   {
+    "workshop": "Agents in the Wild: Safety, Security, and Beyond",
+    "host": "ICLR 2026",
+    "form": "poster",
+    "record": "https://www.iclr.cc/virtual/2026/10016256",
+    "openreview": "https://openreview.net/forum?id=pR3vthze2K (venue 'ICLR 2026 AIWILD', ICLR.cc/2026/Workshop/AIWILD)"
+   }
+  ],
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2603.03258)",
+    "shows": "comment: '22 pages, 7 figures. Accepted at ICLR 2026 Lifelong Agents Workshop'; journal-ref: none; DOI: none; latest version v1"
+   },
+   {
+    "url": "https://iclr.cc/virtual/2026/10012476",
+    "shows": "poster in the ICLR 2026 workshop 'Lifelong Agents: Learning, Aligning, Evolving'; not a main-conference paper"
+   },
+   {
+    "url": "https://www.iclr.cc/virtual/2026/10016256",
+    "shows": "poster in the ICLR 2026 workshop 'Agents in the Wild: Safety, Security, and Beyond'"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=Inherited+Goal+Drift%3A+Contextual+Pressure+Can+Undermine+Agentic+Goals&content=title&type=terms&limit=10",
+    "shows": "two records with this exact title: 'LLA 2026 Poster' (ICLR.cc/2026/Workshop/LLA) and 'ICLR 2026 AIWILD' (ICLR.cc/2026/Workshop/AIWILD); no conference or journal record"
+   },
+   {
+    "url": "https://api.openalex.org/works/doi:10.48550/arXiv.2603.03258",
+    "shows": "type 'preprint'; the only location is arXiv"
+   },
+   {
+    "url": "https://api.crossref.org/works?query.title=Inherited+Goal+Drift%3A+Contextual+Pressure+Can+Undermine+Agentic+Goals&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+    "shows": "no record with this title"
+   }
+  ],
+  "notes": "Two ICLR 2026 workshop posters; no main-track or journal version found. The arXiv comment names only the Lifelong Agents workshop. I did not check whether either workshop is archival. The ICLR pages give no city.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request.",
+   "Semantic Scholar not checked: HTTP 429 (rate limit) on every attempt."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "gamage2026omission",
+  "arxiv_id": "2604.20911",
+  "arxiv_title": "Omission Constraints Decay While Commission Constraints Persist in Long-Context LLM Agents",
+  "arxiv_latest_version": "v1, 22 Apr 2026",
+  "title_matches_bib": true,
+  "status": "workshop_only",
+  "workshop_versions": [
+   {
+    "workshop": "The Second Workshop on Agents in the Wild: Safety, Security, and Beyond",
+    "host": "ICML 2026",
+    "form": "poster",
+    "record": "https://icml.cc/virtual/2026/67826",
+    "openreview": "https://openreview.net/forum?id=kUqMGAl0bR (venue 'ICML 2026 AIWILD', ICML.cc/2026/Workshop/AIWILD)"
+   }
+  ],
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2604.20911)",
+    "shows": "comment: '19 pages, 5 figures. Includes evaluation framework for replication and 4,416-trial dataset'; journal-ref: none; DOI: none; latest version v1"
+   },
+   {
+    "url": "https://icml.cc/virtual/2026/67826",
+    "shows": "'Poster in Workshop: The Second Workshop on Agents in the Wild: Safety, Security, and Beyond'; no PMLR link for the paper"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=Omission+Constraints+Decay+While+Commission+Constraints+Persist+in+Long-Context+LLM+Agents&content=title&type=terms&limit=10",
+    "shows": "'ICML 2026 AIWILD' (ICML.cc/2026/Workshop/AIWILD), forum kUqMGAl0bR; the other hit, EyD24HDOfo, is an imported arXiv record (OpenReview.net/Archive)"
+   },
+   {
+    "url": "https://api.openalex.org/works/doi:10.48550/arXiv.2604.20911",
+    "shows": "type 'preprint'; the only location is arXiv"
+   },
+   {
+    "url": "https://api.crossref.org/works?query.title=Omission+Constraints+Decay+While+Commission+Constraints+Persist+in+Long-Context+LLM+Agents&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+    "shows": "no record with this title"
+   }
+  ],
+  "notes": "New since the bib comment: an ICML 2026 workshop poster. The arXiv record does not mention it. No main-track or journal version found. I did not check whether the workshop is archival.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request.",
+   "Semantic Scholar not checked: HTTP 429 (rate limit) on every attempt."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "dongre2025drift",
+  "arxiv_id": "2510.07777",
+  "arxiv_title": "Drift No More? Context Equilibria in Multi-Turn LLM Interactions",
+  "arxiv_latest_version": "v2, 21 Nov 2025 (the bib comment says version 1, 9 October 2025)",
+  "title_matches_bib": true,
+  "status": "workshop_only",
+  "workshop_versions": [
+   {
+    "workshop": "AAAI 2026 Workshop on Trust and Control in Agentic AI (TrustAgent)",
+    "host": "AAAI 2026",
+    "form": "poster (OpenReview); listed as paper 38 on the workshop's page",
+    "date": "27 January 2026",
+    "address": "Singapore (the workshop page: 'at the Expo in Singapore')",
+    "record": "https://trustagenticai.github.io/AAAI2026/paper.html",
+    "openreview": "https://openreview.net/forum?id=I4cgUll3Qr (venue 'AAAI 2026 TrustAgent Workshop Poster', AAAI.org/2026/Workshop/TrustAgent)"
+   },
+   {
+    "workshop": "MSLD 2026",
+    "host": null,
+    "form": "poster",
+    "record": null,
+    "openreview": "https://openreview.net/forum?id=LEUv8t5YMw (venue 'MSLD 2026 Poster', MSLD/2026/Meeting); not opened"
+   }
+  ],
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2510.07777)",
+    "shows": "comment: none; journal-ref: none; DOI: none; latest version v2"
+   },
+   {
+    "url": "https://trustagenticai.github.io/AAAI2026/",
+    "shows": "'AAAI 2026 Workshop on Trust and Control in Agentic AI', January 27, 2026, at the Expo in Singapore"
+   },
+   {
+    "url": "https://trustagenticai.github.io/AAAI2026/paper.html",
+    "shows": "accepted papers: 'Drift No More? Context Equilibria in Multi-Turn LLM Interactions' [PDF](AAAI-Workshop/38.pdf); page line 'Published: 27 Jan 2026 · Trustworthy Agentic AI @ AAAI 2026'; nothing on archival status"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=Drift+No+More%3F+Context+Equilibria+in+Multi-Turn+LLM+Interactions&content=title&type=terms&limit=10",
+    "shows": "'AAAI 2026 TrustAgent Workshop Poster' (I4cgUll3Qr), 'MSLD 2026 Poster' (LEUv8t5YMw), and the CoRR 2025 mirror; no conference or journal record"
+   },
+   {
+    "url": "https://api.datacite.org/dois/10.48448/j7cn-az56",
+    "shows": "Underline Science record, resourceType 'Conference talk', available 2026-01-06; no event named"
+   },
+   {
+    "url": "https://api.openalex.org/works/doi:10.48550/arXiv.2510.07777",
+    "shows": "the DOI record has arXiv only; a title search also finds the Underline talk (10.48448/j7cn-az56), type 'other'"
+   }
+  ],
+  "notes": "The workshop PDF (trustagenticai.github.io/AAAI2026/AAAI-Workshop/38.pdf) is the paper itself with no venue header. The workshop page says nothing about proceedings. I could not open the Underline page (404). I did not look into MSLD 2026 beyond the OpenReview venue label.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request.",
+   "Semantic Scholar not checked: HTTP 429 (rate limit) on every attempt."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "ding2026contextecho",
+  "arxiv_id": "2605.24279",
+  "arxiv_title": "ContextEcho: A Benchmark for Persona Drift in Long Agentic-Coding Sessions",
+  "arxiv_latest_version": "v3, 29 Oct 2026",
+  "title_matches_bib": true,
+  "status": "none_found",
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2605.24279)",
+    "shows": "comment: none; journal-ref: none; DOI: none; latest version v3"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=ContextEcho%3A+A+Benchmark+for+Persona+Drift+in+Long+Agentic-Coding+Sessions&content=title&type=terms&limit=10",
+    "shows": "a record with this exact title: venue 'ICLR 2027 Conference Submission' (ICLR.cc/2027/Conference/Submission), forum geTr6F4o1U; no decision shown"
+   },
+   {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2605.24279?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+    "shows": "venue 'arXiv.org'; journal 'ArXiv'"
+   },
+   {
+    "url": "https://api.openalex.org/works/doi:10.48550/arXiv.2605.24279",
+    "shows": "type 'preprint'; the only location is arXiv"
+   },
+   {
+    "url": "https://api.crossref.org/works?query.title=ContextEcho%3A+A+Benchmark+for+Persona+Drift+in+Long+Agentic-Coding+Sessions&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+    "shows": "no record with this title"
+   }
+  ],
+  "notes": "Under review at ICLR 2027 per OpenReview. That confirms the memo's 'under review at ICLR 2027', which could not be checked on 5 December. The submission is anonymous, so the match rests on the identical title. Keep it as a preprint.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "fraile2026persona",
+  "arxiv_id": "2610.01490",
+  "arxiv_title": "The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents",
+  "arxiv_latest_version": "v1, 1 Oct 2026",
+  "title_matches_bib": true,
+  "status": "none_found",
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2610.01490)",
+    "shows": "comment: '10 pages, 5 figures'; journal-ref: none; DOI: none; latest version v1"
+   },
+   {
+    "url": "https://arxiv.org/html/2610.01490v1",
+    "shows": "the source sets '\\workshoptitle' to 'Interpreting Agent Behavior (IAB) Workshop at NeurIPS 2026'. The PDF (https://arxiv.org/pdf/2610.01490v1) prints 'Preprint.' and names no workshop. This is the author's statement, not a venue record"
+   },
+   {
+    "url": "https://iab-agents.github.io/accepted-papers/",
+    "shows": "the site's own data (assets/styles-CKwikrjN.js, assets/acceptedPapers-CuO-IVmo.js) list 125 accepted papers in the Main and Competition tracks; none has this title or abstract. The author's name appears only in the reviewer/committee list"
+   },
+   {
+    "url": "https://iab-agents.github.io/",
+    "shows": "'The workshop is non-archival'; 'Decisions are out!' (Sep 29, 2026); accepted papers posted Nov 30, 2026"
+   },
+   {
+    "url": "https://neurips.cc/virtual/2026/workshop/137495",
+    "shows": "the IAB workshop page (Dec 11, 2026, Sydney) lists no papers"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=The+Persona+Is+Still+There%2C+but+Who+Is+Speaking%3F+Latent+Identity+Reversion+in+Persistent+AI+Agents&content=title&type=terms&limit=10",
+    "shows": "no record with this title"
+   },
+   {
+    "url": "https://api.openalex.org/works/doi:10.48550/arXiv.2610.01490",
+    "shows": "type 'preprint'; the only location is arXiv"
+   }
+  ],
+  "notes": "The bib comment says the header names the IAB workshop. It does, in the arXiv HTML. But the workshop's own accepted list does not include the paper. Even if it had been accepted, IAB is non-archival, so there would be no workshop version to cite. Keep it as a preprint, and do not name the workshop in the citation.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request.",
+   "Semantic Scholar not checked: HTTP 429 (rate limit) on every attempt."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "leins2026prompting",
+  "arxiv_id": "2609.24532",
+  "arxiv_title": "Prompting Against Persona Drift: Comparing Intervention Timing and Content in LLM-Simulated Conversations",
+  "arxiv_latest_version": "v1, 21 Sep 2026",
+  "title_matches_bib": true,
+  "status": "none_found",
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2609.24532)",
+    "shows": "comment: none; journal-ref: none; DOI: none; latest version v1"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=Prompting+Against+Persona+Drift%3A+Comparing+Intervention+Timing+and+Content+in+LLM-Simulated+Conversations&content=title&type=terms&limit=10",
+    "shows": "no record with this title"
+   },
+   {
+    "url": "https://api.openalex.org/works/doi:10.48550/arXiv.2609.24532",
+    "shows": "type 'preprint'; the only location is arXiv"
+   },
+   {
+    "url": "https://api.crossref.org/works?query.title=Prompting+Against+Persona+Drift%3A+Comparing+Intervention+Timing+and+Content+in+LLM-Simulated+Conversations&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+    "shows": "no record with this title"
+   },
+   {
+    "url": "web search (exact title)",
+    "shows": "only the arXiv record and its mirrors"
+   }
+  ],
+  "notes": "",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request.",
+   "Semantic Scholar not checked: HTTP 429 (rate limit) on every attempt."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "xiao2026chameleon",
+  "arxiv_id": "2604.24698",
+  "arxiv_title": "The Chameleon's Limit: Investigating Persona Collapse and Homogenization in Large Language Models",
+  "arxiv_latest_version": "v2, 16 Oct 2026",
+  "title_matches_bib": true,
+  "status": "workshop_only",
+  "workshop_versions": [
+   {
+    "workshop": "Grounded User Simulation for Model Evaluation and Training: Diversity, Fidelity, and Validity (UserSim)",
+    "host": "NeurIPS 2026",
+    "form": "poster",
+    "record": "https://neurips.cc/virtual/2026/169197",
+    "openreview": "https://openreview.net/forum?id=oV6NzEJ23N (venue 'UserSim NeurIPS 2026', NeurIPS.cc/2026/Workshop/UserSim)",
+    "title_at_workshop": "The Chameleon's Limit: Investigating Persona Collapse and Homogenization in LLMs"
+   }
+  ],
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2604.24698)",
+    "shows": "comment: none; journal-ref: none; DOI: none; latest version v2"
+   },
+   {
+    "url": "https://neurips.cc/virtual/2026/169197",
+    "shows": "'Poster in Workshop: Grounded User Simulation for Model Evaluation and Training: Diversity, Fidelity, and Validity'; title '...Homogenization in LLMs'"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=The+Chameleon%27s+Limit%3A+Investigating+Persona+Collapse+and+Homogenization+in+Large+Language+Models&content=title&type=terms&limit=10",
+    "shows": "'UserSim NeurIPS 2026' (NeurIPS.cc/2026/Workshop/UserSim), forum oV6NzEJ23N, and a CoRR 2026 mirror (6u5cMr9XaM); no conference or journal record"
+   },
+   {
+    "url": "https://api.openalex.org/works/doi:10.48550/arXiv.2604.24698",
+    "shows": "type 'preprint'; the only location is arXiv"
+   },
+   {
+    "url": "https://api.crossref.org/works?query.title=The+Chameleon%27s+Limit%3A+Investigating+Persona+Collapse+and+Homogenization+in+Large+Language+Models&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+    "shows": "no record with this title"
+   }
+  ],
+  "notes": "The workshop version ends 'in LLMs' where arXiv and the bib have 'in Large Language Models'. I did not check whether the workshop is archival. No main-track or journal version found.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request.",
+   "Semantic Scholar not checked: HTTP 429 (rate limit) on every attempt."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "michailidis2026from",
+  "arxiv_id": "2610.16498",
+  "arxiv_title": "From Caricature to Collective Artifact: How Persona Construction Drives Polarization in Generative Social Simulations",
+  "arxiv_latest_version": "v1, 12 Oct 2026",
+  "title_matches_bib": true,
+  "status": "none_found",
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2610.16498)",
+    "shows": "comment: '17 pages'; journal-ref: none; DOI: none; latest version v1"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=From+Caricature+to+Collective+Artifact%3A+How+Persona+Construction+Drives+Polarization+in+Generative+Social+Simulations&content=title&type=terms&limit=10",
+    "shows": "no record with this title"
+   },
+   {
+    "url": "https://api.openalex.org/works/doi:10.48550/arXiv.2610.16498",
+    "shows": "type 'preprint'; the only location is arXiv"
+   },
+   {
+    "url": "https://api.crossref.org/works?query.title=From+Caricature+to+Collective+Artifact%3A+How+Persona+Construction+Drives+Polarization+in+Generative+Social+Simulations&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+    "shows": "no record with this title"
+   },
+   {
+    "url": "https://pure.uva.nl/ws/files/316376646/_C_MAS_Challenge_of_Realistic_Personas_in_Social_Network_Simulations_1_.pdf",
+    "shows": "a DIFFERENT paper: 'The Challenge of Realistic Personas in Generative Agent-Based Modeling' (8 pp.), 'Published in C-MAS 2026: The 4th International Workshop on Citizen-Centric Multiagent Systems', '(in press)'"
+   }
+  ],
+  "notes": "Not a version of this work, but worth knowing: an 8-page workshop paper by two of its three authors (Michailidis and Santos) reports a persona-ablation study of social-link formation, under a different title, at C-MAS 2026 (in press, per the University of Amsterdam repository). Its title, author list and length differ from the arXiv paper, so it is not a published version of it.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request.",
+   "Semantic Scholar not checked: HTTP 429 (rate limit) on every attempt."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "buakhaw2025deflander",
+  "arxiv_id": "2510.13586",
+  "arxiv_title": "Deflanderization for Game Dialogue: Balancing Character Authenticity with Task Execution in LLM-based NPCs",
+  "arxiv_latest_version": "v3, 26 Oct 2025 (the bib comment says version 1, 15 October 2025)",
+  "title_matches_bib": true,
+  "status": "workshop_only",
+  "workshop_versions": [
+   {
+    "workshop": "Wordplay: When Language Meets Games (5th Wordplay workshop), CPDC 2025 session",
+    "host": "EMNLP 2025",
+    "form": "poster paper; non-archival",
+    "date": "9 November 2025",
+    "address": "Suzhou, China (Hybrid) (from the ACL Anthology volume record)",
+    "record": "https://wordplay-workshop.github.io/modern",
+    "pdf": "https://wordplay-workshop.github.io/pdfs/37.pdf"
+   }
+  ],
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2510.13586)",
+    "shows": "comment: none; journal-ref: none; DOI: none; latest version v3"
+   },
+   {
+    "url": "https://wordplay-workshop.github.io/modern",
+    "shows": "Accepted Papers > Poster Papers: 'Deflanderization for Game Dialogue: Balancing Character Authenticity with Task Execution in LLM-based NPCs' (pdfs/37.pdf)"
+   },
+   {
+    "url": "https://wordplay-workshop.github.io/faq",
+    "shows": "'non-archival' ... 'Accepted papers will be posted on the workshop website but will not appear in the EMNLP proceedings'"
+   },
+   {
+    "url": "https://aclanthology.org/volumes/2025.wordplay-1/",
+    "shows": "'Proceedings of the 5th Wordplay: When Language meets Games Workshop (Wordplay 2025)', Address: Suzhou, China (Hybrid); the volume holds only the front matter (2025.wordplay-1.0)"
+   },
+   {
+    "url": "https://aclanthology.org/2025.wordplay-1.pdf",
+    "shows": "14-page front matter; the program lists the paper under '13:45 - 14:45 Common-sense Persona-Grounded Dialogue Challenge (CPDC) 2025', Sunday, November 9, 2025"
+   },
+   {
+    "url": "https://api.datacite.org/dois/10.48448/4t5v-zf95",
+    "shows": "Underline Science record, resourceType 'Conference talk', available 2025-10-25"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=Deflanderization+for+Game+Dialogue%3A+Balancing+Character+Authenticity+with+Task+Execution+in+LLM-based+NPCs&content=title&type=terms&limit=10",
+    "shows": "only the CoRR 2025 mirror (LrLrug9mZr)"
+   }
+  ],
+  "notes": "A CPDC 2025 competition report presented at a non-archival workshop. There is no anthology paper, so the arXiv citation stands. At most add a note that it was presented at Wordplay 2025.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request.",
+   "Semantic Scholar not checked: HTTP 429 (rate limit) on every attempt."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "bajrami2026robot",
+  "arxiv_id": "2609.07288",
+  "arxiv_title": "How Long Until Your Robot Ignores You? A Safety Benchmark for LLM Orchestrators in Human-Humanoid Collaboration",
+  "arxiv_latest_version": "v1, 7 Sep 2026",
+  "title_matches_bib": true,
+  "status": "accepted_not_confirmed",
+  "acceptance_confirmed_by_venue_program": true,
+  "venue_if_published": {
+   "type": "inproceedings",
+   "booktitle": "2026 IEEE International Conference on Cyborg and Bionic Systems (CBS)",
+   "booktitle_source": "the conference's own site; no proceedings record exists yet to confirm the volume title",
+   "series": "CBS~'26",
+   "address": "Munich, Germany",
+   "year": "2026",
+   "pages": null,
+   "doi": null,
+   "program_slot": "Tuesday 8 September 2026, session Tu4T1 'Human-Robot Interaction' (Regular Session, Forum 1), 13:30-15:00, paper Tu4T1.1"
+  },
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2609.07288)",
+    "shows": "comment: '8 pages, CBS 2026'; journal-ref: none; DOI: none; latest version v1"
+   },
+   {
+    "url": "https://ras.papercept.net/conferences/scripts/rtf/CBS26_ContentListWeb_3.html",
+    "shows": "'CBS 2026 Program | Tuesday September 8, 2026' ... 'Tu4T1 Regular Session, Forum 1 ... Human-Robot Interaction ... 13:30-15:00, Paper Tu4T1.1 How Long Until Your Robot Ignores You? a Safety Benchmark for LLM Orchestrators in Human-Humanoid Collaboration'"
+   },
+   {
+    "url": "https://attend.ieee.org/cbs-2026",
+    "shows": "'2026 IEEE International Conference on Cyborg and Bionic Systems (CBS)', September 6th-8th 2026, Munich, Germany; nothing on proceedings"
+   },
+   {
+    "url": "https://api.crossref.org/works?query.bibliographic=IEEE+International+Conference+on+Cyborg+and+Bionic+Systems&filter=from-pub-date%3A2026-06-01&rows=100",
+    "shows": "no '2026 IEEE International Conference on Cyborg and Bionic Systems (CBS)' container; the 2025 volume is indexed ('2025 IEEE ... (CBS)', published 2025-10-17)"
+   },
+   {
+    "url": "https://api.crossref.org/works?query.title=How+Long+Until+Your+Robot+Ignores+You%3F+A+Safety+Benchmark+for+LLM+Orchestrators+in+Human-Humanoid+Collaboration&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+    "shows": "no record with this title"
+   }
+  ],
+  "notes": "The conference's own program confirms the paper was accepted and scheduled; that page is headed 'tentative and subject to change'. No proceedings record (IEEE Xplore DOI, pages) existed in Crossref on 13 Dec 2026, so it is not 'published' under the rule. Re-check before the bibliography is frozen. The program spells the second author 'El-Shamouty'; arXiv and the bib have 'Elshamouty'.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request.",
+   "Semantic Scholar not checked: HTTP 429 (rate limit) on every attempt."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "yu2023finmem",
+  "arxiv_id": "2311.13743",
+  "arxiv_title": "FinMem: A Performance-Enhanced LLM Trading Agent with Layered Memory and Character Design",
+  "arxiv_latest_version": "v2, 3 Dec 2023",
+  "title_matches_bib": true,
+  "status": "published",
+  "type": "article",
+  "journal": "IEEE Transactions on Big Data",
+  "series": null,
+  "volume": "11",
+  "number": "6",
+  "pages": "3443--3459",
+  "address": null,
+  "year": "2025",
+  "doi": "10.1109/TBDATA.2025.3593370",
+  "url": "https://ieeexplore.ieee.org/document/11112648/",
+  "published_title": "FinMem: A Performance-Enhanced LLM Trading Agent With Layered Memory and Character Design",
+  "other_versions": [
+   {
+    "venue": "Proceedings of the AAAI Symposium Series, vol. 3, no. 1 (AAAI 2024 Spring Symposia per the dblp key conf/aaaiss/YuLCJLZLSK24)",
+    "pages": "595--597",
+    "date": "2024-05-20",
+    "doi": "10.1609/aaaiss.v3i1.31290",
+    "authors": 9
+   },
+   {
+    "venue": "ICLR 2024 Workshop on Large Language Models for Agents (poster)",
+    "record": "https://iclr.cc/virtual/2024/22156",
+    "openreview": "https://openreview.net/forum?id=sstfVOwbiG (venue 'LLMAgents @ ICLR 2024 Poster')"
+   }
+  ],
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2311.13743)",
+    "shows": "comment: none; journal-ref: none; DOI: none; latest version v2"
+   },
+   {
+    "url": "https://api.crossref.org/works/10.1109/tbdata.2025.3593370",
+    "shows": "journal-article; 'IEEE Transactions on Big Data' (IEEE Trans. Big Data); volume 11; issue 6; page 3443-3459; published-print 2025-12; publisher IEEE; primary URL https://ieeexplore.ieee.org/document/11112648/; 8 authors"
+   },
+   {
+    "url": "https://doi.org/10.1109/TBDATA.2025.3593370",
+    "shows": "302 to https://ieeexplore.ieee.org/document/11112648/. The IEEE Xplore page returned an empty 202 to both fetchers (bot protection), so the landing page itself was not read"
+   },
+   {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2311.13743?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+    "shows": "venue 'IEEE Transactions on Big Data'; journal volume 11, pages 3443-3459; DOI 10.1109/TBDATA.2025.3593370; title with 'With'"
+   },
+   {
+    "url": "https://api.openalex.org/works?filter=title.search%3AFinMem++A+Performance-Enhanced+LLM+Trading+Agent+with+Layered+Memory+and+Character+Design&per-page=10",
+    "shows": "an 'article' in IEEE Transactions on Big Data, dated 2025-08-04, DOI 10.1109/tbdata.2025.3593370"
+   },
+   {
+    "url": "https://api.crossref.org/works/10.1609/aaaiss.v3i1.31290",
+    "shows": "'Proceedings of the AAAI Symposium Series', volume 3, issue 1, page 595-597, 2024-05-20, 9 authors"
+   },
+   {
+    "url": "https://iclr.cc/virtual/2024/22156",
+    "shows": "'Poster in Workshop: Workshop on Large Language Models for Agents'"
+   }
+  ],
+  "notes": "Cite the journal article. It has 8 authors to arXiv's 9: it drops Liu (seventh on arXiv) and puts Suchow before Zhang. The first three surnames are unchanged, so 'Yu and Li and Chen and others' still fits. The year is 2025: OpenAlex dates it 4 Aug 2025 (probably early access) and Crossref gives the December 2025 issue. The key 'yu2023finmem' and year 2023 no longer match. The bib says its quoted passage was found in arXiv v2; it has not been checked in the journal text. The bib's own convention keeps a volume or a number, not both. The AAAI Symposium Series item is 3 pages (595-597); I could not open its page (bot protection), so I have not confirmed what kind of item it is.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request."
+  ]
+ },
+ {
+  "key": "wang2026theatron",
+  "arxiv_id": "2611.11487",
+  "arxiv_title": "THEATRON: A Benchmark for Evaluating Persona Persistence in Long-Horizon LLM Decision-Making",
+  "arxiv_latest_version": "v1, 8 Nov 2026",
+  "title_matches_bib": true,
+  "status": "none_found",
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2611.11487)",
+    "shows": "comment: none; journal-ref: none; DOI: none; latest version v1"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=THEATRON%3A+A+Benchmark+for+Evaluating+Persona+Persistence+in+Long-Horizon+LLM+Decision-Making&content=title&type=terms&limit=10",
+    "shows": "no record with this title"
+   },
+   {
+    "url": "https://api.openalex.org/works/doi:10.48550/arXiv.2611.11487",
+    "shows": "type 'preprint'; the only location is arXiv"
+   },
+   {
+    "url": "https://api.crossref.org/works?query.title=THEATRON%3A+A+Benchmark+for+Evaluating+Persona+Persistence+in+Long-Horizon+LLM+Decision-Making&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+    "shows": "no record with this title"
+   },
+   {
+    "url": "web search (exact title)",
+    "shows": "only arXiv and aggregator mirrors"
+   }
+  ],
+  "notes": "",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request.",
+   "Semantic Scholar not checked: HTTP 429 (rate limit) on every attempt."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ },
+ {
+  "key": "chen2025financial",
+  "arxiv_id": "2508.21285",
+  "arxiv_title": "A Financial Brain Scan of the LLM",
+  "arxiv_latest_version": "v4, 4 Nov 2026",
+  "title_matches_bib": true,
+  "status": "none_found",
+  "evidence": [
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2508.21285)",
+    "shows": "comment: '82 pages'; journal-ref: none; DOI: none; latest version v4"
+   },
+   {
+    "url": "https://api.crossref.org/works/10.2139/ssrn.5412277",
+    "shows": "posted-content, group-title 'SSRN' (a working paper, not a publication)"
+   },
+   {
+    "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2508.21285?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+    "shows": "venue 'arXiv.org'; journal 'ArXiv'"
+   },
+   {
+    "url": "https://api.openalex.org/works/doi:10.48550/arXiv.2508.21285",
+    "shows": "type 'preprint'; locations: SSRN Electronic Journal (10.2139/ssrn.5412277, submittedVersion) and arXiv"
+   },
+   {
+    "url": "https://api2.openreview.net/notes/search?term=A+Financial+Brain+Scan+of+the+LLM&content=title&type=terms&limit=10",
+    "shows": "no record with this title"
+   },
+   {
+    "url": "web search (exact title, with 'forthcoming' and the names of the main finance journals)",
+    "shows": "only arXiv, RePEc/IDEAS mirrors and a seminar PDF; no journal record"
+   }
+  ],
+  "notes": "An SSRN working paper (abstract 5412277). The SSRN page returned 403 to the fetcher, so its 'forthcoming' field could not be read. No journal or proceedings record found.",
+  "not_checked": [
+   "DBLP (https://dblp.org/search/publ/api) not checked for any work: it served an Anubis bot challenge ('Access Denied') to every request."
+  ],
+  "type": null,
+  "journal": null,
+  "booktitle": null,
+  "series": null,
+  "volume": null,
+  "number": null,
+  "pages": null,
+  "address": null,
+  "year": null,
+  "doi": null,
+  "url": null,
+  "published_title": null
+ }
+]

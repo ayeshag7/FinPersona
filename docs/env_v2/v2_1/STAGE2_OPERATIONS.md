@@ -1812,3 +1812,29 @@ With the batch check's 10.34, E10 used 128.43 B200 GPU-hours against 144.92 proj
 
 The chain this section opened is complete. E10 and E11 used 158.07 B200 GPU-hours against 180.20 projected (0.88), and
 none of their jobs remains on the cluster.
+
+### 9 Dec: E10, E11 and the 19-21 Nov analysis archived to Hugging Face, ahead of a storage clean-up
+
+The group storage stood at 93 % of its quota, and nothing written after the 19 Nov transfer was on Hugging Face. At the
+user's word, everything of value written since was archived to the private dataset before anything is deleted.
+
+* **The filesystem hung first.** From about 17:00 UTC any path under the project's storage root stalled in
+  uninterruptible I/O, on login and compute nodes alike, while sibling directories answered in milliseconds; the login
+  node then closed the session. The read-only survey and inventory jobs waited 46 and 12 minutes for their first
+  `stat`, which returned `Input/output error`; every later call worked.
+* **What went up** (push `54858546`, CPU, 18:32-18:44 UTC; 93 files, 5.18 GiB, sent by a new script that skips files
+  already online at the same size, the 2 Nov exclusions and `outbox/pulls/`):
+  * `cluster_runs/{stated_bridge,stated,stated_twins,wording}/`: the 24 per-model archives of E10 and E11 and their
+    `MD5SUMS`, and the 31 per-task archives with their `.md5` files at `cluster_runs/` (81 split pieces excluded, as on
+    2 Nov). Every archive passed its `MD5SUMS` on the cluster first.
+  * `cluster_results/results_repo_s5_generated.tgz` (`repo_s5`'s `docs/env_v2/generated`: verify records, scored
+    blocks, the per-run script's files, ledgers) and `cluster_results/results_analysis_1119.tgz` (the outputs of the
+    E6 read, E3 steps, E7 unflagged, E6 decay and E1 crossed jobs, and the analysis clone's `generated`). Not packed:
+    logs, cluster scripts, `cluster_logs/`, the statsmodels overlay, code that is in git, pull pieces. No other clone's
+    `generated/` and nothing in `diag/` had changed since 19 Nov.
+  * `cluster_runs/MANIFEST.tsv` with the 19 Nov rows kept and the new files' rows added.
+* **Verified.** 94 of 94 files online with Hugging Face's sha256 equal to the local file's. Every run of the four trees
+  in `repo_s5` is inside an online archive: 1,680, 26,352, 5,856 and 12,960, each equal to its registration, 46,848 in
+  all and 0 missing. The dataset holds 8,563 files, 34.93 GiB, and is private.
+* **The token used** was the one placed on 12 Nov, still on the cluster; it authenticated, and it is for the account
+  holder to remove and revoke.

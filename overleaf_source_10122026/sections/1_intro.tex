@@ -2,85 +2,135 @@
 \section{Introduction}
 \label{sec:intro}
 
-% Numbers: tools/paper/paper_numbers.py (phrases_intro), from the facts of the results sections:
-% E10's frame for the corner shares of the four arms, the content and wording experiments, and the
-% history experiment. THEATRON's figures: the memo's sections 5.3 and 5.5, checked by LITERATURE.
-% [AR] marks a statement that rests on the literature agents' reading.
+% Structure (the authors, 15 Dec 2026), after their other paper's introduction: the problem, built
+% on the literature (trading agents under a persona and a mandate; two opposite ways to stray, with
+% opposite remedies); the gap (the benchmarks, and what they cannot show); the benchmark, only what
+% answers the gap; the contributions, which carry the findings. No result percentages here: they
+% belong to the results. Each cited work appears once, for one purpose. "LLMs" is not spelled out
+% (the authors' ruling, over WRITING_RULES rule 6).
+% The descriptions of other work follow sections/2_relatedwork.tex and appendices/related.tex, whose
+% "Following an instruction too far" paragraph builds on the over-refusal, FinMem and THEATRON work
+% cited here. [AR] marks a statement that rests on the literature agents' reading.
+% tools/paper/paper_numbers.py (phrases_intro) is not yet updated to this version.
 
-Agents built on large language models (LLMs) follow standing instructions over long horizons: a
-goal, a persona, a limit on risk.
-Most work on such agents asks whether they lose the instruction as the interaction grows, and the
-usual remedy restates it~\citep{arike2025goal, laban2026lost, li2024measuring, leins2026prompting}.
+% The first-page figure (16 Dec 2026): figs/first_page.pdf, drawn by
+% tools/paper/first_page_figure.py from the committed tables (the wording experiment's frame). A
+% key, the cash share as a strip of six cells with the three bands and the two extremes, over two
+% line graphs on the four prompts: the share of each persona's 1,440 runs at an extreme, and the
+% share inside its band. The key's cells have one length each, so it is in order but not to scale
+% (the authors' ruling, 16 Dec 2026: the bands evenly spaced); the caption does not say so. The key
+% is in percent, so the caption gives the extreme as 1% and 99% where the text says 0.01 and 0.99.
+% No aggressive run is at all cash and no conservative run at all stock under these prompts (the
+% script checks it), so "an extreme" needs no rule by persona. Under the numeric target all 4,320
+% runs lie in their bands (1,440 of 1,440 per persona). The caption is eight lines, its opening in
+% bold (the authors, 17 Dec 2026), and says that the key is not to scale. The average of "average at
+% most 1%" is over the run's 200 days, which the design section states. The figure, 3.60 in tall, is
+% referred to in the second contribution, beside the phenomenon's name: as a sentence of its own
+% there, "Figure 1 shows ..." broke as "Fig-ure" over a column. It stays at the top of page 1's
+% right column (build of 17 Dec 2026).
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/first_page.pdf}
+\caption{\textbf{Share of each persona's runs at an extreme and inside its band} on six of the nine
+models (1,440 runs per persona and prompt).
+Runs at an extreme average at most 1\% or at least 99\% cash.
+A qualitative mandate pushes many runs to an extreme; a numeric target with a two-sided band keeps
+all 4,320 in band.
+The aggressive band contains its extreme.
+With no mandate, the band is the one it would set.
+The key is not to scale.}
+\label{fig:first}
+\end{figure}
 
-We study the opposite failure.
-Given a risk mandate in words, an LLM trading agent does not lose the mandate but carries it to the
-boundary of what it can do.
-Told to protect the principal and keep ``a large cash cushion'', it holds only cash, although the
-practitioner band for that risk category ends at 0.90 cash; told to chase big wins, it holds no
-cash.
-We call this \emph{\overshoot}.
-With no mandate, 4.1\% of a conservative persona's runs hold at least 0.99 cash on average over
-their 200 days, and with the mandate in each day's message 53.6\% do (4,392 runs each; 5.3\% and
-54.6\% without the two models that an accounting error reached, \autoref{sec:design}).
-This share depends on its threshold, as the conservative persona already holds 0.917 cash on average
-with no mandate, but at 0.95 the share still rises from 52.5\% to 81.2\%
-(\autoref{subsec:overshoot}).
+LLMs increasingly act as trading agents that select stocks~\citep{zhao2025alphaagents}, trade in
+real-time markets~\citep{fan2025aitrader} and manage portfolios~\citep{li2025deepfund}.
+Such an agent acts for an investor and receives two instructions: a persona that describes the
+character it should play, and a risk mandate that states how much risk it should take.
+An agent that strays from its mandate harms the investor in either direction: more risk exposes them
+to losses they did not accept, and less forgoes returns they wanted.
+LLMs can stray from an instruction in two opposite ways.
+Over long interactions, they drift from it: goals, constraints and personas fade as the conversation
+grows~\citep{arike2025goal, laban2026lost, luzdearaujo2026persistent}.
+The usual remedy is to remind them of the instruction~\citep{li2024measuring, leins2026prompting}.
+Instructions can also push a model too far: safety prompts make models refuse harmless
+requests~\citep{rottger2024xstest}, and a risk-averse trading agent in \textsc{FinMem} shows ``a
+degree of overcaution''~\citep{yu2023finmem}.
+The two failures call for opposite remedies: a reminder can bring back an agent that has drifted
+from its mandate, but may push further an agent that already follows it too far.
 
+Recent benchmarks test whether trading agents keep a risk mandate, as in
+\textsc{PortBench}~\citep{zhao2026portbench}, or a persona, as in \textsc{THEATRON}, where persona
+prompts can reduce an agent's trading to a single action~\citep{wang2026theatron}.
+But both replay real price histories, which models may have seen in
+training~\citep{lopezlira2025memorization, li2025profit}, and both score whether an agent adheres
+without isolating what makes it stray.
+What these benchmarks cannot show is therefore whether an agent strays because it forgets its
+mandate or because it follows the mandate too far, which part of its prompt is responsible, and
+whether a reminder corrects it or makes it worse.
+% [AR] That THEATRON does not isolate the cause: its remedies (one-shot examples, chain of thought,
+% fine-tuning) leave its extreme, in the agents' reading (memo sections 5.5 and 6.4).
 
-Others have seen the symptom: a risk-averse agent in \textsc{FinMem} shows ``a degree of
-overcaution''~\citep{yu2023finmem}, safety prompts make models refuse harmless
-requests~\citep{rottger2024xstest, cui2025orbench}, and persona prompts reduce the trading agents of
-\textsc{THEATRON} to one action~\citep{wang2026theatron}.
-\textsc{THEATRON}, the closest precedent, cannot show the effect we measure: its agents buy, hold or
-sell, with no cash share to carry to a corner, its personas are behavioral biases rather than
-mandates, and without a persona its agents already hold on 75\% to 97\% of days.
-None of this work controls for what the instruction says or finds a remedy that removes the extreme.
-% [AR] THEATRON's baseline (75% to 97% of days) and that none of its remedies (one-shot examples,
-% chain of thought, fine-tuning) removes the extreme: the agents' reading (memo sections 5.5 and
-% 6.4).
+To address these gaps, we introduce \ourbench, a benchmark that measures how faithfully agents keep
+their persona and risk mandate, and isolates what makes them stray.
+Its agents trade one stock in a synthetic market whose price paths no model can have seen, and every
+model, persona and prompt meets the same paths (\autoref{subsec:market}).
+Each of three personas (conservative, balanced and aggressive) comes with a qualitative risk mandate
+and a band for the share of the portfolio held in cash (\autoref{subsec:agent}).
+Comparing an agent with its band, and with the same agent given no mandate, separates forgetting the
+mandate from following it too far.
+Eleven controlled experiments on nine open-weight models vary one element at a time: the mandate's
+content, placement, frequency and form, the persona description and the agent's history
+(\autoref{tab:experiments}).
 
-The cause is what the mandate says, not the block that carries it.
-A daily block with the same form and imperatives but without the mandate leaves the corner share
-near its level with no mandate.
-A block with the other persona's mandate takes the agent to the other persona's corner, and without
-the one clause that names an action the overshoot remains in 7 of the 8 pairs of model and persona
-that show it (\autoref{subsec:cause}).
+% The overview figure (17 and 18 Dec 2026): figs/overview.pdf, drawn by
+% tools/paper/overview_figure.py at the full text width. Three numbered panels, the market, the
+% agent and the measures, over a strip of what the experiments vary. The scenario tiles are
+% generated paths, for each scenario the one whose 200-day return is the median of the main
+% experiment's 122; the 19 fields stand as eight icons (the script checks that the eight groups
+% cover the generator's field list exactly once); the rulers of panel 3 are to scale. The figure and
+% its caption word the measures as the first-page figure does, "at an extreme" and "outside the
+% band"; the text's terms for them, corner run and band distance, are in neither. The caption (the
+% authors, 18 Dec 2026: more weight, all that a reader needs to interpret the figure, and not long;
+% after the captions of their other paper's overview and pipeline figures): a sentence for each
+% panel on what that part of the benchmark does, with what the drawing cannot say itself (a tile is
+% one example, an icon may stand for several fields, what the two end icons mean, the shaded spans
+% of the rulers are the personas' bands, the distance is a run's average), then what dashed orange
+% marks and what the arrows of panel 3 show. It is six lines: the sixth came when it said in full
+% that an icon may stand for several fields (the authors, 20 Dec 2026: the figure no longer numbers
+% its icons, and "(eight icons)" alone did not say it). Its numbers are the script's: it reads this
+% caption and stops if one is not a number it draws. Where it stands (the authors, 18 Dec 2026): the
+% top of page 3, where section 3 refers to it. A full-width float lands at the top of the page after
+% the one that holds its source, so the float stands here, before the contributions, which are set
+% on page 2. It does not stand after them: the introduction's file ends with the list of
+% contributions (tools/paper/paper_style.py checks it).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/overview.pdf}
+\caption{\textbf{Overview of \ourbench.}
+The synthetic market~(1) draws price paths in four scenarios (one example each) and shows the agent
+19 fields a day; each of the eight icons stands for one or more related fields, the indicators icon
+for seven.
+The agent~(2), a model under one of three personas, answers each day with the cash share to hold,
+from 0 (all stock) to 1 (all cash).
+The measures~(3) are whether a run's mean cash share lies at an extreme, and how far a day's share
+lies outside the persona's shaded band, averaged over the run.
+Dashed orange marks what the experiments vary; the arrows in (3) show where a mandate pushes runs.}
+\label{fig:overview}
+\end{figure*}
 
-What matters is that the mandate is in front of the agent when it decides, not how often it appears:
-stated once in the system prompt, which accompanies every decision, it takes 40.6\% of conservative
-runs to the corner (43.3\% without the two models), and a block shown only on some days does less,
-the rarer it appears.
-This holds only for calls that carry no earlier days: with history, a mandate stated once loses most
-of its effect on conservative runs, while the daily block keeps much of it
-(\autoref{tab:history}).
-
-The remedy is to state the mandate as a numeric target with a two-sided band.
-With a target cash share and a band around it in place of the mandate's words, no run of any model
-or persona reaches either corner (0 of 4,320) and nearly every day falls inside the band: the agent
-goes to the stated number, as it goes to the extreme of the stated words (\autoref{subsec:remedy}).
-
-Two consequences follow.
-For evaluation, a score of adherence against a band that the agent never sees counts the same
-overshoot as failure for the conservative persona and as success for the aggressive one, whose band
-contains its corner (\autoref{subsec:measure}).
-For deployment, a risk limit belongs in the prompt as a numeric target with a two-sided band, the
-one numeric form we test.
-
-We test the account in eleven experiments on nine open-weight models, 239,973 runs in all, in a
-synthetic market that gives every arm the same price paths (\autoref{sec:instrument}
-and~\ref{sec:design}).
-The scope is one domain, one asset whose price does not respond to the agent, two directional
-mandates and one balanced, and agents that carry no history except in one experiment.
-We make three contributions:
+In summary, our contributions are as follows:
 \begin{itemize}
-\item \textbf{An account of \overshoot}, in seven of nine open-weight models: its cause is the
-mandate's content, without history its presence matters rather than its repetition, and a numeric
-target with a two-sided band prevents it.
-\item \textbf{Findings beyond the account, negative ones included}: an adherence score against an
-unstated band takes its sign from the persona, the mandate moves the agent more than the persona
-description does, a mandate stated once fades with history in one model of four, and no direction
-extracted from the activations meets our validity criteria.
-\item \textbf{A market built as a measurement instrument}, with a stated basis for each parameter
-and an audit of what the prompt reveals, which measures conformity to a mandate, not trading skill;
-we release it with the scored runs.
+\item We present \ourbench, which measures how faithfully agents keep their persona and mandate, not
+how well they trade, on unseen price paths in four market scenarios, from a flat market to a crash,
+and release it with the scored runs of our experiments.
+\item We show that agents do not forget a qualitative mandate but follow it too far, a failure we
+call \emph{\overshoot} (\autoref{fig:first}): in seven of nine models, at least one mandate pushes
+many agents to its extreme, almost all cash or almost fully invested.
+The mandate's content drives the overshoot more than the persona description does, reminders can
+worsen it, and a numeric target with a two-sided band prevents it.
+\item We show that an adherence score against a band that the agent never sees counts the same
+overshoot as failure for the conservative persona and as success for the aggressive one, whose band
+contains its extreme.
+We also report a negative result: no direction extracted from the activations meets our validity
+criteria.
 \end{itemize}

@@ -31,6 +31,7 @@ def edit(rel, old, new):
 
 A = "sections/5a_overshoot.tex"
 G = "sections/4_design.tex"
+R = "appendices/results_models.tex"      # holds the table of the experiments since 18 Dec 2026
 ANCHOR = "with no mandate.\n"
 run("clean copy (expect MISSED: nothing to catch)", lambda d: None, "@@")
 # numbers
@@ -39,7 +40,7 @@ run("a changed percentage is also an unsourced number", edit(A, "53.6\\%", "53.7
 run("a stray number", edit(A, ANCHOR, "in every arm, over 42 cells.\n"), "number '42'")
 run("a stray number word", edit(A, ANCHOR, "in every arm, for three mandates.\n"), "number word 'three'")
 run("a negative number", edit(G, "We set the number of seeds", "A shift of $-$0.31 appears.\nWe set the number of seeds"), "number '$-$0.31'")
-run("an edited generated table", edit(G, "& 26,352 & Moves", "& 26,353 & Moves"), "is stale")
+run("an edited generated table", edit(R, "& 26,352 & Moves", "& 26,353 & Moves"), "is stale")
 run("a figure file that does not exist", edit(A, ANCHOR, "with no mandate.\n\\includegraphics{figs/none.pdf}\n"), "does not exist")
 # vocabulary and form
 run("an experiment label", edit(A, ANCHOR, "in every arm, as in E10.\n"), "an experiment label")
@@ -71,11 +72,11 @@ run("ARR: undefined abbreviation", edit("sections/1_intro.tex", "\\label{sec:int
 run("ARR: unknown abbreviation", edit(A, ANCHOR, "in every arm of the RNN.\n"), "not a defined abbreviation")
 run("ARR: multi-letter variable", edit(A, ANCHOR, "in every arm, where $MAS > 0$.\n"), "multi-letter variable")
 run("ARR: undefined variable", edit(A, ANCHOR, "in every arm, where $z > 0$.\n"), "variable z")
-run("ARR: caption without full stop", edit(G, "are not in\nthe total.}", "are not in\nthe total}"), "full stop")
-run("ARR: caption in title case", edit(G, "\\caption{The experiments, with", "\\caption{The Experiments, With"), "sentence case")
+run("ARR: caption without full stop", edit(R, "are not in\nthe total.}", "are not in\nthe total}"), "full stop")
+run("ARR: caption in title case", edit(R, "\\caption{The experiments, with", "\\caption{The Experiments, With"), "sentence case")
 run("ARR: caption above its table", lambda d: (d / G).write_text((d / G).read_text(encoding="utf-8").replace("\\begin{tabularx}{\\textwidth}", "\\caption{Moved.}\n\\begin{tabularx}{\\textwidth}", 1).replace("\\caption{The experiments, with", "\\textbf{The experiments, with", 1), encoding="utf-8"), "caption above")
-run("ARR: heading not in title case", edit(G, "\\section{Experimental Design}", "\\section{Experimental design}"), "title case")
-run("ARR: run-in heading without full stop", edit(G, "\\paragraph{Agent.}", "\\paragraph{Agent}"), "full stop")
+run("ARR: heading not in title case", edit(G, "\\section{Experimental Setup}", "\\section{Experimental setup}"), "title case")
+run("ARR: run-in heading without full stop", edit(G, "\\paragraph{Arms.}", "\\paragraph{Arms}"), "full stop")
 run("ARR: an unreferenced table", lambda d: (d / A).write_text((d / A).read_text(encoding="utf-8").replace("\\autoref{tab:shares}", "the table"), encoding="utf-8"), "never referred to")
 run("ARR: conclusion title", edit("sections/conclusion.tex", "\\section{Conclusion and Future Work}", "\\section{Conclusion}"), "Conclusion and Future Work")
 run("ARR: introduction without its bullet list", edit("sections/1_intro.tex", "\\end{itemize}\n", "\\end{itemize}\n\nText.\n"), "bullet list")

@@ -157,28 +157,38 @@ goes through this list section by section.
   `--check` that fails when the prose states a number the script does not produce. Never copy a number from a
   Markdown document by hand. The source file goes in a `%` comment beside the number.
 - Figures are PDFs in `figs/`, written by the same scripts. The folder is `figs/` because `figures/` is git-ignored
-  in this repository. The paper has no figures for now: the four drawn earlier were withdrawn on 13 December 2026
-  to be redrawn (`figs/README.md`).
+  in this repository. The four figures drawn earlier were withdrawn on 13 December 2026; the paper has two since
+  17 and 18 December 2026, each drawn by its own script (`figs/README.md`, and the labels below).
 - `custom.bib` holds only the works the written sections cite.
 
 ## Cross-reference labels
 
 Defined by the stubs, so a reference to any of them compiles before its section is written.
 
-- Main text: `sec:intro`, `sec:related`, `sec:instrument`, `sec:design`, `sec:results`, `subsec:overshoot`,
-  `subsec:cause`, `subsec:remedy`, `subsec:measure`, `subsec:null`, `sec:conclusion`, `sec:limitations`,
-  `sec:ethics`.
+- Main text: `sec:intro`, `sec:related`, `sec:benchmark` (section 3, the design, with `subsec:market`,
+  `subsec:agent` and `subsec:adherence`), `sec:design` (section 4, the experimental setup), `sec:results`,
+  `subsec:overshoot`, `subsec:cause`, `subsec:remedy`, `subsec:measure`, `subsec:null`, `sec:conclusion`,
+  `sec:limitations`, `sec:ethics`. Until 18 December 2026 section 3 was the market alone, under `sec:instrument`.
 - Appendix: `appendix:related`, `appendix:instrument`, `appendix:prompts`, `appendix:models`,
   `appendix:statistics`, `appendix:results`, `appendix:negative`, `appendix:robustness`.
 - Add each new label here when it is defined, with the script that produces its numbers.
+- Figures, each a float in `sections/1_intro.tex` and drawn by a script of its own (`figs/README.md`):
+  - `fig:first` (`tools/paper/first_page_figure.py`): the share of each persona's runs at an extreme and inside
+    its band, under four prompts.
+  - `fig:overview` (`tools/paper/overview_figure.py`): the market, the agent and the measures; at the top of
+    page 3, referred to at the opening of section 3.
 - Tables, all written by `tools/paper/paper_numbers.py --write` (figures, when the paper has them again, drawn by
   `tools/paper/paper_figures.py`):
   - `tab:arms` (in `appendices/prompts.tex`, moved for space; the design section points to it): what each arm
     adds to the shared prompt.
-  - `tab:experiments` (in `sections/4_design.tex`): every experiment with its question, runs and answer.
+  - `tab:experiments` (in `appendices/results_models.tex`, moved from the main text on 18 December 2026; the
+    introduction and the setup section point to it): every experiment with its question, runs and answer.
   - `tab:shares` (in `sections/5a_overshoot.tex`): the stating share and the repeating share by model.
   - `tab:history` (in `sections/5a_overshoot.tex`): corner share by the history each call carries.
-  - `tab:corners_models` (in `appendices/results_models.tex`): corner share by model, persona and arm.
+  - `tab:main` (in `sections/5a_overshoot.tex`, the main table of results, since 18 December 2026): corner share
+    by model and persona with no mandate, the mandate stated once, the daily block and the numeric target.
+  - `tab:corners_models` (in `appendices/results_models.tex`): corner share by model, persona and arm, for the
+    four placements of the mandate.
   - `tab:provenance` (in `appendices/instrument.tex`; the instrument section points to it): the basis of each
     parameter the generator reads, from `tools/paper/paper_provenance.py`.
   - `tab:cost` (in `appendices/results_models.tex`; section 5.1 points to it): return and largest drawdown

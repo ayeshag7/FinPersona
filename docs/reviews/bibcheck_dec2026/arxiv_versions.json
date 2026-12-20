@@ -1,0 +1,679 @@
+{
+ "menon2026inherited": {
+  "checked": "2026-12-13",
+  "status": "workshop_only",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2603.03258)",
+   "https://iclr.cc/virtual/2026/10012476",
+   "https://www.iclr.cc/virtual/2026/10016256",
+   "https://api2.openreview.net/notes/search?term=Inherited+Goal+Drift%3A+Contextual+Pressure+Can+Undermine+Agentic+Goals&content=title&type=terms&limit=10",
+   "https://api.openalex.org/works/doi:10.48550/arXiv.2603.03258",
+   "https://api.crossref.org/works?query.title=Inherited+Goal+Drift%3A+Contextual+Pressure+Can+Undermine+Agentic+Goals&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "gamage2026omission": {
+  "checked": "2026-12-13",
+  "status": "workshop_only",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2604.20911)",
+   "https://icml.cc/virtual/2026/67826",
+   "https://api2.openreview.net/notes/search?term=Omission+Constraints+Decay+While+Commission+Constraints+Persist+in+Long-Context+LLM+Agents&content=title&type=terms&limit=10",
+   "https://api.openalex.org/works/doi:10.48550/arXiv.2604.20911",
+   "https://api.crossref.org/works?query.title=Omission+Constraints+Decay+While+Commission+Constraints+Persist+in+Long-Context+LLM+Agents&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "dongre2025drift": {
+  "checked": "2026-12-13",
+  "status": "workshop_only",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2510.07777)",
+   "https://trustagenticai.github.io/AAAI2026/",
+   "https://trustagenticai.github.io/AAAI2026/paper.html",
+   "https://api2.openreview.net/notes/search?term=Drift+No+More%3F+Context+Equilibria+in+Multi-Turn+LLM+Interactions&content=title&type=terms&limit=10",
+   "https://api.datacite.org/dois/10.48448/j7cn-az56",
+   "https://api.openalex.org/works/doi:10.48550/arXiv.2510.07777"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "ding2026contextecho": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2605.24279)",
+   "https://api2.openreview.net/notes/search?term=ContextEcho%3A+A+Benchmark+for+Persona+Drift+in+Long+Agentic-Coding+Sessions&content=title&type=terms&limit=10",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2605.24279?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.openalex.org/works/doi:10.48550/arXiv.2605.24279",
+   "https://api.crossref.org/works?query.title=ContextEcho%3A+A+Benchmark+for+Persona+Drift+in+Long+Agentic-Coding+Sessions&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "fraile2026persona": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2610.01490)",
+   "https://arxiv.org/html/2610.01490v1",
+   "https://iab-agents.github.io/accepted-papers/",
+   "https://iab-agents.github.io/",
+   "https://neurips.cc/virtual/2026/workshop/137495",
+   "https://api2.openreview.net/notes/search?term=The+Persona+Is+Still+There%2C+but+Who+Is+Speaking%3F+Latent+Identity+Reversion+in+Persistent+AI+Agents&content=title&type=terms&limit=10"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "leins2026prompting": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2609.24532)",
+   "https://api2.openreview.net/notes/search?term=Prompting+Against+Persona+Drift%3A+Comparing+Intervention+Timing+and+Content+in+LLM-Simulated+Conversations&content=title&type=terms&limit=10",
+   "https://api.openalex.org/works/doi:10.48550/arXiv.2609.24532",
+   "https://api.crossref.org/works?query.title=Prompting+Against+Persona+Drift%3A+Comparing+Intervention+Timing+and+Content+in+LLM-Simulated+Conversations&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+   "web search (exact title)"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "xiao2026chameleon": {
+  "checked": "2026-12-13",
+  "status": "workshop_only",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2604.24698)",
+   "https://neurips.cc/virtual/2026/169197",
+   "https://api2.openreview.net/notes/search?term=The+Chameleon%27s+Limit%3A+Investigating+Persona+Collapse+and+Homogenization+in+Large+Language+Models&content=title&type=terms&limit=10",
+   "https://api.openalex.org/works/doi:10.48550/arXiv.2604.24698",
+   "https://api.crossref.org/works?query.title=The+Chameleon%27s+Limit%3A+Investigating+Persona+Collapse+and+Homogenization+in+Large+Language+Models&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "michailidis2026from": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2610.16498)",
+   "https://api2.openreview.net/notes/search?term=From+Caricature+to+Collective+Artifact%3A+How+Persona+Construction+Drives+Polarization+in+Generative+Social+Simulations&content=title&type=terms&limit=10",
+   "https://api.openalex.org/works/doi:10.48550/arXiv.2610.16498",
+   "https://api.crossref.org/works?query.title=From+Caricature+to+Collective+Artifact%3A+How+Persona+Construction+Drives+Polarization+in+Generative+Social+Simulations&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+   "https://pure.uva.nl/ws/files/316376646/_C_MAS_Challenge_of_Realistic_Personas_in_Social_Network_Simulations_1_.pdf"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "buakhaw2025deflander": {
+  "checked": "2026-12-13",
+  "status": "workshop_only",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2510.13586)",
+   "https://wordplay-workshop.github.io/modern",
+   "https://wordplay-workshop.github.io/faq",
+   "https://aclanthology.org/volumes/2025.wordplay-1/",
+   "https://aclanthology.org/2025.wordplay-1.pdf",
+   "https://api.datacite.org/dois/10.48448/4t5v-zf95"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "bajrami2026robot": {
+  "checked": "2026-12-13",
+  "status": "accepted_not_confirmed",
+  "venue": {
+   "type": "inproceedings",
+   "booktitle": "2026 IEEE International Conference on Cyborg and Bionic Systems (CBS)",
+   "booktitle_source": "the conference's own site; no proceedings record exists yet to confirm the volume title",
+   "series": "CBS~'26",
+   "address": "Munich, Germany",
+   "year": "2026",
+   "pages": null,
+   "doi": null,
+   "program_slot": "Tuesday 8 September 2026, session Tu4T1 'Human-Robot Interaction' (Regular Session, Forum 1), 13:30-15:00, paper Tu4T1.1"
+  },
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2609.07288)",
+   "https://ras.papercept.net/conferences/scripts/rtf/CBS26_ContentListWeb_3.html",
+   "https://attend.ieee.org/cbs-2026",
+   "https://api.crossref.org/works?query.bibliographic=IEEE+International+Conference+on+Cyborg+and+Bionic+Systems&filter=from-pub-date%3A2026-06-01&rows=100",
+   "https://api.crossref.org/works?query.title=How+Long+Until+Your+Robot+Ignores+You%3F+A+Safety+Benchmark+for+LLM+Orchestrators+in+Human-Humanoid+Collaboration&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "yu2023finmem": {
+  "checked": "2026-12-13",
+  "status": "published",
+  "venue": "IEEE Transactions on Big Data",
+  "year": "2025",
+  "doi": "10.1109/TBDATA.2025.3593370",
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2311.13743)",
+   "https://api.crossref.org/works/10.1109/tbdata.2025.3593370",
+   "https://doi.org/10.1109/TBDATA.2025.3593370",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2311.13743?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.openalex.org/works?filter=title.search%3AFinMem++A+Performance-Enhanced+LLM+Trading+Agent+with+Layered+Memory+and+Character+Design&per-page=10",
+   "https://api.crossref.org/works/10.1609/aaaiss.v3i1.31290"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "published"
+ },
+ "wang2026theatron": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2611.11487)",
+   "https://api2.openreview.net/notes/search?term=THEATRON%3A+A+Benchmark+for+Evaluating+Persona+Persistence+in+Long-Horizon+LLM+Decision-Making&content=title&type=terms&limit=10",
+   "https://api.openalex.org/works/doi:10.48550/arXiv.2611.11487",
+   "https://api.crossref.org/works?query.title=THEATRON%3A+A+Benchmark+for+Evaluating+Persona+Persistence+in+Long-Horizon+LLM+Decision-Making&rows=8&select=DOI%2Ctitle%2Ccontainer-title%2Ctype%2Cpublished%2Cevent%2Cpage%2Cvolume%2Cissue%2Cpublisher",
+   "web search (exact title)"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "chen2025financial": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2603.03258,2604.20911,2510.07777,2605.24279,2610.01490,2609.24532,2604.24698,2610.16498,2510.13586,2609.07288,2311.13743,2611.11487,2508.21285&max_results=20  (record of https://arxiv.org/abs/2508.21285)",
+   "https://api.crossref.org/works/10.2139/ssrn.5412277",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2508.21285?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.openalex.org/works/doi:10.48550/arXiv.2508.21285",
+   "https://api2.openreview.net/notes/search?term=A+Financial+Brain+Scan+of+the+LLM&content=title&type=terms&limit=10",
+   "web search (exact title, with 'forthcoming' and the names of the main finance journals)"
+  ],
+  "record": "agent_1.json",
+  "cited_as": "preprint"
+ },
+ "ouyang2024ai": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2406.01168",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://www.aeaweb.org/conference/2026/program/paper/49Z5GDQD",
+   "https://api.crossref.org/works?query.title=How+Ethical+Should+AI+Be%3F+How+AI+Alignment+Shapes+the+Risk+Preferences+of+LLMs&rows=8",
+   "https://api.crossref.org/works?query.title=<exact title>&rows=8"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "gao2025hneurons": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2512.01797",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://api.semanticscholar.org/graph/v1/paper/search?query=<exact title>",
+   "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://api.crossref.org/works?query.title=<exact title>&rows=8"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "cai2026openpm": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2608.09988",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://icaif2026.org/accepted-papers/",
+   "https://icaif2026.org/workshop-papers/"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "wang2026beta": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2611.19530",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://icaif2026.org/accepted-papers/",
+   "https://icaif2026.org/workshop-papers/"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "li2026comboshopping": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2608.09282",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://api.semanticscholar.org/graph/v1/paper/search?query=<exact title>",
+   "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://api.crossref.org/works?query.title=<exact title>&rows=8"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "pihlakas2025bioblue": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2509.02655",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+   "https://aclanthology.org/anthology.bib.gz"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "tabach2026slightly": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2605.21827",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+   "https://aclanthology.org/anthology.bib.gz"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "wang2025risk": {
+  "checked": "2026-12-13",
+  "status": "published",
+  "venue": "Third Conference on Language Modeling",
+  "year": 2026,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2509.23058",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api2.openreview.net/notes/search?term=Risk%20Profiling%20and%20Modulation%20for%20LLMs&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://colm.cc/Conferences/2026/AcceptedPapers",
+   "https://proceedings.colm.cc/paper_files/paper/2026/hash/c057cb81b8d3c67093427bf1c16a4e9f-Abstract-Conference.html",
+   "https://proceedings.colm.cc/paper_files/paper/2026"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "published"
+ },
+ "khetan2026thin": {
+  "checked": "2026-12-13",
+  "status": "published",
+  "venue": "Proceedings of the 7th ACM International Conference on AI in Finance",
+  "year": 2026,
+  "doi": "10.1145/3858063.3858841",
+  "evidence": [
+   "https://arxiv.org/abs/2610.07798",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://icaif2026.org/accepted-papers/",
+   "https://api.crossref.org/works/10.1145/3858063.3858841",
+   "https://doi.org/10.1145/3858063"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint",
+  "why_preprint": "the 49-page preprint extends the shorter conference version and says most of its attribute-specific interactions lose significance; the paper's sentence rests on the preprint's text"
+ },
+ "zhao2026portbench": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2605.27887",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://icaif2026.org/accepted-papers/",
+   "https://icaif2026.org/workshop-papers/"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "qu2026clqt": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2606.29771",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://icaif2026.org/accepted-papers/",
+   "https://icaif2026.org/workshop-papers/"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "zhu2026knowing": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2605.28359",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://icaif2026.org/accepted-papers/",
+   "https://icaif2026.org/workshop-papers/"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "fan2025aitrader": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2512.10971",
+   "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+   "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+   "https://icaif2026.org/accepted-papers/",
+   "https://icaif2026.org/workshop-papers/"
+  ],
+  "record": "agent_2.json",
+  "cited_as": "preprint"
+ },
+ "zhao2026livemace": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2610.09872",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2610.09872?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=LiveMACE%3A+Process-Aware+Evaluation+of+LLM+Agent+Capabilities+in+Evolving+Markets&rows=8",
+   "https://api2.openreview.net/notes/search?term=LiveMACE&type=terms&content=all&source=forum",
+   "https://openreview.net/forum?id=QA5BRmNiTl"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "zhao2025alphaagents": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2508.11152",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2508.11152?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=AlphaAgents%3A+Large+Language+Model+based+Multi-Agents+for+Equity+Portfolio+Constructions&rows=8",
+   "https://api2.openreview.net/notes/search?term=AlphaAgents&type=terms&content=all&source=forum",
+   "https://icaif25.org/accepted-papers/"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "lopezlira2025memorization": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2504.14765",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2504.14765?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=The+Memorization+Problem%3A+Can+We+Trust+LLMs%27+Economic+Forecasts%3F&rows=8",
+   "https://www.aeaweb.org/conference/2026/program/2009",
+   "https://afajof.org/management/viewp.php?n=201880"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "li2025profit": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2510.07920",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2510.07920?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=Profit+Mirage%3A+Revisiting+Information+Leakage+in+LLM-based+Financial+Agents&rows=8",
+   "https://api2.openreview.net/notes/search?term=Profit+Mirage&type=terms&content=all&source=forum"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "luo2026foresight": {
+  "checked": "2026-12-13",
+  "status": "workshop_only",
+  "venue": null,
+  "year": 2026,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2608.29372",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2608.29372?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=FORESIGHT-9%3A+Prospective+and+Process-Aware+Evaluation+of+Adaptive+Trading+Agents&rows=8",
+   "https://api2.openreview.net/notes/search?term=FORESIGHT-9&type=terms&content=all&source=forum",
+   "https://neurips.cc/virtual/2026/166893"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "xue2026execution": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2610.05077",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2610.05077?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=How+Execution+Assumptions+Change+Short-Horizon+Sharpe+Rankings%3A+Evidence+from+a+Synthetic+Trading+Benchmark&rows=8",
+   "https://api2.openreview.net/notes/search?term=Execution+Assumptions+Sharpe+Rankings&type=terms&content=all&source=forum"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "nandi2026tradegauntlet": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2611.18493",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2611.18493?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=TradeGauntlet%3A+Evaluating+Compliance+Controls+for+Autonomous+Trading+Agents&rows=8",
+   "https://api2.openreview.net/notes/search?term=TradeGauntlet&type=terms&content=all&source=forum"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "cao2026shared": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2611.18613",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2611.18613?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=Shared+Perception%2C+Individual+Decisions%3A+A+Controllable+and+Scalable+Financial+Market+Simulation&rows=8",
+   "https://api2.openreview.net/notes/search?term=Shared+Perception+Individual+Decisions&type=terms&content=all&source=forum"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "saxena2026machine": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2604.18602",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2604.18602?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=Machine+Spirits%3A+Speculation+and+Adaptation+of+LLM+Agents+in+Asset+Markets&rows=8",
+   "https://api2.openreview.net/notes/search?term=Machine+Spirits&type=terms&content=all&source=forum"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "zhang2026short": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2611.18934",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2611.18934?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=Short+Windows%2C+Unmodelled+Costs%2C+Unknown+Cutoffs%3A+A+Pre-Registered+Evidence+Audit+of+91+LLM+Trading+Papers&rows=8",
+   "https://api2.openreview.net/notes/search?term=Short+Windows+Unmodelled+Costs+Unknown+Cutoffs&type=terms&content=all&source=forum",
+   "https://ssrn.com/abstract=7687481"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "ni2026position": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2610.34809",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2610.34809?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=Position+Matters+More+Than+Channel%3A+Talking+a+Language+Model+Out+of+a+Correct+Answer&rows=8",
+   "https://api2.openreview.net/notes/search?term=Position+Matters+More+Than+Channel&type=terms&content=all&source=forum"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "laddha2026position": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2610.33201",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2610.33201?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=Position%2C+Role+or+Label%3F+A+Controlled+Study+of+Instruction+Conflicts+in+LLM+Agents&rows=8",
+   "https://api2.openreview.net/notes/search?term=Position+Role+or+Label+Instruction+Conflicts&type=terms&content=all&source=forum",
+   "https://openreview.net/forum?id=zpz9NvXhHo"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "park2026dial": {
+  "checked": "2026-12-13",
+  "status": "workshop_only",
+  "venue": null,
+  "year": 2026,
+  "doi": null,
+  "evidence": [
+   "https://arxiv.org/abs/2608.22852",
+   "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2608.22852?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+   "https://api.crossref.org/works?query.title=Your+AI%2C+On+a+Dial%3A+Controlling+Investment+Bias+in+LLMs+with+a+Single+Neuron&rows=8",
+   "https://api2.openreview.net/notes/search?term=Controlling+Investment+Bias+LLMs+Single+Neuron&type=terms&content=all&source=forum",
+   "https://icaif2026.org/workshop-papers/"
+  ],
+  "record": "agent_3.json",
+  "cited_as": "preprint"
+ },
+ "safder2026benchmark": {
+  "checked": "2026-12-13",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2606.31522  (v2 of 1 July 2026, first version 30 June 2026; cs.CL; no journal_ref and no DOI; ten names because one author's name is split in two)",
+   "https://api.openalex.org/works/doi:10.48550/arXiv.2606.31522  (type preprint, is_published false, arXiv its only location)",
+   "https://api2.openreview.net/notes/search  (DBLP's record of the preprint, venue CoRR 2026, nine authors; returned by the search run for fan2025aitrader, agent_2.json)",
+   "https://api.semanticscholar.org/graph/v1/paper/arXiv:2606.31522  (HTTP 429, not read)"
+  ],
+  "record": "README.md",
+  "cited_as": "preprint",
+  "note": "The earlier benchmark of appendix J. Looked up by its arXiv identifier only: a title search would send the project's name to an outside service."
+ }
+}

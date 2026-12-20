@@ -2,56 +2,65 @@
 \section{Related Work}
 \label{sec:related}
 
-% The closest work, in the guide's 0.7 page (section 3). The full version, with every work and the
-% flags, is appendices/related.tex. Records, versions and what was checked for each work:
-% docs/paper/POSITIONING_MEMO.md, section 8. Numbers and quotations from other papers are checked by
-% tools/paper/paper_numbers.py (LITERATURE, QUOTES). [AR] marks a statement that rests on the
-% literature agents' reading alone: each is to be checked against its paper before submission.
+% Structure (17 Dec 2026, at the authors' word: clearer, shorter sentences, the contrast plain, one
+% paragraph leading to the next), after their other paper's related work: each paragraph says what
+% the work shows, what it leaves open, and what the benchmark does. The order follows the
+% introduction: the two ways to stray (drifting; following too far), the two instructions that
+% could be the cause (persona, mandate), then the benchmarks.
+% The full version, with every work and the flags, is appendices/related.tex. It alone now carries:
+% what Li et al.'s baseline is and that our dose experiment has its direction; that drift depends
+% on the task and the kind of constraint; the term over-compliance, and why we do not use it;
+% numeric caps that models meet and the numeric forms they miss; Khetan and Balasubramanian's
+% interior allocations; and the frameworks that state limits in words.
+% Records, versions and what was checked for each work: docs/paper/POSITIONING_MEMO.md, section 8.
+% Numbers and quotations from other papers are checked by tools/paper/paper_numbers.py (LITERATURE,
+% QUOTES). [AR] marks a statement that rests on the literature agents' reading alone: each is to be
+% checked against its paper before submission.
 
-\paragraph{Instructions over long horizons.} Models lose goals, constraints and personas over long
-interactions, depending on the task and the kind of constraint~\citep{arike2025goal, laban2026lost,
-gamage2026omission, zhu2026forget, dongre2025drift}, and the usual remedy restates the instruction.
-\citet{li2024measuring} re-insert the system prompt at random points of a dialogue, as one of three
-baselines on one model, and our dose experiment finds the same direction;
-\citet{ding2026contextecho} show with a placebo that a reminder acts through what it says, as our
-content experiment does; and one statement keeps much of the benefit of repeating
-it~\citep{fraile2026persona, kirste2026what, leins2026prompting, robinette2026repeated}.
+\paragraph{Drifting from an instruction.} Over long interactions, models drift from their goals,
+constraints and personas~\citep{arike2025goal, laban2026lost, luzdearaujo2026persistent}.
+The usual remedy is a reminder that restates the instruction~\citep{li2024measuring}.
+A reminder acts through what it says~\citep{ding2026contextecho}, and one statement keeps much of
+the benefit of repeating it~\citep{fraile2026persona, kirste2026what, leins2026prompting,
+robinette2026repeated}.
 % [AR] Kirste and Kropiunig: its abstract only. Robinette et al.: the agents' recomputation.
-This work keeps a growing history, against which the instruction fades; our agent follows the
-instruction too far, in calls that carry no history.
+We find the same for a trading agent's mandate when the agent carries no history.
+All of this work studies an instruction that fades as the history grows.
+\ourbench tests for the opposite failure too, and finds it even in calls that carry no history.
 
-\paragraph{Following an instruction too far.} Beyond the work of~\autoref{sec:intro}, persona
-prompts produce caricature~\citep{cheng2023compost, xiao2026chameleon, michailidis2026from}, and an
-instruction to be less optimistic produces ``an abrupt and excessive response'' in a financial
-agent~\citep{chen2025financial}.
-\emph{Over-compliance} usually means satisfying a request that the model should have
-declined~\citep{gao2025hneurons, gupta2026cross}, so we call ours \overshoot.
-Models mostly meet a single numeric cap or target~\citep{cai2026openpm, wang2026beta,
-li2026comboshopping}, but not length limits, competing targets or relative
-changes~\citep{yuan2025following, pihlakas2025bioblue, chen2025financial}.
-None of this work isolates the cause of the extreme or shows a remedy that removes it, and none we
-found states one mandate both in words and as a numeric target with a two-sided band.
-% [AR] Gupta (its abstract), ComboShoppingBench's shares, Yuan et al. and BioBlue, and that
-% THEATRON's remedies leave its extreme: the agents' reading. The name depends on decision 1.
+\paragraph{Following an instruction too far.} The opposite failure has precedent.
+Safety prompts make models refuse harmless requests~\citep{rottger2024xstest}, and persona prompts
+produce caricature~\citep{cheng2023compost, xiao2026chameleon, michailidis2026from}.
+In finance, a risk-averse agent shows overcaution~\citep{yu2023finmem}, persona prompts can reduce
+trading to a single action~\citep{wang2026theatron}, and an instruction to be less optimistic draws
+``an abrupt and excessive response''~\citep{chen2025financial}.
+These studies report the symptom, but none isolates its cause or tests a remedy that removes it.
+% [AR] that THEATRON's remedies leave its extreme: the agents' reading.
+\ourbench does both: it varies one element of the prompt at a time, and it tests a numeric target
+with a two-sided band as the remedy.
 
-\paragraph{Personas.} Persona descriptions move behavior less than explicit
-directives~\citep{wang2026story} and change self-reports more than actions, with results that change
-with the measurement, the cue and the vocabulary~\citep{han2026personality, kocielnik2026rethinking,
-tosato2026persistent, weeber2026one, guo2025personality}.
-A worded risk appetite gives interior allocations in one-shot advice~\citep{khetan2026thin}; we set
-a persona against a conflicting mandate in an agent that decides every day, in the Myers--Briggs and
-Big Five vocabularies.
-% [AR] Khetan and Balasubramanian: the agents' reading of the allocations.
+\paragraph{Personas and mandates.} Either the persona or the mandate could push an agent to its
+extreme.
+Persona descriptions move behavior less than explicit directives~\citep{wang2026story}.
+They change self-reports more than actions, and results change with the measurement, the cue and
+the vocabulary~\citep{han2026personality, kocielnik2026rethinking, tosato2026persistent,
+weeber2026one, guo2025personality}.
+\ourbench sets a persona against a mandate that conflicts with it, and describes the persona in
+both the Myers--Briggs and the Big Five vocabularies.
+As in \citet{wang2026story}, the directive prevails: the mandate moves the agent more than the
+persona description does (\autoref{subsec:measure}).
 
-\paragraph{Trading agents and their instruments.} Benchmarks score trading agents on replayed or
-live markets and state limits as numbers~\citep{zhao2026portbench, cai2026openpm, zhu2026knowing,
-zhao2026livemace}, while widely used agent frameworks state them in words~\citep{yu2023finmem,
-zhao2025alphaagents}.
-Models recall the history that a test replays~\citep{lopezlira2025memorization, li2025profit}, so
-instruments on real data trade live or after the models' training cutoff~\citep{li2025deepfund,
-fan2025aitrader}, and the few with synthetic paths have at most 2,462 runs and generators set by
-design or only partly fitted~\citep{luo2026foresight, xue2026execution, nandi2026tradegauntlet}.
-No instrument we found combines fixed paths shared by every arm, a stated basis for every parameter
-and an audit of what the prompt reveals; we do not score returns, but give a controlled account of
-one failure (\autoref{appendix:related} has the full comparison).
-% [AR] frameworks in words, and the landscape of 33 instruments: the agents' reading.
+\paragraph{Benchmarks for trading agents.} Comparing prompts fairly needs the same market for each.
+Benchmarks score trading agents on replayed or live markets~\citep{zhao2026portbench, cai2026openpm,
+zhu2026knowing, zhao2026livemace}.
+Models recall the history that a replay shows them~\citep{lopezlira2025memorization, li2025profit},
+so some benchmarks trade live or after the models' training cutoff~\citep{li2025deepfund,
+fan2025aitrader}.
+The few with synthetic paths have at most 2,462 runs, and their generators rest on design choices
+or partial fits~\citep{luo2026foresight, xue2026execution, nandi2026tradegauntlet}.
+\ourbench gives every model, persona and prompt the same synthetic paths.
+It also states a basis for each parameter its generator reads and audits what the prompt reveals;
+we found no other benchmark that does all of this.
+% [AR] the landscape of 33 instruments: the agents' reading.
+It measures adherence to a persona and a mandate, not returns (\autoref{appendix:related} relates
+each work to ours in full).

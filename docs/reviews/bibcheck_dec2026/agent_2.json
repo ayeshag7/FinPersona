@@ -1,0 +1,684 @@
+[
+  {
+    "key": "ouyang2024ai",
+    "arxiv_id": "2406.01168",
+    "arxiv_title": "AI as Decision-Maker: Ethics and Risk Preferences of LLMs",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v3, 10 Jun 2025 (v1 3 Jun 2024)",
+    "arxiv_comments": null,
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2406.01168",
+        "shows": "v3 Tue, 10 Jun 2025; no Comments, Journal-ref or DOI field (econ.GN)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2406.01168: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "arXiv:2406.01168 -> venue '', publicationVenue null, journal null"
+      },
+      {
+        "url": "https://www.aeaweb.org/conference/2026/program/paper/49Z5GDQD",
+        "shows": "AEA 2026 annual-meeting programme entry; serves the paper PDF, title page 'AI as Decision-Maker: Ethics and Risk Preferences of LLMs ... December 2025'; no journal, 'forthcoming' or P&P statement in the text"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=How+Ethical+Should+AI+Be%3F+How+AI+Alignment+Shapes+the+Risk+Preferences+of+LLMs&rows=8",
+        "shows": "only hit: 10.2139/ssrn.4851711, type posted-content (SSRN preprint) under the earlier title"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "current title: no matching record (best similarity 0.69, unrelated)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "no record with this title or the earlier title"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      },
+      {
+        "url": "https://english.phbs.pku.edu.cn/info/3882/47972.htm",
+        "shows": "PHBS News & Events page with the abstract; names no journal"
+      }
+    ],
+    "notes": "No published version found. The paper was on the AEA (ASSA) 2026 annual-meeting programme, which is a presentation, not a publication, and Crossref holds no AEA Papers and Proceedings record for it. The PDF served there is dated December 2025, so it is newer than arXiv v3 (10 Jun 2025): the latest text is not on arXiv. Previously circulated as 'How Ethical Should AI Be? How AI Alignment Shapes the Risk Preferences of LLMs' (SSRN 10.2139/ssrn.4851711).",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  },
+  {
+    "key": "gao2025hneurons",
+    "arxiv_id": "2512.01797",
+    "arxiv_title": "H-Neurons: On the Existence, Impact, and Origin of Hallucination-Associated Neurons in LLMs",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v2, 2 Dec 2025 (v1 1 Dec 2025)",
+    "arxiv_comments": "20 pages, 4 figures",
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2512.01797",
+        "shows": "v2 Tue, 2 Dec 2025; Comments '20 pages, 4 figures'; no Journal-ref or DOI"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2512.01797: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "venue 'arXiv.org', journal 'ArXiv abs/2512.01797', DBLP key journals/corr/abs-2512-01797 (CoRR only)"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=<exact title>",
+        "shows": "title search: total=1, the same arXiv record"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "no record with this title; the near hits are different works (e.g. 'A Dual Scalar Field on Manifold for Recursive H-Neurons Detection and Mitigation...', ICLR 2027 withdrawn)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "no matching record (closest is a different IEEE ICSP 2026 paper on hallucination neurons)"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      }
+    ],
+    "notes": "No venue found anywhere; web search by exact title returns only arXiv and aggregators.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done; title search done (total=1, the same arXiv record)"
+  },
+  {
+    "key": "cai2026openpm",
+    "arxiv_id": "2608.09988",
+    "arxiv_title": "OpenPM: Auditable Point-in-Time Evaluation for LLM Portfolio-Management Agents",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v1, 6 Aug 2026",
+    "arxiv_comments": "14 pages, 1 figure",
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2608.09988",
+        "shows": "v1 Thu, 6 Aug 2026; Comments '14 pages, 1 figure'; no Journal-ref or DOI"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2608.09988: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "venue 'arXiv.org', DBLP key journals/corr/abs-2608-09988 (CoRR only)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "only hit: 'CoRR 2026' import (forum f2M8WZzzV3, venueid OpenReview.net/Public_Article)"
+      },
+      {
+        "url": "https://icaif2026.org/accepted-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://icaif2026.org/workshop-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "no matching record"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      }
+    ],
+    "notes": "No venue found; the web search finds arXiv and a Hugging Face dataset card only.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  },
+  {
+    "key": "wang2026beta",
+    "arxiv_id": "2611.19530",
+    "arxiv_title": "LLM Trading Agents Earn Beta, Not Alpha: A Look-Ahead-Free Benchmark",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v1, 14 Nov 2026",
+    "arxiv_comments": "23 pages, 10 figures, 15 tables. Code, frozen markets and leaderboard: https://github.com/jackson-cmd/risk-aware-trading-agents. Original empirical study: a backtest benchmark for LLM trading agents and measurements from 91 runs of six models",
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2611.19530",
+        "shows": "v1 Sat, 14 Nov 2026; Comments name no venue; no Journal-ref or DOI"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2611.19530: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "venue '', publicationVenue null, journal null (no DBLP key yet)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "no record with this title"
+      },
+      {
+        "url": "https://icaif2026.org/accepted-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://icaif2026.org/workshop-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "no matching record"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      }
+    ],
+    "notes": "Posted a month ago; no venue found.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  },
+  {
+    "key": "li2026comboshopping",
+    "arxiv_id": "2608.09282",
+    "arxiv_title": "ComboShoppingBench: Evaluating LLM Agents for Budget-Constrained Basket Shopping with Coupons",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v1, 10 Aug 2026",
+    "arxiv_comments": null,
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2608.09282",
+        "shows": "v1 Mon, 10 Aug 2026; no Comments, Journal-ref or DOI"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2608.09282: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "venue 'arXiv.org', DBLP key journals/corr/abs-2608-09282 (CoRR only)"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=<exact title>",
+        "shows": "title search: total=1, the same arXiv record"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "only hit: 'CoRR 2026' import (forum rWzWWyfWd9)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "no matching record"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      }
+    ],
+    "notes": "No venue found.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done; title search done (total=1, the same arXiv record)"
+  },
+  {
+    "key": "pihlakas2025bioblue",
+    "arxiv_id": "2509.02655",
+    "arxiv_title": "BioBlue: Systematic runaway-optimiser-like LLM failure modes on biologically and economically aligned AI safety benchmarks for LLMs with simplified observation format",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v3, 3 Jun 2026 (v1 2 Sep 2025)",
+    "arxiv_comments": "27 pages, 7 figures, 7 tables",
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2509.02655",
+        "shows": "v3 Wed, 3 Jun 2026; Comments '27 pages, 7 figures, 7 tables'; no Journal-ref or DOI"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2509.02655: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "venue '', publicationVenue null, journal null"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "only hit: 'CoRR 2025' import under the earlier title 'BioBlue: Notable runaway-optimiser-like LLM failure modes ...' (forum ZS6td1QdvG)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "no matching record"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      }
+    ],
+    "notes": "No venue found; the web search finds arXiv and LessWrong/Alignment Forum posts. An earlier version's title read 'Notable' where v3 reads 'Systematic'; the bib has the v3 title.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  },
+  {
+    "key": "tabach2026slightly",
+    "arxiv_id": "2605.21827",
+    "arxiv_title": "Does Slightly Mean Somewhat? Measuring Vague Intensity Words in LLM Numeric Actions",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v1, 20 May 2026",
+    "arxiv_comments": "9 figures, 2 tables, 16 references",
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2605.21827",
+        "shows": "v1 Wed, 20 May 2026; Comments '9 figures, 2 tables, 16 references'; no Journal-ref or DOI"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2605.21827: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "venue 'arXiv.org', DBLP key journals/corr/abs-2605-21827 (CoRR only)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "no record with this title (also searched 'Vague Intensity Words')"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "no matching record"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      }
+    ],
+    "notes": "No venue found.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  },
+  {
+    "key": "wang2025risk",
+    "arxiv_id": "2509.23058",
+    "arxiv_title": "Risk Profiling and Modulation for LLMs",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v3, 7 Oct 2025 (v1 27 Sep 2025)",
+    "arxiv_comments": null,
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "published",
+    "type": "inproceedings",
+    "booktitle": "Third Conference on Language Modeling",
+    "series": "COLM~'26",
+    "volume": null,
+    "number": null,
+    "pages": null,
+    "address": "San Francisco, CA, USA",
+    "year": 2026,
+    "doi": null,
+    "url": "https://openreview.net/forum?id=dEFE6lIpFG",
+    "published_title": null,
+    "published_authors": [
+      "Yikai Wang",
+      "Guanting Chen",
+      "Xiaocheng Li"
+    ],
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2509.23058",
+        "shows": "v3 Tue, 7 Oct 2025; no Comments, Journal-ref or DOI (the venue is not noted on arXiv)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2509.23058: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=Risk%20Profiling%20and%20Modulation%20for%20LLMs&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "forum dEFE6lIpFG: venue 'COLM 2026', venueid 'colmweb.org/COLM/2026/Conference', invitations include 'colmweb.org/COLM/2026/Conference/Submission3115/-/Camera_Ready', pdate 2026-07-08; BibTeX '@inproceedings{wang2026risk, title={Risk Profiling and Modulation for {LLM}s}, author={Yikai Wang and Guanting Chen and Xiaocheng Li}, booktitle={Third Conference on Language Modeling}, year={2026}, url={https://openreview.net/forum?id=dEFE6lIpFG}}'"
+      },
+      {
+        "url": "https://colm.cc/Conferences/2026/AcceptedPapers",
+        "shows": "COLM 2026 Accepted Papers: 'Risk Profiling and Modulation for LLMs Yikai Wang, Guanting Chen, Xiaocheng Li'"
+      },
+      {
+        "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/c057cb81b8d3c67093427bf1c16a4e9f-Abstract-Conference.html",
+        "shows": "'Risk Profiling and Modulation for LLMs ... Conference On Language Models 3 pre-proceedings (COLM 2026) Conference Paper'; 'BibTeX download is not available in the pre-proceeding'"
+      },
+      {
+        "url": "https://proceedings.colm.cc/paper_files/paper/2026",
+        "shows": "'Welcome to Volume 3 of COLM Proceedings for COLM 2026 in San Francisco. We are waiting for DOI numbers to be assigned to the PDFs in this volume. We expect them by January 2027. The PDFs and abstracts in this volume are final'"
+      },
+      {
+        "url": "https://colm.cc/",
+        "shows": "'COLM 2026 The Third Annual Conference on Language Modeling Hilton Union Square, San Francisco, CA October 6-9, 2026'"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=Risk%20Profiling%20and%20Modulation%20for%20LLMs&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "earlier attempt, forum ZCLoMDVHBw: venue 'ICLR 2026 Conference Withdrawn Submission'"
+      }
+    ],
+    "notes": "Published at COLM 2026 under the same title. (1) The author order differs: COLM gives Wang, Chen, Li; arXiv and the bib give Wang, Li, Chen. (2) The year becomes 2026, though the key says 2025. (3) No DOI yet: the volume is a pre-proceedings until DOIs arrive, expected January 2027. COLM has no page numbers. The proceedings site numbers the volume 'Volume 3' (left out of 'volume' above, as the bib's other COLM entry has none). (4) Booktitle as COLM's records spell it: OpenReview BibTeX 'Third Conference on Language Modeling'; proceedings site 'Conference On Language Models 3 pre-proceedings (COLM 2026)'. The bib's existing COLM entry (wang2026story) uses 'Proceedings of the Third Conference on Language Modeling', which none of these records uses word for word. (5) Address: COLM's own site gives 'San Francisco, CA'. The bib comment on wang2026story says 'The city is in no record'; that entry is outside my 13 and I did not check it. (6) The COLM abstract is identical to arXiv v3's (1,294 characters); the full texts were not compared. (7) The OpenReview forum page and decision note could not be opened: after my searches OpenReview answered this IP with a browser check, HTTP 403 ChallengeRequiredError. The venue assignment and camera-ready invitation come from the forum note returned by OpenReview's search API, and COLM's own accepted list and proceedings confirm them.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  },
+  {
+    "key": "khetan2026thin",
+    "arxiv_id": "2610.07798",
+    "arxiv_title": "Thin Evidence, Thick Priors: How Language Models Substitute Identity for Missing Financial Facts",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v1, 6 Oct 2026",
+    "arxiv_comments": "49 pages, 17 figures, 12 tables; Submitted & Accepted to ICAIF'2026",
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "published",
+    "type": "inproceedings",
+    "booktitle": "Proceedings of the 7th ACM International Conference on AI in Finance",
+    "series": "ICAIF~'26",
+    "volume": null,
+    "number": null,
+    "pages": "1783--1791",
+    "address": "Milan, Italy",
+    "publisher": "ACM, New York, NY, USA",
+    "year": 2026,
+    "doi": "10.1145/3858063.3858841",
+    "url": "https://doi.org/10.1145/3858063.3858841",
+    "published_title": "When the Facts Run Out: Measuring and Steering Identity Substitution in Large Language Model Investment Advice",
+    "published_authors": [
+      "Saanvi Khetan",
+      "Sankar B"
+    ],
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2610.07798",
+        "shows": "v1 Tue, 6 Oct 2026; Comments '49 pages, 17 figures, 12 tables; Submitted & Accepted to ICAIF'2026'; no Journal-ref or DOI"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2610.07798: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "abstract of 2610.07798: '...most attribute-specific interactions reported in the conference version lose significance...'"
+      },
+      {
+        "url": "https://icaif2026.org/accepted-papers/",
+        "shows": "'#834 When the Facts Run Out: Measuring and Steering Identity Substitution in Large Language Model Investment Advice Saanvi Khetan (The International School, Bangalore); Sankar B (Indian Institute of Science, Bangalore)', listed under 'Poster presentations'; the page links 'ACM proceedings' to https://dl.acm.org/doi/proceedings/10.1145/3858063"
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1145/3858063.3858841",
+        "shows": "type proceedings-article; container-title 'Proceedings of the 7th ACM International Conference on AI in Finance'; page '1783-1791'; published 2026-11-13; event 'ICAIF '26: 7th ACM International Conference on AI in Finance', location 'Milan , Italy'; publisher ACM; authors Saanvi Khetan, Sankar B; resource https://dl.acm.org/doi/10.1145/3858063.3858841"
+      },
+      {
+        "url": "https://doi.org/10.1145/3858063",
+        "shows": "(CSL-JSON) type proceedings, 'Proceedings of the 7th ACM International Conference on AI in Finance', ISBN 9798400730870, publisher ACM, 'New York, NY, USA', issued 2026-11-13"
+      },
+      {
+        "url": "https://dl.acm.org/doi/10.1145/3858063.3858841",
+        "shows": "NOT READ: HTTP 403 (Cloudflare 'Just a moment...'), and the proceedings page gave the same"
+      }
+    ],
+    "notes": "Published under a NEW TITLE (see published_title). Four cautions. (1) arXiv v1 is not the conference text: it runs 49 pages against ICAIF's 8-page limit, and its own abstract revises the conference version ('most attribute-specific interactions reported in the conference version lose significance'). The figures the bib comment takes from the arXiv full text (32.8%, 48.6%, 78.1% at L6) were NOT checked against the ACM version, whose full text sits behind a Cloudflare wall. If the paper quotes arXiv-only numbers, keep the arXiv citation for them, or cite both. (2) The venue records give the second author as 'Sankar B' (Crossref family name 'B'); arXiv gives 'Sankar Balasubramanian'. (3) The DOI landing page itself could not be read. The record rests on ICAIF's own accepted list and ACM's Crossref deposit (deposited 16 Nov 2026). (4) It was presented as a poster.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  },
+  {
+    "key": "zhao2026portbench",
+    "arxiv_id": "2605.27887",
+    "arxiv_title": "PortBench: A Correlation-Aware, Full-Pipeline Benchmark for LLM-Driven Portfolio Management",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v6, 9 Oct 2026 (v1 27 May 2026)",
+    "arxiv_comments": "Project page: https://portbench.github.io/",
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2605.27887",
+        "shows": "v6 Fri, 9 Oct 2026; Comments 'Project page: ...'; no Journal-ref or DOI"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2605.27887: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "venue 'arXiv.org', DBLP key journals/corr/abs-2605-27887 (CoRR only)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "forum VkaIuOLo34: same title, venue 'ACL ARR 2026 October Submission' (under review); plus a 'CoRR 2026' import (vtEy7efL3h)"
+      },
+      {
+        "url": "https://icaif2026.org/accepted-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://icaif2026.org/workshop-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "no matching record"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      }
+    ],
+    "notes": "Not published. It is under review in ACL Rolling Review (October 2026 cycle) per OpenReview; no acceptance.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  },
+  {
+    "key": "qu2026clqt",
+    "arxiv_id": "2606.29771",
+    "arxiv_title": "CLQT: A Closed-Loop, Cost-Aware, Strategy-Consistent Benchmark for Diagnostic Evaluation of LLM Portfolio-Management Agents",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v3, 12 Sep 2026 (v1 29 Jun 2026)",
+    "arxiv_comments": "53 pages, 14 figures, 10 tables. Expanded benchmark comparison and related work, compressed and copy-edited presentation, references converted to author-year, appendices consolidated, and a blinded human-anchoring study of the held-out LLM judge added",
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2606.29771",
+        "shows": "v3 Sat, 12 Sep 2026; Comments describe the revision, name no venue; no Journal-ref or DOI"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2606.29771: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "venue 'arXiv.org', DBLP key journals/corr/abs-2606-29771 (CoRR only)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "no record (0 hits for 'CLQT'; no exact-title hit)"
+      },
+      {
+        "url": "https://icaif2026.org/accepted-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://icaif2026.org/workshop-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "no matching record"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      }
+    ],
+    "notes": "No venue found.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  },
+  {
+    "key": "zhu2026knowing",
+    "arxiv_id": "2605.28359",
+    "arxiv_title": "From Knowing to Doing: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v1, 27 May 2026",
+    "arxiv_comments": null,
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2605.28359",
+        "shows": "v1 Wed, 27 May 2026; no Comments, Journal-ref or DOI"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2605.28359: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "venue 'arXiv.org', DBLP key journals/corr/abs-2605-28359 (CoRR only)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "forum FKIWSV1kSL: 'KTD-FIN: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets', venue 'ICLR 2027 Conference Submission' (under review); plus a 'CoRR 2026' import (kO5whM4GcY)"
+      },
+      {
+        "url": "https://icaif2026.org/accepted-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://icaif2026.org/workshop-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "no matching record (also searched the KTD-FIN title)"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      }
+    ],
+    "notes": "Not published. An anonymous ICLR 2027 submission carries the benchmark's name and the arXiv subtitle and is under review, with no decisions out yet. That it is this preprint is inferred from the title alone.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  },
+  {
+    "key": "fan2025aitrader",
+    "arxiv_id": "2512.10971",
+    "arxiv_title": "AI-Trader: Benchmarking Autonomous Agents in Real-Time Financial Markets",
+    "title_matches_bib": true,
+    "arxiv_latest_version": "v1, 1 Dec 2025",
+    "arxiv_comments": null,
+    "arxiv_journal_ref": null,
+    "arxiv_doi": null,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2512.10971",
+        "shows": "v1 Mon, 1 Dec 2025; no Comments, Journal-ref or DOI (q-fin.CP)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2406.01168,2512.01797,2608.09988,2611.19530,2608.09282,2509.02655,2605.21827,2509.23058,2610.07798,2605.27887,2606.29771,2605.28359,2512.10971&max_results=20",
+        "shows": "API entry for 2512.10971: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate,year (POST, ids arXiv:<id> for all 13)",
+        "shows": "venue 'arXiv.org', DBLP key journals/corr/abs-2512-10971 (CoRR only)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=<exact title>&type=terms&content=all&group=all&source=forum&limit=25",
+        "shows": "no record with this title (also searched 'AI-Trader Real-Time Financial Markets')"
+      },
+      {
+        "url": "https://icaif2026.org/accepted-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://icaif2026.org/workshop-papers/",
+        "shows": "215 main-conference and 113 workshop titles scanned: not present"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=<exact title>&rows=8",
+        "shows": "no matching record"
+      },
+      {
+        "url": "https://aclanthology.org/anthology.bib.gz",
+        "shows": "full Anthology BibTeX export (Last-Modified 7 Dec 2026; 139,725 entries, 18,839 of them 2026; controls yuan-etal-2025-following and song-etal-2026-human found): title not present"
+      }
+    ],
+    "notes": "No venue found; the web search returns arXiv, RePEc and alphaXiv only.",
+    "not_checked": [
+      "DBLP: not checked. dblp.org answers automated requests with an Anubis bot check (curl: 'Making sure you're not a bot!'; WebFetch: 'Access Denied'). The Semantic Scholar record carries the DBLP key where DBLP has one.",
+      "Semantic Scholar title search: not completed. The unauthenticated API returned HTTP 429 on every retry (backoff up to 100 s), so only the by-arXiv-id record was read."
+    ],
+    "web_search": "exact-title web search run; no venue page found beyond those listed in evidence",
+    "semantic_scholar": "by-arXiv-id lookup done"
+  }
+]

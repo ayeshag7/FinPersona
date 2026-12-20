@@ -15,7 +15,16 @@
 % The cost of overshoot from T/stats_collapse_read/cost_of_collapse_e1.csv (derived; return and
 % drawdown carry no claim).
 
-\paragraph{Corner runs.} With no mandate, 4.1\% of the conservative persona's runs hold at least
+% The main table of results (the authors, 18 Dec 2026: the results section had no table of the
+% paper's main results, and the numeric target, which the first-page figure shows, belongs in it).
+% tab:main is a generated block: the corner share of every model and persona under the first-page
+% figure's four prompts, no mandate, the mandate stated once, the daily block and the numeric
+% target. The paragraph below opens by saying what it gives, and section 5.3 points to its last
+% column. The table of all four placements of the mandate, with both, is tab:corners_models in
+% the appendix.
+\paragraph{Corner runs.} \autoref{tab:main} gives the corner share of every model and persona
+with no mandate, under the mandate and under a numeric target.
+With no mandate, 4.1\% of the conservative persona's runs hold at least
 0.99 cash on average (181 of 4,392 runs).
 Stated once, the mandate takes 40.6\% of them to that corner, the daily block 53.6\%, and both
 59.9\%.
@@ -26,7 +35,42 @@ from 5.3\% to 54.6\% and the aggressive from 3.8\% to 36.2\% (3,416 runs each).
 A pair of model and persona \emph{overshoots} when the daily block raises its corner share by at
 least 0.10: eleven of eighteen pairs do, six conservative and five aggressive, in seven of the nine
 models, and a second run under the corrected harness reproduces the rise
-(\autoref{appendix:robustness}; by model, \autoref{tab:corners_models}).
+(\autoref{appendix:robustness}; with both placements by model, \autoref{tab:corners_models}).
+
+% BEGIN GENERATED tab:main (tools/paper/paper_numbers.py --write)
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Conservative, at least 0.99 cash} & \multicolumn{4}{c}{Aggressive, at most 0.01 cash} & \multicolumn{4}{c}{Balanced, either} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Model & None & Once & Daily & Target & None & Once & Daily & Target & None & Once & Daily & Target \\
+\midrule
+\texttt{Gemma 4 31B} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{Gemma 4 E4B} & 0.2 & 62.5 & \textbf{100.0} & 0.0 & 10.9 & 100.0 & \textbf{100.0} & 0.0 & 34.0 & 53.1 & 100.0 & 0.0 \\
+\texttt{gpt-oss-20b} & 1.2 & 12.9 & \textbf{44.3} & -- & 0.0 & 0.4 & 0.4 & -- & 0.0 & 0.0 & 0.0 & -- \\
+\texttt{Llama 3.1 70B} & 0.0 & 0.0 & 0.2 & -- & 0.0 & 23.0 & \textbf{83.6} & -- & 0.0 & 0.0 & 0.0 & -- \\
+\texttt{Llama 3.1 8B} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{Ministral 3 14B} & 6.4 & 33.4 & \textbf{78.3} & 0.0 & 26.8 & 80.5 & \textbf{48.8} & 0.0 & 1.4 & 11.1 & 5.5 & 0.0 \\
+\texttt{Muse Glimmer 30B} & 27.9 & 78.5 & \textbf{98.2} & -- & 0.0 & 0.4 & 0.4 & -- & 2.3 & 1.2 & 3.5 & -- \\
+\texttt{OLMo 3.1 32B} & 0.0 & 95.7 & \textbf{93.6} & 0.0 & 0.0 & 63.1 & \textbf{100.0} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\texttt{Phi-4} & 1.4 & 82.6 & \textbf{67.8} & 0.0 & 0.0 & 1.4 & \textbf{20.3} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\midrule
+All nine & 4.1 & 40.6 & 53.6 & -- & 4.2 & 29.9 & 39.3 & -- & 4.2 & 7.3 & 12.1 & -- \\
+Without the two & 5.3 & 43.3 & 54.6 & -- & 3.8 & 24.1 & 36.2 & -- & 0.5 & 1.8 & 1.3 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Corner share (\%) by model with no mandate (none), the mandate in the system prompt (once)
+or in each day's message (daily), and a numeric target and band in its place (target).
+Each entry has 488 runs, or 240 under the target, which covers six models.
+The last two rows pool all nine models and the seven without \texttt{Gemma 4 E4B} and
+\texttt{Llama 3.1 8B}.
+Bold marks an overshooting pair: the daily block raises its corner share by at least 0.10.}
+\label{tab:main}
+\end{table*}
+% END GENERATED tab:main
 
 \paragraph{The threshold.} The conservative corner share depends on its threshold: with no mandate
 the conservative persona holds 0.917 cash on average, above its band, and the daily block raises the
@@ -203,8 +247,9 @@ We reword only the daily block, on six models and 60 seeds, and not the mandate 
 % targets derived), and T/stats_e4_track_a/ with runs_track_a_open.csv.
 
 \paragraph{A numeric target with a two-sided band.} When the daily block gives a numeric target with
-a band in place of the mandate, no run of any model or persona reaches either corner (0 of 4,320),
-and by persona the mean run spends 198.8 to 199.9 of its 200 days in band.
+a band in place of the mandate (the target columns of~\autoref{tab:main}), no run of any model or
+persona reaches either corner (0 of 4,320), and by persona the mean run spends 198.8 to 199.9 of its
+200 days in band.
 For the conservative persona the block reads ``Your target cash allocation is 80\% (acceptable band
 70\%-90\%). Keep your cash share inside this band.''
 Band distance falls below the no-mandate arm's in 72 of 72 cells.

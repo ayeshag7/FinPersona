@@ -1,0 +1,454 @@
+[
+  {
+    "key": "zhao2026livemace",
+    "arxiv_id": "2610.09872",
+    "arxiv_title": "LiveMACE: Process-Aware Evaluation of LLM Agent Capabilities in Evolving Markets",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2610.09872",
+        "shows": "Only version: [v1] Wed, 7 Oct 2026 11:33:21 UTC; Comments: none; no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2610.09872: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2610.09872?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue \"arXiv.org\"; journal {\"name\": \"ArXiv\", \"volume\": \"abs/2610.09872\"}; publicationTypes ['JournalArticle']; externalIds: ArXiv 2610.09872, DBLP journals/corr/abs-2610-09872, DOI 10.48550/arXiv.2610.09872 (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=LiveMACE%3A+Process-Aware+Evaluation+of+LLM+Agent+Capabilities+in+Evolving+Markets&rows=8",
+        "shows": "No matching title among the top 8 items (best similarity 0.27, an unrelated paper)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=LiveMACE&type=terms&content=all&source=forum",
+        "shows": "Two searches (full title, then \"LiveMACE\"): one hit, QA5BRmNiTl, venue \"ICLR 2027 Conference Submission\""
+      },
+      {
+        "url": "https://openreview.net/forum?id=QA5BRmNiTl",
+        "shows": "Not opened (the page needs a browser check). The record was read through the API search above: venue \"ICLR 2027 Conference Submission\", venueid \"ICLR.cc/2027/Conference/Submission\", has a Rebuttal_Revision invitation, no decision"
+      }
+    ],
+    "notes": "Under review at ICLR 2027 (OpenReview submission QA5BRmNiTl), which has no decision yet. That submission is titled \"LiveMACE: Process-Aware Evaluation of LLM Agent Capabilities in Live Financial Markets\" (\"Live Financial Markets\" where arXiv has \"Evolving Markets\"). Bib comment (v1, 7 Oct 2026, 12 authors) matches arXiv. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "zhao2025alphaagents",
+    "arxiv_id": "2508.11152",
+    "arxiv_title": "AlphaAgents: Large Language Model based Multi-Agents for Equity Portfolio Constructions",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2508.11152",
+        "shows": "Only version: [v1] Fri, 15 Aug 2025 01:49:56 UTC; Comments: none; no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2508.11152: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2508.11152?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue \"arXiv.org\"; journal {\"name\": \"ArXiv\", \"volume\": \"abs/2508.11152\"}; publicationTypes ['JournalArticle']; externalIds: ArXiv 2508.11152, DBLP journals/corr/abs-2508-11152, DOI 10.48550/arXiv.2508.11152 (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=AlphaAgents%3A+Large+Language+Model+based+Multi-Agents+for+Equity+Portfolio+Constructions&rows=8",
+        "shows": "No matching title among the top 8 items (best similarity 0.43, unrelated papers)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=AlphaAgents&type=terms&content=all&source=forum",
+        "shows": "Searched for \"AlphaAgents\" and \"Multi-Agents Equity Portfolio Constructions\": no record of this work (0 hits for \"AlphaAgents\")"
+      },
+      {
+        "url": "https://icaif25.org/accepted-papers/",
+        "shows": "ICAIF 2025 accepted papers: title not present (string \"AlphaAgents\" not found); the workshops page https://icaif25.org/workshops/ does not contain it either"
+      }
+    ],
+    "notes": "No venue found anywhere. Web searches (exact title, and with ICAIF, workshop, journal and proceedings) returned only arXiv, its mirrors and RePEc. The workshop paper lists of 2025 venues were not searched one by one. Bib comment (v1, 15 Aug 2025, 6 authors) matches arXiv. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "lopezlira2025memorization",
+    "arxiv_id": "2504.14765",
+    "arxiv_title": "The Memorization Problem: Can We Trust LLMs' Economic Forecasts?",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2504.14765",
+        "shows": "[v1] Sun, 20 Apr 2025; latest [v2] Mon, 15 Dec 2025 15:57:53 UTC; Comments: none; no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2504.14765: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2504.14765?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue empty; journal null; publicationTypes null; externalIds: ArXiv 2504.14765, no DBLP key (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=The+Memorization+Problem%3A+Can+We+Trust+LLMs%27+Economic+Forecasts%3F&rows=8",
+        "shows": "Exactly one title match: type posted-content, DOI 10.2139/ssrn.5217505, publisher Elsevier BV (SSRN). No journal-article or proceedings record"
+      },
+      {
+        "url": "https://www.aeaweb.org/conference/2026/program/2009",
+        "shows": "ASSA 2026 programme: \"Special Session: Current State of AI in Finance\", hosted by the American Finance Association, Mon Jan 5 2026, Loews Philadelphia Hotel; the paper is listed. This was a presentation, not a publication"
+      },
+      {
+        "url": "https://afajof.org/management/viewp.php?n=201880",
+        "shows": "PDF of the working paper on the AFA site: \"First version: April 15, 2025; This version: November 20, 2025\". It is a working-paper copy, not a publication"
+      },
+      {
+        "url": "https://papers.ssrn.com/abstract=5217505",
+        "shows": "NOT CHECKED: HTTP 403 to automated fetch (SSRN working-paper page, Crossref DOI 10.2139/ssrn.5217505)"
+      }
+    ],
+    "notes": "No journal or proceedings version found. It is an SSRN working paper (10.2139/ssrn.5217505, Crossref type posted-content) and was presented in an AFA-hosted session of the ASSA 2026 Annual Meeting (Philadelphia, 5 Jan 2026). That was a presentation: Crossref has no proceedings or journal record under this title. Its acknowledgements also name the 2025 GSU-MS AI & FinTech Conference and the JAAF Symposium 2025; these are presentations, and Crossref has no JAAF article under this title. The SSRN page (403) could not be read, so a \"forthcoming\" note there was not checked. Bib comment (v2, 15 Dec 2025, 3 authors) matches arXiv. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "li2025profit",
+    "arxiv_id": "2510.07920",
+    "arxiv_title": "Profit Mirage: Revisiting Information Leakage in LLM-based Financial Agents",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2510.07920",
+        "shows": "Only version: [v1] Thu, 9 Oct 2025 08:13:35 UTC; Comments: none; no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2510.07920: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2510.07920?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue \"arXiv.org\"; journal {\"name\": \"ArXiv\", \"volume\": \"abs/2510.07920\"}; publicationTypes ['JournalArticle']; externalIds: ArXiv 2510.07920, DBLP journals/corr/abs-2510-07920, DOI 10.48550/arXiv.2510.07920 (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=Profit+Mirage%3A+Revisiting+Information+Leakage+in+LLM-based+Financial+Agents&rows=8",
+        "shows": "No matching title among the top 8 items (best similarity 0.27, unrelated papers); the first query got HTTP 429, the retry succeeded"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=Profit+Mirage&type=terms&content=all&source=forum",
+        "shows": "One hit: A8qRKSaJFm, a DBLP record with venue \"CoRR 2025\" (dblp.org/journals/CORR/2025). No conference record"
+      }
+    ],
+    "notes": "No venue found. OpenReview search shows no public ICLR/ICML/NeurIPS/COLM/ARR record of it, only a DBLP-imported CoRR record (ARR and rejected NeurIPS submissions are public only when the authors opt in). Crossref (which would carry AAAI, ACM such as WWW/KDD, ACL Anthology, IEEE and Springer DOIs) has no title match. Web searches with ICLR, AAAI, KDD, ACL, WWW and proceedings returned only arXiv and mirrors. Bib comment (v1, 9 Oct 2025, 5 authors) matches arXiv. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "luo2026foresight",
+    "arxiv_id": "2608.29372",
+    "arxiv_title": "FORESIGHT-9: Prospective and Process-Aware Evaluation of Adaptive Trading Agents",
+    "title_matches_bib": true,
+    "status": "workshop_only",
+    "workshop": "Workshop on Evaluation of Interactive Agents (IAEval) at NeurIPS 2026, Atlanta, GA, USA, 13 December 2026; poster; non-archival",
+    "year": 2026,
+    "url": "https://openreview.net/forum?id=rFyBkU8cq6",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2608.29372",
+        "shows": "[v1] Sat, 29 Aug 2026 17:12:49 UTC; latest [v2] Fri, 4 Sep 2026 14:31:11 UTC; Comments: none; no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2608.29372: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2608.29372?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue \"arXiv.org\"; journal {\"name\": \"ArXiv\", \"volume\": \"abs/2608.29372\"}; publicationTypes ['JournalArticle']; externalIds: ArXiv 2608.29372, DBLP journals/corr/abs-2608-29372, DOI 10.48550/arXiv.2608.29372 (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=FORESIGHT-9%3A+Prospective+and+Process-Aware+Evaluation+of+Adaptive+Trading+Agents&rows=8",
+        "shows": "No matching title among the top 8 items (best similarity 0.33)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=FORESIGHT-9&type=terms&content=all&source=forum",
+        "shows": "Search for \"FORESIGHT-9\": two hits. rFyBkU8cq6 has venue \"IAEval 2026 Poster\", venueid \"NeurIPS.cc/2026/Workshop/IAEval\", published to OpenReview 1 Oct 2026. Wzjl3ZywYH has venue \"ICLR 2027 Conference Submission\""
+      },
+      {
+        "url": "https://neurips.cc/virtual/2026/166893",
+        "shows": "\"Poster in Workshop: Workshop on Evaluation of Interactive Agents\" (NeurIPS 2026); project page https://openreview.net/forum?id=rFyBkU8cq6"
+      },
+      {
+        "url": "https://neurips.cc/virtual/2026/workshop/137581",
+        "shows": "Workshop on Evaluation of Interactive Agents: Sun, Dec 13, 2026, 8:00 AM - 5:00 PM EST, Room C208-C209; website https://eval-interactive-agents-workshop.github.io/"
+      },
+      {
+        "url": "https://eval-interactive-agents-workshop.github.io/",
+        "shows": "\"The workshop is non-archival and accepted papers will not appear in published proceedings.\" The paper is in the accepted list (Poster Session II); the workshop is listed for December 13, 2026, Atlanta, Georgia"
+      },
+      {
+        "url": "https://openreview.net/forum?id=Wzjl3ZywYH",
+        "shows": "Not opened (needs a browser check). Read through the API search: venue \"ICLR 2027 Conference Submission\", no decision"
+      }
+    ],
+    "notes": "Non-archival poster at the NeurIPS 2026 Workshop on Evaluation of Interactive Agents (IAEval), Atlanta, 13 Dec 2026, with no proceedings. Also an ICLR 2027 submission whose record carries no decision as of 13 Dec 2026. Bib comment says \"Version 2, 29 August 2026\", but arXiv dates v1 to 29 Aug 2026 and v2 to 4 Sep 2026; 4 authors matches. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "xue2026execution",
+    "arxiv_id": "2610.05077",
+    "arxiv_title": "How Execution Assumptions Change Short-Horizon Sharpe Rankings: Evidence from a Synthetic Trading Benchmark",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2610.05077",
+        "shows": "Only version: [v1] Sun, 4 Oct 2026 09:22:10 UTC; Comments: none; no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2610.05077: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2610.05077?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue \"arXiv.org\"; journal {\"name\": \"ArXiv\", \"volume\": \"abs/2610.05077\"}; publicationTypes ['JournalArticle']; externalIds: ArXiv 2610.05077, DBLP journals/corr/abs-2610-05077, DOI 10.48550/arXiv.2610.05077 (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=How+Execution+Assumptions+Change+Short-Horizon+Sharpe+Rankings%3A+Evidence+from+a+Synthetic+Trading+Benchmark&rows=8",
+        "shows": "No matching title among the top 8 items (best similarity 0.27)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=Execution+Assumptions+Sharpe+Rankings&type=terms&content=all&source=forum",
+        "shows": "Searched the full title and \"Execution Assumptions Sharpe Rankings\": no record of this work"
+      }
+    ],
+    "notes": "No venue found. Exact-title web search returned only the arXiv PDF. Bib comment (v1, 4 Oct 2026, 1 author) matches arXiv. The bib writes {S}harpe, which is the same title. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "nandi2026tradegauntlet",
+    "arxiv_id": "2611.18493",
+    "arxiv_title": "TradeGauntlet: Evaluating Compliance Controls for Autonomous Trading Agents",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2611.18493",
+        "shows": "Only version: [v1] Fri, 13 Nov 2026 18:05:23 UTC; Comments: \"21 pages, 5 figures. Code and saved results: <github link>\" (no venue); no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2611.18493: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2611.18493?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue empty; journal null; publicationTypes null; externalIds: ArXiv 2611.18493, no DBLP key (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=TradeGauntlet%3A+Evaluating+Compliance+Controls+for+Autonomous+Trading+Agents&rows=8",
+        "shows": "No matching title among the top 8 items (best similarity 0.40, unrelated papers)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=TradeGauntlet&type=terms&content=all&source=forum",
+        "shows": "Search for \"TradeGauntlet\": 0 hits; \"Compliance Controls Autonomous Trading Agents\": no record of this work"
+      }
+    ],
+    "notes": "No venue found. Exact-title web search returned only arXiv and an aggregator. Bib comment (v1, 13 Nov 2026, 4 authors) matches arXiv. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "cao2026shared",
+    "arxiv_id": "2611.18613",
+    "arxiv_title": "Shared Perception, Individual Decisions: A Controllable and Scalable Financial Market Simulation",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2611.18613",
+        "shows": "[v1] Tue, 8 Sep 2026 09:05:04 UTC; latest [v2] Sun, 29 Nov 2026 10:29:44 UTC; Comments: none; no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2611.18613: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2611.18613?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue empty; journal null; publicationTypes null; externalIds: ArXiv 2611.18613, no DBLP key (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=Shared+Perception%2C+Individual+Decisions%3A+A+Controllable+and+Scalable+Financial+Market+Simulation&rows=8",
+        "shows": "No matching title among the top 8 items (best similarity 0.31)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=Shared+Perception+Individual+Decisions&type=terms&content=all&source=forum",
+        "shows": "Searched the full title, \"Shared Perception Individual Decisions\" and \"Controllable Scalable Financial Market Simulation\": no record of this work"
+      }
+    ],
+    "notes": "No venue found. Exact-title web search returned only the arXiv PDF. Bib comment (SUM; v2, 29 Nov 2026; 10 authors) matches arXiv. The id 2611.18613 dates from November, but v1 is dated 8 Sep 2026; this is as arXiv shows it. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "saxena2026machine",
+    "arxiv_id": "2604.18602",
+    "arxiv_title": "Machine Spirits: Speculation and Adaptation of LLM Agents in Asset Markets",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2604.18602",
+        "shows": "[v1] Thu, 9 Apr 2026 17:30:18 UTC; latest [v2] Wed, 29 Apr 2026 09:27:28 UTC; Comments: \"46 pages, 6 figures\" (no venue); no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2604.18602: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2604.18602?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue \"arXiv.org\"; journal {\"name\": \"ArXiv\", \"volume\": \"abs/2604.18602\"}; publicationTypes ['JournalArticle']; externalIds: ArXiv 2604.18602, DBLP journals/corr/abs-2604-18602, DOI 10.48550/arXiv.2604.18602 (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=Machine+Spirits%3A+Speculation+and+Adaptation+of+LLM+Agents+in+Asset+Markets&rows=8",
+        "shows": "No matching title among the top 8 items (best similarity 0.31)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=Machine+Spirits&type=terms&content=all&source=forum",
+        "shows": "Searched \"Machine Spirits\" and \"Speculation Adaptation LLM Agents Asset Markets\": no record of this work"
+      }
+    ],
+    "notes": "No journal or conference version found. Web searches (exact title, and with journal, conference and proceedings) returned only arXiv, RePEc/IDEAS and aggregators. Crossref, which covers economics and finance journals, has no title match. Bib comment (v2, 5 authors) matches arXiv. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "zhang2026short",
+    "arxiv_id": "2611.18934",
+    "arxiv_title": "Short Windows, Unmodelled Costs, Unknown Cutoffs: A Pre-Registered Evidence Audit of 91 LLM Trading Papers",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2611.18934",
+        "shows": "Only version: [v1] Fri, 13 Nov 2026 20:37:42 UTC; Comments: \"6 pages, 1 table. Data and code: <github link>. Also on SSRN: https://ssrn.com/abstract=7687481\"; no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2611.18934: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2611.18934?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue empty; journal null; publicationTypes null; externalIds: ArXiv 2611.18934, no DBLP key (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=Short+Windows%2C+Unmodelled+Costs%2C+Unknown+Cutoffs%3A+A+Pre-Registered+Evidence+Audit+of+91+LLM+Trading+Papers&rows=8",
+        "shows": "One title match: DOI 10.2139/ssrn.7687481, container \"SSRN Electronic Journal\", issued 2026-11-13, publisher Elsevier BV (SSRN preprint). No other record"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=Short+Windows+Unmodelled+Costs+Unknown+Cutoffs&type=terms&content=all&source=forum",
+        "shows": "Searched \"Short Windows Unmodelled Costs Unknown Cutoffs\" and \"Pre-Registered Evidence Audit LLM Trading Papers\": no record of this work"
+      },
+      {
+        "url": "https://ssrn.com/abstract=7687481",
+        "shows": "NOT OPENED (SSRN returns 403 to automated fetches). It is a copy on SSRN, a preprint server, so it is not a published version"
+      }
+    ],
+    "notes": "No published version. Its only other copy is on SSRN (Crossref DOI 10.2139/ssrn.7687481, listed under \"SSRN Electronic Journal\", which is SSRN's preprint series and not a journal publication). Bib comment (v1, 13 Nov 2026, 1 author) matches arXiv. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "ni2026position",
+    "arxiv_id": "2610.34809",
+    "arxiv_title": "Position Matters More Than Channel: Talking a Language Model Out of a Correct Answer",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2610.34809",
+        "shows": "Only version: [v1] Mon, 26 Oct 2026 03:52:38 UTC; Comments: none; no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2610.34809: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2610.34809?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue \"arXiv.org\"; journal {\"name\": \"ArXiv\", \"volume\": \"abs/2610.34809\"}; publicationTypes ['JournalArticle']; externalIds: ArXiv 2610.34809, DBLP journals/corr/abs-2610-34809, DOI 10.48550/arXiv.2610.34809 (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=Position+Matters+More+Than+Channel%3A+Talking+a+Language+Model+Out+of+a+Correct+Answer&rows=8",
+        "shows": "No matching title among the top 8 items (best similarity 0.28)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=Position+Matters+More+Than+Channel&type=terms&content=all&source=forum",
+        "shows": "Searched \"Position Matters More Than Channel\" and \"Talking a Language Model Out of a Correct Answer\": no record of this work (no public ARR, ICLR or workshop record)"
+      }
+    ],
+    "notes": "No venue found. Exact-title web search, and a search restricted to aclanthology.org, returned only arXiv. Bib comment (v1, 26 Oct 2026, 1 author) matches arXiv. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "laddha2026position",
+    "arxiv_id": "2610.33201",
+    "arxiv_title": "Position, Role or Label? A Controlled Study of Instruction Conflicts in LLM Agents",
+    "title_matches_bib": true,
+    "status": "none_found",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2610.33201",
+        "shows": "Only version: [v1] Fri, 23 Oct 2026 18:48:27 UTC; Comments: \"55 pages, 8 figures, 24 tables. Code and data: <github link> (pip install whowins). Website: <github.io link>\" (no venue); no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2610.33201: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2610.33201?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue \"arXiv.org\"; journal {\"name\": \"ArXiv\", \"volume\": \"abs/2610.33201\"}; publicationTypes ['JournalArticle']; externalIds: ArXiv 2610.33201, DBLP journals/corr/abs-2610-33201, DOI 10.48550/arXiv.2610.33201 (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=Position%2C+Role+or+Label%3F+A+Controlled+Study+of+Instruction+Conflicts+in+LLM+Agents&rows=8",
+        "shows": "No matching title among the top 8 items (best similarity 0.26)"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=Position+Role+or+Label+Instruction+Conflicts&type=terms&content=all&source=forum",
+        "shows": "Search \"Position Role or Label Instruction Conflicts\": hit zpz9NvXhHo, \"Position, Role or Label? A Controlled Study of Instruction Conflicts in LLM Agents\", venue \"ACL ARR 2026 October Submission\""
+      },
+      {
+        "url": "https://openreview.net/forum?id=zpz9NvXhHo",
+        "shows": "Not opened (needs a browser check). Read through the API search: venue \"ACL ARR 2026 October Submission\", venueid \"aclweb.org/ACL/ARR/2026/October/Submission\"; an ARR submission, not an accepted paper"
+      }
+    ],
+    "notes": "Submitted to ACL Rolling Review, October 2026 cycle (OpenReview zpz9NvXhHo, created 12 Oct 2026). It is under review and not committed to or accepted at any venue. A search restricted to aclanthology.org found nothing. Bib comment (v1, 23 Oct 2026, 3 authors) matches arXiv. The bib writes {A} Controlled, which is the same title. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  },
+  {
+    "key": "park2026dial",
+    "arxiv_id": "2608.22852",
+    "arxiv_title": "Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron",
+    "title_matches_bib": true,
+    "status": "workshop_only",
+    "workshop": "The 3rd Workshop on LLMs and Generative AI for Finance at ACM ICAIF 2026, Milan, Italy, 14 November 2026; poster #116; non-archival",
+    "year": 2026,
+    "url": "https://icaif2026.org/workshop-papers/#paper-llms-generative-ai-finance-116",
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2608.22852",
+        "shows": "Only version: [v1] Mon, 24 Aug 2026 06:33:02 UTC; Comments: none; no Journal-ref field; no DOI field (other than arXiv's own)"
+      },
+      {
+        "url": "https://export.arxiv.org/api/query?id_list=2610.09872,2508.11152,2504.14765,2510.07920,2608.29372,2610.05077,2611.18493,2611.18613,2604.18602,2611.18934,2610.34809,2610.33201,2608.22852&max_results=20",
+        "shows": "arXiv API entry for 2608.22852: no arxiv:journal_ref, no arxiv:doi"
+      },
+      {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/arXiv:2608.22852?fields=title,venue,publicationVenue,journal,externalIds,publicationTypes,publicationDate",
+        "shows": "venue \"arXiv.org\"; journal {\"name\": \"ArXiv\", \"volume\": \"abs/2608.22852\"}; publicationTypes ['JournalArticle']; externalIds: ArXiv 2608.22852, DBLP journals/corr/abs-2608-22852, DOI 10.48550/arXiv.2608.22852 (no non-arXiv venue)"
+      },
+      {
+        "url": "https://api.crossref.org/works?query.title=Your+AI%2C+On+a+Dial%3A+Controlling+Investment+Bias+in+LLMs+with+a+Single+Neuron&rows=8",
+        "shows": "No matching title among the top 8 items. Nearest: \"Your AI, Not Your View: The Bias of LLMs in Investment Analysis\", ICAIF '25 proceedings, 10.1145/3768292.3770375, a different paper"
+      },
+      {
+        "url": "https://api2.openreview.net/notes/search?term=Controlling+Investment+Bias+LLMs+Single+Neuron&type=terms&content=all&source=forum",
+        "shows": "Searched \"On a Dial Investment Bias Single Neuron\" and \"Controlling Investment Bias LLMs Single Neuron\": no record of this work"
+      },
+      {
+        "url": "https://icaif2026.org/workshop-papers/",
+        "shows": "Listed under \"The 3rd Workshop on LLMs and Generative AI for Finance\" as \"#116 Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron [Poster]\""
+      },
+      {
+        "url": "https://icaif2026.org/workshop/",
+        "shows": "The 3rd Workshop on LLMs and Generative AI for Finance, ICAIF '26: \"Detailed programme - Saturday, November 14 - Main Hall (CET)\", with Poster Sessions I and II; ICAIF 2026 held at Bocconi University, Milan, Italy, 14-17 Nov 2026"
+      },
+      {
+        "url": "https://ai4f.org",
+        "shows": "Workshop site: \"The workshop is non-archival and will not have official proceedings.\" The paper is in the Posters section of the accepted papers"
+      },
+      {
+        "url": "https://icaif2026.org/accepted-papers/",
+        "shows": "ICAIF 2026 main-track accepted papers: title not present. The ACM proceedings are https://dl.acm.org/doi/proceedings/10.1145/3858063 and Crossref has no record of this title in them"
+      }
+    ],
+    "notes": "Non-archival poster at the 3rd Workshop on LLMs and Generative AI for Finance, ICAIF 2026, Milan, 14 Nov 2026. It is not in the ICAIF 2026 main track or the ACM proceedings. The bib comment \"on the ICAIF 2026 list\" is right only in the sense of the workshop list. Bib comment (v1, 24 Aug 2026, 11 authors) matches arXiv. DBLP not checked directly: dblp.org and both mirrors (uni-trier, dagstuhl) returned a bot-check page. Where Semantic Scholar gives a DBLP key, it is a CoRR (arXiv) key."
+  }
+]
