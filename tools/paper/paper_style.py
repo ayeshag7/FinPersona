@@ -78,15 +78,34 @@ ABBREVIATIONS = {
     "LLM": "large language model",
     "GPU": "graphics processing unit",
     "API": "application programming interface",
+    "GARCH": "generalized autoregressive conditional heteroskedasticity",
+}
+# Abbreviations the paper never spells out, each with the ruling: the first-use rule does not apply to them, and
+# their words in the text are an error.
+NEVER_EXPANDED = {
+    "LLM": "the authors' ruling of 15 December 2026: LLM stands unexpanded everywhere, the abstract included",
 }
 # Upper-case tokens that are names, not abbreviations.
-NAMES = {"ISFJ", "INTJ", "ENTJ", "H", "F", "N", "OpenAI", "NVIDIA"}
+NAMES = {"ISFJ", "INTJ", "ENTJ", "H", "F", "N", "OpenAI", "NVIDIA",
+         # the prompt's own names for four observed fields, which the table of fields prints as the prompt does and
+         # defines beside each (appendices/instrument.tex, tab:fields; 20 Dec 2026)
+         "SMA20", "SMA50", "RSI", "MACD"}
 # Company names that carry an upper-case token which is not an abbreviation of ours.
 NAME_PHRASES = re.compile(r"\bMistral AI\b")
 ABBR_TOKEN = re.compile(r"(?<![\w\\])([A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*)(?![\w])")
 
 # Every variable of the paper's math, with a phrase that must stand in the sentence of its first use.
 VARIABLES = {
+    # the notation of section 3.3 (20 Dec 2026): a run's daily cash shares and the persona's band
+    "c": "the cash share $c_t$",
+    "t": "each day $t$",
+    "T": "for $T$ trading days",
+    "u": "the interval $[\\ell, u]$",
+    # the corner share's equation (20 Dec 2026): a set of runs, a run in it, the mandate's extreme, the share
+    "N": "$N$ runs",
+    "i": "mean cash shares $\\bar{c}_i$",
+    "e": "extreme is $e$",
+    "s": "the corner share $s$",
     "k": "every $k$-th day",
     "M": "the daily block's effect $M$",
     "S": "the effect $S$",
@@ -126,6 +145,9 @@ WE_PRESENT = re.compile(r"\b[Ww]e\s+(?:(?:also|then|further|thus|therefore|first
 PASSIVE_OK = [
 ]
 PAST_OK = [
+    ("sections/1_intro.tex", "losses they did not accept",
+     "the investor's consent comes before the agent's act, so the relative clauses are in the past: 'losses they "
+     "did not accept, and less forgoes returns they wanted' (the authors' introduction of 15 December 2026)"),
 ]
 
 # Body files (present tense) and the conclusion (past tense).
@@ -364,7 +386,7 @@ def check_abbreviations(scopes, texts, problems):
                     problems.append(f"{rel}: '{tok}' is not a defined abbreviation (add it to ABBREVIATIONS with "
                                     f"its words, or spell it out): ...{t[max(0, m.start() - 40):m.end() + 20]!r}...")
                     continue
-                if base in seen:
+                if base in seen or base in NEVER_EXPANDED:
                     continue
                 seen.add(base)
                 words = ABBREVIATIONS[base]
@@ -372,6 +394,16 @@ def check_abbreviations(scopes, texts, problems):
                 if not (before.endswith("(") and (words in before or words + "s" in before)):
                     problems.append(f"{rel}: first use of {base} is not '{words} ({base})': "
                                     f"...{t[max(0, m.start() - 50):m.end() + 20]!r}...")
+
+
+def check_never_expanded(texts, problems):
+    """An abbreviation of NEVER_EXPANDED stands alone: its words do not appear in the paper's text."""
+    for rel, text in texts.items():
+        t = re.sub(r"\s+", " ", expand(VERBATIM.sub(" ", strip_comments(text)))).lower()
+        for abbr, ruling in NEVER_EXPANDED.items():
+            if ABBREVIATIONS[abbr] in t:
+                problems.append(f"{rel}: '{ABBREVIATIONS[abbr]}' is spelled out; the paper writes {abbr} "
+                                f"({ruling})")
 
 
 def check_variables(order, texts, problems):
@@ -530,13 +562,8 @@ def unprotected(title: str):
 # of these is to get its address from the proceedings before submission, and stays listed until it does, so the
 # gap is visible rather than silent. The final report lists them.
 ADDRESS_TO_ADD = {
-    "kruthof2026models": "NeurIPS 2026",
     "kocielnik2026rethinking": "NeurIPS 2026",
     "chen2026persona": "NeurIPS 2026",
-    "zhu2026forget": "EMNLP 2026",
-    "zhang2026triggerbench": "EMNLP 2026",
-    "song2026human": "EMNLP 2026",
-    "tonneau2026different": "EMNLP 2026",
 }
 # Journals that publish without volumes.
 NO_VOLUME = {"Transactions on Machine Learning Research"}
@@ -553,8 +580,11 @@ def check_bib(bib: str, cited: set, problems):
             problems.append(f"{where}: has its address now; remove it from paper_style.ADDRESS_TO_ADD")
         if t == "unpublished" and "note" not in f:
             problems.append(f"{where}: @unpublished needs a note saying where the work appeared")
-        if t == "misc":
-            problems.append(f"{where}: @misc; an arXiv paper is @article (journal ArXiv preprint)")
+        on_arxiv = any("arxiv" in f.get(x, "").lower() for x in ("journal", "eprint", "archiveprefix", "volume",
+                                                                    "url", "note", "howpublished"))
+        if t == "misc" and (on_arxiv or "url" not in f or "accessed" not in f.get("note", "").lower()):
+            problems.append(f"{where}: @misc; an arXiv paper is @article (journal ArXiv preprint), and a document on "
+                            f"the web gives its url and, in a note, the day it was read (Accessed ...)")
         if "month" in f:
             problems.append(f"{where}: a month field; ACL references carry none")
         for need in ("title", "author", "year"):
@@ -604,6 +634,7 @@ def problems(paper: Path, order, main_files, abstract, model_names):
     check_significant(order, texts, out)
     body = [r for r in order if r != abstract]
     check_abbreviations([[abstract], body], texts, out)
+    check_never_expanded(texts, out)
     check_variables(order, texts, out)
     check_references(texts, main_files, labels_in_floats, out)
     check_voice_and_tense(texts, out)

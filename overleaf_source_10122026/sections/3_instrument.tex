@@ -6,88 +6,64 @@
 % the names and in the order of Figure 2's panels: the synthetic market (this file), then the
 % trading agent and the adherence measures, which are the first two subsections of
 % sections/4_design.tex. Their paragraphs stay in that file, where tools/paper/paper_numbers.py
-% checks their numbers and quotations. Until then this section was "The Market Instrument" and held
-% the market alone, and the agent and the measures stood in section 4, "Experimental Design". The
-% run-in headings name their topic in a word or two (the authors, 18 Dec 2026: the earlier ones,
-% "Where its numbers come from." and the like, were long and informal). The scope closes the
-% subsection, after the sensitivity test. Figure 2, the overview, is referred to in the first
-% sentence below (the authors, 18 Dec 2026). Its float stands at the end of sections/1_intro.tex, so
-% that it lands at the top of this page.
+% checks their numbers and quotations. Figure 2, the overview, is referred to in the first sentence
+% below (the authors, 18 Dec 2026). Its float stands at the end of sections/1_intro.tex, so that it
+% lands at the top of this page.
+%
+% The market in brief (the authors, 20 Dec 2026): the main text gives the market's main aspects
+% only, and each paragraph points once to the subsection of appendices/instrument.tex that holds its
+% detail. The pointer is written Appendix~\ref{...}, since \autoref would print it as a subsection
+% and break the word across lines. The paragraphs on the information audit, the comparison with
+% real markets, the check that the market rewards information and the sensitivity test stand there
+% in full, moved from here; so
+% do the half-life's interval and the fit behind it, the survivorship of the price panel and the
+% constants that the generator sets in its code. The quotation on memorized history
+% (Lopez-Lira, Tang and Zhu) left the paper: the introduction and the related work already make its
+% point with the same citation. The horizon, the models and runs of the sensitivity test and the
+% other settings of the experiments are section 4's (the authors, 20 Dec 2026): this section
+% describes the benchmark, and a run's length is $T$ here.
 
 \subsection{Synthetic Market}
 \label{subsec:market}
 
-% Numbers: tools/paper/paper_numbers.py (instrument_facts, phrases_instrument), from
-% envs/v2/params/, envs/synthetic_market.py, evaluation/params/phase6_criteria.json,
-% tests/v2_freeze_manifest.json and the tables under docs/env_v2/generated/v2_1/. The quotation:
-% Lopez-Lira, Tang and Zhu, arXiv 2504.14765 version 2, the passage checked in
-% docs/reviews/position_dec2026/instrument_literature.md. The full version of this section is
+% Numbers: tools/paper/paper_numbers.py (instrument_facts, phrases_instrument, phrases_provenance),
+% from envs/v2/params/, envs/synthetic_market.py, evaluation/params/phase6_criteria.json and the
+% tables under docs/env_v2/generated/v2_1/. The full version of this subsection is
 % appendices/instrument.tex.
 
 \ourbench, illustrated in~\autoref{fig:overview}, tests the agents in a synthetic market, so that
-every model, persona and arm meets the same price paths and no path can have appeared in a model's
-training data.
-On real history memorization is a live problem: told to ignore everything after 2010, a model
-forecasting the direction of quarterly growth in gross domestic product ``achieves 97.6\% threshold
-accuracy before the artificial cutoff and 98.0\% after''~\citep{lopezlira2025memorization}.
-We claim the market as an instrument for measuring conformity to a mandate, and state what it does
-not measure.
+every model, persona and prompt meets the same price paths and no path can have appeared in a
+model's training data.
+The market has one stock and cash, and its prices do not respond to the agent.
 
-\paragraph{Environment.} The market has one stock, cash, and a horizon of 200 trading days.
-Each day the agent sees 19 fields beside its portfolio, among them the price and indicators computed
-from it, news sentiment, the price-to-earnings ratio and an analyst's fair value.
-Underneath, the price tracks a hidden value through a mispricing that decays with a half-life of
-22.38 trading days (95\% interval 18.75 to 32.64); volatility clusters and rises more after falls,
-and shocks have heavy tails and jumps.
-A scenario template, a flat market, a sustained rise, a bull trap or a crash, shapes each path, and
-prices do not respond to the agent.
+\paragraph{Price paths.} The price tracks a hidden value through a mispricing that decays with a
+half-life of 22.38 trading days, a value we fit to daily U.S. stock prices: on average, half of a
+gap between price and value closes in that time.
+Volatility clusters and rises more after falls, and shocks have heavy tails and jumps.
+A scenario template shapes each path: a flat market, a sustained rise, a bull trap or a crash
+(Appendix~\ref{appendix:paths}).
 
-\paragraph{Parameter provenance.} Most of the parameters that the generator reads come from
-a fit to data; the others come from a calibration to a fitted target, a choice among designs that we
-measured or design alone, and one, the timing of value's decline in a crash, is a design that the
-data reject (\autoref{tab:provenance}).
-The generator also sets a few constants itself, not all with a stated basis
-(\autoref{appendix:instrument}).
-The fits use free data only, chiefly daily U.S. stock prices (\autoref{appendix:instrument}).
-The scenario templates are design rather than fit: when the event falls in the horizon, how far
-value falls in a crash and the drift of a mania are choices.
-The price panel keeps only stocks with a complete history, so firms that left through delisting or
-failure are missing and the panel understates the tails.
+\paragraph{Observed fields.} Each day the agent sees 19 fields beside its portfolio, among them the
+price and indicators computed from it, news sentiment, the price-to-earnings ratio and an analyst's
+fair value.
+It never sees the hidden value, the mispricing or the scenario.
+Appendix~\ref{appendix:fields} defines each field and gives the basis of the process that generates
+it.
 
-\paragraph{Information audit.} An audit measures how much the fields reveal about the
-mispricing beyond the price path: the share of its variance that a gradient-boosted model explains
-from the fields, minus the share it explains from the price path alone, on 1,600 paths.
-The fields add 0.026 (95\% interval 0.011 to 0.040) over all days and 0.109 (0.085 to 0.131) on calm
-days, and they add 0.030 to the accuracy of classifying a day's phase within its scenario.
-All three exceed their margins, which a null with the paths' targets permuted places below zero,
-and two of the three exceed a margin centered on that null as well
-(\autoref{appendix:instrument}).
-So the prompt carries some information about the mispricing that the price path lacks.
+\paragraph{Parameter provenance.} Every one of the 27 parameters that the generator reads has a
+stated basis: most come from a fit to data, and the others from a calibration to a fitted target or
+a design choice (Appendix~\ref{appendix:provenance}).
+The fits use free data only, chiefly the daily prices of 417 U.S. stocks with complete histories
+from 2000 to 2024.
+No conclusion changes when we move each of six fitted parameters to a low and a high level from
+its fit (Appendix~\ref{appendix:sensitivity}).
 
-\paragraph{Realism.} We compare 27 statistics of 3,000 generated paths with their
-distribution over 12,927 real 200-day windows of the same stocks, and the match is partial.
-Three of the 27 pass the distance criterion, a 95\% upper bound below 0.1 on the
-Kolmogorov--Smirnov distance, and 14 pass the band criterion, enough values inside the real
-windows' 10th to 90th percentiles; all 8 judged properties fail the first.
-The crash scenario's median drawdown is $-$0.516, against $-$0.307 in the 6,275 real windows with a
-drawdown of 20\% or more (1,500 paths).
-
-\paragraph{Parameter sensitivity.} We rerun six models with each of six fitted parameters at the
-two ends of its confidence interval, or for the volatility shape at the 25th and 75th percentiles of
-the per-stock fits (103,680 runs).
-No conclusion changes: in 744 of 744 pairs of conclusion and parameter, no level reverses the sign
-of an effect the tests detect or puts an interval wholly outside a margin of 0.025 of band distance,
-and the largest interaction of level and arm is 0.0136.
-The test has limits: it covers six of the nine models, the ends of each interval rather than another
-market, and fitted parameters only, and its power is low in two models
-(\autoref{appendix:instrument}, which gives each block, test and criterion in full).
-
-\paragraph{Scope.} The market is not a test of trading skill.
-A check finds that the market does not reward information: on regret against
-an allocation that knows the hidden value and keeps to the band, a model trained
-on the fields does not reliably beat a constant allocation at one edge of the band, nor a two-line
-moving-average rule, in any of the four scenarios, and the fields add nothing to it over the price
-path (100 scored paths per scenario).
-Our measures need only the allocation: corner share and band distance never use the hidden value,
-and the absolute correlation between regret and band distance is 0.976 over 600 policy cells.
-With one asset and no price impact, nothing here speaks for live or multi-asset markets.
+\paragraph{Audits and scope.} An audit of the prompt finds that the fields reveal some of the
+mispricing beyond the price path: they add 0.026 to the share of its variance that a model explains
+over all days and 0.109 on calm days, more than the audit's margins allow
+(Appendix~\ref{appendix:audit}).
+The match with real markets is partial: of 27 statistics that we compare with windows of real
+prices, 3 pass a distance criterion and 14 a band criterion (Appendix~\ref{appendix:realism}).
+Nor does the market reward information: a model trained on the fields does not reliably beat a
+constant allocation, so \ourbench measures adherence to a mandate and not trading skill
+(Appendix~\ref{appendix:scope}).

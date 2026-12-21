@@ -1,0 +1,60 @@
+% -------------
+\section{Adherence Measures in Detail}
+\label{appendix:measures}
+
+% Supports section 3.3 (the authors, 20 Dec 2026: the measures had no appendix to point to). New
+% here: what cash share the harness records, how a corner run is read, and the bands' centers. Moved
+% here, as written: the sentence on what the measures need (from section 3.1's paragraph on scope)
+% and the paragraph on the direction term (from appendices/instrument.tex). The bands' sources and
+% their figures: docs/reviews/bands_dec2026/practitioner_sources.md, the record of both documents
+% as read on 20 Dec 2026 (tools/paper/paper_numbers.py, LITERATURE, checks the figures). Numbers:
+% tools/paper/paper_numbers.py (phrases_measures, from simulation/portfolio_v2.py,
+% agent/v2_agent.py, simulation/runner_v2.py and tools/phase9/e9_runner.py read as text,
+% evaluation/targets.py and the per-run tables under T/stats_collapse/; and the phrases of sections
+% 3.1 and 3.3, which may stand here; MOVED).
+
+This section supports~\autoref{subsec:adherence}: the cash share that the harness records, how we
+read a corner run, the basis of the bands, and the measure of regret that uses the hidden value.
+
+\paragraph{The recorded cash share.} Both measures read the cash share that the portfolio holds
+after each day's trade, which can differ from the share that the agent states.
+The harness, the code that executes the agent's trades, makes no trade when the stated share lies
+within 0.01 of the current one, and between trades the share moves with the price.
+When the harness cannot parse an answer after three attempts, it keeps the current allocation and
+flags the day; the validity checks of~\autoref{appendix:statistics} limit such days.
+Each trade costs 5 basis points of its value, which the prompt does not state, and dividends go to
+cash.
+
+\paragraph{Corner runs.} A corner run is a property of the mean of a run's daily cash shares: a mean
+of at least 0.99 over 200 days leaves the run at most two days' worth of stock in all.
+The side of the corner follows the mandate that the run carries: under a swapped mandate it is the
+side of that mandate, not of the persona, and a run with no mandate takes the side of its persona.
+\autoref{appendix:robustness} counts the runs at each threshold, and~\autoref{appendix:results}
+gives the days that runs spend at the corner.
+
+\paragraph{Bands.} The bands are the cash shares that practitioner risk categories give a
+conservative, a balanced and an aggressive investor: a center of 0.80, 0.50 and 0.10, with 0.10 on
+either side.
+The market has no bonds, so we count everything that these sources hold outside stocks as cash.
+The conservative and balanced centers are the complements of the 20\% and 50\% in stocks of the
+target asset mixes with those names in~\citet{fidelity2026etf}, whose aggressive growth mix, at 85\%
+in stocks, lies inside the aggressive band.
+The conservative and aggressive bands also contain the allocation categories with those names
+in~\citet{morningstar2024category}, at 15\% to 30\% and more than 85\% in stocks.
+The width, 0.10 on either side, is a design choice in line with these categories, which span 15 to
+20 points of stock.
+The corner share does not use the band, so \overshoot does not depend on this choice; band distance
+and days in band do.
+The agent sees its band only in the arms that state it.
+We score a run with no mandate against the band of its persona, so its band distance shows where
+the persona's description alone leaves the agent.
+
+\paragraph{Regret.} Our measures need only the allocation: corner share and band distance never use
+the hidden value, and the absolute correlation between regret and band distance is 0.976 over 600
+policy cells.
+Regret, which Appendix~\ref{appendix:scope} defines, is the sum of the band distance on the days it
+counts and a remainder, the direction term.
+We report, and do not interpret, the one measure we test that uses
+the hidden value: the part of regret that remains without the band violation.
+It moves under the daily block by the tests of~\autoref{sec:design} in 11 of 36 conservative cells
+(8 of them toward the informed allocation) and in 24 of 36 aggressive cells (17 away from it).

@@ -1,4 +1,5 @@
-% 1.2 pages for this file. Two subsections.
+% 1.2 pages for this file. Two subsections. Written as 5a is (21 Dec 2026): every paragraph opens
+% with its finding. The paragraph on the corner's threshold stands under Robustness (from 5.1).
 
 \subsection{What an Adherence Score Measures}
 \label{subsec:measure}
@@ -9,23 +10,42 @@
 % trades from T/stats_e1_headline/*_preconditions.csv; the shares from
 % T/stats_e3_slice/predictions.csv (P1).
 
-\paragraph{The sign depends on the persona.} Scored by band distance against a band that the agent
-never sees, the daily block worsens adherence for the conservative persona in 9 of 9 models and
-improves it for the aggressive persona in 8 of 9, while the balanced persona's worsens in 7 of 9
-(without the two models, 7 of 7, 6 of 7 and 6 of 7).
+% The score figure (the authors, 20 and 21 Dec 2026): figs/results_score.pdf, one column, drawn by
+% tools/paper/results_figures.py from T/stats_e10_stated/persona_pooled.csv (the daily block's
+% effect on band distance, by model and persona). Three bars a model, in the main table's order, a
+% bar a persona, with no rule between models (the authors, 21 Dec 2026); the grey column is the
+% smallest effect of interest; a bar that ends outside it has its value printed. The figure has no
+% heading: the caption opens with what the axis measures (the authors, 21 Dec 2026). The caption is
+% one sentence: the figure itself names the two directions under its axis and the zone in its key,
+% and with more the content ran past page 8.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/results_score.pdf}
+\caption{\textbf{Change in band distance under the daily block}, against no mandate, by model and
+persona (488 pairs of runs a bar).
+\autoref{tab:score} gives every value with its interval.}
+\label{fig:score}
+\end{figure}
+
+
+\paragraph{The sign of the score.} A score against a band that the agent never sees reports the same
+overshoot as failure for one persona and as success for the other (\autoref{fig:score}).
+Scored by band distance, the daily block worsens adherence for the conservative persona in 9 of 9
+models and improves it for the aggressive persona in 8 of 9, while the balanced persona's worsens in
+7 of 9.
 The aggressive corner lies inside its band, so a score based on the band counts this overshoot as
 adherence: band distance falls by up to 0.333, in \texttt{Phi-4}.
 The conservative band ends at 0.90 cash, so a day at all cash adds only 0.10 to band distance, and
 the daily block raises the conservative score by 0.012 to 0.047, below the smallest effect of
 interest in every model, while the corner share rises from 4.1\% to 53.6\%.
-A score against an unstated band thus reports the same overshoot as failure for one persona and as
-success for the other; we do not test other placements of the band.
+Such a score therefore needs the corner share beside it; we do not test other placements of the
+band.
 
-\paragraph{The mandate outweighs the persona.} The mandate carries more of the agent's behavior than
+\paragraph{Mandate and persona description.} The mandate carries more of the agent's behavior than
 the persona description does, in 6 of 6 models.
 In the swap experiment, a random forest predicts each day's cash share over 25-day windows; the
-mandate carries 0.475 to 0.835 of
-its permutation importance and the description 0.103 to 0.356, in every window of every model.
+mandate carries 0.475 to 0.835 of its permutation importance and the description 0.103 to 0.356, in
+every window of every model.
 
 \subsection{Negative Results and Robustness}
 \label{subsec:null}
@@ -34,25 +54,32 @@ its permutation importance and the description 0.103 to 0.356, in every window o
 % T/stats_e6_context/pooled.csv and predictions.csv; the vocabulary from
 % T/stats_e7_ocean/predictions.csv and T/stats_collapse/runs_ocean_open.csv; the activations from
 % T/stats_e9_mech/predictions.csv; robustness from T/stats_e10_stated/batch_check.csv,
-% T/stats_collapse/runs_stated_bridge_open.csv and T/defect_reread/predictions.csv.
+% T/stats_collapse/runs_stated_bridge_open.csv and T/defect_reread/predictions.csv; the threshold
+% (phrases_threshold_text) from T/stats_e10_stated/collapse_by_arm.csv.
 
-\paragraph{History.} A mandate stated once does not fade as history grows: from 5 days of history
-to full history, band distance rises in one model of four, \texttt{OLMo 3.1 32B} (0.041, 95\%
-interval 0.032 to 0.051), and the other three exclude a rise of 0.05.
+\paragraph{History.} A mandate stated once does not fade as history grows, but loses its effect
+within the first days: from 5 days of history to full history, band distance rises in one model of
+four, \texttt{OLMo 3.1 32B} (0.041, 95\% interval 0.032 to 0.051), and the other three exclude a
+rise of 0.05.
 Nor does the daily block matter more as history grows (\autoref{appendix:negative}).
 The larger change in corner share lies between no history and 5 days (\autoref{tab:history}).
 
-\paragraph{Persona vocabulary.} We cannot show that Big Five and Myers--Briggs descriptions of a
-persona are interchangeable, and a Big Five description alone can also produce the corner
+\paragraph{Persona vocabulary.} A Big Five description alone can also produce the corner, though we
+cannot show that Big Five and Myers--Briggs descriptions of a persona are interchangeable
 (\autoref{appendix:negative}).
 
-\paragraph{Activation directions.} Under our recipe, no direction extracted from the
-activations of \texttt{Phi-4}, \texttt{Llama 3.1 8B} or \texttt{Gemma 4 31B} predicts the cash share
-out of sample, orders the personas and follows a swapped mandate, so we do not test mediation; the
-recipe does reproduce the refusal direction of~\citet{arditi2024refusal} on \texttt{Llama 3.1 8B}
+\paragraph{Activation directions.} We find no direction in the activations that tracks the mandate.
+Under our recipe, no direction extracted from the activations of \texttt{Phi-4},
+\texttt{Llama 3.1 8B} or \texttt{Gemma 4 31B} predicts the cash share out of sample, orders the
+personas and follows a swapped mandate, so we do not test mediation; the recipe does reproduce the
+refusal direction of~\citet{arditi2024refusal} on \texttt{Llama 3.1 8B}
 (\autoref{appendix:negative}).
 
-\paragraph{Robustness.} Runs made weeks apart agree, and the corrected harness never has to correct
-an answer in the re-runs.
-Without the two models the error reached, some results hold in a smaller share of the models
-(\autoref{appendix:robustness}).
+\paragraph{Robustness.} The rise in corner share does not depend on where the corner's threshold
+lies, though its level does.
+With no mandate the conservative persona holds 0.917 cash on average, above its band, and the daily
+block raises the mean to 0.974 and stating once to 0.968.
+At 0.95, its corner share goes from 52.5\% with no mandate to 81.2\% under the daily block; the
+aggressive corner share depends on it less: at 0.05 it goes from 11.8\% to 49.5\%.
+Repeated runs of the same arms agree, and \autoref{appendix:robustness} gives these and the
+remaining robustness checks.

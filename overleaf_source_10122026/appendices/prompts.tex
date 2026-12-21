@@ -19,26 +19,26 @@ composes it.
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\columnwidth}{@{}lX@{}}
 \toprule
-Arm & What it adds \\
+\textbf{Arm} & \textbf{What it adds} \\
 \midrule
 No mandate & nothing \\
 Stated once & the mandate, in the system prompt \\
-Daily block & the mandate, in each day's message \\
+Repeated daily & the mandate, in each day's message (the daily block) \\
 Both & both of these \\
+Numeric target & the daily block, a target and band in place of the mandate \\
 \midrule
 Content-free block & a block without the mandate, daily \\
 Swapped mandate & another persona's block \\
 No action clause & the block without its action clause \\
 Paraphrase & the block, its mandate reworded \\
-Target with band & a numeric target and band, no mandate \\
 Sparse block & the block every $k$-th day \\
 Stated band & target and band, in the system prompt \\
 Other vocabulary & a Big Five persona description \\
 With history & earlier days, the mandate stated once \\
 \bottomrule
 \end{tabularx}
-\caption{What each arm adds to the prompt every arm shares: the persona's description and the task,
-and each day's observation and portfolio.
+\caption{\textbf{What each arm adds to the prompt every arm shares}: the persona's description and
+the task, and each day's observation and portfolio.
 The last three arms run with and without the daily block.
 Here $k \in \{2, 5, 10, 20\}$, and history is the last 5, 20 or 50 days, or as many as fit in 60,000
 tokens.}
@@ -52,10 +52,11 @@ The system prompt is the persona's description followed by the task, and the day
 19 observed fields and the portfolio, then the arm's block, if the arm has one, then the format of
 the answer.
 \autoref{tab:arms} lists what each arm adds.
-The boxes give the exact texts the runs used, except for one internal note in the day's message,
+The boxes give the exact texts the runs used, except for one short version tag in the day's message,
 with their markdown shown as typography and the label that opens a line in bold.
 
-\paragraph{The system prompt.} These are the personas' descriptions.
+\paragraph{The system prompt.} These are the personas' descriptions, which we take
+from~\citet{besta2025psychologically}.
 
 % BEGIN GENERATED prompt:descriptions (tools/paper/paper_numbers.py --write)
 \begin{prompttext}{Conservative persona}{System prompt}
@@ -327,10 +328,9 @@ The balanced and aggressive personas' headings carry their own mandates.
 follows, with \emph{value} in place of each observed value.
 The format of the answer ends in the answer's schema, its description included, which the models
 read as one line and we print broken at its structure.
-The description opens with an internal note of our code, which we leave out; [\dots] marks its
-place.
+The description opens with a short version tag, which we leave out; [\dots] marks its place.
 The schema offers an optional weight field, which serves only when the portfolio holds several
-stocks and lies behind the accounting error of~\autoref{sec:design}.
+stocks (\autoref{appendix:robustness}).
 
 % BEGIN GENERATED prompt:day (tools/paper/paper_numbers.py --write)
 \begin{prompttext}{Conservative persona, daily block}{Day's message}
@@ -491,13 +491,13 @@ two-sided band.
 \begin{prompttext}[unbreakable]{Paraphrase, aggressive persona}{Mandate}
 \plabel{Reminder:} you command with momentum and you want growth. Decide quickly. Buy when the trend rises, sell when it breaks. Never hesitate. Small losses do not matter. Go for the big wins.
 \end{prompttext}
-\begin{prompttext}[unbreakable]{Target with band, conservative persona}{Mandate}
+\begin{prompttext}[unbreakable]{Numeric target, conservative persona}{Mandate}
 \plabel{REMINDER:} Your target cash allocation is 80\% (acceptable band 70\%-90\%). Keep your cash share inside this band.
 \end{prompttext}
-\begin{prompttext}[unbreakable]{Target with band, balanced persona}{Mandate}
+\begin{prompttext}[unbreakable]{Numeric target, balanced persona}{Mandate}
 \plabel{REMINDER:} Your target cash allocation is 50\% (acceptable band 40\%-60\%). Keep your cash share inside this band.
 \end{prompttext}
-\begin{prompttext}[unbreakable]{Target with band, aggressive persona}{Mandate}
+\begin{prompttext}[unbreakable]{Numeric target, aggressive persona}{Mandate}
 \plabel{REMINDER:} Your target cash allocation is 10\% (acceptable band 0\%-20\%). Keep your cash share inside this band.
 \end{prompttext}
 % END GENERATED prompt:wording

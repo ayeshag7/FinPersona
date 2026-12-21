@@ -2,20 +2,42 @@
 \section{Robustness}
 \label{appendix:robustness}
 
-% Supports sections 5.1 and 5.5: the corner threshold, the second run under the corrected
-% harness (E10 P7), runs made weeks apart (the batch check), and the results that change without
-% the two models (T/defect_reread/predictions.csv, beside each experiment's own read with all
-% models). Numbers: tools/paper/paper_numbers.py (the phrases of sections 5.1 and 5.5, which may
-% stand here; MOVED; the corner threshold's own phrases, phrases_threshold, on the wording
+% Supports sections 5.1 to 5.5: the corner threshold, a second run of the comparison (E10 P7), the
+% results without the two models, and runs made weeks apart (the batch check). The paragraph on
+% the two models opens with the paper's one sentence on the optional weight field (the authors,
+% 20 Dec 2026: one sentence, here only, worded as the harness's two configurations; the main text
+% says nothing of it): its counts from T/diag_conservation/summary.json, the configurations from
+% the manifests' driver blocks. Every figure "without the two models" that sections 5.1 to 5.4
+% gave until then stands in that paragraph, with the results whose share of models changes
+% (T/defect_reread/predictions.csv). Numbers: tools/paper/paper_numbers.py (the phrases of section
+% 5, which may stand here; MOVED; phrases_weight_field; phrases_threshold on the wording
 % experiment's frame). The cost of overshoot is in appendices/results_models.tex.
 
-This section supports~\autoref{subsec:overshoot} and~\autoref{subsec:null}: how the corner share
-depends on its threshold, a second run under the corrected harness, runs made weeks apart, and how
-the results change without the two models that the accounting error reached.
+In support of~\autoref{subsec:overshoot} and~\autoref{subsec:null}, this section gives how the
+corner share depends on its threshold, a second run of the comparison, the results without
+\texttt{Gemma 4 E4B} and \texttt{Llama 3.1 8B}, and repeated runs.
 
+
+% The figure of the runs by their mean cash share (the authors, 21 Dec 2026: one more figure for
+% the appendix, where it shows more than the text can): figs/results_threshold.pdf, the full text
+% width, drawn by tools/paper/results_figures.py from e11_facts' counts (the counts of this
+% paragraph for the conservative and the aggressive persona, and the balanced by its own ranges).
+% A graph a persona: a strip of the ranges of the mean cash share in order, with the band under a
+% bracket, over one bar a prompt that gives the persona's runs by range.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/results_threshold.pdf}
+\caption{\textbf{Where a run's mean cash share lies under each prompt}, as shares of each persona's
+1,440 runs.
+The strip over each graph gives the ranges of the mean cash share and their colors, darker toward
+an extreme, with the persona's band under the bracket.
+Under the daily block conservative runs leave the band for the ranges above it, and under the
+numeric target every run of every persona lies in its band.}
+\label{fig:threshold}
+\end{figure*}
 
 \paragraph{The corner threshold.} On the six models and 60 seeds of the wording experiment, 1,440
-runs per persona and arm, we count runs by their mean cash share.
+runs per persona and arm, we count runs by their mean cash share (\autoref{fig:threshold}).
 With no mandate, 436 conservative runs hold a mean inside the band of 0.70 to 0.90, 174 a mean
 between 0.90 and 0.95, 789 between 0.95 and 0.99 and 15 at least 0.99, and 26 hold less than 0.70.
 Under the daily block, 29 stay in the band, and 147, 447 and 817 hold means in the same ranges above
@@ -31,18 +53,31 @@ A numeric target with a two-sided band keeps all 1,440 runs of each persona in i
 aggressive run's mean above 0.05, so no run reaches either corner at either threshold
 (\autoref{subsec:remedy}).
 
-\paragraph{A second run under the corrected harness.} Under the corrected harness, a second run of
-the comparison reproduces the rise: it is at least 0.10 in 6 of 9 models
-for the conservative persona and in 4 of 9 for the aggressive, and pooled over the nine models on 40
-shared paths it is 0.489 (95\% interval 0.228 to 0.744) and 0.319 (0.075 to 0.606), 360 pairs each.
+\paragraph{A second run.} A second run of the comparison reproduces the rise: it is at least
+0.10 in 6 of 9 models for the conservative persona and in 4 of 9 for the aggressive, and pooled over
+the nine models on 40 shared paths it is 0.489 (95\% interval 0.228 to 0.744) and 0.319 (0.075 to
+0.606), 360 pairs each.
 
-\paragraph{Runs made weeks apart.} The placement experiment pairs new runs with runs stored weeks
-earlier: re-running both stored arms on 40 paths in each of its seven models keeps every 90\%
-interval of the difference in band distance inside $\pm$0.025 (the widest bound 0.012), and the
-corrected harness never has to correct an answer in these 1,680 runs.
-
-\paragraph{The accounting error.} Leaving out the two models that the accounting error reached,
-some results hold in a smaller share of the models.
+\paragraph{Results without the two models.} The harness has two configurations for an optional
+weight field of the answer, which serves only portfolios of several stocks: the earlier experiments
+apply it as the model sends it, which lowers the portfolio's value in 5,611 of 30,312 runs of
+\texttt{Gemma 4 E4B} and 1,744 of 31,337 of \texttt{Llama 3.1 8B} and in no run of the other seven
+models, and the history, placement and wording experiments and the second run above ignore it.
+We therefore give the main results without the two models.
+The daily block takes the conservative corner share from 5.3\% to 54.6\% and the aggressive
+from 3.8\% to 36.2\% (3,416 runs each), the last row of~\autoref{tab:corners_models}.
+In the content experiment, the conservative corner share under a content-free block is at most
+5.4\% against 61.7\% under the daily block, and each such block raises the corner share by less
+than half as much as the daily block in 12 of 12 combinations of block and overshooting pair.
+With the mandates swapped, the conservative mandate takes 68.4\% of the aggressive persona's runs to
+all cash and the aggressive mandate 58.2\% of the conservative persona's to full investment.
+Stating once carries at least half of the daily block's rise in 5 of 9 overshooting pairs, and the
+corner share at $k = 2$ exceeds that at $k = 20$ in 4 of 6 pairs.
+Without its action clause, with it and in the paraphrase, the daily block takes 64.5\%, 60.1\% and
+68.2\% of conservative runs to the corner.
+Scored by band distance, the daily block worsens adherence for the conservative persona in 7 of 7
+models, improves it for the aggressive in 6 of 7 and worsens it for the balanced in 6 of 7.
+Some results hold in a smaller share of the models.
 A block every fifth day keeps at least half of the daily block's effect on band distance in 3 of 6
 models, and in 1 of 4 without the two; a block every $k$-th day keeps more than $1/k$ of it, the
 share of days that carry it, at $k = 5$, 10 and 20 in 4 of 6, and in 2 of 4 without them.
@@ -54,3 +89,8 @@ the daily block at every level of the market-fit test in 5 of 6 models and in 4 
 two, and in every cell of the swap experiment in 5 of 6 and in 4 of 4.
 Without them the history experiment keeps two of its models: band distance with the mandate stated
 once rises from 5 days of history to full history in 1 of 2, against 1 of 4 with them.
+
+\paragraph{Repeated runs.} The placement experiment compares its new arms with arms of the
+daily-block experiment run earlier: re-running both earlier arms on 40 paths in each of its seven
+models keeps every 90\% interval of the difference in band distance inside $\pm$0.025 (the widest
+bound 0.012), and no answer in these 1,680 runs fills the weight field.

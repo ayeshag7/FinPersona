@@ -675,5 +675,16 @@
   "record": "README.md",
   "cited_as": "preprint",
   "note": "The earlier benchmark of appendix J. Looked up by its arXiv identifier only: a title search would send the project's name to an outside service."
+ },
+ "besta2025psychologically": {
+  "checked": "2026-12-20",
+  "status": "none_found",
+  "venue": null,
+  "year": null,
+  "doi": null,
+  "evidence": [
+   "https://export.arxiv.org/api/query?id_list=2509.04343  (version 1, 4 September 2025; no journal reference or comment)",
+   "a web search for the title on 20 December 2026 returned the arXiv record and no venue"
+  ]
  }
 }

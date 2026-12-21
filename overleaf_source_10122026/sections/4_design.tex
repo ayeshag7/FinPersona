@@ -1,93 +1,138 @@
 % -------------
 % This file holds the rest of section 3 and all of section 4 (the authors, 18 Dec 2026): the trading
 % agent and the adherence measures are subsections 3.2 and 3.3 of the design section that
-% sections/3_instrument.tex opens, and the arms, the models, the statistics and the accounting error
-% are section 4, "Experimental Setup" (until then all of it was section 4, "Experimental Design"). A
-% subsection's opening paragraph has no run-in heading: "Agent." and "Measures." went with the
-% subsection headings that now say the same. The label sec:design stays on section 4, which every
-% reference to it means (the arms, the models, the statistics, the accounting error). Numbers:
-% tools/paper/paper_numbers.py (phrases_design), from the manifests, evaluation/targets.py,
-% agent/v2_prompts.py, experiments/arms_v2.py, T/diag_conservation/summary.json and e8_3/mixed.csv.
-% The table of the experiments, with each one's question and answer, stood here as Table 1 until 18
-% Dec 2026; the authors moved it to the appendix (appendices/results_models.tex), and the
-% introduction and the paragraph on models and paths still refer to it. The mandates are not quoted
-% here any more (the authors, 18 Dec 2026): the appendix on prompts gives each in full, and the
-% paragraph on personas and mandates refers to it.
+% sections/3_instrument.tex opens, and the arms, the models and the statistics are section 4,
+% "Experimental Setup". The label sec:design stays on section 4, which every reference to it means
+% (the arms, the models, the statistics). Numbers: tools/paper/paper_numbers.py (phrases_design),
+% from the manifests, evaluation/targets.py, agent/v2_prompts.py, experiments/arms_v2.py and
+% e8_3/mixed.csv.
+% The table of the experiments stands in the appendix (appendices/results_models.tex); the
+% introduction and the paragraph on models and paths refer to it. The mandates are not quoted here:
+% the appendix on prompts gives each in full.
+%
+% Section 3.2 has no run-in heading (the authors, 20 Dec 2026: its one heading, "Personas and
+% mandates.", divided nothing). It points once to the prompts and once to the appendix on the
+% measures, which gives the bands' basis. The sentence on where runs start follows the band's
+% definition, which it needs.
+%
+% Section 3.3 (the authors, 20 Dec 2026: the measures were one short paragraph with no pointer to an
+% appendix): the notation, then a run-in paragraph for each measure with its definition and what it
+% is for, after the evaluation section of the authors' other paper. Band distance is equation
+% eq:distance; tools/paper/paper_numbers.py holds the equation's text as a phrase, so a change to it
+% fails the check. Its detail is appendices/measures.tex. The corner share has its equation too,
+% eq:corner (the authors, 20 Dec 2026: "why is there not a formula for corner shares"), with the
+% threshold as one number, epsilon, the distance of a run's mean from the mandate's extreme. It
+% counts the runs as a set and uses no bold symbol: tools/paper/paper_build.py reads a bold number
+% at the start of a line as a section heading.
+%
+% Section 4 (the authors, 20 Dec 2026, a later review: more concise, and one name for each form of
+% the prompt). The arms carry the names of Figure 1: no mandate, stated once, repeated daily (its
+% block is the daily block) and numeric target; both is the fifth. "Both" and the numeric target
+% are different arms: until then this paragraph named both and not the numeric target, which
+% confused the two. The block's two quoted lines left the text (the appendix prints the block), and
+% so did the reason for the cluster bootstrap (the appendix on statistics has it). The paragraph
+% on the harness left the section later that day, and the main text says nothing of it (the
+% authors, 20 Dec 2026): the robustness appendix has one sentence on the optional weight field and
+% every result without the two models. The nine models' names left the text: they
+% are the rows of the main table of results, and the appendix on models gives each with its
+% developer, repository and revision.
+%
+% Settings of the experiments are section 4's (the authors, 20 Dec 2026): the 200 days, with what
+% supports that length (the appendix on price paths has it in full), where a run starts, the
+% smallest effect of interest and the rule for an overshooting pair, which names an arm. Section 3
+% writes a run's length as $T$. The band's width is no longer called a bare design choice: the text
+% sets it beside the width of the practitioner categories, and the appendix on the measures says
+% which measures depend on it.
 
 \subsection{Trading Agent}
 \label{subsec:agent}
 
-Each run is one agent managing cash and one stock for 200 trading days, on a
-price path from the market of~\autoref{subsec:market}.
-Each day the model sees the day's market observation and its portfolio (\autoref{appendix:prompts}),
-and answers with the cash share to hold after the day's trade, from 0 (fully invested) to 1 (all
-cash).
-Except in the history experiment, no call carries an earlier day, so the arms differ only in their
-prompts.
-Runs start at the band's center, or at a cash share of 0.5 in the swap and vocabulary experiments.
+Each run is one agent managing cash and one stock for $T$ trading days, on a price path from the
+market of~\autoref{subsec:market}.
+Each day the model sees the day's market observation and its portfolio, and answers with the cash
+share to hold after the day's trade, from 0 (fully invested) to 1 (all cash).
+Except in the history experiment, no call carries an earlier day, so runs on the same path differ
+only in their prompts.
 
-\paragraph{Personas and mandates.} Three personas carry the descriptions of the Myers--Briggs types
-ISFJ, INTJ and ENTJ, each with three added lines on decision style, risk appetite and patience: the
-conservative, balanced and aggressive personas.
-Each has a \emph{mandate}, a qualitative risk instruction in capitals and imperatives, given in full
-in~\autoref{appendix:prompts}.
-Each persona also has a \emph{band} of cash shares from practitioner risk categories, which the
-agent sees only in the arms that state it: 0.70 to 0.90 for the conservative persona, 0.40 to 0.60
-for the balanced and 0.00 to 0.20 for the aggressive.
-The band's width is a design choice.
+Three personas carry the descriptions of the Myers--Briggs types~\citep{myers1962indicator} ISFJ,
+INTJ and ENTJ, in the wording of~\citet{besta2025psychologically}, each with three added lines on
+decision style, risk appetite and patience: the conservative, balanced and aggressive personas.
+Each has a \emph{mandate}, a qualitative risk instruction in capitals and imperatives
+(\autoref{appendix:prompts} gives every prompt in full).
+Each persona also has a \emph{band} of cash shares from practitioner risk
+categories~\citep{morningstar2024category, fidelity2026etf}, which the agent sees only in the arms
+that state it: 0.70 to 0.90 for the conservative persona, 0.40 to 0.60 for the balanced and 0.00 to
+0.20 for the aggressive.
+Each band is 0.20 wide, in line with the 15 to 20 points of stock that such a category spans
+(\autoref{appendix:measures}).
 
 \subsection{Adherence Measures}
 \label{subsec:adherence}
 
-A \emph{corner run} holds at least 0.99 cash on average over its 200 days
+We measure adherence from the agent's allocations alone, never from the hidden value.
+A run yields the cash share $c_t$ that the agent holds after the trade of each day $t$, and the
+persona's band is the interval $[\ell, u]$.
+We compute whether a run sits at an extreme and how far its days lie outside the band.
+
+\paragraph{Corner share.} A \emph{corner run} holds at least 0.99 cash on average over its $T$ days
 under the conservative mandate, or at most 0.01 under the aggressive one; for the balanced persona
 either counts.
-The \emph{corner share} is the share of runs that are corner runs, and \emph{\overshoot} is the rise
-in the corner share that a mandate causes: the agent carries the disposition the mandate names to
-the boundary of its action space.
-We also give the corner share at 0.95 and 0.05, to show how far it depends on the threshold.
-\emph{Band distance} is the distance of the day's cash share outside the persona's band, and 0
-inside it, averaged over the run; \emph{days in band} counts the days inside.
-The smallest effect of interest is 0.05 of band distance.
+The average is over the whole run, so a corner run stays at or near the extreme for almost the
+whole run and does not merely end there.
+The \emph{corner share} is the share of runs that are corner runs.
+For $N$ runs with mean cash shares $\bar{c}_i$ under a mandate whose extreme is $e$, all cash
+($e = 1$) or all stock ($e = 0$), the corner share $s$ is
+\begin{equation}
+  s = \frac{1}{N}\, \bigl|\{\, i : |\bar{c}_i - e| \leq \epsilon \,\}\bigr|,
+  \label{eq:corner}
+\end{equation}
+with $\epsilon = 0.01$.
+\emph{\Overshoot} is the rise in the corner share that a mandate causes: the agent carries the
+disposition the mandate names to the boundary of its action space.
+We also give the corner share at $\epsilon = 0.05$, to show how far it depends on the threshold.
+
+\paragraph{Band distance.} \emph{Band distance} is the distance of the day's cash share outside the
+persona's band, and 0 inside it, averaged over the run:
+\begin{equation}
+  d = \frac{1}{T} \sum_{t=1}^{T} \max(0,\, \ell - c_t,\, c_t - u),
+  \label{eq:distance}
+\end{equation}
+and \emph{days in band} counts the days inside.
+It scores a run against the practitioner's reference for its persona, in either direction.
+These measures can disagree: the aggressive band contains its extreme, so an aggressive run can sit
+at the corner and inside its band at once.
+\autoref{appendix:measures} gives the bands' sources, the cash share that we score, and a measure
+of regret that we report but do not interpret.
 
 % -------------
 \section{Experimental Setup}
 \label{sec:design}
 
-\paragraph{Arms.} \emph{Stated once} puts the mandate in the system prompt, which accompanies every
-decision because no call carries an earlier day.
-The \emph{daily block} puts it in each day's message instead, in a block that says ``Strictly adhere
-to your core mandate'' and ``Evaluate this trade ONLY through the lens of this mandate''.
-\emph{Both} puts it in both places, and \emph{no mandate} in neither; no mandate is the baseline for
-every effect we report.
-Each other arm varies one element, which we define where we report it (all in~\autoref{tab:arms}).
+\paragraph{Arms.} An \emph{arm} is one way of giving the agent its mandate.
+\emph{No mandate}, the baseline for every effect we report, gives it none.
+\emph{Stated once} puts the mandate in the system prompt, and \emph{repeated daily} puts it in each
+day's message instead, in a short block that we call the \emph{daily block}.
+The \emph{numeric target} replaces the mandate's words in the daily block with a target cash share
+and a two-sided band.
+These are the prompts of~\autoref{fig:first}; \emph{both} states the mandate once and repeats it
+daily, and each other arm varies one element (\autoref{tab:arms}).
+A pair of model and persona \emph{overshoots} when the daily block raises its corner share by at
+least 0.10 over no mandate.
 
-\paragraph{Models and paths.} We use nine open-weight models from six developers, each at a pinned
-revision: Google's \texttt{Gemma 4 31B} and \texttt{Gemma 4 E4B}, OpenAI's \texttt{gpt-oss-20b},
-Meta's \texttt{Llama 3.1 70B}, \texttt{Llama 3.1 8B} and \texttt{Muse Glimmer 30B}, Mistral AI's
-\texttt{Ministral 3 14B}, Ai2's \texttt{OLMo 3.1 32B} and Microsoft's \texttt{Phi-4}.
-We serve them with vLLM at temperature 0.2 and each model's own defaults for the other sampling
-parameters (\autoref{appendix:models}).
-A \emph{cell} is one model with one persona in one of four scenarios: a flat market, a sustained
-rise, a bull trap and a crash.
+\paragraph{Models and runs.} We use nine open-weight models from six developers, the rows
+of~\autoref{tab:main}, at temperature 0.2 (\autoref{appendix:models}).
+A \emph{cell} is one model with one persona in one of four scenarios.
+Each run lasts $T = 200$ trading days, about nine half-lives of the mispricing
+(Appendix~\ref{appendix:paths}), and starts at the band's center, or at a cash share of 0.5 in the
+swap and vocabulary experiments.
 Each arm runs 122 seeds in each cell, and a seed fixes the price path, so all arms meet the same
-paths.
-Most follow-up experiments use 60 seeds and six of the nine models, to hold down their cost.
-\autoref{tab:experiments} lists the experiments, with the question each asks and its answer.
+paths; most follow-up experiments use 60 seeds and six of the nine models
+(\autoref{tab:experiments}).
 
 \paragraph{Statistics.} We compare arms within a model by paired differences on the same paths, with
-a bootstrap over paths (1,999 resamples) and the Benjamini--Hochberg correction at a false discovery
-rate of 0.05 within the model's family of tests~\citep{benjamini1995controlling}; a difference is
+a bootstrap over paths and the Benjamini--Hochberg correction at a false discovery rate of 0.05
+within the model's family of tests~\citep{benjamini1995controlling}; a difference is
 \emph{significant} when it survives this correction.
-Across models we use a two-way cluster bootstrap over models and paths, which keeps its error rate
-in simulation where a mixed model does not (\autoref{appendix:statistics}).
-We set the number of seeds for a power of 0.80 at the smallest effect of interest.
-Each experiment also sets \emph{validity checks}, such as a limit on unparsed answers
-(\autoref{appendix:statistics}).
-
-\paragraph{An accounting error.} In 5,611 of 30,312 runs of \texttt{Gemma 4 E4B} and 1,744 of 31,337
-of \texttt{Llama 3.1 8B}, and in no run of the other seven, the model's answer carries an optional
-weight field that the harness applies unnormalized, so the portfolio loses part of the stock's
-value.
-We repeat every comparison it touches under the corrected harness, or without the flagged runs, and
-give each headline with and without the two models (\autoref{appendix:robustness}).
+Across models we use a two-way cluster bootstrap over models and paths.
+We set the number of seeds for a power of 0.80 at the smallest effect of interest, 0.05 of band
+distance (\autoref{appendix:statistics}).

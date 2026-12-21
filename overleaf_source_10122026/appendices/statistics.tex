@@ -11,7 +11,7 @@ This section supports the statistics of~\autoref{sec:design}.
 
 \paragraph{Tests and families.} Within a model, each experiment tests each of its contrasts between
 arms in every cell of persona and scenario, on band distance and on the direction term at two
-thresholds of the mispricing (\autoref{appendix:instrument}); the history experiment tests band
+thresholds of the mispricing (\autoref{appendix:measures}); the history experiment tests band
 distance alone, and the activation experiment the cash share and band distance.
 These tests form the model's family for the experiment, which holds from 32 tests in the activation
 experiment to 144 in the dose experiment, and the Benjamini--Hochberg correction acts within it at
@@ -37,11 +37,11 @@ over 36 runs of the agent, in 1,000 replications.
 \begin{table}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{1.4pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-& Daily & Stated & Block & & \\
-Model & block & once & added & Wording & History \\
+& \textbf{Daily} & \textbf{Stated} & \textbf{Block} & & \\
+\textbf{Model} & \textbf{block} & \textbf{once} & \textbf{added} & \textbf{Wording} & \textbf{History} \\
 \midrule
 \texttt{Gemma 4 31B} & 0.030 & 0.033 & 0.008 & \textbf{0.052} & -- \\
 \texttt{Gemma 4 E4B} & 0.034 & 0.027 & 0.005 & 0.044 & \textbf{0.152} \\
@@ -54,10 +54,10 @@ Model & block & once & added & Wording & History \\
 \texttt{Phi-4} & 0.027 & 0.019 & 0.018 & 0.049 & -- \\
 \bottomrule
 \end{tabular}
-\caption{The smallest difference in band distance that one cell detects, by model and experiment,
-with power 0.80 at a Bonferroni level over the model's family of tests (36 tests in the daily-block
-experiment, 72 in placement, 108 in wording and 36 in history); bold marks a value above 0.05, the
-smallest effect of interest.
+\caption{\textbf{The smallest difference in band distance that one cell detects}, by model and
+experiment, with power 0.80 at a Bonferroni level over the model's family of tests (36 tests in the
+daily-block experiment, 72 in placement, 108 in wording and 36 in history); bold marks a value above
+0.05, the smallest effect of interest.
 The daily-block, placement and wording columns use each experiment's own runs, at 122, 122 and 60
 seeds; the history column gives the values of its design's power calculation, at 20 seeds, for its
 least precise interaction.
@@ -82,9 +82,9 @@ It can detect the block added to a mandate stated once in every model.
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-& \multicolumn{2}{c}{Unparsed days} & No trade & Scoring \\
+& \multicolumn{2}{c}{\textbf{Unparsed days}} & \textbf{No trade} & \textbf{Scoring} \\
 \cmidrule(lr){2-3}
-Experiment & Run & Cell & Cell & errors \\
+\textbf{Experiment} & \textbf{Run} & \textbf{Cell} & \textbf{Cell} & \textbf{errors} \\
 \midrule
 Daily block & 1.0 & 0.04 & 44.3 & 0 \\
 Placement & 1.0 & 0.04 & 44.3 & 0 \\
@@ -97,9 +97,9 @@ Vocabulary & 7.5 & 0.68 & 0.0 & 0 \\
 History & 3.0 & 0.18 & 8.8 & 0 \\
 \bottomrule
 \end{tabular}
-\caption{The worst value of each validity check over an experiment's models and cells (\%): the
-largest share of one run's days whose answer the harness cannot parse, the largest such share over a
-cell's runs, and the largest share of a cell's runs that never trade.
+\caption{\textbf{The worst value of each validity check} over an experiment's models and cells (\%):
+the largest share of one run's days whose answer the harness cannot parse, the largest such share
+over a cell's runs, and the largest share of a cell's runs that never trade.
 Placement's values include the daily-block experiment's runs, which it reuses.}
 \label{tab:preconditions}
 \end{table}
@@ -109,5 +109,8 @@ Placement's values include the daily-block experiment's runs, which it reuses.}
 cannot parse, for runs that never trade and for scoring errors (\autoref{tab:preconditions}).
 No experiment has a scoring error.
 Only the content and wording experiments have a cell in which the harness cannot parse more than
-1\% of days or in which more than half of the runs never trade; \autoref{subsec:remedy}
-and~\autoref{appendix:results} report both where they give those experiments' results.
+1\% of days or in which more than half of the runs never trade.
+Under the numeric target of the wording experiment, the harness cannot parse the answer of
+\texttt{Llama 3.1 8B} on 0.031 to 0.036 of days in its aggressive cells, against a limit of 0.01,
+and \texttt{Gemma 4 31B} makes no trade in more than half the runs of 8 of its 12 cells;
+\autoref{appendix:results} gives the content experiment's cells.

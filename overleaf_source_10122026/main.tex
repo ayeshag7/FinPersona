@@ -39,8 +39,13 @@
 % box's title is the prompt's label, with where in the call its text goes on the right; as the title
 % is part of the box, a break never leaves a label at the foot of a column without its box. A long
 % box breaks across columns and pages, never after its first line, before its last, or after a line
-% that ends in a colon; a short one is kept whole ([unbreakable]). The text is set ragged right with
-% even spaces, a line of the prompt a paragraph, and the box holds no markup but the commands below,
+% that ends in a colon; a short one is kept whole ([unbreakable]). The text is set justified (the
+% authors asked to see it so, 20 Dec 2026; it was ragged right with even spaces until then, and
+% \rightskip=0pt plus 3em with the \spaceskip of that version brings it back), a line of the prompt
+% a paragraph. A paragraph that holds JSON in typewriter stays ragged right, since its code cannot
+% stretch: \pcode sets it so, and every paragraph starts justified again. Words in capitals may be
+% hyphenated like the others, or a short line before one is stretched. The box holds no markup but
+% the commands below,
 % through which the script reads every printed box back to the text the runs used:
 %   \promptgap              a blank line
 %   \plabel{...}            the label a line opens with, in bold (Communication Style:, REMINDER:, TASK.)
@@ -58,16 +63,16 @@
      top=4pt, bottom=5pt, toptitle=1.5pt, bottomtitle=1.5pt, titlerule=0.4pt, colbacktitle=gray!15,
      coltitle=black, fonttitle=\footnotesize\bfseries,
      title={#2\hfill{\mdseries\itshape\color{black!60}#3}}, breakable, lines before break=3, #1]
-   \footnotesize\parindent=0pt\relax\parskip=0.9ex plus 0.3ex\relax\rightskip=0pt plus 3em\relax
-   \spaceskip=\fontdimen2\font plus 0.1\fontdimen3\font minus \fontdimen4\font\relax
-   \uchyph=0\relax\clubpenalty=10000\relax\widowpenalty=10000\relax}
+   \footnotesize\parindent=0pt\relax\parskip=0.9ex plus 0.3ex\relax\emergencystretch=1.5em\relax
+   \everypar=\expandafter{\the\everypar\rightskip=0pt\relax}%
+   \clubpenalty=10000\relax\widowpenalty=10000\relax}
   {\end{tcolorbox}}
 \newcommand{\promptgap}{\par\vskip 0.4ex plus 0.2ex\relax}
 \newcommand{\pkeep}{\par\nobreak}
 \newcommand{\plabel}[1]{\textbf{#1}}
 \newcommand{\pbold}[1]{\textbf{#1}}
 \newcommand{\pval}{\textit{value}}
-\newcommand{\pcode}[1]{{\ttfamily\spaceskip=\fontdimen2\font\relax#1}}
+\newcommand{\pcode}[1]{\rightskip=0pt plus 3em\relax{\ttfamily\spaceskip=\fontdimen2\font\relax#1}}
 \newcommand{\pbullet}{\hbox to 1em{\textbullet\hfil}}
 \newenvironment{promptlist}{\par\parskip=0.25ex plus 0.1ex\relax}{\par}
 \newcommand{\pitem}{\par\hangindent=1em\hangafter=1\noindent\pbullet}
@@ -104,6 +109,9 @@
 \newcommand{\ourbench}{\mbox{\textsc{FinPersona-Bench}}\xspace}
 % The other works' names in small caps are never hyphenated either.
 \hyphenation{PortBench OpenPM THEATRON FinMem}
+% Nor are the words of a cross-reference, so that none reads "Ap-pendix A.3" or "Ta-ble 1" over a
+% line break (the build of 20 Dec 2026 had five such breaks in the main text).
+\hyphenation{Appendix Table Figure Section section subsection}
 
 % The public preprint of this title is the team's own earlier release of this same project, which the
 % paper continues with more work (the lead's decision; guide section 7, decisions 4 and 7): it keeps the

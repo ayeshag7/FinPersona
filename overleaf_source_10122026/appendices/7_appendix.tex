@@ -1,17 +1,18 @@
 \appendix
 
-% One file per appendix section, in the order of the main text. Every \input is relative to
+% One file per appendix section, in the order of the main text (the related work in full, which
+% opened the appendix, was removed on 20 Dec 2026 at the authors' word). Every \input is relative to
 % main.tex. Each appendix section opens by naming the main-text passage it supports. A
 % \FloatBarrier after a section places its tables before the next one begins. Appendices/models
 % and appendices/statistics end without one: their tables open the next column or page either
 % way, and a barrier there would end the column early and leave the rest of it empty.
+% Appendices/measures, which has no table, follows the prompts as section 3.3 follows 3.2.
 
-\input{appendices/related}
-\FloatBarrier
 \input{appendices/instrument}
 \FloatBarrier
 \input{appendices/prompts}
 \FloatBarrier
+\input{appendices/measures}
 \input{appendices/models}
 \input{appendices/statistics}
 \input{appendices/results_models}

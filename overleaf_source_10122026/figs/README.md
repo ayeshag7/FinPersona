@@ -16,5 +16,23 @@ The script also reads the figure's caption from the paper and stops if the capti
 figure does not draw. With the figure in, the content ran over the limit of eight pages until the table of the
 experiments moved to the appendix the same day; the build then ends its content on page 8.
 
+`results_cause.pdf` and `results_score.pdf` are the results section's two figures, each one column wide, in the
+paper since 21 December 2026 as `fig:cause` (section 5.2) and `fig:score` (section 5.4).
+`python tools/paper/results_figures.py` draws both, in the first-page figure's colors and type, from the numbers
+`paper_numbers.py` computes for the text, and stops if a text in a figure comes within a point of anything else.
+`results_cause.pdf`: the corner share of the three personas by the content of the daily block (bars), by how often
+the block appears (bars) and by the days of history each call carries (lines, a graph a persona); under every axis
+stand the categories' names alone. `results_score.pdf`: the change in band distance that the daily block makes, three bars a
+model (a bar a persona, no rule between models since 21 December 2026, when the authors found that ruled rows read
+as a table), with the value printed at each bar that ends outside the zone of the smallest effect of interest; it
+has no heading, and its caption opens with what its axis measures. With both in, the content ended four lines past
+page 8; the two captions were shortened and the two figures made a little lower (3.52 and 2.54 in tall) until the
+build ended its content on page 8, with no change to the section's text beyond the pointers to the figures.
+
+`results_threshold.pdf` is the appendix's one figure (`fig:threshold`, in the appendix on robustness, since
+21 December 2026), at the full text width and drawn by the same script: for each persona, a strip of the
+ranges of a run's mean cash share with the band marked, over one bar a prompt that gives the persona's 1,440
+runs by range. It shows the counts of the paragraph on the corner's threshold.
+
 The four figures drawn earlier (corners, distribution, causes, overview) were withdrawn on 13 December 2026 to be
 redrawn. Their drawing code stays in `tools/paper/paper_figures.py`.

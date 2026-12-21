@@ -14,38 +14,38 @@ experiments that the main text summarizes.
 \begin{table}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lrrrrl@{}}
 \toprule
-Days & Scored & Fallback & No trade & Copies & Arms read \\
+\textbf{Days} & \textbf{Scored} & \textbf{Fallback} & \textbf{No trade} & \textbf{Copies} & \textbf{Arms read} \\
 \midrule
-\multicolumn{6}{@{}l}{\texttt{Gemma 4 E4B}} \\
+\multicolumn{6}{@{}l}{\textbf{\texttt{Gemma 4 E4B}}} \\
 \quad 5 & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
 \quad 20 & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
 \quad 50 & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
 \quad Full & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
-\addlinespace
-\multicolumn{6}{@{}l}{\texttt{Llama 3.1 8B}} \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{\texttt{Llama 3.1 8B}}} \\
 \quad 5 & 480 & 0.18 & 6.9 & 1 / 7 & Stated once \\
 \quad 20 & 480 & 0.07 & 8.1 & 1 / 2 & Both \\
 \quad 50 & 480 & 0.07 & 8.1 & 1 / 2 & Both \\
 \quad Full & 480 & 0.10 & 8.8 & 1 / 2 & Both \\
-\addlinespace
-\multicolumn{6}{@{}l}{\texttt{Ministral 3 14B}} \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{\texttt{Ministral 3 14B}}} \\
 \quad 5 & 480 & 0.03 & 0.0 & 1 / 2 & Both \\
 \quad 20 & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
 \quad 50 & 480 & 0.15 & 0.0 & 1 / 2 & Both \\
 \quad Full & 480 & 0.00 & 0.0 & 1 / 2 & Both \\
-\addlinespace
-\multicolumn{6}{@{}l}{\texttt{OLMo 3.1 32B}} \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{\texttt{OLMo 3.1 32B}}} \\
 \quad 5 & 480 & 0.05 & 0.0 & 1 / 59 & Stated once \\
 \quad 20 & 480 & 0.00 & 0.0 & 1 / 97 & Stated once \\
 \quad 50 & 453 of 480 & 0.03 & 0.0 & 1 / 34 & Stated once \\
 \quad Full & 480 & 0.03 & 0.0 & 1 / 110 & Stated once \\
 \bottomrule
 \end{tabular}
-\caption{Which arms of the history experiment we read, by model and the days of history each call
-carries (480 runs planned in each setting).
+\caption{\textbf{Which arms of the history experiment we read}, by model and the days of history
+each call carries (480 runs planned in each setting).
 Fallback is the largest share (\%), in any cell, of days whose answer the harness cannot parse (at
 most 1 in a setting we read); no trade, the share (\%) of runs that never trade (at most 50).
 Copies is the most copies of the mandate in any run's context, with the mandate stated once and with
@@ -58,18 +58,17 @@ more.}
 \paragraph{History.} The history experiment runs four models over 20 seeds, with the mandate
 stated once in the system prompt, alone or with the daily block, and with the last 5, 20 or 50 days
 or the full history in each call.
-Of its 7,680 planned runs, the harness scores 7,653; the other 27 overflow the context window of
+The experiment has 7,653 runs: of the 7,680 in its design, 27 exceed the context window of
 \texttt{OLMo 3.1 32B}, 65,536 tokens.
-We read a setting only if, in every cell, the harness cannot parse the answer on at most 1\% of
-days, at most half of the runs never trade, every missing run has a known cause, and no run has a
-scoring error.
+We read a setting only if it meets the validity checks of~\autoref{appendix:statistics} in every
+cell.
 We read an arm only if, in addition, no run of it carries more copies of the mandate than the arm
 sends: one with the mandate stated once alone, two with the daily block as well
 (\autoref{tab:readability}).
-The daily-block arm of \texttt{OLMo 3.1 32B} fails at every length of history: 561 of its 933 runs
-carry more copies, up to 110, because the model restates the mandate in its answers and the history
-keeps them.
-The daily-block arm of \texttt{Llama 3.1 8B} fails only at 5 days, on one run of 240, with 7 copies.
+We do not read the daily-block arm of \texttt{OLMo 3.1 32B} at any length of history: 561 of its
+933 runs carry more copies, up to 110, because the model restates the mandate in its answers and the
+history keeps them.
+Nor do we read that arm of \texttt{Llama 3.1 8B} at 5 days, where one run of 240 carries 7 copies.
 No run with the mandate stated once alone carries a second copy.
 The daily block's change with history compares each length of history with 5 days, so it rests on
 the two models whose arms we read at both 5 days and full history; the drift of the mandate
