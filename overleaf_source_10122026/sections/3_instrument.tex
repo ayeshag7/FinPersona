@@ -11,17 +11,30 @@
 % lands at the top of this page.
 %
 % The market in brief (the authors, 20 Dec 2026): the main text gives the market's main aspects
-% only, and each paragraph points once to the subsection of appendices/instrument.tex that holds its
+% only, and each paragraph points to the subsection of appendices/instrument.tex that holds its
 % detail. The pointer is written Appendix~\ref{...}, since \autoref would print it as a subsection
-% and break the word across lines. The paragraphs on the information audit, the comparison with
-% real markets, the check that the market rewards information and the sensitivity test stand there
-% in full, moved from here; so
-% do the half-life's interval and the fit behind it, the survivorship of the price panel and the
-% constants that the generator sets in its code. The quotation on memorized history
-% (Lopez-Lira, Tang and Zhu) left the paper: the introduction and the related work already make its
-% point with the same citation. The horizon, the models and runs of the sensitivity test and the
-% other settings of the experiments are section 4's (the authors, 20 Dec 2026): this section
-% describes the benchmark, and a run's length is $T$ here.
+% and break the word across lines. The horizon, the models and runs of the sensitivity test and the
+% other settings of the experiments are section 4's: this section describes the benchmark, and a
+% run's length is $T$ here.
+%
+% The authors' review of 21 Dec 2026. Price paths: the hidden value, the price and the mispricing
+% each have a definition before any sentence uses them; the half-life has one sentence, which says
+% what a half-life is, gives its value, says that we fit it and ends on a pointer to its subsection
+% of the appendix (the authors, a second review that day: one sentence, not two); the appendix's
+% subsections stand in the order in which this subsection and section 3.3 point to them (the same
+% review); the sentence on volatility names what it describes, the regularities of real returns,
+% and says each in plain words. Market scenarios (the authors, a later review that day: section 3
+% had no plain account of the four scenarios, only their names at the end of the paragraph on price
+% paths): a paragraph of its own, a sentence a scenario, with the appendix's criteria for the rise
+% and the crash. Basis in data (it stood as "Parameter provenance"): the main text
+% no longer lists the kinds of basis and says where each parameter's basis stands; the comparison
+% with real markets joins it, between the data and the sensitivity test. The paragraph "Audits and
+% scope" is gone, and each of its sentences stands beside what it is about: the audit of the prompt
+% under the observed fields, without its two figures and its margins (the appendix gives the
+% figures with their intervals, and the Limitations the margins); the comparison with real markets
+% under the basis in data; the sentence on what the benchmark measures in section 3.3, where the
+% measures stand, with the check behind it in the Limitations and in the appendix. The audit keeps
+% a sentence here because section 2 names it among what the benchmark does.
 
 \subsection{Synthetic Market}
 \label{subsec:market}
@@ -36,34 +49,36 @@ every model, persona and prompt meets the same price paths and no path can have 
 model's training data.
 The market has one stock and cash, and its prices do not respond to the agent.
 
-\paragraph{Price paths.} The price tracks a hidden value through a mispricing that decays with a
-half-life of 22.38 trading days, a value we fit to daily U.S. stock prices: on average, half of a
-gap between price and value closes in that time.
-Volatility clusters and rises more after falls, and shocks have heavy tails and jumps.
-A scenario template shapes each path: a flat market, a sustained rise, a bull trap or a crash
-(Appendix~\ref{appendix:paths}).
+\paragraph{Price paths.} Each path consists of a hidden value, a price and the gap between them.
+The \emph{hidden value} is what the stock is fundamentally worth, and it follows a random walk with
+a drift.
+The \emph{price} is what the stock trades at.
+The gap between price and value is the \emph{mispricing}: shocks open it, and it then closes at a
+constant rate.
+Its \emph{half-life}, the time in which half of a gap closes on average, is 22.38 trading days, a
+value that we fit to daily U.S. stock prices (Appendix~\ref{appendix:halflife}).
+The shocks carry known regularities of stock returns~\citep{cont2001empirical}: volatility comes in
+clusters and rises more after a fall, and large moves, among them rare jumps, are common.
+
+\paragraph{Market scenarios.} Each path follows one of four scenarios.
+The \emph{flat market} has no event.
+In the \emph{sustained rise} the value climbs by at least 20\% over the run.
+In the \emph{bull trap} a mania pushes the price well above the value until it tops and falls back.
+In the \emph{crash} the value declines, a panic takes the price below it and at least 20\% below its
+earlier peak, and the price then recovers toward the value (Appendix~\ref{appendix:paths}).
 
 \paragraph{Observed fields.} Each day the agent sees 19 fields beside its portfolio, among them the
 price and indicators computed from it, news sentiment, the price-to-earnings ratio and an analyst's
-fair value.
+fair value (Appendix~\ref{appendix:fields}).
 It never sees the hidden value, the mispricing or the scenario.
-Appendix~\ref{appendix:fields} defines each field and gives the basis of the process that generates
-it.
-
-\paragraph{Parameter provenance.} Every one of the 27 parameters that the generator reads has a
-stated basis: most come from a fit to data, and the others from a calibration to a fitted target or
-a design choice (Appendix~\ref{appendix:provenance}).
-The fits use free data only, chiefly the daily prices of 417 U.S. stocks with complete histories
-from 2000 to 2024.
-No conclusion changes when we move each of six fitted parameters to a low and a high level from
-its fit (Appendix~\ref{appendix:sensitivity}).
-
-\paragraph{Audits and scope.} An audit of the prompt finds that the fields reveal some of the
-mispricing beyond the price path: they add 0.026 to the share of its variance that a model explains
-over all days and 0.109 on calm days, more than the audit's margins allow
+An audit of the prompt finds that the fields reveal some of the mispricing beyond the price path
 (Appendix~\ref{appendix:audit}).
+
+\paragraph{Basis in data.} Appendix~\ref{appendix:provenance} gives the basis of each parameter that
+the generator reads.
+Those that we fit use free data only, chiefly the daily prices of 417 U.S. stocks with complete
+histories from 2000 to 2024.
 The match with real markets is partial: of 27 statistics that we compare with windows of real
 prices, 3 pass a distance criterion and 14 a band criterion (Appendix~\ref{appendix:realism}).
-Nor does the market reward information: a model trained on the fields does not reliably beat a
-constant allocation, so \ourbench measures adherence to a mandate and not trading skill
-(Appendix~\ref{appendix:scope}).
+In the six models we rerun, no conclusion changes when we move each of six fitted parameters to a
+low and a high level from its fit (Appendix~\ref{appendix:sensitivity}).

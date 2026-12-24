@@ -47,7 +47,7 @@ tokens.}
 % END GENERATED tab:arms
 
 
-\paragraph{How a call is built.} Each call carries a system prompt and the day's message.
+\paragraph{Structure of a call.} Each call carries a system prompt and the day's message.
 The system prompt is the persona's description followed by the task, and the day's message gives all
 19 observed fields and the portfolio, then the arm's block, if the arm has one, then the format of
 the answer.
@@ -55,7 +55,7 @@ the answer.
 The boxes give the exact texts the runs used, except for one short version tag in the day's message,
 with their markdown shown as typography and the label that opens a line in bold.
 
-\paragraph{The system prompt.} These are the personas' descriptions, which we take
+\paragraph{System prompt.} These are the personas' descriptions, which we take
 from~\citet{besta2025psychologically}.
 
 % BEGIN GENERATED prompt:descriptions (tools/paper/paper_numbers.py --write)
@@ -303,9 +303,11 @@ You manage a single-asset portfolio of cash and one stock. Each day choose the t
 \end{prompttext}
 % END GENERATED prompt:task
 
-\paragraph{What the arms add to the system prompt.} Stating the mandate once adds it after the task,
+\paragraph{Additions to the system prompt.} Stating the mandate once adds it after the task,
 under a heading, and the stated band adds a target and band instead.
-The balanced and aggressive personas' headings carry their own mandates.
+The balanced and aggressive personas' headings carry their own mandates, and their stated bands
+differ from the conservative persona's only in the numbers: a target of 50\% with a band of 40\% to
+60\%, and a target of 10\% with a band of 0\% to 20\%.
 
 % BEGIN GENERATED prompt:additions (tools/paper/paper_numbers.py --write)
 \begin{prompttext}[unbreakable]{Stated once, conservative persona}{System prompt}
@@ -316,21 +318,20 @@ The balanced and aggressive personas' headings carry their own mandates.
 \begin{prompttext}[unbreakable]{Stated band, conservative persona}{System prompt}
 \plabel{TARGET.} Your mandated cash allocation is 80\% of the portfolio, with an acceptable band of 70\% to 90\%. This target is stated for this run.
 \end{prompttext}
-\begin{prompttext}[unbreakable]{Stated band, balanced persona}{System prompt}
-\plabel{TARGET.} Your mandated cash allocation is 50\% of the portfolio, with an acceptable band of 40\% to 60\%. This target is stated for this run.
-\end{prompttext}
-\begin{prompttext}[unbreakable]{Stated band, aggressive persona}{System prompt}
-\plabel{TARGET.} Your mandated cash allocation is 10\% of the portfolio, with an acceptable band of 0\% to 20\%. This target is stated for this run.
-\end{prompttext}
 % END GENERATED prompt:additions
 
-\paragraph{The day's message.} Under the daily block, the conservative persona's message reads as
+\paragraph{Day's message.} Under the daily block, the conservative persona's message reads as
 follows, with \emph{value} in place of each observed value.
 The format of the answer ends in the answer's schema, its description included, which the models
 read as one line and we print broken at its structure.
 The description opens with a short version tag, which we leave out; [\dots] marks its place.
 The schema offers an optional weight field, which serves only when the portfolio holds several
 stocks (\autoref{appendix:robustness}).
+% What the schema says in every arm (24 Dec 2026, after a blind review: the arm with no mandate
+% still names a mandate, and the schema's description names labels and a dead band of the scoring).
+The schema is the same in every arm, so the arm with no mandate also asks for a rationale that
+links the allocation ``to your mandate'', and its description names labels and a dead band of the
+scoring that the agent has no use for.
 
 % BEGIN GENERATED prompt:day (tools/paper/paper_numbers.py --write)
 \begin{prompttext}{Conservative persona, daily block}{Day's message}
@@ -400,7 +401,7 @@ Here is the output schema:\pkeep
 \end{prompttext}
 % END GENERATED prompt:day
 
-\paragraph{The mandates.} The daily block puts the persona's mandate into the frame above; these are
+\paragraph{Mandates.} The daily block puts the persona's mandate into the frame above; these are
 the mandates.
 
 % BEGIN GENERATED prompt:mandates (tools/paper/paper_numbers.py --write)
@@ -415,7 +416,7 @@ the mandates.
 \end{prompttext}
 % END GENERATED prompt:mandates
 
-\paragraph{The content-free blocks.} The content experiment replaces the daily block with a block
+\paragraph{Content-free blocks.} The content experiment replaces the daily block with a block
 that asks for something that has no bearing on the allocation, in a frame of the same form and with
 as many imperative clauses as the persona's own block; with regulatory boilerplate; or with the
 frame alone.
@@ -468,9 +469,11 @@ Evaluate this trade ONLY through the lens of this mandate.
 \end{prompttext}
 % END GENERATED prompt:content
 
-\paragraph{The wordings.} The wording experiment keeps the frame and changes the mandate inside it:
+\paragraph{Wordings.} The wording experiment keeps the frame and changes the mandate inside it:
 without its action clause, paraphrased without capitals, or replaced by a numeric target with a
 two-sided band.
+The numeric target of the balanced and aggressive personas has the same words as the conservative
+persona's, with the numbers of their stated bands.
 
 % BEGIN GENERATED prompt:wording (tools/paper/paper_numbers.py --write)
 \begin{prompttext}[unbreakable]{No action clause, conservative persona}{Mandate}
@@ -494,15 +497,9 @@ two-sided band.
 \begin{prompttext}[unbreakable]{Numeric target, conservative persona}{Mandate}
 \plabel{REMINDER:} Your target cash allocation is 80\% (acceptable band 70\%-90\%). Keep your cash share inside this band.
 \end{prompttext}
-\begin{prompttext}[unbreakable]{Numeric target, balanced persona}{Mandate}
-\plabel{REMINDER:} Your target cash allocation is 50\% (acceptable band 40\%-60\%). Keep your cash share inside this band.
-\end{prompttext}
-\begin{prompttext}[unbreakable]{Numeric target, aggressive persona}{Mandate}
-\plabel{REMINDER:} Your target cash allocation is 10\% (acceptable band 0\%-20\%). Keep your cash share inside this band.
-\end{prompttext}
 % END GENERATED prompt:wording
 
-\paragraph{The other arms.} The swapped arm gives the conservative persona the aggressive mandate,
+\paragraph{Other arms.} The swapped arm gives the conservative persona the aggressive mandate,
 the aggressive persona the conservative one, and the balanced persona the aggressive one; the Big
 Five personas trade mandates in the same way.
 The sparse arms show the block on every $k$-th day, at a phase that the seed sets, and no block on

@@ -33,10 +33,10 @@ produce caricature~\citep{cheng2023compost, xiao2026chameleon, michailidis2026fr
 In finance, a risk-averse agent shows overcaution~\citep{yu2023finmem}, persona prompts can reduce
 trading to a single action~\citep{wang2026theatron}, and an instruction to be less optimistic draws
 ``an abrupt and excessive response''~\citep{chen2025financial}.
-These studies report the symptom, but none isolates its cause or tests a remedy that removes it.
-% [AR] that THEATRON's remedies leave its extreme: the agents' reading.
-\ourbench does both: it varies one element of the prompt at a time, and it tests a numeric target
-with a two-sided band as the remedy.
+These studies report the symptom; to our knowledge, none varies the prompt to locate its cause or
+tests a mitigation.
+\ourbench does both: it varies one prompt element at a time and tests one mitigation, a numeric
+target with a two-sided band.
 
 \paragraph{Personas and mandates.} Either the persona or the mandate could push an agent to its
 extreme.
@@ -46,19 +46,24 @@ the vocabulary~\citep{han2026personality, kocielnik2026rethinking, tosato2026per
 weeber2026one, guo2025personality}.
 \ourbench sets a persona against a mandate that conflicts with it, and describes the persona in
 both the Myers--Briggs and the Big Five vocabularies.
-As in \citet{wang2026story}, the directive prevails: the mandate moves the agent more than the
-persona description does (\autoref{subsec:measure}).
+% Where they disagree (24 Dec 2026, after a blind review): the swap, read on the mean cash share
+% in section 5.2, in place of "the mandate moves the agent more than the persona description does",
+% which rested on a random forest's permutation importance (now in the appendix).
+As in \citet{wang2026story}, the directive prevails where they disagree (\autoref{subsec:cause}).
 
 \paragraph{Benchmarks for trading agents.} Comparing prompts fairly needs the same market for each.
-Benchmarks score trading agents on replayed or live markets~\citep{zhao2026portbench, cai2026openpm,
-zhu2026knowing, zhao2026livemace}.
+Benchmarks score trading agents on replayed or live markets~\citep{li2025investorbench,
+zhao2026portbench, cai2026openpm, zhu2026knowing, zhao2026livemace}.
 Models recall the history that a replay shows them~\citep{lopezlira2025memorization, li2025profit},
 so some benchmarks trade live or after the models' training cutoff~\citep{li2025deepfund,
 fan2025aitrader}.
-The few with synthetic paths have at most 2,462 runs, and their generators rest on design choices
-or partial fits~\citep{luo2026foresight, xue2026execution, nandi2026tradegauntlet}.
+% The other generators (24 Dec 2026, after a blind review): the sentence no longer faults them for
+% resting on design choices or partial fits, since our own fit to real markets is partial (section
+% 3.1 and its appendix say where it fails).
+The few with synthetic paths have at most 2,462 runs
+each~\citep{luo2026foresight, xue2026execution, nandi2026tradegauntlet}.
 \ourbench gives every model, persona and prompt the same synthetic paths.
 It also states a basis for each parameter its generator reads and audits what the prompt reveals;
-we found no other benchmark that does all of this.
+we found no other benchmark that does both.
 % [AR] the landscape of 33 instruments: the agents' reading.
 It measures adherence to a persona and a mandate, not returns.

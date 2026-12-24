@@ -32,6 +32,8 @@ ICONS = {
                           ("path", "M17 13v3"), ("path", "M3 3v16a2 2 0 0 0 2 2h16")],
     "chart-line": [("path", "M3 3v16a2 2 0 0 0 2 2h16"), ("path", "m19 9-5 5-4-4-3 3")],
     "trending-up": [("path", "M16 7h6v6"), ("path", "m22 7-8.5 8.5-5-5L2 17")],
+    "copy": [("rect", dict(x=8, y=8, width=14, height=14, rx=2)),
+             ("path", "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2")],
     "circle-slash": [("circle", dict(cx=12, cy=12, r=10)), ("line", dict(x1=9, y1=15, x2=15, y2=9))],
     "ban": [("circle", dict(cx=12, cy=12, r=10)), ("path", "M4.929 4.929 19.07 19.071")],
     "scroll-text": [("path", "M15 12h-5"), ("path", "M15 8h-5"), ("path", "M19 17V5a2 2 0 0 0-2-2H4"),

@@ -1,0 +1,372 @@
+{
+ "benjamini1995controlling": {
+  "status": "verified",
+  "author": "Benjamini, Yoav and Hochberg, Yosef",
+  "record_title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+  "title_matches": true,
+  "fields": {
+   "journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "volume": "57",
+   "number": "1",
+   "pages": "289--300",
+   "year": "1995",
+   "publisher": "Oxford University Press (OUP)",
+   "doi": "10.1111/j.2517-6161.1995.tb02031.x"
+  },
+  "mismatches": [
+   "journal: Crossref prints 'Journal of the Royal Statistical Society Series B: Statistical Methodology' (the entry has '... Series B (Methodological)')"
+  ],
+  "sources": [
+   "https://api.crossref.org/works/10.1111/j.2517-6161.1995.tb02031.x",
+   "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x (BibTeX by content negotiation)"
+  ],
+  "notes": "Everything agrees except the form of the journal's name: Crossref files the article under the journal's present name (Series B: Statistical Methodology); the entry's '(Methodological)' was seen only in web search results, not on a page fetched in this session, so whether it was the name in 1995 stays to be confirmed before changing it. The publisher's page and JSTOR could not be read (no usable content to an automated client)."
+ },
+ "arike2025goal": {
+  "status": "verified",
+  "author": "Arike, Rauno and Donoway, Elizabeth and Bartsch, Henning and Hobbhahn, Marius",
+  "record_title": "Evaluating Goal Drift in Language Model Agents",
+  "title_matches": false,
+  "fields": {
+   "booktitle": "Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society",
+   "series": "AIES~'25",
+   "volume": "8",
+   "number": "1",
+   "pages": "192--203",
+   "address": "Madrid, Spain",
+   "year": "2025",
+   "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+   "doi": "10.1609/aies.v8i1.36541",
+   "url": "https://ojs.aaai.org/index.php/AIES/article/view/36541"
+  },
+  "mismatches": [
+   "title: the published version is 'Evaluating Goal Drift in Language Model Agents'; 'Technical Report: ' belongs to the arXiv preprint only"
+  ],
+  "sources": [
+   "https://ojs.aaai.org/index.php/AIES/article/view/36541",
+   "https://api.crossref.org/works?query.bibliographic=<title> (returned the record of DOI 10.1609/aies.v8i1.36541)",
+   "https://arxiv.org/abs/2505.02709 (record read through https://export.arxiv.org/api/query?id_list=2505.02709)",
+   "https://www.aies-conference.com/2025/"
+  ],
+  "notes": "City from the conference's home page ('IE University Tower Madrid, Spain')."
+ },
+ "laban2026lost": {
+  "status": "verified",
+  "author": "Laban, Philippe and Hayashi, Hiroaki and Zhou, Yingbo and Neville, Jennifer",
+  "record_title": "LLMs Get Lost In Multi-Turn Conversation",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "International Conference on Learning Representations",
+   "series": "ICLR~'26",
+   "volume": "2026",
+   "pages": "54738--54778",
+   "address": "Rio de Janeiro, Brazil",
+   "year": "2026",
+   "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/59f6421e64707225fdf5b28840679a07-Abstract-Conference.html"
+  },
+  "mismatches": [],
+  "sources": [
+   "https://proceedings.iclr.cc/paper_files/paper/2026/hash/59f6421e64707225fdf5b28840679a07-Abstract-Conference.html",
+   "https://proceedings.iclr.cc/paper_files/paper/8039-/bibtex",
+   "https://iclr.cc/virtual/2026/poster/10009146",
+   "https://iclr.cc/Conferences/2026",
+   "https://api2.openreview.net/notes/search (forum VKGTGGcwl6, venue 'ICLR 2026 Oral')",
+   "https://arxiv.org/abs/2505.06120 (record read through https://export.arxiv.org/api/query?id_list=2505.06120)"
+  ],
+  "notes": "The entry lacks the pages. The proceedings' BibTeX prints the booktitle without 'Proceedings of the'. The conference page calls it the 'Fourteenth International Conference on Learning Representations'. No DOI found."
+ },
+ "luzdearaujo2026persistent": {
+  "status": "verified",
+  "author": "{Luz de Araujo}, Pedro Henrique and Hedderich, Michael A. and Modarressi, Ali and Schuetze, Hinrich and Roth, Benjamin",
+  "record_title": "Persistent Personas? Role-Playing, Instruction Following, and Safety in Extended Interactions",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)",
+   "series": "EACL~'26",
+   "pages": "5329--5359",
+   "address": "Rabat, Morocco",
+   "year": "2026",
+   "publisher": "Association for Computational Linguistics",
+   "doi": "10.18653/v1/2026.eacl-long.246",
+   "url": "https://aclanthology.org/2026.eacl-long.246/"
+  },
+  "mismatches": [
+   "booktitle: lacks '(Volume 1: Long Papers)'"
+  ],
+  "sources": [
+   "https://aclanthology.org/2026.eacl-long.246.bib",
+   "https://api.crossref.org/works?query.bibliographic=<title> (returned the record of DOI 10.18653/v1/2026.eacl-long.246)",
+   "https://arxiv.org/abs/2512.12775 (record read through https://export.arxiv.org/api/query?id_list=2512.12775)"
+  ],
+  "notes": ""
+ },
+ "li2024measuring": {
+  "status": "verified",
+  "author": "Li, Kenneth and Liu, Tianle and Bashkansky, Naomi and Bau, David and Vi{\\'e}gas, Fernanda and Pfister, Hanspeter and Wattenberg, Martin",
+  "record_title": "Measuring and Controlling Instruction (In)Stability in Language Model Dialogs",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "First Annual Conference on Language Modeling (COLM 2024)",
+   "series": "COLM~'24",
+   "pages": "3345--3363",
+   "address": "Philadelphia, Pennsylvania, USA",
+   "year": "2024",
+   "publisher": "COLM (Conference on Language Modeling)",
+   "doi": "10.52202/087200-0135"
+  },
+  "mismatches": [
+   "booktitle: Crossref's record of the proceedings has 'First Annual Conference on Language Modeling (COLM 2024)'; the entry has 'Proceedings of the First Conference on Language Modeling'"
+  ],
+  "sources": [
+   "https://api.crossref.org/works?query.bibliographic=<title> (returned the record of DOI 10.52202/087200-0135)",
+   "https://arxiv.org/abs/2402.10962 (record read through https://export.arxiv.org/api/query?id_list=2402.10962)"
+  ],
+  "notes": "The entry lacks the pages and the DOI. The arXiv comment says COLM 2024."
+ },
+ "kirste2026what": {
+  "status": "verified",
+  "author": "Kirste, Daniel and Kropiunig, Alexander",
+  "record_title": "What Compression Preserves: Instruction Survival in Long-Horizon LLM Agents",
+  "title_matches": true,
+  "fields": {
+   "year": "2026",
+   "url": "https://neurips.cc/virtual/2026/176245"
+  },
+  "mismatches": [],
+  "sources": [
+   "https://neurips.cc/virtual/2026/176245",
+   "https://neurips.cc/virtual/2026/176246 (now 'Page not found')",
+   "https://export.arxiv.org/api/query?search_query=au:Kropiunig (no record of this work)",
+   "https://api2.openreview.net/notes/search (forum Ity9e4MX8v)"
+  ],
+  "notes": "The page says 'Poster in Workshop: Foundations of Agentic Systems Theory (FAST)', 12 December 2026, 'Palais des congrès Room 241'; it does not name the city. An OpenReview note with the same title is 'ICLR 2027 Conference Submission' (forum Ity9e4MX8v, its authors not shown): under review, not a published version. The entry as an @unpublished poster is right; a url can be added."
+ },
+ "robinette2026repeated": {
+  "status": "verified",
+  "author": "Robinette, Preston K and Hard, Andrew and Ramaswamy, Swaroop and Amid, Ehsan and Mathews, Rajiv and Johnson, Taylor T",
+  "record_title": "We Are What We Repeatedly Do: Improving Long Context Instruction Following",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "Findings of the Association for Computational Linguistics: EACL 2026",
+   "series": "EACL~'26",
+   "pages": "4855--4884",
+   "address": "Rabat, Morocco",
+   "year": "2026",
+   "publisher": "Association for Computational Linguistics",
+   "doi": "10.18653/v1/2026.findings-eacl.254",
+   "url": "https://aclanthology.org/2026.findings-eacl.254/"
+  },
+  "mismatches": [],
+  "sources": [
+   "https://aclanthology.org/2026.findings-eacl.254.bib",
+   "https://api.crossref.org/works?query.bibliographic=<title> (returned the record of DOI 10.18653/v1/2026.findings-eacl.254)"
+  ],
+  "notes": "The record prints the initials without a full stop ('Preston K', 'Taylor T') and the field follows it."
+ },
+ "rottger2024xstest": {
+  "status": "verified",
+  "author": "R{\\\"o}ttger, Paul and Kirk, Hannah and Vidgen, Bertie and Attanasio, Giuseppe and Bianchi, Federico and Hovy, Dirk",
+  "record_title": "XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+   "series": "NAACL~'24",
+   "pages": "5377--5400",
+   "address": "Mexico City, Mexico",
+   "year": "2024",
+   "publisher": "Association for Computational Linguistics",
+   "doi": "10.18653/v1/2024.naacl-long.301",
+   "url": "https://aclanthology.org/2024.naacl-long.301/"
+  },
+  "mismatches": [
+   "booktitle: lacks '(Volume 1: Long Papers)'"
+  ],
+  "sources": [
+   "https://aclanthology.org/2024.naacl-long.301.bib",
+   "https://api.crossref.org/works?query.bibliographic=<title> (returned the record of DOI 10.18653/v1/2024.naacl-long.301)",
+   "https://arxiv.org/abs/2308.01263 (record read through https://export.arxiv.org/api/query?id_list=2308.01263)"
+  ],
+  "notes": "The entry lacks the pages and the DOI. The Anthology prints 'Kirk, Hannah'; the arXiv record prints 'Hannah Rose Kirk'."
+ },
+ "cheng2023compost": {
+  "status": "verified",
+  "author": "Cheng, Myra and Piccardi, Tiziano and Yang, Diyi",
+  "record_title": "CoMPosT: Characterizing and Evaluating Caricature in LLM Simulations",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+   "series": "EMNLP~'23",
+   "pages": "10853--10875",
+   "address": "Singapore",
+   "year": "2023",
+   "publisher": "Association for Computational Linguistics",
+   "doi": "10.18653/v1/2023.emnlp-main.669",
+   "url": "https://aclanthology.org/2023.emnlp-main.669/"
+  },
+  "mismatches": [],
+  "sources": [
+   "https://aclanthology.org/2023.emnlp-main.669.bib",
+   "https://api.crossref.org/works?query.bibliographic=<title> (returned the record of DOI 10.18653/v1/2023.emnlp-main.669)",
+   "https://arxiv.org/abs/2310.11501 (record read through https://export.arxiv.org/api/query?id_list=2310.11501)"
+  ],
+  "notes": "The entry lacks the pages and the DOI."
+ },
+ "yu2023finmem": {
+  "status": "verified",
+  "author": "Yu, Yangyang and Li, Haohang and Chen, Zhi and Jiang, Yuechen and Li, Yang and Suchow, Jordan W. and Zhang, Denghui and Khashanah, Khaldoun",
+  "record_title": "FinMem: A Performance-Enhanced LLM Trading Agent With Layered Memory and Character Design",
+  "title_matches": true,
+  "fields": {
+   "journal": "IEEE Transactions on Big Data",
+   "volume": "11",
+   "number": "6",
+   "pages": "3443--3459",
+   "year": "2025",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "doi": "10.1109/TBDATA.2025.3593370"
+  },
+  "mismatches": [],
+  "sources": [
+   "https://api.crossref.org/works/10.1109/TBDATA.2025.3593370",
+   "https://arxiv.org/abs/2311.13743 (record read through https://export.arxiv.org/api/query?id_list=2311.13743)"
+  ],
+  "notes": "Eight authors in the journal; the preprint has nine (Rong Liu is not in the journal's record). The journal capitalises 'With'. IEEE's own page returned nothing to an automated client. The key says 2023, the published year is 2025."
+ },
+ "wang2026story": {
+  "status": "verified",
+  "author": "Wang, Yixuan and Lester, James and Srivastava, Shashank",
+  "record_title": "The Story Shapes the Agent: Narrative Priors in LLM Behavior",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "Third Annual Conference on Language Modeling (COLM 2026)",
+   "series": "COLM~'26",
+   "pages": "12803--12821",
+   "address": "San Francisco, California, USA",
+   "year": "2026",
+   "publisher": "COLM (Conference on Language Modeling)",
+   "doi": "10.52202/087202-0426"
+  },
+  "mismatches": [
+   "booktitle: Crossref's record of the proceedings has 'Third Annual Conference on Language Modeling (COLM 2026)'; the entry has 'Proceedings of the Third Conference on Language Modeling'"
+  ],
+  "sources": [
+   "https://api.crossref.org/works?query.bibliographic=<title> (returned the record of DOI 10.52202/087202-0426)",
+   "https://arxiv.org/abs/2607.18566 (record read through https://export.arxiv.org/api/query?id_list=2607.18566)"
+  ],
+  "notes": "The entry lacks the pages and the DOI."
+ },
+ "han2026personality": {
+  "status": "verified",
+  "author": "Han, Pengrui and Kocielnik, Rafal and Song, Peiyang and Debnath, Ramit and Mobbs, Dean and Anandkumar, Anima and Alvarez, R. Michael",
+  "record_title": "The Personality Illusion: Revealing Dissociation Between Self-Reports & Behavior in LLMs",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "Proceedings of the 43rd International Conference on Machine Learning",
+   "series": "ICML~'26",
+   "volume": "306",
+   "pages": "39867--39903",
+   "address": "Seoul, South Korea",
+   "year": "2026",
+   "publisher": "PMLR",
+   "url": "https://proceedings.mlr.press/v306/han26n.html"
+  },
+  "mismatches": [],
+  "sources": [
+   "https://proceedings.mlr.press/v306/",
+   "https://proceedings.mlr.press/v306/han26n.html",
+   "https://arxiv.org/abs/2509.03730 (record read through https://export.arxiv.org/api/query?id_list=2509.03730)"
+  ],
+  "notes": "The entry lacks the volume and pages. PMLR's own series is 'Proceedings of Machine Learning Research', volume 306. PMLR gives no DOI."
+ },
+ "kocielnik2026rethinking": {
+  "status": "partial",
+  "author": "Kocielnik, Rafal and Han, Pengrui and Song, Peiyang and Marmarelis, Myrl G. and Debnath, Ramit and Mobbs, Dean and Anandkumar, Anima and Alvarez, R. Michael",
+  "record_title": "Rethinking Psychometric Evaluation of LLMs: When and Why Self-Reports Predict Behavior",
+  "title_matches": true,
+  "fields": {
+   "series": "NeurIPS~'26",
+   "address": "Sydney",
+   "year": "2026",
+   "url": "https://neurips.cc/virtual/2026/poster/150039"
+  },
+  "mismatches": [],
+  "sources": [
+   "https://neurips.cc/virtual/2026/poster/150039",
+   "https://neurips.cc/Conferences/2026",
+   "https://api2.openreview.net/notes/search (forum lEX44N0oQW, venue 'NeurIPS 2026 poster')",
+   "https://arxiv.org/abs/2606.12730 (record read through https://export.arxiv.org/api/query?id_list=2606.12730)",
+   "https://proceedings.neurips.cc/paper_files/paper/2026 (404)"
+  ],
+  "notes": "Venue, title and authors verified. Open: the proceedings (booktitle, volume, pages) are not online yet. NeurIPS 2026 ran at three sites: the conference page prints 'Sydney (Main)', 'Atlanta (Satellite)', 'Paris (Satellite)', without countries; the poster's page gives Hall C1 and an EST time but no city, so the address is the main site's and a decision for the authors. The conference page calls it 'The Fortieth Annual Conference on Neural Information Processing Systems'. The NeurIPS page prints 'Myrl Marmarelis' and 'Animashree Anandkumar'; the author field follows the arXiv record, with which OpenReview agrees."
+ },
+ "tosato2026persistent": {
+  "status": "verified",
+  "author": "Tosato, Tommaso and Helbling, Saskia and Mantilla-Ramos, Yorguin-Jose and Hegazy, Mahmood and Tosato, Alberto and Lemay, David John and Rish, Irina and Dumas, Guillaume",
+  "record_title": "Persistent Instability in LLM's Personality Measurements: Effects of Scale, Reasoning, and Conversation History",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "series": "AAAI-26",
+   "volume": "40",
+   "number": "44",
+   "pages": "37961--37969",
+   "address": "Singapore",
+   "year": "2026",
+   "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+   "doi": "10.1609/aaai.v40i44.41133",
+   "url": "https://ojs.aaai.org/index.php/AAAI/article/view/41133"
+  },
+  "mismatches": [],
+  "sources": [
+   "https://ojs.aaai.org/index.php/AAAI/article/view/41133",
+   "https://api.crossref.org/works/10.1609/aaai.v40i44.41133",
+   "https://arxiv.org/abs/2508.04826 (record read through https://export.arxiv.org/api/query?id_list=2508.04826)",
+   "https://aaai.org/conference/aaai/aaai-26/"
+  ],
+  "notes": ""
+ },
+ "weeber2026one": {
+  "status": "verified",
+  "author": "Weeber, Franziska and Neplenbroek, Vera and Batzner, Jan and Pad{\\'o}, Sebastian",
+  "record_title": "One Persona, Many Cues, Different Results: How Sociodemographic Cues Impact LLM Personalization",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+   "series": "ACL~'26",
+   "pages": "44892--44921",
+   "address": "San Diego, California, United States",
+   "year": "2026",
+   "publisher": "Association for Computational Linguistics",
+   "doi": "10.18653/v1/2026.acl-long.2079",
+   "url": "https://aclanthology.org/2026.acl-long.2079/"
+  },
+  "mismatches": [],
+  "sources": [
+   "https://aclanthology.org/2026.acl-long.2079.bib",
+   "https://api.crossref.org/works?query.bibliographic=<title> (returned the record of DOI 10.18653/v1/2026.acl-long.2079)"
+  ],
+  "notes": "The Anthology sets 'One', 'Many' and 'Different' in italics."
+ },
+ "guo2025personality": {
+  "status": "verified",
+  "author": "Guo, Yaoqi and Chen, Zhenpeng and Zhang, Jie M. and Liu, Yang and Ma, Yun",
+  "record_title": "Personality-Guided Code Generation Using Large Language Models",
+  "title_matches": true,
+  "fields": {
+   "booktitle": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+   "series": "ACL~'25",
+   "pages": "1068--1080",
+   "address": "Vienna, Austria",
+   "year": "2025",
+   "publisher": "Association for Computational Linguistics",
+   "doi": "10.18653/v1/2025.acl-long.54",
+   "url": "https://aclanthology.org/2025.acl-long.54/"
+  },
+  "mismatches": [],
+  "sources": [
+   "https://aclanthology.org/2025.acl-long.54.bib",
+   "https://api.crossref.org/works?query.bibliographic=<title> (returned the record of DOI 10.18653/v1/2025.acl-long.54)"
+  ],
+  "notes": ""
+ }
+}

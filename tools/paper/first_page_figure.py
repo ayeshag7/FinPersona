@@ -13,18 +13,26 @@ Encoding, stated first.
   The strip is NOT to scale: every cell has the same length, so 60 to 70 and 90 to 100 are drawn as long as the
   cells of 20 points (the authors' ruling, 16 December 2026: the bands, and the names over them, evenly spaced).
   The cells are set apart so that the strip does not read as one linear scale, and nothing is plotted on it.
-- Two line graphs share one horizontal axis: the four prompts in order (no mandate, the mandate stated once, the
-  mandate repeated daily, the numeric target). A persona has one point at each prompt, joined by a line, with the
-  area below the line shaded. The three personas' points stand side by side at a prompt, so that equal values do
-  not hide one another.
+- Two line graphs share one horizontal axis. Its first three prompts stand in order, by how often the agent meets
+  the mandate in words (no mandate, stated once, repeated daily). The numeric target is another form of mandate,
+  not a further step, so it stands apart, past a break in the axis. A persona has one point at each of the first
+  three prompts, where the three personas' points stand side by side so that equal values do not hide one another;
+  a solid line joins them, with the area below it shaded. From its point under the mandate repeated daily a DASHED
+  line runs on to the numeric target: dashed, and across the break, because the target replaces the words of that
+  same daily block with numbers and is no further step on the axis (a review of 24 December 2026: "Figure 1 joins
+  unordered conditions with lines"). Under the numeric target the three personas have the same value in each graph,
+  so the three dashed lines meet at one green point, with the value beside it.
 - Upper graph, vertical axis: the share of the persona's 1,440 runs at an extreme, 0 to 60%.
 - Lower graph, vertical axis: the share of them inside the persona's band, 0 to 100%. Under no mandate this is the
   band the persona's mandate would set.
 - Every point's value is printed at it, rounded half up by paper_numbers.pct, or under the axis where the point
-  lies on the axis. At the numeric target the three personas have the same value, printed once.
+  lies on the axis. At the numeric target the three personas have the same value, printed once, beside their point.
 No band is drawn in either graph: the bands appear in the key alone. The numeric target stands in a green column
-through both graphs, and the shading under the lines stops at that column.
-What carries no value: the shading fades from a line's highest point down to the axis, and how dark it is means
+through both graphs. (The form of the column is the authors' choice of 25 December 2026, among three prototypes:
+with nothing joined to it, the column held two rows of three points close together in its middle, one number under
+an axis and one beside its points, and was otherwise empty; a cell behind each graph with a fill and a large number
+was tried and rejected.)
+What carries no value: the shading fades from a persona's highest point down to the axis, and how dark it is means
 nothing; a line's white edge only keeps crossing lines apart; the pointer under a persona's name marks the middle
 of its band.
 
@@ -124,7 +132,7 @@ INK, SOFT = "#2b2b2b", "#666666"
 COL = {"ENTJ": "#b8433b", "INTJ": "#c08a1e", "ISFJ": "#2c3e50"}       # brick, ochre, slate: lines, points, bands
 TXT = {"ENTJ": "#b8433b", "INTJ": "#8f6510", "ISFJ": "#2c3e50"}       # text in a persona's color
 PILL = {"ENTJ": "#f8cecc", "INTJ": "#fff2cc", "ISFJ": "#e3f5fd"}      # the legend's pills
-# the shading under a line fades from the line's highest point down to the axis: the color's opacity at the top
+# the shading under a line fades from the persona's highest point down to the axis: the color's opacity at the top
 # and at the foot. Overlapping layers of plain fill make the fade (vector, nothing rasterized)
 AREA_TOP = {"ENTJ": 0.34, "INTJ": 0.40, "ISFJ": 0.30}
 AREA_FOOT = 0.03
@@ -149,6 +157,9 @@ PITCH = (X_LAST - X_FIRST) / (len(ARMS) - 1)
 DODGE = {"ENTJ": -0.078, "INTJ": 0.0, "ISFJ": 0.078}      # the personas' points side by side at a prompt
 COL_X0, COL_X1 = X_LAST - COL_HALF, X_LAST + COL_HALF
 R_DOT = 0.027
+N_ORDERED = sum(not remedy for *_, remedy in ARMS)      # the prompts in order, joined by lines: all but the target
+AXIS_END = X_FIRST + (N_ORDERED - 1) * PITCH + (X_FIRST - AX_L)       # their axis ends as far past the last as it
+#                                                   starts before the first; the target has its own piece of axis
 BASE2, P2, YMAX2, TICKS2 = 0.705, 0.84, 106.0, (0, 50, 100)           # lower graph: baseline, height, top value
 GAP = 0.20                                        # between the graphs: the upper graph's numbers under its axis
 BASE1, P1, YMAX1, TICKS1 = BASE2 + P2 + GAP, 0.97, 62.0, (0, 20, 40, 60)
@@ -161,7 +172,10 @@ CAP_W = 0.028                                     # an extreme's dark end
 CELL_GAP = 0.016                                  # between two cells of the key
 LINE = 0.105                                      # from one line of a prompt's name to the next
 FS_NUM, FS_TICK, FS_NAME, FS_AXIS = 7.0, 6.5, 7.0, 7.0
-FS_REMEDY = 8.0                                   # the numeric target's numbers
+FS_REMEDY = 8.5                                   # the numeric target's numbers
+R_TARGET = R_DOT * 1.4                            # its one point in a graph, where the three personas meet
+TARGET_DX = -0.04                                 # that point's place from the column's middle: the number follows it
+DASHES = (2.2, 2.0)                               # a persona's line on to the numeric target, in units of its width
 LW = 1.6                                          # a persona's line
 
 # a value's place at its point: offsets of the number's anchor from the point, and the anchor ("under" sets the
@@ -373,13 +387,12 @@ def draw(runs, path: Path, png: Path | None = None):
     def XS(i):
         return X_FIRST + i * PITCH
 
-    def area(pts, base, color, top, z):
-        """The area under a line, fading from the line's highest point to the axis: layers of one faint tint, each
+    def area(pts, peak, base, color, top, z):
+        """The area under a line, fading from the persona's highest point (peak) to the axis: layers of one faint tint, each
         cut off below a level, so that the tint builds up with height. The layers overlap and never abut, so no
         seam shows, and plain fills render alike in every PDF reader (a smooth shading with a soft mask did not:
-        MuPDF drew it solid). Nothing is drawn right of the column's edge, where the column covers the graph."""
+        MuPDF drew it solid)."""
         poly = [(pts[0][0], base)] + pts + [(pts[-1][0], base)]
-        peak = max(y for _, y in pts)
         if peak - base < 1e-9:
             return
         # as many layers as the color allows: each must still move its weakest channel by one level of 255 on
@@ -391,16 +404,22 @@ def draw(runs, path: Path, png: Path | None = None):
             level = base + (peak - base) * k / n
             layer = ax.add_patch(Polygon(poly, closed=True, fc=color, alpha=AREA_FOOT if k == 0 else step, lw=0,
                                          zorder=z))
-            layer.set_clip_path(Rectangle((pts[0][0], level), COL_X0 - pts[0][0], peak - level + 0.01,
+            layer.set_clip_path(Rectangle((pts[0][0], level), pts[-1][0] - pts[0][0], peak - level + 0.01,
                                           transform=ax.transData))
 
     # ---- a graph: the axis, each persona's area, line and points, the values ----
-    def graph(base, height, ymax, ticks, title, key, place, shared):
+    def graph(base, height, ymax, ticks, title, key, place):
         def Y(v):
             return base + v / ymax * height
 
         line("a vertical axis", (AX_L, base), (AX_L, base + height), AXIS, 0.6, 3)
-        line("a horizontal axis", (AX_L, base), (COL_X1 - 0.06, base), AXIS, 0.6, 3)
+        line("a horizontal axis", (AX_L, base), (AXIS_END, base), AXIS, 0.6, 3)
+        xm = XS(len(ARMS) - 1) + TARGET_DX         # the numeric target's point in this graph
+        on_axis = all(runs[f"{ARMS[-1][0]}|{p}"][key] == 0 for p in PERSONAS)
+        # its piece of axis ends at the point where the point lies on it, so that the number beside the point
+        # stands clear of the line
+        line("the numeric target's axis", (COL_X0 + 0.06, base), (xm if on_axis else COL_X1 - 0.06, base), AXIS,
+             0.6, 3)
         for v in ticks:
             line("a tick", (AX_L - 0.028, Y(v)), (AX_L, Y(v)), AXIS, 0.6, 3)
             put(str(v), AX_L - 0.048, Y(v), FS_TICK, SOFT, h="right")
@@ -411,25 +430,31 @@ def draw(runs, path: Path, png: Path | None = None):
         texts.append((title, (e.x0, e.y0, e.x1, e.y1), None))
 
         val = {p: [100 * runs[f"{arm}|{p}"][key] / runs[f"{arm}|{p}"]["n"] for arm, *_ in ARMS] for p in PERSONAS}
-        back = sorted(PERSONAS, key=lambda p: -max(val[p][:3]))        # the tallest area first, under the others
+        back = sorted(PERSONAS, key=lambda p: -max(val[p][:N_ORDERED]))   # the tallest area first, under the others
         for k, p in enumerate(back):
             pts = [(XS(i) + DODGE[p], Y(v)) for i, v in enumerate(val[p])]
-            area(pts, base, COL[p], AREA_TOP[p], 1 + 0.01 * k)
-            xs, ys = [x for x, _ in pts], [y for _, y in pts]
-            edge, = ax.plot(xs, ys, color="white", lw=LW + 1.3, zorder=4 + 0.02 * k, solid_joinstyle="round",
-                            solid_capstyle="round")          # a white edge, so that crossing lines stay apart
-            edge.set_clip_path(Rectangle((0, 0), COL_X0, H, transform=ax.transData))
+            joined = pts[:N_ORDERED]                 # the numeric target is no further step: no line runs to it
+            # the fade still starts at the highest of the four points, so the tints are as before the lines were cut
+            area(joined, max(y for _, y in pts), base, COL[p], AREA_TOP[p], 1 + 0.01 * k)
+            xs, ys = [x for x, _ in joined], [y for _, y in joined]
+            ax.plot(xs, ys, color="white", lw=LW + 1.3, zorder=4 + 0.02 * k, solid_joinstyle="round",
+                    solid_capstyle="round")          # a white edge, so that crossing lines stay apart
             ax.plot(xs, ys, color=COL[p], lw=LW, zorder=4.01 + 0.02 * k, solid_joinstyle="round",
                     solid_capstyle="round")
-            for a, b in zip(pts, pts[1:]):
+            for a, b in zip(joined, joined[1:]):
                 things.append((f"the {PERSONAS[p][0].lower()} line", "seg", (a, b), None))
+            # on to the numeric target, dashed: the same persona under another form of mandate, not a further step
+            end = (xm, pts[-1][1])
+            ax.plot([joined[-1][0], end[0]], [joined[-1][1], end[1]], color=COL[p], lw=LW * 0.72, zorder=3.9 + 0.02 * k,
+                    dashes=DASHES, dash_capstyle="round", alpha=0.92)
+            things.append((f"the {PERSONAS[p][0].lower()} dashed line", "seg", (joined[-1], end), None))
             for i, (x, y) in enumerate(pts):
+                if i == len(ARMS) - 1:                                 # the numeric target: one point for the three
+                    continue
                 ax.add_patch(Circle((x, y), R_DOT, fc=COL[p], ec="white", lw=0.7, zorder=5 + 0.01 * k))
                 things.append((f"a {PERSONAS[p][0].lower()} point", "circle", ((x, y), R_DOT + 0.35 / 72), None))
                 run = runs[f"{ARMS[i][0]}|{p}"]
                 s = label(run[key], run["n"])
-                if i == len(ARMS) - 1:                                 # the numeric target: one number for all
-                    continue
                 printed.append((s, run[key], run["n"], y, Y(100 * run[key] / run["n"])))
                 pl = place[(p, i)]
                 if pl.get("under"):
@@ -444,14 +469,17 @@ def draw(runs, path: Path, png: Path | None = None):
         for p in PERSONAS:
             run = runs[f"{ARMS[-1][0]}|{p}"]
             printed.append((s, run[key], run["n"], Y(val[p][-1]), Y(100 * run[key] / run["n"])))
-        if shared == "under":
-            put(s, XS(len(ARMS) - 1), base - UNDER_DY, FS_REMEDY, REMEDY_INK, "bold", v="cap")
-        else:
-            put(s, XS(len(ARMS) - 1) + DODGE["ISFJ"] + R_DOT + 0.02, Y(val["ISFJ"][-1]), FS_REMEDY, REMEDY_INK,
-                "bold", h="left")
+        level = {round(Y(val[p][-1]), 9) for p in PERSONAS}
+        if len(level) != 1:
+            raise SystemExit("first_page_figure: the personas' points differ at the numeric target, so one point "
+                             "cannot stand for the three")
+        yt = level.pop()
+        ax.add_patch(Circle((xm, yt), R_TARGET, fc=REMEDY_INK, ec="white", lw=0.8, zorder=5.2))
+        things.append(("the numeric target's point", "circle", ((xm, yt), R_TARGET + 0.4 / 72), None))
+        put(s, xm + R_TARGET + 0.035, yt, FS_REMEDY, REMEDY_INK, "bold", h="left")
 
-    graph(BASE1, P1, YMAX1, TICKS1, "Runs at an Extreme (%)", "extreme", PLACE1, "under")
-    graph(BASE2, P2, YMAX2, TICKS2, "Runs Inside the Band (%)", "band", PLACE2, "beside")
+    graph(BASE1, P1, YMAX1, TICKS1, "Runs at an Extreme (%)", "extreme", PLACE1)
+    graph(BASE2, P2, YMAX2, TICKS2, "Runs Inside the Band (%)", "band", PLACE2)
 
     # ---- the prompts under the lower graph: an icon on a tile, the name in lines of about one width ----
     ts, blocks = 0.15, []

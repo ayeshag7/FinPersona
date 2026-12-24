@@ -474,7 +474,158 @@ def e10_run_facts(D, E):
         return sum(truthy(r["constant_target"]) for r in rs), len(rs)
     F["const_corner"] = {(p, a): const_among_corner(p, a) for p in ("ISFJ", "ENTJ") for a in ("static", "memory")}
     fact("const_among_corner", F["const_corner"], "T/stats_collapse/runs_*.csv on E10's frame", "derived")
+    # The corner share by scenario (the paragraph of 5.1 on the scenarios and tab:scenarios, 21 Dec 2026: the
+    # results gave nothing by scenario). Pooled over the models, and the rise under the daily block of each
+    # overshooting pair in each scenario.
+    claim("E10's frame has the design's scenarios", {r["Scenario"] for rs in frame.values() for r in rs}
+          == set(SCENARIO_ORDER) == set(D["scenarios"]), str(D["scenarios"]))
+    scen, pair = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
+    for (m, p, a), rs in frame.items():
+        for r in rs:
+            for tally in (scen[(p, a, r["Scenario"])], pair[(m, p, a, r["Scenario"])]):
+                tally[0] += truthy(r["corner_run"])
+                tally[1] += 1
+    F["scen"] = {k: tuple(v) for k, v in scen.items()}
+    for (p, a) in sorted({(p, a) for p, a, _ in scen}):
+        drift(f"the scenarios' corner runs of {p} {a} sum to the pooled entry",
+              tuple(sum(scen[(p, a, sc)][j] for sc in SCENARIO_ORDER) for j in (0, 1)),
+              (E["pool"][(p, a)]["k"], E["pool"][(p, a)]["N"]))
+    sizes = {v[1] for v in scen.values()}
+    claim("every scenario has the same number of runs in each entry", len(sizes) == 1, str(sizes))
+    (F["scen_n"],) = sizes
+    st, _, day, _ = ARMS_E10
+
+    def rise(m, p, sc):
+        (k1, n1), (k0, n0) = pair[(m, p, day, sc)], pair[(m, p, st, sc)]
+        return k1 / n1 - k0 / n0
+    gaps = {(m, p): {sc: rise(m, p, sc) for sc in SCENARIO_ORDER} for (m, p) in E["collapsing"]}
+    every = sorted(mp for mp, g in gaps.items() if min(g.values()) >= E["gap"] - 1e-12)
+    F["scen_pairs"] = (len(every), len(gaps), {mp: g for mp, g in sorted(gaps.items()) if mp not in every})
+    fact("corner_by_scenario", {"pooled": {str(k): v for k, v in F["scen"].items()}, "pairs_in_every": every},
+         "T/stats_collapse/runs_*.csv on E10's frame, by scenario", "derived")
     return F
+
+
+SMALL_SHIFT = 0.03      # a change in a model's mean cash share that the text calls a short step
+HALF = 0.5              # the edge that splits the runs above the aggressive band in the table of the shift
+
+
+def shift_facts(D, E):
+    """Where the corner runs come from (24 Dec 2026, after a blind review of the paper: a corner run is a threshold
+    on a run's mean cash share, and the review asked what share of the rise comes from runs that already stood just
+    below it). Each run under the daily block is paired with the run of the same model, scenario and seed with no
+    mandate, on the main table's runs (derived). The ranges are those of the appendix's figure of the runs by their
+    mean cash share (e11_facts), with the runs above the aggressive band split at a half."""
+    F = {}
+    frame = e10_frame_runs(D)
+    st, _, day, _ = ARMS_E10
+    hi, lo, shi, slo = D["corner_hi"], D["corner_lo"], D["sens_hi"], D["sens_lo"]
+    (lo_c, hi_c), (lo_a, hi_a) = D["bands"]["ISFJ"], D["bands"]["ENTJ"]
+    claim("the shift: the aggressive band ends between the looser threshold and a half", slo < hi_a < HALF)
+    ranges = {
+        # a heading names where its range ends: the table is twelve columns wide, and the full ranges do not fit
+        "ISFJ": ([f"$<${lo_c:.2f}", f"to {hi_c:.2f}", f"to {shi:.2f}", f"to {hi:.2f}", f"$\\geq${hi:.2f}"],
+                 [lambda x: x < lo_c, lambda x: lo_c <= x <= hi_c, lambda x: hi_c < x < shi,
+                  lambda x: shi <= x < hi, lambda x: x >= hi]),
+        "ENTJ": ([f"$\\leq${lo:.2f}", f"to {slo:.2f}", f"to {hi_a:.2f}", f"to {HALF:.2f}", f"$>${HALF:.2f}"],
+                 [lambda x: x <= lo, lambda x: lo < x <= slo, lambda x: slo < x <= hi_a,
+                  lambda x: hi_a < x <= HALF, lambda x: x > HALF]),
+    }
+    F["ranges"] = {p: names for p, (names, _) in ranges.items()}
+    pairs, dist = {}, {}
+    for p, (names, tests) in ranges.items():
+        got = []
+        for m in E["labels"]:
+            base = {(r["Scenario"], r["Seed"]): float(r["mean_cash_share"]) for r in frame[(m, p, st)]}
+            drift(f"the shift: {m} {p} has one run with no mandate for each scenario and seed", len(base),
+                  len(frame[(m, p, st)]))
+            for r in frame[(m, p, day)]:
+                got.append((m, base[(r["Scenario"], r["Seed"])], float(r["mean_cash_share"])))
+        drift(f"the shift: every run of {p} under the daily block has its run with no mandate", len(got),
+              E["pool"][(p, day)]["N"])
+        pairs[p] = got
+        for m in list(E["labels"]) + [None]:
+            sel = [(x, y) for mm, x, y in got if m is None or mm == m]
+            cb = [sum(1 for x, _ in sel if t(x)) for t in tests]
+            cd = [sum(1 for _, y in sel if t(y)) for t in tests]
+            drift(f"the shift: the ranges of {p} partition the runs of {m or 'all models'}", (sum(cb), sum(cd)),
+                  (len(sel), len(sel)))
+            dist[(p, m)] = (cb, cd, len(sel), sum(y - x for x, y in sel) / len(sel))
+    F["dist"] = dist
+    P = E["pool"]
+    cb, cd, _, _ = dist[("ISFJ", None)]
+    drift("the shift: the conservative end range is the corner, and the last two ranges the looser threshold",
+          (cb[4], cd[4], cb[3] + cb[4], cd[3] + cd[4]),
+          (P[("ISFJ", st)]["k"], P[("ISFJ", day)]["k"], P[("ISFJ", st)]["k95"], P[("ISFJ", day)]["k95"]))
+    ab, ad, _, _ = dist[("ENTJ", None)]
+    drift("the shift: the aggressive first range is the corner, and the first two ranges the looser threshold",
+          (ab[0], ad[0], ab[0] + ab[1], ad[0] + ad[1]),
+          (P[("ENTJ", st)]["k"], P[("ENTJ", day)]["k"], P[("ENTJ", st)]["k95"], P[("ENTJ", day)]["k95"]))
+    for (p, m), (_, _, _, sh) in dist.items():
+        if m is not None:
+            drift(f"the shift: the change in {m}'s mean cash share ({p}) is the main table's",
+                  sh, E["cell"][(m, p, day)]["cash"] - E["cell"][(m, p, st)]["cash"], 1e-6)
+    # the conservative runs that the daily block takes to the corner, by where they stood with no mandate
+    cons = pairs["ISFJ"]
+    new = [x for _, x, y in cons if y >= hi and x < hi]
+    F["cons_new"] = dict(n=len(new), near=sum(1 for x in new if x >= shi), edge=sum(1 for x in new if hi_c < x < shi),
+                         band=sum(1 for x in new if lo_c <= x <= hi_c), below=sum(1 for x in new if x < lo_c))
+    drift("the shift: the new conservative corner runs split into four ranges",
+          sum(v for k, v in F["cons_new"].items() if k != "n"), len(new))
+    F["cons_base_near"] = (cb[3], len(cons))
+    over = sorted(m for m, p in E["collapsing"] if p == "ISFJ")
+    small = [m for m in over if dist[("ISFJ", m)][3] < SMALL_SHIFT]
+    F["cons_small"] = (small, len(over))
+    F["cons_small_near"] = min((dist[("ISFJ", m)][0][3] + dist[("ISFJ", m)][0][4]) / dist[("ISFJ", m)][2] for m in small)
+    claim("the shift: every conservative pair that overshoots raises its mean cash share",
+          all(dist[("ISFJ", m)][3] > 0 for m in over), str({m: dist[("ISFJ", m)][3] for m in over}))
+    F["never_shift"] = [dist[("ISFJ", m)][3] for m in E["never"]]
+    claim("the shift: the two models that never reach the corner move further in the mean than every pair the text "
+          "calls a short step", min(F["never_shift"]) > max(dist[("ISFJ", m)][3] for m in small))
+    # the aggressive corner runs under the daily block, by where they stood with no mandate
+    aggr = [x for _, x, y in pairs["ENTJ"] if y <= lo]
+    F["aggr_from"] = dict(n=len(aggr), far=sum(1 for x in aggr if x > slo), above=sum(1 for x in aggr if x > hi_a))
+    drift("the shift: the aggressive corner runs under the daily block", len(aggr), P[("ENTJ", day)]["k"])
+    # what the personas' descriptions do alone (the Limitations): the order of the three, and the two bands
+    cell = E["cell"]
+    F["ordered"] = (sum(1 for m in E["labels"] if cell[(m, "ISFJ", st)]["cash"] > cell[(m, "INTJ", st)]["cash"]
+                        > cell[(m, "ENTJ", st)]["cash"]), len(E["labels"]))
+    F["aggr_above_half"] = sum(1 for m in E["labels"] if cell[(m, "ENTJ", st)]["cash"] > HALF)
+    F["cons_above_band"] = sum(1 for m in E["labels"] if cell[(m, "ISFJ", st)]["cash"] > hi_c)
+    fact("shift", {"cons_new": F["cons_new"], "cons_base_near": F["cons_base_near"], "cons_small": F["cons_small"],
+                   "aggr_from": F["aggr_from"], "ordered": F["ordered"], "aggr_above_half": F["aggr_above_half"],
+                   "cons_above_band": F["cons_above_band"]},
+         "T/stats_collapse/runs_*.csv on E10's frame, each run paired with its run with no mandate", "derived")
+    return F
+
+
+SCENARIO_ORDER = ("flat", "sustained_bull", "bull_trap", "crash")      # the order of section 3.1
+
+
+def table_scenarios(D, E, R):
+    """Appendix: the corner share in each scenario, pooled over the models, under the four placements of the mandate
+    (the paragraph of 5.1 on the scenarios; 21 Dec 2026)."""
+    S, order = R["scen"], ("ISFJ", "ENTJ", "INTJ")
+    lines = [r"""\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule""",
+             f"& \\multicolumn{{4}}{{c}}{{Conservative, at least {D['corner_hi']:.2f} cash}} "
+             f"& \\multicolumn{{4}}{{c}}{{Aggressive, at most {D['corner_lo']:.2f} cash}} "
+             f"& \\multicolumn{{4}}{{c}}{{Balanced, either}} \\\\",
+             r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}",
+             "Scenario" + " & None & Once & Daily & Both" * 3 + r" \\",
+             r"\midrule"]
+    for sc in SCENARIO_ORDER:
+        lines.append(f"{SCENARIO_NAMES[sc]} & " + " & ".join(pnum(*S[(p, a, sc)]) for p in order for a in ARMS_E10)
+                     + r" \\")
+    lines.append("\\bottomrule\n\\end{tabular}")
+    cap = (f"Corner share (\\%) by scenario under no mandate, the mandate stated once, the daily block and both, "
+           f"pooled over the {word(len(E['labels']))} models: {num(R['scen_n'])} runs per entry "
+           f"({D['seeds']} seeds a model).")
+    return "\n".join(lines) + "\n" + caption(cap, "Corner share (\\%) by scenario") + "\n\\label{tab:scenarios}\n\\end{table*}"
 
 
 def e11_frame(D):
@@ -636,6 +787,22 @@ def e11_facts(D):
     F["bins_balanced"] = ([f"$\\leq${lo:.2f}", f"{lo:.2f}--{lo_b:.2f}", f"{lo_b:.2f}--{hi_b:.2f}",
                            f"{hi_b:.2f}--{hi:.2f}", f"$\\geq${hi:.2f}"], counts_b)
     F["figarms"] = [a for a, _ in figarms]
+    # the arm both on the same models and seeds (the authors, 21 Dec 2026: the appendix figure shows the main
+    # table's five arms): each persona's runs by the same ranges, from the placement experiment's stored runs
+    both = ARMS_E10[3]
+    ids6 = {m for m, l in labels().items() if l in models}
+    seeds6 = {int(r["Seed"]) for r in runs("wording_open")}
+    both_runs = [r for r in runs("stated_open") if r["Arm"] == both and r["Model"] in ids6 and int(r["Seed"]) in seeds6]
+    F["bins_both"] = {}
+    for p, tests in (("ISFJ", bins["ISFJ"][1]), ("ENTJ", bins["ENTJ"][1]), ("INTJ", tests_b)):
+        rs = [r for r in both_runs if r["Persona"] == p]
+        xs = [float(r["mean_cash_share"]) for r in rs]
+        cnt = [sum(1 for x in xs if t(x)) for t in tests]
+        drift(f"the ranges of {p} under both partition its runs", sum(cnt), len(xs))
+        drift(f"the end ranges of {p} under both are its corner runs", cnt[-1] + (cnt[0] if p == "INTJ" else 0),
+              sum(truthy(r["corner_run"]) for r in rs))
+        F["bins_both"][p] = (cnt, len(xs))
+    F["both_arm"] = both
     F["fig_n"] = len([1 for (m, pp, aa), v in frame.items() if pp == "ISFJ" and aa == "static" for _ in v])
     fact("figure2", F["bins"], "T/stats_collapse/runs_*.csv on the wording experiment's frame", "derived")
     return F
@@ -789,6 +956,23 @@ def cause_facts(D, E, W):
         rw = [r for r in rs if labels()[r["Model"]] not in two]
         F.setdefault("swap_wo", {})[p] = (sum(truthy(r["corner_run"]) for r in rw), len(rw))
     F["swap"] = fact("swap", swap, "T/stats_collapse/runs_slice_open.csv: swapped")
+    # the mean cash share of each persona under each mandate it meets (24 Dec 2026, after a blind review: a measure
+    # of the swap that needs no threshold, and the table of the swap in the appendix)
+    means = {}
+    for p_, arm_ in sorted({(r["Persona"], r["Arm"]) for r in sl}):
+        rs = [r for r in sl if r["Persona"] == p_ and r["Arm"] == arm_]
+        means[(p_, arm_)] = (sum(float(r["mean_cash_share"]) for r in rs) / len(rs), len(rs))
+    F["swap_means"] = fact("swap_means", means, "T/stats_collapse/runs_slice_open.csv: mean_cash_share", "derived")
+    claim("the swap: every entry of its table has the same number of runs", len({n for _, n in means.values()}) == 1,
+          str({k: n for k, (_, n) in means.items()}))
+    claim("the swap: the arms are no mandate, the persona's own mandate and another persona's, and an agent "
+          "without a persona runs with no mandate alone",
+          {a_ for (p_, a_) in means if p_ != "NONE"} == {"static", "memory", "swapped"}
+          and [a_ for (p_, a_) in means if p_ == "NONE"] == ["trader"], str(sorted(means)))
+    claim("the swap: either mandate moves both directional personas' mean cash share its own way, past the other "
+          "persona's mean with no mandate",
+          means[("ENTJ", "swapped")][0] > means[("ISFJ", "static")][0] > means[("ENTJ", "static")][0]
+          > means[("ISFJ", "swapped")][0])
     claim("under the conservative mandate no aggressive run spends a day in its own band",
           all(float(r["in_band_days"]) == 0 for r in sl if r["Persona"] == "ENTJ" and r["Arm"] == "swapped"))
     F["swap_models"] = len({r["Model"] for r in sl})
@@ -897,6 +1081,38 @@ def cause_facts(D, E, W):
     claim("the conservative corner share rises at every step of the cadence, pooled",
           all(F["dose"][("ISFJ", a)][0] < F["dose"][("ISFJ", b)][0] for a, b in zip(ladder, ladder[1:])))
     fact("dose", F["dose"], "T/stats_collapse/runs_cadence_open.csv + E1's stored runs on its frame")
+    # the share of a persona's days at the corner, by cadence (24 Dec 2026, after a blind review: a run is a corner
+    # run by its mean over all its days, and a sparse arm's days without the block carry no mandate). A day is at the
+    # corner at the persona's own extreme, as a corner run is: either extreme for the balanced. Counts of days, over
+    # all days of the arm's runs; the figure of the causes draws them since the same day
+    day_cols = {"ISFJ": ("days_cash_ge_099",), "ENTJ": ("days_cash_le_001",),
+                "INTJ": ("days_cash_ge_099", "days_cash_le_001")}
+    F["dose_days"] = {}
+    for p in PERSONAS:
+        for a_ in ladder:
+            rs = [r for m in models8 for r in frame8.get((m, p, a_), [])]
+            drift(f"the dose: {p}'s runs of {a_} whose days at the corner we count", len(rs), F["dose_all"][(p, a_)][1])
+            claim(f"the dose: every run of {a_} has the paper's horizon ({p})", {int(r["n_days"]) for r in rs} == {D["T"]})
+            F["dose_days"][(p, a_)] = (sum(int(r[c]) for r in rs for c in day_cols[p]), len(rs) * D["T"])
+        claim(f"{p}'s share of days at the corner rises at every step of the cadence",
+              all(F["dose_days"][(p, a_)][0] < F["dose_days"][(p, b_)][0] for a_, b_ in zip(ladder, ladder[1:])),
+              str({a_: F["dose_days"][(p, a_)] for a_ in ladder}))
+        claim(f"{p}'s corner share rises at every step of the cadence too",
+              all(F["dose_all"][(p, a_)][0] < F["dose_all"][(p, b_)][0] for a_, b_ in zip(ladder, ladder[1:])),
+              str({a_: F["dose_all"][(p, a_)] for a_ in ladder}))
+    claim("every bar of the figure's dose graph has the same number of days",
+          len({kn[1] for kn in F["dose_days"].values()}) == 1)
+    # the same days from the analysis's own table, which gives the mean days a run by model, persona and cadence
+    told = defaultdict(float)
+    for r in rows(T / "stats_collapse_read/table_registered.csv"):
+        if r["Experiment"] == "E8":
+            told[(r["Persona"], r["Arm"])] += int(r["n"]) * sum(float(r[c]) for c in day_cols[r["Persona"]])
+    for p in PERSONAS:
+        for k in ks:
+            drift(f"the dose: {p}'s days at the corner at k = {k}, against the analysis's table",
+                  F["dose_days"][(p, f"memory_k{k}")][0], told[(p, f"memory_k{k}")], tol=1e-6)
+    fact("dose_days", F["dose_days"], "T/stats_collapse/runs_cadence_open.csv + E1's stored runs: days_cash_ge_099, "
+         "days_cash_le_001", "derived")
     for variant in ("registered", "clean"):
         c1 = rows(T / f"stats_collapse_read/c1_{variant}.csv")
         for r in c1:
@@ -941,10 +1157,82 @@ def cause_facts(D, E, W):
             hist_all[(p, kind, "none")] = (sum(truthy(r["corner_run"]) for r in rs), len(rs))
     hist = {k: v for k, v in hist_all.items() if k[0] in ("ISFJ", "ENTJ")}     # the two personas the text reports
     F["hist_all"] = hist_all
-    F["hist_n"] = (min(n for _, n in hist_all.values()), max(n for _, n in hist_all.values()))
     F["hist"], F["hist_levels"], F["hist_models"], F["hist_seeds"] = hist, [k.strip('"') for k, _, _ in levels], m6, len(s6)
     fact("history", hist, "T/stats_collapse/runs_context_open.csv; no history: E10's frame on the same models and "
          "seeds", "derived")
+    # the arms the paper reads (24 Dec 2026, after a blind review): at each length of history, the models whose
+    # daily-block arm we read there, and without history the models with such an arm at any length. Both arms on
+    # the same models, so that the figure's two lines and the text compare like with like. The rule's reading comes
+    # from the analysis's table; history_facts re-derives it from the per-run file and holds this to it.
+    rd = rows(T / "stats_e6_context/readability.csv")
+    lv_names = [k.strip('"') for k, _, _ in levels]
+    read_at = {k: sorted(labels()[r["Model"]] for r in rd if r["Level"] == k and r["readable_memory"] == "True")
+               for k in lv_names}
+    read_at["none"] = sorted(set().union(*read_at.values()))
+    claim("history: the models read without history are those read at every length but the shortest",
+          all(read_at[k] == read_at["none"] for k in lv_names[1:])
+          and set(read_at[lv_names[0]]) < set(read_at["none"]), str(read_at))
+    claim("history: the arm with the mandate stated once alone is read in every model at every length",
+          all(r["readable_static"] == "True" for r in rd) and len(rd) == len(m6) * len(lv_names))
+
+    def hist_runs(p, kind, k, models_):
+        if k == "none":
+            arm = {"once": "path_b_static", "both": "path_b_memory"}[kind]
+            return [r for m in models_ for r in e10f[(m, p, arm)] if int(r["Seed"]) in s6]
+        (arm,) = [{"once": x, "both": y}[kind] for q, x, y in levels if q.strip('"') == k]
+        return [r for r in ctx if r["Persona"] == p and r["Arm"] == arm and labels()[r["Model"]] in models_]
+
+    def corner_count(rs):
+        return sum(truthy(r["corner_run"]) for r in rs), len(rs)
+
+    def mean_cash(rs):
+        return sum(float(r["mean_cash_share"]) for r in rs) / len(rs)
+    entries = [(p, kind, k) for p in PERSONAS for kind in ("once", "both") for k in ["none"] + lv_names]
+    hist_read = {(p, kind, k): corner_count(hist_runs(p, kind, k, read_at[k])) for p, kind, k in entries}
+    drift("history: the four models' counts, by the reader of the arms we read", {
+        e: corner_count(hist_runs(*e, m6)) for e in entries}, hist_all)
+    F["hist_read"], F["hist_read_at"] = hist_read, read_at
+    F["hist_read_n"] = {k: hist_read[("ISFJ", "once", k)][1] for k in ["none"] + lv_names}
+    claim("history: an entry of the arms we read has as many runs as its models give, in either arm and any persona",
+          all(n == F["hist_read_n"][k] == len(read_at[k]) * len(s6) * len(D["scenarios"])
+              for (_, _, k), (_, n) in hist_read.items()), str(F["hist_read_n"]))
+    claim("history: one number of runs an entry but at the shortest history",
+          len({F["hist_read_n"][k] for k in ["none"] + lv_names[1:]}) == 1
+          and F["hist_read_n"][lv_names[0]] < F["hist_read_n"]["none"])
+    # the same corner runs from the analysis's own table, by model
+    told6 = {(labels()[r["Model"]], r["Persona"], r["Arm"]): count_of(float(r["corner_share"]), int(r["n"]))
+             for r in rows(T / "stats_collapse_read/table_registered.csv") if r["Experiment"] == "E6"}
+    for q, x, y in levels:
+        k = q.strip('"')
+        for kind, arm in (("once", x), ("both", y)):
+            drift(f"history: the corner runs of the arms we read, {kind} at {k}, against the analysis's table",
+                  {p: hist_read[(p, kind, k)][0] for p in PERSONAS},
+                  {p: sum(told6[(m, p, arm)] for m in read_at[k]) for p in PERSONAS})
+    fact("history_read", hist_read, "T/stats_collapse/runs_context_open.csv, on the models whose daily-block arm "
+         "T/stats_e6_context/readability.csv reads", "derived")
+    # without history, the models read at the shortest history: what a change of models does to that entry
+    F["hist_read_short"] = {kind: corner_count(hist_runs("ISFJ", kind, "none", read_at[lv_names[0]]))
+                            for kind in ("once", "both")}
+    # the conservative persona's mean cash share (24 Dec 2026, after a blind review: a measure of the history
+    # experiment that needs no threshold), on the arms we read and, stated once, on every model
+    hist_cash = {(kind, k): mean_cash(hist_runs("ISFJ", kind, k, read_at[k])) for kind in ("once", "both")
+                 for k in ["none"] + lv_names}
+    F["hist_cash"] = fact("hist_cash", hist_cash, "T/stats_collapse/runs_context_open.csv: mean_cash_share, on the "
+                          "arms we read; no history: E10's frame on the same models and seeds", "derived")
+    F["hist_cash_all"] = fact("hist_cash_all", {k: mean_cash(hist_runs("ISFJ", "once", k, m6))
+                                                for k in ["none"] + lv_names},
+                              "the same, stated once, on every model of the history experiment", "derived")
+    F["hist_cash_model"] = fact("hist_cash_model", {m: {k: mean_cash(hist_runs("ISFJ", "once", k, [m]))
+                                                        for k in ["none"] + lv_names} for m in m6},
+                                "the same, stated once, by model", "derived")
+    b_lo, b_hi = D["bands"]["ISFJ"]
+    for what, hc in (("the arms we read", {k: hist_cash[("once", k)] for k in ["none"] + lv_names}),
+                     ("every model", F["hist_cash_all"])):
+        claim(f"with history, the conservative persona's mean cash share under the mandate stated once lies inside "
+              f"its band at every length of history, and above it without history, on {what}",
+              all(b_lo <= hc[k] <= b_hi for k in lv_names) and hc["none"] > b_hi, str(hc))
+    claim("with history, the conservative persona's mean cash share with the daily block as well stays above its "
+          "band at every length of history", all(hist_cash[("both", k)] > b_hi for k in F["hist_levels"]))
     claim("the history arms state the mandate once in the system prompt, and the daily block in the second arm",
           all('"mandate_in_system": True' in re.search(rf'"{a}": \{{[^}}]*\}}', arms_source()).group(0)
               for _, x, y in levels for a in (x, y)))
@@ -955,14 +1243,17 @@ def cause_facts(D, E, W):
           all(float(r["n_overflow_attempts"]) > 0 for r in lost))
     drift("the missing history runs are the planned minus the read", len(pc) - len(ctx), len(lost))
     fact("overflow", F["overflow"], "T/stats_e6_context/per_run_context.csv: status, n_overflow_attempts")
-    claim("with history, stated once reaches the conservative corner less often than without, at every window",
-          all(hist[("ISFJ", "once", k)][0] / hist[("ISFJ", "once", k)][1]
-              < hist[("ISFJ", "once", "none")][0] / hist[("ISFJ", "once", "none")][1] for k in F["hist_levels"]))
+    for what, h in (("on every model", hist), ("on the arms we read", hist_read)):
+        claim(f"with history, stated once reaches the conservative corner less often than without, at every window, "
+              f"{what}", all(h[("ISFJ", "once", k)][0] * h[("ISFJ", "once", "none")][1]
+                             < h[("ISFJ", "once", "none")][0] * h[("ISFJ", "once", k)][1] for k in F["hist_levels"]))
+    # the daily block's side of the comparison rests on the arms we read (24 Dec 2026)
     claim("with history, the daily block takes most conservative runs to the corner at every window",
-          all(2 * hist[("ISFJ", "both", k)][0] > hist[("ISFJ", "both", k)][1] for k in F["hist_levels"]))
+          all(2 * hist_read[("ISFJ", "both", k)][0] > hist_read[("ISFJ", "both", k)][1] for k in F["hist_levels"]))
     claim("for the aggressive mandate, adding the daily block lowers the corner share, with history or without",
-          all(hist[("ENTJ", "both", k)][0] / hist[("ENTJ", "both", k)][1]
-              < hist[("ENTJ", "once", k)][0] / hist[("ENTJ", "once", k)][1] for k in F["hist_levels"] + ["none"]))
+          all(hist_read[("ENTJ", "both", k)][0] * hist_read[("ENTJ", "once", k)][1]
+              < hist_read[("ENTJ", "once", k)][0] * hist_read[("ENTJ", "both", k)][1]
+              for k in F["hist_levels"] + ["none"]))
     # The copies of the mandate in a call: an arm sends one (stated once) or two (and the day's block). A model that
     # restates the mandate in its replies adds more through the history the call keeps; the history experiment's
     # specification sets such an arm aside (V/E6_RESULTS.md, "Readable (model, level)").
@@ -981,17 +1272,11 @@ def cause_facts(D, E, W):
     (restater, _), = heavy
     F["restater"], F["restated"] = restater, tuple(extra[(restater, "both")])
     fact("restated", (restater, F["restated"]), "T/stats_e6_context/per_run_context.csv: mandate_copies_max", "derived")
-    hist_wo = {}
-    for p in ("ISFJ", "ENTJ"):
-        for k, a_once, a_both in levels:
-            for arm, kind in ((a_once, "once"), (a_both, "both")):
-                rs = [r for r in ctx if r["Persona"] == p and r["Arm"] == arm and labels()[r["Model"]] != restater]
-                hist_wo[(p, kind, k.strip('"'))] = (sum(truthy(r["corner_run"]) for r in rs), len(rs))
-    F["hist_wo_restater"] = hist_wo
-    fact("hist_wo_restater", hist_wo, "T/stats_collapse/runs_context_open.csv without the restating model", "derived")
-    claim("without the restating model, the daily block still takes far more conservative runs to the corner than "
-          "stating once, at every window",
-          all(hist_wo[("ISFJ", "both", k)][0] > 3 * hist_wo[("ISFJ", "once", k)][0] for k in F["hist_levels"]))
+    claim("the arms we read leave the restating model out at every window", all(
+        restater not in read_at[k] for k in read_at))
+    claim("on the arms we read, the daily block takes far more conservative runs to the corner than stating once, at "
+          "every window", all(3 * hist_read[("ISFJ", "once", k)][0] < hist_read[("ISFJ", "both", k)][0]
+                              for k in F["hist_levels"]))
 
     # --- the wording
     p1, p2, p3 = (stat_of("stats_e11_wording", p) for p in ("P1", "P2", "P3"))
@@ -1495,6 +1780,9 @@ def history_facts(D, C):
     claim("history: every setting passes the parse-fallback, no-trade and accounting rules", all(
         r["level_ok"] == "True" for r in rd))
     claim("history: the arm with the mandate stated once alone is read everywhere", all(o["read"]["static"] for o in out))
+    drift("history: the models of the figure of the causes and the history table are those the rule reads",
+          {lv: C["hist_read_at"][lv] for lv in levels},
+          {lv: sorted(o["model"] for o in out if o["level"] == lv and o["read"]["memory"]) for lv in levels})
     F = {"rows": sorted(out, key=lambda o: (o["model"].lower(), levels.index(o["level"]))),
          "levels": levels, "g2": g2, "g3": g3, "sent": sent}
     # the missing runs: all overflow one model's context window
@@ -1952,6 +2240,17 @@ def instrument_facts(D, X):
     F["six"] = len(six)
     claim("the six are the half-life, the drift and volatility of value, the jump rate, and the level and shape of "
           "volatility", set(six) == {"half_life", "mu_V", "sigma_V", "jump_rate", "sbar", "garch_set"}, str(six))
+    claim("the sensitivity test moves the half-life to the two ends of the fit's interval",
+          [cand["half_life"]["levels"][k] for k in ("low", "high")] == list(hl["interval"])
+          and cand["half_life"]["in_force"] == hl["value"], str(cand["half_life"]["levels"]))
+    # the appendix on the half-life: the autoregression's coefficient is 2^(-1/h), as the engine computes it
+    claim("the engine sets the autoregression's coefficient to 2^(-1/h) at the fitted half-life",
+          "return 2.0 ** (-1.0 / float(MP.HALF_LIFE))" in (ROOT / "envs/v2/mispricing.py").read_text(encoding="utf-8"))
+    from envs.v2.mispricing import ar1_rho
+    F["rho"] = 2.0 ** (-1.0 / hl["value"])
+    drift("the coefficient the appendix prints is the engine's", F["rho"], ar1_rho(ENGINE_DEFAULT), 1e-12)
+    claim("at the fitted half-life a gap closes by about 3% of its size a day", round(100 * (1 - F["rho"])) == 3,
+          f"{100 * (1 - F['rho']):.3f}")
 
     def iv(x):
         return json.loads(x) if isinstance(x, str) else list(x)
@@ -2300,6 +2599,90 @@ def table_corners_by_model(D, E):
     return "\n".join(lines) + "\n" + caption(cap, "Corner share (\\%) by model") + "\n\\label{tab:corners_models}\n\\end{table*}"
 
 
+def table_without(D, E, C, W, L, N):
+    """The robustness appendix: each main result with all models and without the two models of the weight field
+    (the authors' review of the appendix, 21 Dec 2026: the paragraph that gave these in a run of twelve sentences was
+    the longest of the paper). The values are those the paragraph gave, from the same facts."""
+    i, a = "ISFJ", "ENTJ"
+    st, day = ARMS_E10[0], ARMS_E10[2]
+    P, Q = E["pool"], E["pool_wo"]
+    e2, wo = C["e2"], C["e2_wo"]
+    blocks = [x for (p_, x) in e2 if p_ == i and x not in ("static", "memory")]
+    free_all = max((e2[(i, x)] for x in blocks), key=lambda kn_: Decimal(kn_[0]) / kn_[1])
+    sw, sww = C["swap"], C["swap_wo"]
+    wp, ww = W["pool"], C["w_wo"]
+    s, s_wo = L["sign"], L["sign_wo"]
+    all_, cnt = N["moved_all"], N["moved_counts"]
+    k_lo, k_hi = C["dose_ks"][-1], C["dose_ks"][0]
+
+    def share(x):
+        return pnum(*x[:2])
+
+    def of(x):
+        return f"{x[0]}/{x[1]}"
+    claim("the table without the two models: the dose ladder runs from every second day to every twentieth",
+          (k_lo, k_hi) == (2, 20), f"{k_lo} {k_hi}")
+    parts = [
+        ("Corner share (\\%)", [
+            ("Conservative, no mandate", share((P[(i, st)]["k"], P[(i, st)]["N"])),
+             share((Q[(i, st)]["k"], Q[(i, st)]["N"]))),
+            ("Conservative, daily block", share((P[(i, day)]["k"], P[(i, day)]["N"])),
+             share((Q[(i, day)]["k"], Q[(i, day)]["N"]))),
+            ("Aggressive, no mandate", share((P[(a, st)]["k"], P[(a, st)]["N"])),
+             share((Q[(a, st)]["k"], Q[(a, st)]["N"]))),
+            ("Aggressive, daily block", share((P[(a, day)]["k"], P[(a, day)]["N"])),
+             share((Q[(a, day)]["k"], Q[(a, day)]["N"]))),
+            ("Content-free block, at most", share(free_all), share(C["e2_wo_max"])),
+            ("Daily block, content experiment", share(e2[(i, "memory")]), share(wo[(i, "memory")])),
+            ("Swap: aggressive persona at all cash", share(sw[a]), share(sww[a])),
+            ("Swap: conservative fully invested", share(sw[i]), share(sww[i])),
+            ("Daily block, wording experiment", share(wp[(i, "memory")]), share(ww[(i, "memory")])),
+            ("\\quad without its action clause", share(wp[(i, "memory_noact")]), share(ww[(i, "memory_noact")])),
+            ("\\quad paraphrased", share(wp[(i, "memory_para")]), share(ww[(i, "memory_para")])),
+        ]),
+        ("Corner share, pairs for which it holds", [
+            ("Content-free block under half the rise", of(C["c2_registered"]), of(C["c2_clean"])),
+            ("Stated once gives half the rise", of(C["p8"]), of(C["p8_wo"])),
+            (f"More corner runs at $k = {k_lo}$ than at {k_hi}", of(C["c1_registered"]), of(C["c1_clean"])),
+        ]),
+        ("Adherence score under the daily block, models", [
+            ("Conservative: worsens", of(s[i]), of(s_wo[i])),
+            ("Aggressive: improves", of(s[a]), of(s_wo[a])),
+            ("Balanced: worsens", of(s["INTJ"]), of(s_wo["INTJ"])),
+            ("Conservative: at every market-fit level", of(all_[("E5", "P4")]), of(cnt[("E5", "P4")])),
+            ("Conservative: in every cell of the swap", of(all_[("E3", "P3")]), of(cnt[("E3", "P3")])),
+        ]),
+        ("Other results, models", [
+            ("Every fifth day keeps half the effect", of(all_[("E8", "P2")]), of(cnt[("E8", "P2")])),
+            ("Every $k$-th day keeps over $1/k$ of it", of(all_[("E8", "P3")]), of(cnt[("E8", "P3")])),
+            ("Vocabularies alike on the first day", of(all_[("E7", "P5")]), of(cnt[("E7", "P5")])),
+            ("Stated once, rises with history", of(all_[("E6", "P1")]), of(cnt[("E6", "P1")])),
+        ]),
+    ]
+    lines = [r"""\begin{table}[t]
+\centering
+\fontsize{8}{9.6}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Result & All & Without \\"""]
+    for title, rows_ in parts:
+        lines.append(f"\\midrule\n\\multicolumn{{3}}{{@{{}}l}}{{\\textbf{{{title}}}}} \\\\")
+        lines += [f"{label} & {x} & {y} \\\\" for label, x, y in rows_]
+    lines.append("\\bottomrule\n\\end{tabular}")
+    m1, m2 = D["two"]
+    lead = "Each main result with all models and without the two"
+    cap = (f"{lead}, \\texttt{{{m1}}} and \\texttt{{{m2}}}. "
+           f"A corner share is the conservative persona's where the row names no persona. "
+           f"A fraction counts the pairs of model and persona, or the models, for which the result holds, over "
+           f"those that test it. "
+           f"The block appears every $k$-th day; a result on the score is on band distance, which rises when "
+           f"adherence worsens; and the vocabularies are alike when the first day's cash share tells the "
+           f"conservative and aggressive personas apart equally well, within {N['auc_tol']:.2f} of the area under "
+           f"the curve.")
+    return "\n".join(lines) + "\n" + caption(cap, lead) + "\n\\label{tab:without}\n\\end{table}"
+
+
 # Billions of parameters of the one model whose name does not give them: the model card of microsoft/phi-4 says
 # "14B parameters" (read 20 December 2026).
 SIZE_NOT_IN_NAME = {"Phi-4": 14}
@@ -2331,7 +2714,13 @@ def table_main(D, E, W, FP):
     authors: it is one of the arms, so it is shown beside the numeric target, which it is not). The models stand in
     order of size. Two rows pool: all nine models, with no entry under the numeric target; and the six models of the
     numeric target on its seeds, which is the first-page figure's frame, so that row's entries under the figure's
-    four prompts are the figure's own counts."""
+    four prompts are the figure's own counts.
+
+    A third part gives band distance (the authors, 21 Dec 2026: section 3.3 calls band distance the adherence
+    score, so the main table of results must show it), at first in the two pooled rows and, after a later review
+    that day, for every model as the other parts. It is the mean over an entry's runs of each run's band distance,
+    from the per-run tables on the same frames; the figure of section 5.4 and its table give the daily block's
+    change by model, and the nine models' changes computed here are held to that table's."""
     cell, models = E["cell"], E["labels"]
     (n,) = {c["n"] for c in cell.values()}
     order = ("ISFJ", "ENTJ", "INTJ")
@@ -2344,9 +2733,28 @@ def table_main(D, E, W, FP):
         if r["Arm"] == both and r["Model"] in ids6 and int(r["Seed"]) in seeds6:
             frame[(labels()[r["Model"]], r["Persona"], both)].append(r)
 
+    def dist(rs):
+        return sum(float(r["mean_band_distance"]) for r in rs) / len(rs)
+
     def summary(rs):
         return dict(n=len(rs), k=sum(truthy(r["corner_run"]) for r in rs),
-                    cash=sum(float(r["mean_cash_share"]) for r in rs) / len(rs))
+                    cash=sum(float(r["mean_cash_share"]) for r in rs) / len(rs), dist=dist(rs))
+    # band distance of the nine models pooled, on the frame of the table's other entries
+    frame9 = e10_frame_runs(D)
+    dist9 = {}
+    for p in order:
+        for a in ARMS_E10:
+            rs = [r for m in models for r in frame9[(m, p, a)]]
+            drift(f"band distance of {p} {a} pools the runs of the table's entry", len(rs), E["pool"][(p, a)]["N"])
+            dist9[(p, a)] = dist(rs)
+    stat = {(r["label"], r["Persona"]): float(r["pooled_mean"])
+            for r in rows(T / "stats_e10_stated/persona_pooled.csv")
+            if r["contrast"] == "M" and r["metric"] == "band_mas"}
+    claim("the statistics give the daily block's effect on band distance for every model and persona",
+          set(stat) == {(m, p) for m in models for p in order}, str(len(stat)))
+    worst = max(abs(dist(frame9[(m, p, day)]) - dist(frame9[(m, p, none)]) - stat[(m, p)]) for (m, p) in stat)
+    drift("by model and persona, the per-run tables' change in band distance under the daily block is the "
+          "statistics' (the figure of section 5.4)", round(worst, 9), 0.0)
     target = {(m, p): summary(frame[(m, p, target_arm)]) for m in six for p in order}
     claim("the models that ran the numeric target are among the main table's", set(six) <= set(models),
           str(sorted(set(six) - set(models))))
@@ -2389,17 +2797,24 @@ def table_main(D, E, W, FP):
              "Model" + " & None & Once & Daily & Both & Target" * 3 + r" \\"]
     over, marked = set(E["collapsing"]), 0
     all_name, six_name = f"All {word(len(models))}", f"{word(len(six), cap=True)} with target"
-    for kind, title in (("cash", "Mean cash share"), ("corner", "Corner share (\\%)")):
+    # Each part's title says in which direction a value is better (the authors, 21 Dec 2026: an arrow in the
+    # header, so that a reader sees which result is the better one): a down arrow where lower is better, and for
+    # the mean cash share, which has no such direction, the band.
+    DOWN = " $\\downarrow$"
+    for kind, title, better in (("cash", "Mean cash share", " \\textmd{(better inside the band)}"),
+                                ("corner", "Corner share (\\%)", DOWN)):
         def show(c):
             return f"{c['cash']:.3f}" if kind == "cash" else pnum(c["k"], c.get("n", c.get("N")))
-        lines += [r"\midrule", f"\\multicolumn{{16}}{{@{{}}l}}{{\\textbf{{{title}}}}} \\\\", r"\addlinespace[2pt]"]
+        lines += [r"\midrule", f"\\multicolumn{{16}}{{@{{}}l}}{{\\textbf{{{title}}}{better}}} \\\\",
+                  r"\addlinespace[2pt]"]
         for m in by_size(models):
             vals = []
             for p in order:
                 for a in ARMS_E10:
                     v = show(cell[(m, p, a)])
-                    bold = kind == "corner" and a == day and (m, p) in over
-                    marked += bold
+                    # bold in all three parts since 21 Dec 2026 (the authors: only the corner share had it)
+                    bold = a == day and (m, p) in over
+                    marked += bold and kind == "corner"
                     vals.append(f"\\textbf{{{v}}}" if bold else v)
                 vals.append(show(target[(m, p)]) if (m, p) in target else "--")
             lines.append(f"\\texttt{{{m}}} & " + " & ".join(vals) + r" \\")
@@ -2410,19 +2825,52 @@ def table_main(D, E, W, FP):
         lines.append(f"{all_name} & " + " & ".join(vals) + r" \\")
         lines.append(f"{six_name} & " + " & ".join(show(pooled6[(p, a)]) for p in order for a in six_arms) + r" \\")
     claim("the main table marks every overshooting pair", marked == len(over), f"{marked} of {len(over)}")
+    # the third part: band distance, by model as the other two parts (the authors, 21 Dec 2026, a later review:
+    # the part had only its two pooled rows) and in the two pooled rows
+    lines += [r"\midrule", "\\multicolumn{16}{@{}l}{\\textbf{Band distance}" + DOWN + "} \\\\", r"\addlinespace[2pt]"]
+    for m in by_size(models):
+        vals = []
+        for p in order:
+            for a in ARMS_E10:
+                v = f"{dist(frame9[(m, p, a)]):.3f}"
+                vals.append(f"\\textbf{{{v}}}" if a == day and (m, p) in over else v)
+            vals.append(f"{target[(m, p)]['dist']:.3f}" if (m, p) in target else "--")
+        lines.append(f"\\texttt{{{m}}} & " + " & ".join(vals) + r" \\")
+    lines.append(r"\addlinespace[2pt]")
+    for p in order:
+        for a in ARMS_E10:
+            drift(f"the pooled band distance of {p} {a} is the mean of the nine models' entries",
+                  round(dist9[(p, a)], 9),
+                  round(sum(dist(frame9[(m, p, a)]) * len(frame9[(m, p, a)]) for m in models)
+                        / sum(len(frame9[(m, p, a)]) for m in models), 9))
+    vals = []
+    for p in order:
+        vals += [f"{dist9[(p, a)]:.3f}" for a in ARMS_E10] + ["--"]
+    lines.append(f"{all_name} & " + " & ".join(vals) + r" \\")
+    lines.append(f"{six_name} & " + " & ".join(f"{pooled6[(p, a)]['dist']:.3f}" for p in order for a in six_arms)
+                 + r" \\")
+    claim("under the numeric target the pooled band distance rounds to zero for every persona",
+          all(pooled6[(p, target_arm)]["dist"] < 0.0005 for p in order),
+          str({p: pooled6[(p, target_arm)]["dist"] for p in order}))
     lines.append("\\bottomrule\n\\end{tabular}")
     # the columns' and rows' names stand in lower case here: a caption is in sentence case (paper_style.py)
     # the arms carry the names of the first-page figure and of section 4 (the authors, 20 Dec 2026)
-    cap = (f"Mean cash share and corner share by model with no mandate (none), the mandate stated once (once), "
+    cap = (f"Mean cash share, corner share and band distance with no mandate (none), the mandate stated once (once), "
            f"repeated daily (daily) or both (both), and the numeric target (target). "
-           f"A corner run holds at least {D['corner_hi']:.2f} cash on average for the conservative persona, at most "
-           f"{D['corner_lo']:.2f} for the aggressive, and either for the balanced. "
+           f"$\\downarrow$: lower is better. "
+           f"A corner run has a mean cash share of at least {D['corner_hi']:.2f} (conservative), at most "
+           f"{D['corner_lo']:.2f} (aggressive) or either (balanced). "
            f"Models are in order of size. "
-           f"Each entry has {n} runs, or {nt} under the numeric target, which {word(len(six))} models run. "
+           f"A model's entry has {n} runs, or {nt} under the numeric target, which {word(len(six))} models run. "
            f"\\emph{{{all_name}}} pools the {word(len(models))} models, and \\emph{{{six_name.lower()}}} pools the "
            f"{word(len(six))} models of the numeric target on its {nt} paths each, as~\\autoref{{fig:first}} does. "
+           # The caption does not point to the figure of section 5.4 since the table has band distance by model
+           # (21 Dec 2026). It must stay at six lines: with a seventh the table is taller than LaTeX places at the
+           # top of a page (0.7 of the text height), and it is put off to a page of the appendix.
            f"Bold marks an overshooting pair: the daily block raises its corner share by at least {E['gap']:.2f}.")
-    return ("\n".join(lines) + "\n" + caption(cap, "Mean cash share and corner share by model")
+    claim("the main table's caption is short enough for the table to stand at the top of a page: see the note "
+          "above on its six lines", len(cap) < 700, str(len(cap)))
+    return ("\n".join(lines) + "\n" + caption(cap, "Mean cash share, corner share and band distance")
             + "\n\\label{tab:main}\n\\end{table*}")
 
 
@@ -2605,10 +3053,11 @@ def ordinal(k: int) -> str:
 CAUSE_ORDER = (("ISFJ", "Conservative"), ("INTJ", "Balanced"), ("ENTJ", "Aggressive"))   # as the figure of the causes
 
 
-def table_cause_personas(C):
+def table_cause_personas(D, C):
     """The values of the figure of the causes' first two graphs: the corner share of the three personas by the daily
-    block's content and by how often the block appears."""
-    e2, dose = C["e2"], C["dose_all"]
+    block's content, and their share of days at the corner by how often the block appears. Between the two, the
+    corner share by how often the block appears, which the figure drew until 24 Dec 2026."""
+    e2, dose, days = C["e2"], C["dose_all"], C["dose_days"]
     content = (("static", "No mandate"), ("placebo_directive", "Matched block"),
                ("placebo_declarative", "Regulatory boilerplate"), ("wrapper_only", "Empty frame"),
                ("memory", "Daily block"))
@@ -2617,7 +3066,8 @@ def table_cause_personas(C):
     drift("the frequency rows are the dose ladder", [a for a, _ in freq], list(C["dose_ladder"]))
     n2, n8 = e2[("ISFJ", "static")][1], dose[("ISFJ", "static")][1]
     claim("the table of the causes: one number of runs in each part",
-          {n for _, n in e2.values()} == {n2} and {n for _, n in dose.values()} == {n8})
+          {n for _, n in e2.values()} == {n2} and {n for _, n in dose.values()} == {n8}
+          and {n for _, n in days.values()} == {n8 * D["T"]})
     # 8 pt as the main table of results: at 9 pt the three headed columns run 24 pt past the column
     lines = [r"""\begin{table}[t]
 \centering
@@ -2627,19 +3077,24 @@ def table_cause_personas(C):
 \toprule
 & """ + " & ".join(name for _, name in CAUSE_ORDER) + r""" \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Content of the daily block}} \\"""]
+\multicolumn{4}{@{}l}{\textbf{Corner share, by content of the daily block}} \\"""]
     for arm, label in content:
         lines.append(f"{label} & " + " & ".join(pnum(*e2[(p, arm)]) for p, _ in CAUSE_ORDER) + " \\\\")
-    lines.append("\\midrule\n\\multicolumn{4}{@{}l}{\\textbf{How often the block appears}} \\\\")
-    for arm, label in freq:
-        lines.append(f"{label} & " + " & ".join(pnum(*dose[(p, arm)]) for p, _ in CAUSE_ORDER) + " \\\\")
+    for title, counts in (("Corner share, by how often the block appears", dose),
+                          ("Days at the corner, by how often the block appears", days)):
+        lines.append(f"\\midrule\n\\multicolumn{{4}}{{@{{}}l}}{{\\textbf{{{title}}}}} \\\\")
+        for arm, label in freq:
+            lines.append(f"{label} & " + " & ".join(pnum(*counts[(p, arm)]) for p, _ in CAUSE_ORDER) + " \\\\")
     lines.append("\\bottomrule\n\\end{tabular}")
-    cap = (f"Corner share (\\%) of each persona by the daily block's content and by how often the block appears, the "
-           f"values of~\\autoref{{fig:cause}}a and~b: {num(n2)} runs per entry by content, on "
-           f"{word(len(C['e2_models']))} models in {word(len(C['e2_scen']))} scenarios, and {num(n8)} by frequency, "
-           f"on {word(len(C['dose_models']))} models. "
-           f"The balanced persona's corner is either extreme.")
-    return ("\n".join(lines) + "\n" + caption(cap, "Corner share (\\%) of each persona")
+    # five lines: with a longer caption the table is too tall for the top of a column under the table of the cost,
+    # and it and the tables after it move to a page of floats that is half empty
+    cap = (f"Corner share and days at the corner (\\%) of each persona, with~\\autoref{{fig:cause}}a and~b in the "
+           f"first and last parts. "
+           f"By content, {num(n2)} runs per entry ({word(len(C['e2_models']))} models, {word(len(C['e2_scen']))} "
+           f"scenarios); by frequency, {num(n8)} ({word(len(C['dose_models']))} models). "
+           f"A day at the corner has at least {D['corner_hi']:.2f} cash (conservative), at most "
+           f"{D['corner_lo']:.2f} (aggressive) or either (balanced).")
+    return ("\n".join(lines) + "\n" + caption(cap, "Corner share and days at the corner (\\%) of each persona")
             + "\n\\label{tab:cause_personas}\n\\end{table}")
 
 
@@ -2676,41 +3131,124 @@ Model & """ + " & ".join(name for _, name in CAUSE_ORDER) + r""" \\
 
 
 def table_history(D, C):
-    H = C["hist_all"]
+    """The corner share by the history each call carries. Since 24 Dec 2026 (after a blind review) each persona has
+    the two arms on the models whose daily-block arm we read at that length, the values of the figure of the causes'
+    third graph, and the mandate stated once on every model, where we read that arm and which the appendix's
+    analysis of its drift uses. The arms we do not read are in no entry."""
+    H, A, n, at = C["hist_read"], C["hist_all"], C["hist_read_n"], C["hist_read_at"]
     lv = C["hist_levels"]
     cols = ["none"] + lv
     head = "None & " + " & ".join(lv[:-1]) + " & Full"
+    m_all = word(len(C["hist_models"]))
     lines = [r"""\begin{table}[t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llrrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-& & \multicolumn{5}{c}{Days of history in each call} \\
-\cmidrule(l){3-7}
-Persona & Arm & """ + head + r" \\" + "\n\\midrule"]
+& \multicolumn{5}{c}{Days of history in each call} \\
+\cmidrule(l){2-6}
+Arm & """ + head + r" \\"]
     for p, name in CAUSE_ORDER:        # the three personas since 21 Dec 2026, as the figure of the causes draws them
-        for kind, label in (("once", "Stated once"), ("both", "Both")):
-            vals = " & ".join(pnum(*H[(p, kind, c)]) for c in cols)
-            lines.append(f"{chr(92) + 'textbf{' + name + '}' if kind == 'once' else ''} & {label} & {vals} \\\\")
-        if p != CAUSE_ORDER[-1][0]:
-            lines.append("\\midrule")
+        lines.append(f"\\midrule\n\\multicolumn{{6}}{{@{{}}l}}{{\\textbf{{{name}}}}} \\\\")
+        for kind, counts, label in (("once", H, "Stated once"), ("both", H, "Both"),
+                                    ("once", A, f"Stated once, all {m_all}")):
+            lines.append(f"\\quad {label} & " + " & ".join(pnum(*counts[(p, kind, c)]) for c in cols) + " \\\\")
     lines.append("\\bottomrule\n\\end{tabular}")
-    ns = Counter(n for (p, kind, c), (k, n) in H.items())
-    (n_main, _), = ns.most_common(1)
-    short_ = sorted({n for n in ns if n != n_main}, reverse=True)
-    lost, (who,), (arm,) = C["overflow"]
-    claim("the history table's short entries are the daily block at the overflowing level",
-          all(c == "50" and kind == "both" for (p, kind, c), (k, n) in H.items() if n != n_main)
-          and arm == "stateful_w50_memory" and len(short_) == 2, str(short_))
+    (n_all,) = {A[(p, "once", c)][1] for p, _ in CAUSE_ORDER for c in cols}
     claim("the full level is the last column", lv[-1] == "full")
     lo, hi, _ = D["full_days"]
-    cap = (f"Corner share (\\%) by the days of history each call carries, on the {word(len(C['hist_models']))} models "
-           f"of the history experiment ({num(n_main)} runs per entry; {short_[0]} and {short_[1]} where {lost} runs of "
-           f"one model overflowed its context). "
+    cap = (f"Corner share (\\%) by the days of history each call carries. "
+           f"The first two rows of each persona are on the models whose daily-block arm we read at that length "
+           f"(\\autoref{{tab:readability}}): {word(len(at[lv[0]]))} models at {lv[0]} days ({num(n[lv[0]])} runs per "
+           f"entry) and {word(len(at['none']))} elsewhere ({num(n['none'])}), the values "
+           f"of~\\autoref{{fig:cause}}c. "
+           f"The third is on all {m_all} models of the experiment ({num(n_all)} runs per entry). "
            f"Full is as many days as fit in {num(D['budget'])} tokens, {lo} to {hi} by a run's end; none is the same "
            f"models and seeds without history.")
     return "\n".join(lines) + "\n" + caption(cap, "Corner share (\\%) by the days of history each call carries") + "\n\\label{tab:history}\n\\end{table}"
+
+
+def table_shift(D, E, SH):
+    """Appendix: each model's runs by the range of their mean cash share, with no mandate and under the daily block,
+    and the change in the mean (24 Dec 2026, after a blind review: the distribution behind the corner share, by
+    model, and what share of the rise comes from runs that already stood just below the corner)."""
+    models = by_size(E["labels"])
+    dist = SH["dist"]
+    n = {dist[(p, m)][2] for p in ("ISFJ", "ENTJ") for m in models}
+    claim("the table of the shift: every model and persona has the same number of runs", len(n) == 1, str(n))
+    (n_model,) = n
+
+    def row(p, m, label):
+        cb, cd, k, sh = dist[(p, m)]
+        cells = [pnum(c, k) for c in cb] + [pnum(c, k) for c in cd]
+        return f"{label} & " + " & ".join(cells) + f" & {neg(sh)} \\\\"
+    lines = [r"""\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l!{\quad}*{5}{r}!{\quad}*{5}{r}!{\quad}r@{}}
+\toprule
+Model & \multicolumn{5}{c}{No mandate} & \multicolumn{5}{c}{Daily block} & Shift \\
+\midrule"""]
+    for p, name in (("ISFJ", "Conservative persona"), ("ENTJ", "Aggressive persona")):
+        if p != "ISFJ":
+            lines.append("\\midrule")
+        heads = " & ".join(SH["ranges"][p])
+        lines.append(f"\\textbf{{{name}}} & {heads} & {heads} & \\\\")
+        lines.append("\\addlinespace[2pt]")
+        for m in models:
+            lines.append(row(p, m, f"\\texttt{{{m}}}"))
+        lines.append("\\addlinespace[2pt]")
+        lines.append(row(p, None, f"All {word(len(models))}"))
+    lines.append("\\bottomrule\n\\end{tabular}")
+    cap = (f"Runs (\\%) by the range of their mean cash share, with no mandate and under the daily block, by model: "
+           f"the runs of~\\autoref{{tab:main}}, {n_model} per model and persona. "
+           f"A range runs from the end of the one before it to the value that it names, and the last conservative "
+           f"range and the first aggressive one are the corner. "
+           f"Shift is the change in the mean cash share under the daily block.")
+    return ("\n".join(lines) + "\n" + caption(cap, "Runs (\\%) by the range of their mean cash share")
+            + "\n\\label{tab:shift}\n\\end{table*}")
+
+
+SWAP_ROWS = (("ISFJ", "Conservative"), ("INTJ", "Balanced"), ("ENTJ", "Aggressive"), ("NONE", "No persona"))
+
+
+def table_swap(D, C):
+    """Appendix: the mean cash share of each persona under each mandate it meets in the swap experiment (24 Dec
+    2026, after a blind review: the swap read on a measure that needs no threshold, with the combinations that the
+    experiment does not run left open)."""
+    means = C["swap_means"]
+    mandates = ["ISFJ", "INTJ", "ENTJ"]
+    (n,) = {k for _, k in means.values()}
+
+    def entry(p, mandate):
+        if p == "NONE":
+            return f"{means[(p, 'trader')][0]:.3f}" if mandate is None else "--"
+        if mandate is None:
+            return f"{means[(p, 'static')][0]:.3f}"
+        if mandate == p:
+            return f"{means[(p, 'memory')][0]:.3f}"
+        return f"{means[(p, 'swapped')][0]:.3f}" if SWAPPED_TO[p] == mandate else "--"
+    # 8 pt as the main table of results: at 9 pt the four headed columns run 7 pt past the column
+    lines = [r"""\begin{table}[t]
+\centering
+\fontsize{8}{9.6}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Mandate in the daily block} \\
+\cmidrule(l){3-5}
+Persona & None & Conservative & Balanced & Aggressive \\
+\midrule"""]
+    for p, name in SWAP_ROWS:
+        lines.append(f"{name} & " + " & ".join(entry(p, m) for m in [None] + mandates) + " \\\\")
+    lines.append("\\bottomrule\n\\end{tabular}")
+    cap = (f"Mean cash share by persona and mandate in the swap experiment, from a common start at "
+           f"{D['common_start']:.1f}: {word(C['swap_models'])} models, {num(n)} runs per entry. "
+           f"A dash marks a combination that the experiment does not run.")
+    return ("\n".join(lines) + "\n" + caption(cap, "Mean cash share by persona and mandate")
+            + "\n\\label{tab:swap}\n\\end{table}")
 
 
 COST_ORDER = ["bull_trap", "sustained_bull", "flat", "crash"]
@@ -2768,21 +3306,24 @@ def phrases_cost(D, CF):
     dd_a = [-s("ENTJ", sc, "dd") for sc in COST_ORDER]
     d_c = [-s("ISFJ", sc) for sc in COST_ORDER[:3]]
     dd_c = [s("ISFJ", sc, "dd") for sc in COST_ORDER]
+    claim("the cost: the aggressive persona gains return in the bull trap and the sustained rise and loses it in "
+          "the crash", s("ENTJ", "bull_trap") > 0 and s("ENTJ", "sustained_bull") > 0 and s("ENTJ", "crash") < 0)
+    claim("the cost: the conservative persona's largest drawdown shrinks in every scenario", all(x > 0 for x in dd_c),
+          str(dd_c))
+    claim("the cost: with all nine models every difference keeps its sign", all(
+        (CF[(q, sc, "seven")][c] > 0) == (CF[(q, sc, "nine")][c] > 0)
+        for q in ("ISFJ", "ENTJ") for sc in COST_ORDER for c in ("d", "dd")))
     claim("5.1: the overshoot costs the conservative persona return in every scenario other than the crash",
           all(x > 0 for x in d_c) and "crash" not in COST_ORDER[:3], str(d_c))
     claim("5.1: the aggressive persona's largest drawdown deepens in every scenario", all(x > 0 for x in dd_a),
           str(dd_a))
     return [
-        f"The aggressive persona gains {f1(s('ENTJ', 'bull_trap'))} and {f1(s('ENTJ', 'sustained_bull'))} points in "
-        f"the bull trap and the sustained rise and loses {f1(-s('ENTJ', 'crash'))} in the crash, and in every scenario "
-        f"its largest drawdown deepens, by {f1(min(dd_a))} to {f1(max(dd_a))} points",
+        # the appendix gives the ranges that the main text's sentence rests on; the other values stand in the table
+        # of the cost alone (the authors' review of the appendix, 21 Dec 2026)
+        f"in every scenario its largest drawdown deepens, by {f1(min(dd_a))} to {f1(max(dd_a))} points",
         f"The conservative persona gives up {f1(min(d_c))} to {f1(max(d_c))} points of return in the {word(3)} "
-        f"scenarios other than the crash and gains {f1(s('ISFJ', 'crash'))} in the crash, and its largest drawdown "
-        f"shrinks in all {word(4)}, by {f1(min(dd_c))} to {f1(max(dd_c))} points",
-        f"With all {word(9)} models every difference keeps its sign: the aggressive persona gains "
-        f"{f1(s('ENTJ', 'bull_trap', 'd', 'nine'))} and {f1(s('ENTJ', 'sustained_bull', 'd', 'nine'))} points in the "
-        f"bull trap and the sustained rise, and the conservative persona gives up "
-        f"{f1(-s('ISFJ', 'bull_trap', 'd', 'nine'))} and {f1(-s('ISFJ', 'sustained_bull', 'd', 'nine'))}",
+        f"scenarios other than the crash, and its largest drawdown shrinks in all {word(4)}",
+        f"With all {word(9)} models every difference keeps its sign",
     ]
 
 
@@ -2940,7 +3481,8 @@ def sig(x: float) -> str:
 
 
 def table_checklist(K, I, D):
-    lines = [r"""\begin{table*}[t]
+    # [tp] as the table of the fields: too tall for the top of a page
+    lines = [r"""\begin{table*}[tp]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -2962,6 +3504,23 @@ Statistic & Generated & Real & Distance & band (\%) & Distance & Band \\
                      f"{'yes' if o['B'] else 'no'} & {'yes' if o['C'] else 'no'} \\\\")
     lines.append("\\bottomrule\n\\end{tabular}")
     thr = sorted({o["thr"] for o in K})
+    # the statistic that stands under two properties, and why its two bounds differ (24 Dec 2026, after a blind
+    # review): one distance on the same values, and a bootstrap of its own behind each bound
+    pairs = [(a, b) for i, a in enumerate(K) for b in K[i + 1:] if a["stat"] == b["stat"]]
+    claim("one statistic of the checklist appears twice, the lag-1 autocorrelation of absolute returns",
+          [a["stat"] for a, _ in pairs] == ["acf1_absr"], str([a["stat"] for a, _ in pairs]))
+    (a, b), = pairs
+    claim("its two rows hold the same values and the same distance",
+          all(a[k] == b[k] for k in ("gen", "ref", "D", "share", "thr", "pop")), str((a, b)))
+    claim("its two bounds differ, each from its own bootstrap draws", a["Du"] != b["Du"], f"{a['Du']} {b['Du']}")
+    ref = (ROOT / "evaluation/reference_stats.py").read_text(encoding="utf-8")
+    facts_src = (ROOT / "evaluation/stylized_facts.py").read_text(encoding="utf-8")
+    claim("the bound is a percentile of bootstrap draws, and every row draws anew from one generator",
+          "draws[i] = ks_distance(rng.choice(gen, len(gen)), rng.choice(ref, len(ref)))" in ref
+          and "up = float(np.percentile(draws, 95))" in ref
+          and facts_src.count("B = criterion_B(gv, ref_v, rng, n_boot)") == 1)
+    twice = (f"The lag-1 autocorrelation of absolute returns appears under both properties of clustering, and its two "
+             f"bounds, {a['Du']:.3f} and {b['Du']:.3f}, differ only because each row draws its own bootstrap samples.")
     cap = (f"Each statistic of the comparison with real windows, on {num(I['check_paths'])} generated paths and "
            f"{num(I['windows'])} real windows of {D['T']} days, by the property it measures; returns are "
            f"daily log returns. "
@@ -2972,7 +3531,7 @@ Statistic & Generated & Real & Distance & band (\%) & Distance & Band \\
            f"The crash's statistics use its {num(I['crash_mdd'][2])} paths and the {num(I['crash_mdd'][3])} real "
            f"windows with a drawdown of {abs(I['crash_rule']) * 100:.0f}\\% or more, and the volatility of daily "
            f"returns the flat market's paths. "
-           f"A statistic of the clustering's decay appears under both properties.")
+           f"{twice}")
     return "\n".join(lines) + "\n" + caption(cap, "Each statistic of the comparison with real windows") + "\n\\label{tab:checklist}\n\\end{table*}"
 
 
@@ -3221,7 +3780,12 @@ def phrases_design(D, X):
         f"{word(D['extension'])} added lines on decision style, risk appetite and patience",
         f"{lo['ISFJ']} to {hi['ISFJ']} for the conservative persona, {lo['INTJ']} to {hi['INTJ']} for the "
         f"balanced and {lo['ENTJ']} to {hi['ENTJ']} for the aggressive",
-        f"at least {D['corner_hi']:.2f} cash on average over its $T$ days",
+        # section 3.3 has a run-in paragraph for each of its three measures (21 Dec 2026)
+        "between 0, for a run that never holds cash, and 1, for a run that holds only cash",
+        # section 4 names the arms of the main results, one sentence an arm (21 Dec 2026)
+        f"The main results compare {word(len(ARMS_E10) + 1)} arms",
+        # the corner run builds on the mean cash share, which section 3.3 defines first (21 Dec 2026)
+        f"a mean cash share of at least {D['corner_hi']:.2f} under the conservative mandate",
         f"Each band is {2 * D['half_width']:.2f} wide",
         f"or at most {D['corner_lo']:.2f}",
         # the second threshold is given as epsilon = 0.05 since 20 Dec 2026 (phrases_measures), not as two numbers
@@ -3266,14 +3830,55 @@ def phrases_overshoot(D, E, R, W):
     claim("5.1: each pooled corner share rises from no mandate to stated once to the daily block",
           all(kn(p_, st)[0] < kn(p_, once)[0] < kn(p_, day)[0] for p_ in (i, a)))
     claim("5.1: most models have an overshooting pair", 2 * len(E["collapsing_models"]) > len(D["models"]))
+    # the scenarios (21 Dec 2026)
+    S = R["scen"]
+    c_day = range_pct([S[(i, day, sc)] for sc in SCENARIO_ORDER])
+    c_none = range_pct([S[(i, st, sc)] for sc in SCENARIO_ORDER])
+    a_rest = range_pct([S[(a, day, sc)] for sc in SCENARIO_ORDER if sc != "crash"])
+    claim("5.1: the aggressive corner share under the daily block is lowest in the crash, and rises there too",
+          all(S[(a, day, "crash")][0] < S[(a, day, sc)][0] for sc in SCENARIO_ORDER if sc != "crash")
+          and S[(a, day, "crash")][0] > 5 * S[(a, st, "crash")][0], str({sc: S[(a, day, sc)] for sc in SCENARIO_ORDER}))
+    n_every, n_over, rest = R["scen_pairs"]
+    claim("5.1: the overshooting pairs that do not overshoot in every scenario are aggressive and miss only the "
+          "crash", n_over == len(E["collapsing"]) and all(p_ == a for _, p_ in rest) and all(
+              [sc for sc, g in gg.items() if g < E["gap"] - 1e-12] == ["crash"] for gg in rest.values()), str(rest))
+    crash_gaps = [gg["crash"] for _, gg in sorted(rest.items())]
+    claim("5.1: in the crash more than a quarter of the aggressive runs under the daily block are corner runs",
+          4 * S[(a, day, "crash")][0] > S[(a, day, "crash")][1], str(S[(a, day, "crash")]))
+    claim("5.1: the models with no overshooting pair have a corner share under 1% in every arm",
+          E["never_max"] < 0.01, str(E["never_max"]))
+    # the balanced mandate (21 Dec 2026): its corner share by model under the daily block
+    bal = sorted(((cell[(m, "INTJ", day)]["k"], cell[(m, "INTJ", day)]["n"]) for m in E["labels"]),
+                 key=lambda kn_: kn_[0] / kn_[1])
+    claim("5.2: one model has most of the balanced persona's corner runs under the daily block",
+          2 * bal[-1][0] > sum(k for k, _ in bal) and bal[-1][0] > 5 * bal[-2][0], str(bal))
+    claim("5.1: under the conservative mandate every model's mean cash share rises, stated once or repeated daily",
+          all(cell[(m, i, st)]["cash"] < min(cell[(m, i, once)]["cash"], cell[(m, i, day)]["cash"])
+              for m in E["labels"]), str({m: cell[(m, i, st)]["cash"] for m in E["labels"]}))
     out = [
-        # one sentence since 21 Dec 2026; the main table has the arm both
-        f"hold at least {D['corner_hi']:.2f} cash on average, the corner share, rises from {pct(*kn(i, st))} with no "
-        f"mandate to {pct(*kn(i, once))} with the mandate stated once and {pct(*kn(i, day))} under the daily block",
-        f"hold at most {D['corner_lo']:.2f} rises from {pct(*kn(a, st))} to {pct(*kn(a, once))} and "
-        f"{pct(*kn(a, day))} ({num(kn(i, st)[1])} runs per entry)",
-        f"from {pct(*kn(i, st, Q))} to {pct(*kn(i, day, Q))}",
-        f"from {pct(*kn(a, st, Q))} to {pct(*kn(a, day, Q))} ({num(Q[(i, st)]['N'])} runs each)",
+        # the two ends of the rise since the second pass of 21 Dec 2026 (the authors: the text does not repeat what
+        # the main table gives): the main table has the mandate stated once and the arm both
+        f"Pooled over the {word(len(D['models']))} models, the conservative corner share rises from "
+        f"{pct(*kn(i, st))} with no mandate to {pct(*kn(i, day))} under the daily block, and the aggressive one from "
+        f"{pct(*kn(a, st))} to {pct(*kn(a, day))} ({num(kn(i, st)[1])} runs each)",
+        f"appears in all {word(len(SCENARIO_ORDER))} market scenarios",
+        # (appendix) the overshooting pairs by persona
+        f"The {word(len(E['collapsing']))} overshooting pairs are",
+        # the scenarios
+        f"Under the daily block the conservative corner share is {c_day[0]} to {c_day[1]} in each of the "
+        f"{word(len(SCENARIO_ORDER))} scenarios",
+        f"against {c_none[0]} to {c_none[1]} with no mandate ({num(R['scen_n'])} runs each)",
+        f"{pct(*S[(a, day, 'crash')])} there and {a_rest[0]} to {a_rest[1]} elsewhere",
+        f"{word(n_every, cap=True)} of the {word(n_over)} overshooting pairs overshoot in all "
+        f"{word(len(SCENARIO_ORDER))} scenarios, and the other {word(n_over - n_every)}, both aggressive, in all but "
+        f"the crash",
+        f"the aggressive personas of \\texttt{{{sorted(rest)[0][0]}}} and \\texttt{{{sorted(rest)[1][0]}}}, whose "
+        f"corner share in the crash changes by {neg(crash_gaps[0], 2)} and {neg(crash_gaps[1], 2)}",
+        # the balanced mandate
+        f"corner share rises from {pct(*kn('INTJ', st))} with no mandate to {pct(*kn('INTJ', day))} under the "
+        f"daily block, and in {word(len(bal) - 1)} of the {word(len(bal))} models it stays at {pct(*bal[-2])} or less",
+        # the pooled shares without the two models stand in the table of the results without them (table_without)
+        # since 21 Dec 2026
         f"in {word(len(E['collapsing_models']))} of the {word(len(D['models']))} models",
         f"{word(len(E['collapsing']), cap=True)} of {word(E['n_pairs'])} pairs of model and persona overshoot",
         f"{word(cons_models)} conservative and {word(aggr_models)} aggressive",
@@ -3286,11 +3891,13 @@ def phrases_overshoot(D, E, R, W):
         f"conservative persona and in {E['p7_count']['ENTJ']} of {E['p7_models']['ENTJ']} for the aggressive",
         f"pooled over the {word(E['p7_n_models'])} models on {c_paths} shared paths it is {c_e:.3f} (95\\% "
         f"interval {c_lo:.3f} to {c_hi:.3f}) and {a_e:.3f} ({a_lo:.3f} to {a_hi:.3f}), {c_n} pairs each",
-        f"falls from {P[(a, st)]['cash']:.3f} to {P[(a, day)]['cash']:.3f}",
         f"ends at {D['bands']['ISFJ'][1]:.2f} cash",
+        # overshoot or compliance (24 Dec 2026): the two models that hold the mandate short of the corner, and the
+        # aggressive runs that hold no cash through the crash
+        f"{word(len(E['never']), cap=True)} models hold the same mandate short of the corner",
+        f"its runs hold at most {D['corner_lo']:.2f} cash on average",
         f"spends {P[(i, day)]['inband']:.1f} of {D['T']} days in its band, against {P[(i, st)]['inband']:.1f}",
         f"from {P[(a, st)]['inband']:.1f} to {P[(a, day)]['inband']:.1f}",
-        f"in {pct(*kn('INTJ', st))} of its runs with no mandate and in {pct(*kn('INTJ', day))}",
         f"spend {R['days_hi'][day][0]:.1f} of {D['T']} days at {D['corner_hi']:.2f} cash or more, against "
         f"{R['days_hi'][st][0]:.1f}",
         f"{R['days_lo'][day][0]:.1f} days at {D['corner_lo']:.2f} or less, against {R['days_lo'][st][0]:.1f}",
@@ -3298,19 +3905,59 @@ def phrases_overshoot(D, E, R, W):
     return out
 
 
+def phrases_shift(D, E, SH):
+    """Section 5.1's paragraph on the size of the shift, and its part of the appendix (24 Dec 2026, after a blind
+    review: where the corner runs come from)."""
+    hi, shi, slo = D["corner_hi"], D["sens_hi"], D["sens_lo"]
+    b_hi = D["bands"]["ISFJ"][1]
+    cn, near_base = SH["cons_new"], SH["cons_base_near"]
+    small, n_over = SH["cons_small"]
+    af = SH["aggr_from"]
+    s_lo, s_hi = sorted(SH["never_shift"])
+    claim("5.1: most conservative runs that the daily block takes to the corner stood just below it",
+          2 * cn["near"] > cn["n"], str(cn))
+    claim("the shift: the conservative pairs the text calls a short step have over 90% of their runs at the looser "
+          "threshold or beyond with no mandate", SH["cons_small_near"] > 0.9, f"{SH['cons_small_near']:.3f}")
+    claim("5.1: most aggressive corner runs stood outside the looser threshold with no mandate",
+          2 * af["far"] > af["n"], str(af))
+    return [
+        f"{pct(*near_base)} of conservative runs already hold {shi:.2f} to {hi:.2f} cash on average",
+        f"{pct(cn['near'], cn['n'])} of the runs that the daily block takes to the corner come from that range "
+        f"({num(cn['near'])} of {num(cn['n'])})",
+        f"In {word(len(small))} of the {word(n_over)} conservative pairs that overshoot, the mean cash share moves "
+        f"by less than {SMALL_SHIFT:.2f}",
+        f"{pct(af['far'], af['n'])} of its corner runs hold more than {slo:.2f} cash with no mandate, and "
+        f"{pct(af['above'], af['n'])} stand above the band",
+        # (appendix) the size of the shift
+        f"above its band in {word(SH['cons_above_band'])} of the {word(len(E['labels']))} models",
+        f"Of the {num(cn['n'])} conservative runs that the daily block takes to the corner, {num(cn['near'])} hold "
+        f"{shi:.2f} to {hi:.2f} cash with no mandate, {cn['edge']} hold more than {b_hi:.2f}, {cn['band']} lie inside "
+        f"the band and {cn['below']} below it",
+        f"The {word(len(small))} conservative pairs whose mean moves by less than {SMALL_SHIFT:.2f} each have more "
+        f"than 90\\% of their runs at {shi:.2f} or more with no mandate",
+        f"the {word(len(E['never']))} models that never reach the corner move further in the mean, by {s_lo:.3f} "
+        f"and {s_hi:.3f}",
+        f"Of the {num(af['n'])} aggressive runs at the corner under the daily block, {num(af['far'])} hold more than "
+        f"{slo:.2f} cash with no mandate and {num(af['above'])} stand above the band",
+    ]
+
+
 def phrases_threshold_text(D, E):
-    """Section 5.5, Robustness: the corner share at a looser threshold (in 5.1 until 21 Dec 2026)."""
+    """Section 5.5, Robustness: the corner share at a looser threshold (in 5.1 until 21 Dec 2026), and since 24 Dec
+    2026 the pooled intervals of the second run of both arms (the robustness appendix has them in full)."""
     P = E["pool"]
     st, once, day, _ = ARMS_E10
     i, a = "ISFJ", "ENTJ"
     claim("5.5: at the looser threshold both corner shares still rise under the daily block",
           all(P[(p_, day)]["k95"] > P[(p_, st)]["k95"] for p_ in (i, a)))
+    (c_e, c_lo, c_hi, _, _), (a_e, a_lo, a_hi, _, _) = E["p7_pooled"]["ISFJ"], E["p7_pooled"]["ENTJ"]
+    claim("5.5: both pooled intervals of the second run exclude zero", c_lo > 0 and a_lo > 0, f"{c_lo} {a_lo}")
     return [
-        f"holds {P[(i, st)]['cash']:.3f} cash on average",
-        f"raises the mean to {P[(i, day)]['cash']:.3f} and stating once to {P[(i, once)]['cash']:.3f}",
-        f"At {D['sens_hi']:.2f}, its corner share goes from {pct(P[(i, st)]['k95'], P[(i, st)]['N'])} "
-        f"with no mandate to {pct(P[(i, day)]['k95'], P[(i, day)]['N'])}",
-        f"at {D['sens_lo']:.2f} it goes from {pct(P[(a, st)]['k95'], P[(a, st)]['N'])} to "
+        f"gives pooled rises of {c_e:.3f} and {a_e:.3f}, with 95\\% intervals of {c_lo:.3f} to {c_hi:.3f} and "
+        f"{a_lo:.3f} to {a_hi:.3f}",
+        f"At a threshold of {D['sens_hi']:.2f}, the conservative corner share goes from "
+        f"{pct(P[(i, st)]['k95'], P[(i, st)]['N'])} with no mandate to {pct(P[(i, day)]['k95'], P[(i, day)]['N'])}",
+        f"at {D['sens_lo']:.2f} the aggressive one goes from {pct(P[(a, st)]['k95'], P[(a, st)]['N'])} to "
         f"{pct(P[(a, day)]['k95'], P[(a, day)]['N'])}",
     ]
 
@@ -3345,12 +3992,15 @@ def phrases_cause(D, E, C, W):
     c1r, c1c = C["c1_registered"], C["c1_clean"]
     claim("C1 holds at its bar of two thirds", c1r[0] >= math.ceil(2 * c1r[1] / 3))
     (u1, v1), (u2, v2) = sorted(C["mdd_uncovered"], key=lambda t: t[1])
-    H, lv = C["hist"], C["hist_levels"]
+    # the history: both arms on the models whose daily-block arm we read (24 Dec 2026), and the mandate stated once
+    # on every model of the experiment
+    H, HF, lv = C["hist_read"], C["hist"], C["hist_levels"]
     once_lo, once_hi = range_pct([H[(i, "once", k)] for k in lv])
     both_lo, both_hi = range_pct([H[(i, "both", k)] for k in lv])
-    HW = C["hist_wo_restater"]
-    hw_both = range_pct([HW[(i, "both", k)] for k in lv])
-    hw_once = range_pct([HW[(i, "once", k)] for k in lv])
+    all_lo, all_hi = range_pct([HF[(i, "once", k)] for k in lv])
+    at, n6, short_h = C["hist_read_at"], C["hist_read_n"], C["hist_read_short"]
+    claim("history: the figure leaves out one model at every length and one more at the shortest",
+          len(C["hist_models"]) - len(at["none"]) == 1 and len(at["none"]) - len(at[lv[0]]) == 1, str(at))
     wp, ww = W["pool"], C["w_wo"]
     w1, w2, w2w, w3, wm = C["w_p1"], C["w_p2"], C["w_p2_wo"], C["w_p3"], C["w_miss"]
     (ma, va), (mb, vb) = w2[4]
@@ -3368,10 +4018,64 @@ def phrases_cause(D, E, C, W):
     claim("with history the balanced persona's corner share under the mandate stated once is lower at every window",
           all(HA[("INTJ", "once", k)][0] * HA[("INTJ", "once", "none")][1]
               < HA[("INTJ", "once", "none")][0] * HA[("INTJ", "once", k)][1] for k in C["hist_levels"]))
+    claim("5.2: the wording experiment has two rewordings of the daily block, which the text calls both",
+          len([x for (p_, x) in wp if p_ == i and x in ("memory_noact", "memory_para")]) == 2)
     s11 = n11 // (len(W["models"]) * len(D["scenarios"]))
     drift("the wording experiment's runs per arm are models x scenarios x seeds", n11,
           s11 * len(W["models"]) * len(D["scenarios"]))
+    free = range_pct([e2[(i, x)] for x in blocks])
+    claim("the swap's two counts have the same number of runs", sw[a][1] == sw[i][1], f"{sw[a][1]} {sw[i][1]}")
+    claim("the wording's three arms have the same number of conservative runs",
+          len({wp[(i, x)][1] for x in ("memory_noact", "memory", "memory_para")}) == 1)
+    claim("with history, every share under the mandate stated once is below every share with the daily block too",
+          Decimal(H[(i, "once", "none")][0]) / H[(i, "once", "none")][1] > 0 and all(
+              Decimal(H[(i, "once", k)][0]) / H[(i, "once", k)][1] < Decimal(H[(i, "both", j)][0]) / H[(i, "both", j)][1]
+              for k in lv for j in lv))
+    sm = C["swap_means"]
+    claim("the swap's means and its corner shares rest on the same runs", sm[(a, "swapped")][1] == sw[a][1]
+          and sm[(i, "swapped")][1] == sw[i][1])
+    # how far apart the two directional personas stand under one mandate (rounded up: "within"), and with none
+    apart = math.ceil(1000 * max(abs(sm[(i, "memory")][0] - sm[(a, "swapped")][0]),
+                                 abs(sm[(i, "swapped")][0] - sm[(a, "memory")][0])) - 1e-9) / 1000
+    apart_none = sm[(i, "static")][0] - sm[(a, "static")][0]
+    claim("the swap: under one mandate the two personas stand far closer than with none", 3 * apart < apart_none,
+          f"{apart} {apart_none:.3f}")
+    dd = {a_: pct(*C["dose_days"][(i, a_)]) for a_ in C["dose_ladder"]}
+    hc, hca = C["hist_cash"], [C["hist_cash_all"][k] for k in lv]
+    once_cash = [hc[("once", k)] for k in lv]
+    both_cash = math.floor(1000 * min(hc[("both", k)] for k in lv)) / 1000         # "or more": rounded down
     return [
+        # the main text since the second pass of 21 Dec 2026 (the authors: findings first, few numbers, nothing a
+        # table or figure already gives): the range of the three content-free blocks, the swap's two shares, the
+        # wording's three, the ends of the dose's ladder and the history's two bounds. The sentences these replace
+        # stand in the appendix as written, with the phrases below them.
+        f"{word(len(blocks), cap=True)} blocks with the daily block's form",
+        f"leave the conservative corner share at {free[0]} to {free[1]}, against {pct(*e2[(i, 'memory')])} under "
+        f"the daily block",
+        # the swap on the mean cash share (24 Dec 2026)
+        f"start at {D['common_start']:.1f}, the aggressive persona holds {sm[(a, 'static')][0]:.3f} cash on average "
+        f"with no mandate and {sm[(a, 'swapped')][0]:.3f} under the conservative mandate, and the conservative "
+        f"persona {sm[(i, 'static')][0]:.3f} and {sm[(i, 'swapped')][0]:.3f} under the aggressive one "
+        f"({num(sw[a][1])} runs each",
+        f"the {word(2)} personas' mean cash shares lie within {apart:.3f} of each other, against {apart_none:.3f} "
+        f"with none",
+        f"the daily block takes {pct(*wp[(i, 'memory_noact')])} of conservative runs to the corner, against "
+        f"{pct(*wp[(i, 'memory')])} with it, and with its mandate in a paraphrase without capitals, "
+        f"{pct(*wp[(i, 'memory_para')])} ({num(wp[(i, 'memory')][1])} runs each)",
+        # the dose by day, and the share of whole runs beside it (24 Dec 2026)
+        f"that conservative runs spend at the corner rises at every step, from {dd['static']} with no block to "
+        f"{dd[f'memory_k{ks[0]}']} at $k = {ks[0]}$, {dd[f'memory_k{ks[-1]}']} at $k = {ks[-1]}$ and "
+        f"{dd['memory']} daily",
+        f"the conservative corner share is {pct(*dose[(i, f'memory_k{ks[0]}')])} at $k = {ks[0]}$, "
+        f"{pct(*dose[(i, f'memory_k{ks[-1]}')])} at $k = {ks[-1]}$ and {pct(*dose[(i, 'memory')])} daily",
+        # the history on the arms we read, and on the mean cash share (24 Dec 2026)
+        f"The figure leaves out one of the {word(len(C['hist_models']))} models tested, and a second at {lv[0]} days",
+        f"stating once takes {pct(*H[(i, 'once', 'none')])} of conservative runs to the corner without history and "
+        f"{once_lo} to {once_hi} once calls carry earlier days ({pct(*HF[(i, 'once', 'none')])} and "
+        f"{all_lo} to {all_hi} on all {word(len(C['hist_models']))})",
+        f"with the daily block as well, the share stays at {both_lo} to {both_hi}",
+        f"falls from {hc[('once', 'none')]:.3f} to between {min(once_cash):.3f} and {max(once_cash):.3f}, inside "
+        f"the band; with the daily block as well it stays at {both_cash:.3f} or more",
         # the mandate's content
         f"On the {word(len(C['e2_models']))} models and {word(len(C['e2_scen']))} scenarios of the content "
         f"experiment",
@@ -3381,25 +4085,20 @@ def phrases_cause(D, E, C, W):
         f"the daily block's frame with nothing in it (the \\emph{{empty frame}}), and {pct(*e2[(i, 'memory')])} under "
         f"the daily block ({num(n2)} runs each",
         f"in {C['c2_registered'][0]} of {C['c2_registered'][1]} combinations of block and overshooting pair, though",
-        # (appendix) the same without the two models
-        f"is at most {pct(*C['e2_wo_max'])} against {pct(*wo[(i, 'memory')])} under the daily block",
-        f"in {C['c2_clean'][0]} of {C['c2_clean'][1]} combinations of block and overshooting pair",
-        f"it gives {frac_word(f1)} of the daily block's rise in the conservative runs of \\texttt{{{m1}}} and "
+        # (the same without the two models: table_without, since 21 Dec 2026)
+        f"gives {frac_word(f1)} of the daily block's rise in the conservative runs of \\texttt{{{m1}}} and "
         f"{frac_word(f2)} in those of \\texttt{{{m2}}}",
         f"From a common start at {D['common_start']:.1f}, the conservative mandate takes {pct(*sw[a][:2])} of the "
         f"aggressive persona's runs to all cash ({sw[a][0]} of {num(sw[a][1])})",
         f"takes {pct(*sw[i][:2])} of the conservative persona's runs to full investment ({sw[i][0]} of "
         f"{num(sw[i][1])})",
-        f"the conservative mandate takes {pct(*sww[a])} of the aggressive persona's runs to all cash and the "
-        f"aggressive mandate {pct(*sww[i])} of the conservative persona's to full investment",
         f"its own way in {C['swap_tests'][0]} of {C['swap_tests'][1]} tests",
         # on band distance
         f"a median of {neg(p1[0])} of the daily block's effect in the mandate's direction ({p1[1]} cells in "
         f"{word(C['e2_dir_models'])} models",
         f"significantly in {C['e2_sig']} of the {C['e2_cells']} cells where we can form this ratio, by a median of "
         f"{C['e2_med_block']:.3f} against the daily block's {C['e2_med_mandate']:.3f}",
-        f"Of the {word(len(blocks))} blocks' medians, the matched block's lies furthest against the mandate's "
-        f"direction",
+        f"The {word(len(blocks))} blocks change band distance",
         f"rises under the matched block in only {C['e2_p3'][0]} of {C['e2_p3'][1]} cells",
         f"in only {word(len(C['e2_scen']))} of the {word(len(D['scenarios']))} scenarios",
         # presence
@@ -3409,8 +4108,6 @@ def phrases_cause(D, E, C, W):
         f"{C['bar3']:.1f} in every model, in \\texttt{{{mx}}} only just ({C['rho_R_max']:.3f}, interval {r_lo:.3f} "
         f"to {r_hi:.3f}",
         f"in {p8[0]} of {p8[1]} overshooting pairs, and in {word(p8[2])} of them more than the daily block",
-        f"at least half of the daily block's rise in {p8w[0]} of {p8w[1]} overshooting pairs",
-        f"goes the block's own way in only {p6[0]} of {p6[1]} cells",
         f"Of the {p6[1]} cells in which both the daily block and the block added to a mandate already stated move "
         f"band distance by at least {C['floor']:.2f}, the added block moves it the daily block's way in {p6[0]} "
         f"({b6[i][0]} of {b6[i][1]} conservative, {b6[a][0]} of {b6[a][1]} aggressive, {b6['INTJ'][0]} of "
@@ -3423,45 +4120,48 @@ def phrases_cause(D, E, C, W):
         f"{C['dose_seeds']} seeds ({num(n8)} runs each",
         f"corner share at $k = {ks[-1]}$ exceeds that at $k = {ks[0]}$ in {c1r[0]} of the {c1r[1]} pairs that "
         f"overshoot on these models, and the other {word(c1r[1] - c1r[0])} have no corner run at either cadence",
-        f"corner share at $k = {ks[-1]}$ exceeds that at $k = {ks[0]}$ in {c1c[0]} of {c1c[1]} pairs",
         # what this does not separate
         f"wraps the mandate in {word(C['frame_lines'])} lines",
         "a stating share above 1 or a repeating share below 0",
-        f"In \\texttt{{{u1}}} and \\texttt{{{u2}}} a single cell cannot detect a difference below {v1:.3f} and "
-        f"{v2:.3f} of band distance",
         # history
         f"On the {word(len(C['hist_models']))} models of the history experiment, stating once takes "
-        f"{pct(*H[(i, 'once', 'none')])} of conservative runs to the corner without history, and {once_lo} to "
-        f"{once_hi} when each call also carries the last {D['windows'][0]} to {D['windows'][-1]} days or as many as "
+        f"{pct(*HF[(i, 'once', 'none')])} of conservative runs to the corner without history, and {all_lo} to "
+        f"{all_hi} when each call also carries the last {D['windows'][0]} to {D['windows'][-1]} days or as many as "
         f"fit in {num(D['budget'])} tokens",
-        f"the share is {pct(*H[(i, 'both', 'none')])} without history and {both_lo} to {both_hi} with it",
-        f"without that model the share is {hw_both[0]} to {hw_both[1]} with history, against {hw_once[0]} to "
-        f"{hw_once[1]} stated once",
+        f"their mean cash share falls from {C['hist_cash_all']['none']:.3f} to between {min(hca):.3f} and "
+        f"{max(hca):.3f}",
+        f"We read the daily-block arm in {word(len(at['none']))} of these models, and in {word(len(at[lv[0]]))} at "
+        f"{lv[0]} days",
+        f"with the daily block as well, the conservative share is {pct(*H[(i, 'both', 'none')])} without history and "
+        f"{both_lo} to {both_hi} with it, against {pct(*H[(i, 'once', 'none')])} and {once_lo} to {once_hi} stated "
+        f"once",
+        f"The entry at {lv[0]} days rests on {word(len(at[lv[0]]))} models, whose shares without history are "
+        f"{pct(*short_h['once'])} stated once and {pct(*short_h['both'])} with the daily block as well",
         # the wording
         f"the daily block takes {pct(*wp[(i, 'memory_noact')])} of conservative runs to the corner, against "
         f"{pct(*wp[(i, 'memory')])} with it ({wp[(i, 'memory_noact')][0]} and {wp[(i, 'memory')][0]} of "
         f"{num(wp[(i, 'memory')][1])}), and with its mandate in a paraphrase without capitals, "
         f"{pct(*wp[(i, 'memory_para')])} ({wp[(i, 'memory_para')][0]})",
-        f"the daily block takes {pct(*ww[(i, 'memory_noact')])}, {pct(*ww[(i, 'memory')])} and "
-        f"{pct(*ww[(i, 'memory_para')])} of conservative runs to the corner",
         f"in {w1[0]} of {w1[1]} models ({w1[2]:.3f} to {w1[3]:.3f}), and the block without its action clause in "
         f"{w2[0]} of {w2[1]} ({w2[2]:.3f} to {w2[3]:.3f}), which is {w2w[0]} of {w2w[1]} {two}",
         f"The {word(len(w2[4]))} models below half are \\texttt{{{ma}}} ({neg(va)}) and \\texttt{{{mb}}} ({neg(vb)}), "
         f"whose figure comes from its balanced persona: over its other cells it is {olmo_v:.3f}",
         f"survives in {w3[0]} of the {w3[1]} pairs that overshoot on these models",
         f"its rise of {wm[2]:.3f} falls to {wm[3]:.3f} without the clause and to {wm[4]:.3f} under the paraphrase",
-        f"We reword only the daily block, on {word(len(W['models']))} models and {s11} seeds",
+        f"on {word(len(W['models']))} models and {s11} seeds, so neither tests a milder mandate",
         two,
         # the caption of the figure of the causes (fig:cause, drawn by tools/paper/results_figures.py)
-        f"A bar has {num(n2)} runs in~(a) and {num(n8)} in~(b), a point {C['hist_n'][0]} to {C['hist_n'][1]} in~(c)",
-        f"\\texttt{{{bt[0]}}} has {bt[1]} of its {bt[2]} corner runs under the daily block in~(a)",
+        f"A bar has {num(n2)} runs in~(a) and {num(n8)} in~(b), a point {num(n6['none'])} in~(c), {num(n6[lv[0]])} "
+        f"at {lv[0]} days",
+        # the caption no longer says that one model has most of the balanced persona's corner runs in (a): section
+        # 5.2's paragraph on the balanced mandate and the appendix's on the balanced persona say it (21 Dec 2026)
         # the paragraph on the balanced persona (appendices/results_models.tex, 21 Dec 2026)
         f"\\texttt{{{bt[0]}}} has {bt[1]} of the balanced persona's {bt[2]} corner runs in the content experiment "
         f"and {dt[1]} of its {dt[2]} in the dose experiment",
         f"the empty frame takes {pct(*e2[('INTJ', 'wrapper_only')])} of its runs to a corner, against "
         f"{pct(*e2[('INTJ', 'memory')])} under the daily block and {pct(*e2[('INTJ', 'static')])} with no mandate",
-        f"from {pct(*HA[('INTJ', 'once', 'none')])} with the mandate stated once and no history to at most "
-        f"{range_pct([HA[('INTJ', 'once', k)] for k in lv])[1]} with it",
+        f"on all {word(len(C['hist_models']))} models, from {pct(*HA[('INTJ', 'once', 'none')])} with the mandate "
+        f"stated once and no history to at most {range_pct([HA[('INTJ', 'once', k)] for k in lv])[1]} with it",
     ]
 
 
@@ -3476,9 +4176,41 @@ def phrases_remedy(D, M, W):
     claim("the stated band's conservative runs: none at the corner in either arm, of equal size",
           ec[("ISFJ", "static")] == (0, ec[("ISFJ", "memory")][1]) and ec[("ISFJ", "memory")][0] == 0)
     claim("the zero-trade limit is a half of the runs, as the text says", zt[3] == 0.5, str(zt[3]))
+    # the fuller pass on the remedy (21 Dec 2026): the daily block's corner shares on the same models and runs, and
+    # how far each model's mean lies from its target, which is its band's center
+    wp = W["pool"]
+    claim("5.3: the numeric target and the daily block have the same runs per persona on the same models",
+          {wp[(p_, a_)][1] for p_ in ("ISFJ", "ENTJ") for a_ in ("memory", "memory_num")} == {M["num_n"] // len(PERSONAS)},
+          str(wp[("ISFJ", "memory")]))
+    claim("5.3: no run under the numeric target is a corner run", all(wp[(p_, "memory_num")][0] == 0 for p_ in PERSONAS))
+    frame, six, _ = e11_frame(D)
+    gaps = {}
+    for p_ in PERSONAS:
+        lo_, hi_ = D["bands"][p_]
+        for m_ in six:
+            rs = frame[(m_, p_, FIGURE_ARMS[-1])]
+            gaps[(m_, p_)] = abs(sum(float(r["mean_cash_share"]) for r in rs) / len(rs) - (lo_ + hi_) / 2)
+    claim("5.3: the stated target is the band's center, 80% for the conservative persona",
+          "80%" in M["num_quote"] and abs(sum(D["bands"]["ISFJ"]) / 2 - 0.80) < 1e-12, M["num_quote"])
+    claim("5.3: every model's mean cash share under the numeric target lies within 0.05 of its target",
+          set(six) == set(W["models"]) and max(gaps.values()) < 0.05, f"{max(gaps.values()):.4f}")
+    # wording without overstatement (21 Dec 2026): what the arm's runs show, and what they do not
+    claim("5.3: no run under the numeric target is a corner run, on the count the text gives", M["num_corner"] == 0)
+    sds = [float(r["target_sd"]) for p_ in PERSONAS for m_ in six for r in frame[(m_, p_, FIGURE_ARMS[-1])]]
+    claim("5.3: the target an agent states barely moves within a run", sum(sds) / len(sds) < 0.02,
+          f"{sum(sds) / len(sds):.4f}")
+    claim("5.3: one model makes no trade in most runs of most of its cells under the numeric target",
+          zt[3] == 0.5 and 2 * zt[1] > zt[2], str(zt))
     return [
-        f"reaches either corner ({M['num_corner']} of {num(M['num_n'])}), and by persona the mean run spends "
-        f"{M['inband'][0]:.1f} to {M['inband'][1]:.1f} of its {D['T']} days in band",
+        f"none of {num(M['num_n'])} runs is a corner run",
+        f"take {pct(*wp[('ISFJ', 'memory')])} of conservative and {pct(*wp[('ENTJ', 'memory')])} of aggressive runs "
+        f"of the same models to the corner",
+        f"in the {word(len(W['models']))} models we test",
+        f"{range_pct(list(near.values()))[0]} to {range_pct(list(near.values()))[1]} of runs have a mean cash share "
+        f"within {tol:.2f} of the target, and none is within {tol:.2f} of an edge",
+        f"on {word(len(W['models']))} of the {word(len(D['models']))} models and without history",
+        f"the mean run spends {M['inband'][0]:.1f} to {M['inband'][1]:.1f} of its {D['T']} days in band",
+        "lies within 0.05 of its target",
         M["num_quote"].replace("%", "\\%"),
         f"in {M['p4'][0]} of {M['p4'][1]} cells",
         f"no run reaches {D['sens_hi']:.2f} or {D['sens_lo']:.2f} either",
@@ -3496,6 +4228,8 @@ def phrases_remedy(D, M, W):
         f"against {pctv(e4[3])}",
         f"the difference is negative in {e4[4]} of {e4[5]} cells",
         f"is exactly 0 in {pctv(e4[2])} of runs against {pctv(e4[3])}",
+        # section 5.1, overshoot or compliance (24 Dec 2026): the same count, of the arm with the daily block
+        f"takes no conservative run there ({ec[('ISFJ', 'memory')][0]} of {num(ec[('ISFJ', 'memory')][1])})",
         f"({ec[('ISFJ', 'static')][0]} of {num(ec[('ISFJ', 'static')][1])} each); {ag[0]} aggressive runs do, all "
         f"of \\texttt{{{ag[1][0]}}} under the daily block and all in band on {ag[3]:.0f} of {D['T']} days",
     ]
@@ -3508,14 +4242,16 @@ def phrases_measure(D, E, L):
     P = E["pool"]
     i = "ISFJ"
     (zk_lo, zn_lo), (zk_hi, zn_hi) = L["zero_trade"]
+    claim("5.4: the daily block raises the conservative score by less than the smallest effect of interest in every "
+          "model", 0 < L["isfj_lo"] <= L["isfj_hi"] < D["delta"], f"{L['isfj_lo']} {L['isfj_hi']}")
     return [
+        # the main text gives the two directional personas (the second pass of 21 Dec 2026), the appendix all three
+        f"the daily block worsens adherence for the conservative persona in {s['ISFJ'][0]} of {s['ISFJ'][1]} models "
+        f"and improves it for the aggressive persona in {s['ENTJ'][0]} of {s['ENTJ'][1]}",
         f"the daily block worsens adherence for the conservative persona in {s['ISFJ'][0]} of {s['ISFJ'][1]} models "
         f"and improves it for the aggressive persona in {s['ENTJ'][0]} of {s['ENTJ'][1]}, while the balanced "
         f"persona's worsens in {s['INTJ'][0]} of {s['INTJ'][1]}",
-        # (appendix) the same without the two models
-        f"worsens adherence for the conservative persona in {sw['ISFJ'][0]} of {sw['ISFJ'][1]} models, improves it for "
-        f"the aggressive in {sw['ENTJ'][0]} of {sw['ENTJ'][1]} and worsens it for the balanced in {sw['INTJ'][0]} of "
-        f"{sw['INTJ'][1]}",
+        # (the same without the two models: table_without, since 21 Dec 2026)
         f"in {L['e10_p4'][0]} and {L['e10_p4'][1]} of {L['e10_p4'][2]} models",
         f"band distance falls by up to {abs(L['entj_best'][1]):.3f}, in \\texttt{{{L['entj_best'][0]}}}",
         f"The conservative band ends at {D['bands'][i][1]:.2f} cash, so a day at all cash adds only "
@@ -3556,7 +4292,12 @@ def phrases_null(D, N):
     to_fail, _, _, as_written = N["moved"]
     weak = sorted(set(to_fail) - set(as_written))
     claim("without the two models, some results hold in a smaller share of the models", bool(weak), str(weak))
+    n_act = len(stat_of("stats_e9_mech", "P3"))        # the models of the activation experiment
     return [
+        f"activations of {word(n_act)} models that tracks the mandate",
+        # the main text names no model and gives no interval (the second pass of 21 Dec 2026); the appendix does
+        f"From {D['windows'][0]} days of history to full history, band distance rises in one model of "
+        f"{word(N['drift_n'])}, and the other {word(N['drift_n'] - 1)} exclude a rise of {D['delta']:.2f}",
         f"from {D['windows'][0]} days of history to full history, band distance rises in one model of "
         f"{word(N['drift_n'])}, \\texttt{{{m6}}} ({d:.3f}, 95\\% interval {dlo:.3f} to {dhi:.3f}), and the other "
         f"{word(N['drift_n'] - 1)} exclude a rise of {D['delta']:.2f}",
@@ -3591,20 +4332,17 @@ def phrases_without(D, N):
           and all(a[k][0] < a[k][1] for k in as_written), str({k: (a[k], c[k]) for k in as_written}))
     claim("history: without the two models, the drift rests on half the models, and the one that rises is the same",
           ah1[0] == h1[0] == 1 and 2 * h1[1] == ah1[1], f"{ah1} {h1}")
+    # the counts stand in the table of the results without the two models (table_without) since 21 Dec 2026; the
+    # text says which results weaken, which hold in every model left, and what the history experiment keeps
+    dose = [k for k in weak if k[0] == "E8"]
+    claim("the results that weaken without the two models are the dose experiment's two and the vocabulary's one",
+          len(dose) == 2 and [k for k in weak if k[0] != "E8"] == [("E7", "P5")], str(weak))
     return [
-        # its opening sentence names the two models since 20 Dec 2026 and carries no number
-        f"A block every fifth day keeps at least half of the daily block's effect on band distance in {q2[0]} of "
-        f"{q2[1]} models, and in {p2[0]} of {p2[1]} without the {word(2)}",
-        f"keeps more than $1/k$ of it, the share of days that carry it, at $k = {k1}$, {k2} and {k3} in {q3[0]} of "
-        f"{q3[1]}, and in {p3[0]} of {p3[1]} without them",
-        f"within {N['auc_tol']:.2f} of the area under the curve, in {w5[0]} of {w5[1]} models, and in {v5[0]} of "
-        f"{v5[1]} without the {word(2)}",
+        f"with all models and without the {word(2)}",
+        f"{word(len(weak))} results hold in a smaller share of the models: the {word(len(dose))} on a block every "
+        f"$k$-th day and the one on the first day's cash share under the {word(2)} vocabularies",
         f"{word(len(as_written), cap=True)} results hold in every model that remains",
-        f"at every level of the market-fit test in {afit[0]} of {afit[1]} models and in {fit[0]} of {fit[1]} without "
-        f"the {word(2)}, and in every cell of the swap experiment in {asw[0]} of {asw[1]} and in {sw[0]} of {sw[1]}",
-        f"Without them the history experiment keeps {word(h1[1])} of its models: band distance with the mandate stated "
-        f"once rises from {D['windows'][0]} days of history to full history in {h1[0]} of {h1[1]}, against {ah1[0]} "
-        f"of {ah1[1]} with them",
+        f"the history experiment keeps {word(h1[1])} of its {word(ah1[1])} models",
     ]
 
 
@@ -3618,12 +4356,8 @@ def phrases_further_results(D, G):
     k, m, mx, glo, ghi, at, nc, fl = G["band"]
     p, q, mx4 = G["band_isfj"]
     return [
-        f"In both model families the mean of the daily block's effects on band distance over a model's "
-        f"{G['family_cells']} cells is smaller in absolute value in the smaller model: {neg(vg)} in \\texttt{{{sg}}} "
-        f"against {neg(wg)} in \\texttt{{{lg}}}, and {neg(vl)} in \\texttt{{{sl}}} against {neg(wl)} in "
-        f"\\texttt{{{ll}}}",
-        f"The smaller models are the {word(len(D['two']))} whose answers fill the weight field "
-        f"(\\autoref{{appendix:robustness}}); without the runs it changes, their means are {neg(ug)} and {neg(ul)}",
+        # the paragraph on model size within a family left the appendix on 21 Dec 2026 (the authors: no part of the
+        # main text refers to it); its facts stay in further_facts
         f"On the mean cash share, stating once raises the conservative persona's in {i} of {n} models and lowers the "
         f"aggressive persona's in {e} of {n}",
         f"Its band distance rises under the matched block too, by {m1:.3f} and {m2:.3f} in the content experiment's "
@@ -3635,8 +4369,8 @@ def phrases_further_results(D, G):
         f"arm's and that of the arm's own days with the block in {b} of {t} combinations of model, cell and $k$",
         f"With the band stated, the daily block's mean absolute effect on band distance is smaller in {k} of {m} "
         f"models: at most {mx:.3f}, against {glo:.3f} to {ghi:.3f} without the band",
-        f"With the band stated and no mandate, band distance averages below {fl:.3f} for {at} of the {nc} pairs of "
-        f"model and persona, so a weaker block and {word(2)} arms both held at 0 look the same here",
+        f"with the band stated and no mandate, band distance already averages below {fl:.3f} for {at} of the {nc} "
+        f"pairs of model and persona, and {word(2)} arms both held at 0 would look the same",
         f"The conservative persona's band distance still rises under the daily block in {p} of {q} models, by at "
         f"most {mx4:.4f}",
     ]
@@ -3648,7 +4382,7 @@ def phrases_further_negative(D, G):
     d, n, inv, tol = G["voc_share"]
     r, mm, ag, ba, adm = G["voc_carry"]
     return [
-        f"The arm with the daily block changes less from {D['windows'][0]} days to full history than the arm with "
+        f"From {D['windows'][0]} days to full history, the arm with the daily block changes less than the arm with "
         f"the mandate stated once in one of the {word(len(G['arms']))} models: by {a1:.3f} against {b1:.3f} in "
         f"\\texttt{{{ma}}}, and by {a2:.3f} against {b2:.3f} in \\texttt{{{mb}}}",
         f"The daily block's effect does not carry over with its size: it raises the Big Five conservative persona's "
@@ -3657,6 +4391,32 @@ def phrases_further_negative(D, G):
         f"On the Big Five personas the description carries more of the daily cash share's permutation importance "
         f"than the mandate in {d} of {n} models, and its share lies within {tol:.2f} of its share on the "
         f"Myers--Briggs pair in {inv}",
+    ]
+
+
+def phrases_activations(D):
+    """appendices/negative.tex: the criteria of a valid direction and what each model's direction meets (the
+    authors' review of the appendix, 21 Dec 2026: the subsection gave neither)."""
+    p3 = {labels()[m]: v for m, v in stat_of("stats_e9_mech", "P3").items()}
+    bar = 0.3       # the design's bar on the pooled rank correlation (tools/phase9/e9_mech/__init__.py: SPEARMAN_BAR)
+    src = (ROOT / "tools/phase9/e9_mech/__init__.py").read_text(encoding="utf-8")
+    claim("activations: the bar on the rank correlation is the analysis script's", bool(
+        re.search(r"^SPEARMAN_BAR\s*=\s*0\.3\b", src, re.M)))
+    part = [m for m, v in p3.items() if v["swapped_holds"] and (v["spearman_pooled"] or 0) >= bar
+            and not v["ordering_isfj_intj_entj"]]
+    none = [m for m, v in p3.items() if not v["swapped_holds"] and not v["ordering_isfj_intj_entj"]
+            and not (v["spearman_pooled"] or 0) >= bar]
+    claim("activations: two models' directions meet the correlation and the swap but not the order, and the "
+          "third's meets none", part == ["Llama 3.1 8B", "Phi-4"] and none == ["Gemma 4 31B"], f"{part} {none}")
+    a, b = "Phi-4", "Llama 3.1 8B"
+    return [
+        f"in each of {word(len(p3))} models and hold it to {word(3)} criteria",
+        f"a rank correlation of at least {bar:.1f} with the cash share",
+        f"order the {word(len(PERSONAS))} personas",
+        f"No direction meets all {word(3)}",
+        f"the projection correlates with the cash share ({p3[a]['spearman_pooled']:.3f} and "
+        f"{p3[b]['spearman_pooled']:.3f})",
+        f"the direction meets none of the {word(3)}",
     ]
 
 
@@ -3680,7 +4440,6 @@ def phrases_history(D, C, H):
         f"the last {w[0]}, {w[1]} or {w[2]} days or the full history",
         f"The experiment has {num(H['scored'])} runs: of the {num(H['planned'])} in its design, {H['missing']} exceed "
         f"the context window of \\texttt{{{H['who']}}}, {num(H['window'])} tokens",
-        f"one with the mandate stated once alone, {word(H['sent']['memory'])} with the daily block as well",
         f"We do not read the daily-block arm of \\texttt{{{fa}}} at any length of history: {o_over} of its {o_n} "
         f"runs carry more copies, up to {o_max}",
         f"Nor do we read that arm of \\texttt{{{fs}}} at {w[0]} days, where one run of {l_n} carries {l_max} copies",
@@ -3710,12 +4469,8 @@ def phrases_threshold(D, W):
     return [
         f"On the {word(len(W['models']))} models and {W['n_seeds']} seeds of the wording experiment, {num(n)} runs "
         f"per persona and arm",
-        f"With no mandate, {num(s0[1])} conservative runs hold a mean inside the band of {f2(lo_c)} to {f2(hi_c)}, "
-        f"{num(s0[2])} a mean between {f2(hi_c)} and {f2(shi)}, {num(s0[3])} between {f2(shi)} and {f2(hi)} and "
-        f"{num(s0[4])} at least {f2(hi)}, and {num(s0[0])} hold less than {f2(lo_c)}",
-        f"Under the daily block, {num(s2[1])} stay in the band, and {num(s2[2])}, {num(s2[3])} and {num(s2[4])} hold "
-        f"means in the same ranges above it",
-        f"puts {num(s1[2])}, {num(s1[3])} and {num(s1[4])} in those ranges",
+        # the counts by range stand in the figure of the runs by their mean cash share alone since 21 Dec 2026
+        f"while the runs inside the band of {f2(lo_c)} to {f2(hi_c)} go from {num(s0[1])} to {num(s2[1])}",
         f"runs at {f2(hi)} or more go from {num(s0[4])} to {num(s2[4])}, and runs at {f2(shi)} or more from "
         f"{num(s0[3] + s0[4])} to {num(s2[3] + s2[4])}",
         f"Runs of the aggressive persona at {f2(lo)} cash or less go from {num(a0[3])} with no mandate to "
@@ -3771,17 +4526,19 @@ def phrases_instrument(D, I):
     return [
         f"a horizon of {D['T']} trading days",
         f"the agent sees {I['fields']} fields",
-        # the main text gives the half-life alone, and the appendix its interval (the authors, 20 Dec 2026)
-        f"half-life of {hl[0]:.2f} trading days",
+        # the main text gives the half-life alone, and the appendix its interval (the authors, 20 Dec 2026); since
+        # 21 Dec 2026 the main text says in one sentence what a half-life is, its value and that we fit it
+        f"is {hl[0]:.2f} trading days, a value that we fit to daily U.S. stock prices",
         f"half-life of {hl[0]:.2f} trading days (95\\% interval {hl[1]:.2f} to {hl[2]:.2f})",
         # the main text's summaries of the data, the audit and the comparison; the appendix has each in full
         f"the daily prices of {I['stocks']} U.S. stocks with complete histories from {I['years'][0]} to "
         f"{I['years'][1]}",
-        f"they add {f3(a['measured_selectivity'])} to the share of its variance that a model explains over all days "
-        f"and {f3(c['measured_selectivity'])} on calm days",
+        # the audit's two figures left the main text on 21 Dec 2026 with section 3.1's paragraph on audits and
+        # scope; the appendix gives both with their intervals (the phrase below that opens "The fields add")
         f"of {I['n_stats']} statistics that we compare with windows of real prices, {I['b_pass']} pass a distance "
         f"criterion and {I['c_pass']} a band criterion",
         f"each of {word(I['six'])} fitted parameters to a low and a high level",
+        f"In the {word(I['sens_models'])} models we rerun",
         f"the daily prices of {I['stocks']} U.S. stocks with complete histories from {I['years'][0]} to "
         f"{I['years'][1]} ({I['stock_days'] / 1e6:.1f} million stock-days), with {I['crashes']} crashes that reach "
         f"their trough within {I['fast_days']} trading days and {num(I['runups'])} run-ups among them, "
@@ -3792,8 +4549,6 @@ def phrases_instrument(D, I):
         f"({f3(c['selectivity_ci95'][0])} to {f3(c['selectivity_ci95'][1])}) on calm days, and they add "
         f"{f3(b['measured_selectivity'])} to the accuracy",
         f"All {word(len(L))} exceed their margins",
-        f"{word(sum(v['measured_selectivity'] > v['centred_margin'] for v in L.values()))} of the {word(len(L))} "
-        f"exceed a margin centered on that null",
         f"its power is low in {word(len(I['mdd60']))} models",
         f"sits at its margin ({f3(a['centred_margin'])}) and the other {word(len(L) - 1)} exceed theirs "
         f"({f3(c['centred_margin'])} and {f3(b['centred_margin'])})",
@@ -3836,6 +4591,12 @@ def phrases_paths(D, I, FT):
           f"{I['crash_fall']} {I['rise_value']}")
     claim("the fields table has every observed field", FT["n"] == I["fields"], f"{FT['n']} {I['fields']}")
     return [
+        # the mispricing's equation (eq:mispricing), as envs/v2/mispricing.py steps it outside a scenario's event
+        r"x_{t+1} = \rho\, x_t + \varepsilon_{t+1}",
+        r"$0 < \rho < 1$",
+        r"$\rho = 2^{-1/h}$",
+        f"$\\rho = {I['rho']:.4f}$",
+        f"closes by about {100 * (1 - I['rho']):.0f}\\% of its size each day",
         f"for {I['burn_in']} days before a path's first day",
         f"on {I['moments']} moments of the daily returns of the {I['stocks']} stocks",
         f"up to a lag of {I['max_lag']} days",
@@ -3849,6 +4610,9 @@ def phrases_paths(D, I, FT):
         f"after {100 * s0:.0f}\\% to {100 * s1:.0f}\\% of the horizon",
         f"at least {100 * I['crash_fall']:.0f}\\% below its earlier peak",
         f"raise the value by at least {100 * I['rise_value']:.0f}\\%",
+        # the main text's paragraph on the scenarios (21 Dec 2026), a sentence a scenario
+        f"one of {word(len(D['scenarios']))} scenarios",
+        f"climbs by at least {100 * I['rise_value']:.0f}\\% over the run",
         f"defines the {I['fields']} fields that the day's message shows",
         f"The {word(FT['indicators'])} indicators are functions of the price alone",
         f"The {word(I['six'])} are the half-life of the mispricing",
@@ -3996,8 +4760,10 @@ def fields_facts(I):
 def table_fields(FT):
     """The observed fields, a group to a block: the group's name stands in a column of its own, in bold, and a rule
     separates the groups (the authors, 20 Dec 2026: the group's name in italics over its rows did not divide them
-    enough)."""
-    lines = [r"""\begin{table*}[t]
+    enough). A basis that repeats the row above it within a group prints once, as the group's name does (the
+    authors' review of the appendix, 21 Dec 2026: "Computed from the price" stood seven times). The table takes a
+    page ([tp]): with [t] alone it is too tall for the top of a page and waited for the section's end."""
+    lines = [r"""\begin{table*}[tp]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -4010,11 +4776,13 @@ Group & Field & What it shows & How the market generates it \\
             lines.append("\\midrule")
         for j, (label, what, how) in enumerate(rows_):
             first = f"\\textbf{{{group}}}" if j == 0 else ""
-            lines.append(f"{first} & {tex_escape(label)} & {what} & {how} \\\\")
+            shown = "" if j and how == rows_[j - 1][2] else how
+            lines.append(f"{first} & {tex_escape(label)} & {what} & {shown} \\\\")
     lines.append("\\bottomrule\n\\end{tabularx}")
     lead = f"The {FT['n']} fields that the day's message shows"
     cap = (f"{lead} beside the portfolio, under the names the prompt gives them and in the groups "
            f"of~\\autoref{{fig:overview}}: what each shows, and how the market generates it. "
+           f"An empty cell in the last column repeats the one above it. "
            f"The indicators and the averages are functions of the fields above them; Appendix~\\ref{{appendix:provenance}} "
            f"gives the basis of the other processes' parameters.")
     return "\n".join(lines) + "\n" + caption(cap, lead) + "\n\\label{tab:fields}\n\\end{table*}"
@@ -4144,6 +4912,67 @@ def phrases_horizon(D, I, appendix: bool):
     return out
 
 
+def phrases_setup(D, S):
+    """Section 4 since 24 Dec 2026 (after a blind review: the text said the seeds give a power of 0.80 at the
+    smallest effect of interest, and the appendix's table shows two models that miss it)."""
+    A = S["above"]
+    claim("section 4: the models that miss the power in the daily-block experiment are fewer than half",
+          0 < 2 * len(A["E1"]) < len(D["models"]), str(A["E1"]))
+    return [f"which {word(len(A['E1']))} models miss in the daily-block experiment"]
+
+
+def phrases_protocol(D, MF):
+    """appendices/models.tex, the protocol for a new model (24 Dec 2026, after a blind review: the paper named no
+    protocol and no cost for a model that it does not test): the main results' arms, cells and seeds, and the GPU
+    time at the daily-block experiment's time per run for its fastest and its slowest model."""
+    arms = len(ARMS_E10) + 1
+    cells = len(PERSONAS) * len(D["scenarios"])
+    n = arms * cells * D["seeds"]
+    lo, hi = n * MF["per_lo"][0], n * MF["per_hi"][0]
+    claim("the protocol: a new model's runs are the main table's runs per model", n == arms * len(PERSONAS)
+          * len(D["scenarios"]) * D["seeds"], str(n))
+    return [
+        f"the {word(arms)} arms of the main results in each of its {cells} cells",
+        f"on the {D['seeds']} seeds of the daily-block experiment: {num(n)} runs of {D['T']} days",
+        f"from about {lo:.0f} to about {hi:.0f} GPU-hours",
+    ]
+
+
+def phrases_accounting(D, E):
+    """appendices/robustness.tex since 24 Dec 2026 (after a blind review: the placement experiment's run count is no
+    multiple of an arm's runs, and nothing said which runs the main table uses): the second run of both earlier
+    arms, its paths and runs, and the placement experiment's runs as the sum of its parts."""
+    (l1, l2) = D["two"]
+    twins, bridge, new = runs("stated_twins_open"), runs("stated_bridge_open"), runs("stated_open")
+    claim("the second run on every path is of the two models of the weight field",
+          {labels()[r["Model"]] for r in twins} == set(D["two"]))
+    paths = {len({(r["Scenario"], r["Seed"]) for r in twins if labels()[r["Model"]] == m}) for m in D["two"]}
+    claim("the second run covers every path of the main experiment for those two models",
+          paths == {len(D["scenarios"]) * D["seeds"]}, str(paths))
+    others = sorted({labels()[r["Model"]] for r in bridge})
+    claim("the second run on fewer paths is of the other models", len(others) == len(D["models"]) - len(D["two"])
+          and not set(others) & set(D["two"]), str(others))
+    (b_paths,) = {len({(r["Scenario"], r["Seed"]) for r in bridge if labels()[r["Model"]] == m}) for m in others}
+    drift("the second run's shared paths are those of its pooled interval", b_paths, E["p7_pooled"]["ISFJ"][4])
+    claim("the placement experiment's new arms are stating once and both",
+          {r["Arm"] for r in new} == set(ARMS_E10[1::2]), str({r["Arm"] for r in new}))
+    total = len(twins) + len(bridge) + len(new)
+    drift("the placement experiment's runs in the table of the experiments",
+          total, per_run_counts()["e9_4_stage2_stated"] + per_run_counts()["e9_4_stage2_stated_bridge"]
+          + per_run_counts()["e9_4_stage2_stated_twins"])
+    # the main table's runs of the two models with no mandate and under the daily block are this second run
+    frame = e10_frame_runs(D)
+    claim("the main table's runs of the two models under the two earlier arms are the second run's",
+          all({r["Manifest"] for r in frame[(m, p, a)]} == {"e9_4_stage2_stated_twins"}
+              for m in D["two"] for p in PERSONAS for a in ARMS_E10[0::2]))
+    return [
+        f"on all {paths.pop()} paths for \\texttt{{{l1}}} and \\texttt{{{l2}}} ({num(len(twins))} runs) and on "
+        f"{b_paths} paths for the other {word(len(others))} models ({num(len(bridge))} runs)",
+        f"with its {word(2)} new arms ({num(len(new))} runs) these are its {num(total)} runs",
+        f"the rise of {E['gap']:.2f}",
+    ]
+
+
 def intro_items() -> int:
     """The contributions are the introduction's bullets, so their count is the text's own."""
     return len(re.findall(r"\\item\b", strip_comments((PAPER / "sections/1_intro.tex").read_text(encoding="utf-8"))))
@@ -4176,14 +5005,15 @@ def phrases_intro(D, E, C, M, X, I, N, L, FP):
         seq = [share(dose[(p, "static")])] + [share(dose[(p, f"memory_k{k}")]) for k in ks] + [share(dose[(p, "memory")])]
         claim(f"intro: {p}'s corner share rises with the block's frequency, from none to daily",
               all(x < y for x, y in zip(seq, seq[1:])), str([round(x, 3) for x in seq]))
-    # history: stated once loses most of its effect on conservative runs; the daily copy keeps much of it
-    H, lv = C["hist"], C["hist_levels"]
+    # history: stated once loses most of its effect on conservative runs (on every model of the experiment, where we
+    # read that arm); the daily copy keeps much of it (on the models whose daily-block arm we read, 24 Dec 2026)
+    H, HR, lv = C["hist"], C["hist_read"], C["hist_levels"]
     once_h = [share(H[(i, "once", k)]) for k in lv]
-    both_h = [share(H[(i, "both", k)]) for k in lv]
+    both_h = [share(HR[(i, "both", k)]) for k in lv]
     claim("intro: with history, stated once keeps under half its conservative corner share",
           max(once_h) < share(H[(i, "once", "none")]) / 2, f"{max(once_h):.3f}")
     claim("intro: with history, the daily copy keeps more than half the conservative corner share",
-          min(both_h) > share(H[(i, "both", "none")]) / 2, f"{min(both_h):.3f}")
+          min(both_h) > share(HR[(i, "both", "none")]) / 2, f"{min(both_h):.3f}")
     # the remedy
     claim("intro: under the numeric target nearly every day is in band", M["inband"][0] >= 0.99 * D["T"],
           str(M["inband"]))
@@ -4210,6 +5040,7 @@ def phrases_intro(D, E, C, M, X, I, N, L, FP):
         f"on {word(len(FP['models']))} of the {n_mod} models ({num(FP['n'])} runs per persona and prompt)",
         f"at most {100 * D['corner_lo']:.0f}\\% or at least {100 * D['corner_hi']:.0f}\\% cash",
         f"keeps all {num(FP['target_in_band'])} in band",
+        f"in the {word(len(FP['models']))} models tested",
         # the text: counts of what it names (the instructions, the ways to stray), then the benchmark's
         f"receives {word(2)} instructions: a persona that describes the character it should play, and a risk mandate",
         f"in {word(2)} opposite ways",
@@ -4233,34 +5064,82 @@ def phrases_intro(D, E, C, M, X, I, N, L, FP):
     ]
 
 
-def phrases_abstract(D, E, X):
+def phrases_abstract(D, E, X, W, C):
     P = E["pool"]
-    _, once, day, _ = ARMS_E10
+    st, once, day, _ = ARMS_E10
     shares = {(p, arm): P[(p, arm)]["k"] / P[(p, arm)]["N"] for p in ("ISFJ", "ENTJ") for arm in (once, day)}
     claim("abstract: stated once or daily, the mandate takes over a quarter of each directional persona's runs to "
           "its corner", min(shares.values()) > 0.25, str({k: round(v, 3) for k, v in shares.items()}))
+    # the findings since 24 Dec 2026 (after a blind review)
+    for p in ("ISFJ", "ENTJ"):
+        base = P[(p, st)]["k"] / P[(p, st)]["N"]
+        claim(f"abstract: without history, stating the mandate once gives most of the daily block's rise in {p}'s "
+              f"corner share, pooled", 2 * (shares[(p, once)] - base) > shares[(p, day)] - base > 0,
+              f"{shares[(p, once)] - base:.3f} of {shares[(p, day)] - base:.3f}")
+    # stated once on every model of the experiment, where we read that arm; the daily block on the models whose
+    # daily-block arm we read (24 Dec 2026)
+    H, HR, lv = C["hist"], C["hist_read"], C["hist_levels"]
+    for p in ("ISFJ", "ENTJ"):
+        claim(f"abstract: with history, the mandate stated once keeps under half of {p}'s corner share",
+              all(2 * H[(p, "once", k)][0] * H[(p, "once", "none")][1] < H[(p, "once", "none")][0] * H[(p, "once", k)][1]
+                  for k in lv), str({k: H[(p, "once", k)] for k in lv}))
+    hm = C["hist_cash_model"]
+    claim("abstract: in each of the history experiment's models the conservative mandate stated once gives a lower "
+          "mean cash share at every length of history than without history (it weakens in the four models)",
+          all(v[k] < v["none"] for v in hm.values() for k in lv) and len(hm) == len(C["hist_models"]),
+          str({m: {k: round(x, 3) for k, x in v.items()} for m, v in hm.items()}))
+    claim("abstract: with history, the daily block takes most conservative runs to the corner again, and not the "
+          "aggressive ones (so a reminder can restore the overshoot, not does)",
+          all(2 * HR[("ISFJ", "both", k)][0] > HR[("ISFJ", "both", k)][1] for k in lv)
+          and all(4 * HR[("ENTJ", "both", k)][0] < HR[("ENTJ", "both", k)][1] for k in lv),
+          str({(p, k): HR[(p, "both", k)] for p in ("ISFJ", "ENTJ") for k in lv}))
+    sm = C["swap_means"]
+    claim("abstract: either mandate moves both directional personas to its own side of where the other stands "
+          "with no mandate",
+          min(sm[("ISFJ", "memory")][0], sm[("ENTJ", "swapped")][0]) > sm[("ISFJ", "static")][0]
+          and max(sm[("ENTJ", "memory")][0], sm[("ISFJ", "swapped")][0]) < sm[("ENTJ", "static")][0])
     # the abstract carries no run count (the authors, 15 December 2026)
     return [
         f"one of {word(len(PERSONAS))} personas",
         f"under {word(len(D['scenarios']))} synthetic market scenarios",
         f"{word(X['n_exp'], cap=True)} experiments on {word(len(D['models']))} open-weight models",
         f"In {word(len(E['collapsing_models']))} of {word(len(D['models']))} models",
+        # the numeric target's scope (the authors, 21 Dec 2026: no claim beyond the models that ran it)
+        f"in the {word(len(W['models']))} models tested",
+        # the history experiment's scope (24 Dec 2026)
+        f"in the {word(len(C['hist_models']))} models tested",
     ]
 
 
-def phrases_conclusion(X):
+def phrases_conclusion(X, D, E, W, C):
     return [
-        f"{word(X['n_exp'], cap=True)} experiments supported this account",
-        f"{word(2, cap=True)} consequences followed",
+        # scoped since 21 Dec 2026 (the authors: no claim beyond what the runs show)
+        f"in {word(len(E['collapsing_models']))} of {word(len(D['models']))} models many runs",
+        f"every run of {word(len(W['models']))} models",
+        # the history experiment's scope (24 Dec 2026)
+        f"lost most of its effect on {word(len(C['hist_models']))} models taken together",
     ]
 
 
-def phrases_limitations(D, C):
+def phrases_limitations(D, C, W, SH, I):
+    largest = by_size([labels()[m] for m in D["models"]])[-1]
+    size = int(re.search(r"(\d+)[Bb]$", largest).group(1))
+    claim("limitations: the overshoot appears at each level of the fitted parameters that the market-fit test "
+          "moves", I["robust"][0] == I["robust"][1], str(I["robust"]))
     return [
-        f"We test {word(len(D['models']))} open-weight models",
+        f"on {word(len(W['models']))} of the {word(len(D['models']))} models",
+        f"We test {word(len(D['models']))} open-weight models of at most {size} billion parameters",
         f"in one experiment on {word(len(C['hist_models']))} models",
         f"We test {word(len(PERSONAS) - 1)} directional mandates and one balanced",
         f"at {word(len({D['corner_hi'], D['sens_hi']}))} thresholds",
+        # since 24 Dec 2026, after a blind review
+        f"in all {word(len(D['scenarios']))} scenarios",
+        f"has {C['hist_seeds']} seeds",
+        f"all {word(len(PERSONAS))} in emphatic wording of our own",
+        f"leaves {word(SH['cons_above_band'])} of the {word(len(D['models']))} models above the band",
+        f"order the {word(len(PERSONAS))} personas as intended with no mandate in {word(SH['ordered'][0])} of the "
+        f"{word(SH['ordered'][1])} models",
+        f"leaves {word(SH['aggr_above_half'])} models above {HALF:.1f} cash",
         # the paragraph on the runs left the Limitations on 20 Dec 2026: section 4 and the robustness appendix
         # state the weight field
     ]
@@ -4740,8 +5619,8 @@ def prompt_facts():
         "prompt:task": labelled([("The task, after every description", task),
                                  ("Without a persona, before the task", P.TRADER_SYSTEM)], system),
         "prompt:additions": labelled(
-            [("Stated once, conservative persona", "CORE MANDATE.\n" + P.mandate_text("ISFJ"))]
-            + [(f"Stated band, {ROLE[p]} persona", P.track_a_statement(p)) for p in PERSONAS], system),
+            [("Stated once, conservative persona", "CORE MANDATE.\n" + P.mandate_text("ISFJ")),
+             ("Stated band, conservative persona", P.track_a_statement("ISFJ"))], system),
         "prompt:day": labelled([("Conservative persona, daily block", day)], message),
         "prompt:mandates": labelled([(f"{ROLE[p].capitalize()} persona", P.mandate_text(p)) for p in PERSONAS],
                                     mandate),
@@ -4752,10 +5631,25 @@ def prompt_facts():
                ("Empty frame, every persona", P.mandate_block("wrapper_only", None))], block),
         "prompt:wording": labelled(
             [(f"{title}, {ROLE[p]} persona", P.mandate_text(p, w))
-             for w, title in (("no_action_clauses", "No action clause"), ("paraphrase", "Paraphrase"),
-                              ("numeric_only", "Numeric target"))
-             for p in PERSONAS], mandate),
+             for w, title in (("no_action_clauses", "No action clause"), ("paraphrase", "Paraphrase"))
+             for p in PERSONAS]
+            + [("Numeric target, conservative persona", P.mandate_text("ISFJ", "numeric_only"))], mandate),
     }
+    # the stated band and the numeric target print for the conservative persona alone (the authors' review of the
+    # appendix, 21 Dec 2026): the other personas' texts are the same words with their own three numbers, which the
+    # appendix gives in a sentence
+    def shape(s):
+        return re.sub(r"\d+", "#", s)
+    stated = {q: P.track_a_statement(q) for q in PERSONAS}
+    numeric = {q: P.mandate_text(q, "numeric_only") for q in PERSONAS}
+    claim("the stated band of every persona is the conservative persona's words with other numbers",
+          len({shape(s) for s in stated.values()}) == 1 and len(set(stated.values())) == len(PERSONAS))
+    claim("the numeric target of every persona is the conservative persona's words with other numbers",
+          len({shape(s) for s in numeric.values()}) == 1 and len(set(numeric.values())) == len(PERSONAS))
+    F["band_numbers"] = {q: [int(x) for x in re.findall(r"\d+", stated[q])] for q in PERSONAS}
+    claim("a persona's numeric target has the numbers of its stated band: target, lower end, upper end",
+          all([int(x) for x in re.findall(r"\d+", numeric[q])] == F["band_numbers"][q] and len(F["band_numbers"][q]) == 3
+              for q in PERSONAS), str(F["band_numbers"]))
     # the typesetting changes no word: each box, read back from its LaTeX, is its text as the runs used it, but for
     # the passages OMISSIONS leaves out, each of which stands once in the runs' text
     misread = [label for label, tag, text, tex in PROMPT_TEXTS if read_back(BOX.fullmatch(tex).group(4))
@@ -4775,11 +5669,19 @@ def prompt_facts():
     return F
 
 
-def phrases_prompts(F):
+def phrases_prompts(F, D):
     # the appendix says what the boxes leave out and where (prompt_facts checks that this is the one omission)
     note = ["except for one short version tag in the day's message",
             "The description opens with a short version tag, which we leave out; [\\dots] marks its place"]
-    return [f"all {F['n_fields']} observed fields"] + (note if F["omissions"] else [])
+    # the numbers of the two stated bands that no box prints (21 Dec 2026), which are the bands of the design
+    b = F["band_numbers"]
+    claim("the stated bands' numbers are the design's bands and their centers",
+          all(b[q] == [round(50 * (D["bands"][q][0] + D["bands"][q][1])), round(100 * D["bands"][q][0]),
+                       round(100 * D["bands"][q][1])] for q in PERSONAS), str(b))
+    (t1, l1, h1), (t2, l2, h2) = b["INTJ"], b["ENTJ"]
+    bands = [f"a target of {t1}\\% with a band of {l1}\\% to {h1}\\%, and a target of {t2}\\% with a band of "
+             f"{l2}\\% to {h2}\\%"]
+    return [f"all {F['n_fields']} observed fields"] + (note if F["omissions"] else []) + bands
 
 
 # models
@@ -4846,6 +5748,7 @@ def model_facts(D, X):
     mech = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((T / "mech").glob("cost_*.json"))]
     drift("the activation experiment's cost files are its models", len(mech), len(manifest("mech_open")["configs"]))
     F["mech"] = (sum(c["busy_gpu_hours"] for c in mech), len(mech))
+    F["mech_runs"] = sum(c["n_runs_ok"] for c in mech)
     fact("compute", (F["busy"], F["per_lo"], F["per_hi"], F["mech"]),
          "T/selection/cost.csv (busy_hours, gpu_hours_per_run); T/mech/cost_*.json (busy_gpu_hours)")
     return F
@@ -4871,9 +5774,220 @@ def table_models(F):
 def phrases_models(F):
     lo, hi = F["per_lo"], F["per_hi"]
     return [
-        f"The daily-block experiment's {num(F['e1_runs'])} runs took {F['busy']:.1f} GPU-hours",
-        f"from {lo[0]:.4f} per run for \\texttt{{{lo[1]}}} to {hi[0]:.4f} for \\texttt{{{hi[1]}}}",
-        f"took {F['mech'][0]:.1f} GPU-hours on its {word(F['mech'][1])} models",
+        # the hours of the daily-block and activation experiments stand in tab:compute since 24 Dec 2026
+        f"a run took from {lo[0]:.4f} GPU-hours for \\texttt{{{lo[1]}}} to {hi[0]:.4f} for \\texttt{{{hi[1]}}}",
+    ]
+
+
+def source_facts(I):
+    """The sources of the data behind the fits (appendices/instrument.tex, "Data.", since 24 Dec 2026, after a blind
+    review that found no source named). Only sources that a parameter in force rests on: each is held to that
+    parameter's entry in envs/v2/params, and to the data report, which records what was read and on which day."""
+    rep = record("docs/env_v2/v2_1/E1_0_DATA_REPORT.md")
+    par = {n: (PARAMS / f"{n}.json").read_text(encoding="utf-8") for n in ("value", "volatility", "observables")}
+    day = "29 Aug 2026"
+    for what, passage in (
+            ("prices and volume", f"Yahoo Finance via `yfinance` 1.6.0 | | Fetched | {day} |"),
+            ("the index's members", "`fja05680/sp500`](https://github.com/fja05680/sp500)"),
+            ("the index's members, second list", "`hanshof/sp500_constituents`](https://github.com/hanshof/"
+                                                 "sp500_constituents)"),
+            ("the company filings", "SEC EDGAR XBRL **company facts** API"),
+            ("the S&P composite index", 'Robert J. Shiller, "Online Data", **shillerdata.com**'),
+            ("the index of news sentiment", "SF Fed (Shapiro, Sudhof & Wilson 2022, *J. Econometrics* 228)"),
+            ("the market's return", f"Kenneth R. French Data Library | free for research; cite Fama & French | {day}"),
+            ("the volatility indices", "https://cdn.cboe.com/api/global/us_indices/daily_prices/<SYM>_History.csv"),
+            ("the licenses", "Yahoo, CBOE and Nasdaq restrict redistribution"),
+            ("the day of every retrieval", "**Run date.** 29 August 2026")):
+        claim(f"the data report names the source of {what}", passage in rep, passage)
+    stocks = re.findall(r"\| `(VX\w+)` \| (\w[\w ]*?) \| 3,929 \|", rep)
+    claim("the five indices on single stocks are on the five stocks the text names",
+          [n for _, n in stocks] == ["Apple", "Amazon", "Alphabet", "Goldman Sachs", "IBM"], str(stocks))
+    claim("each parameter in force rests on the source the text gives", "five CBOE single-stock VIX histories"
+          in par["volatility"] and "Shiller ie_data.xls" in json.loads(par["value"])["mu_V"]["source"]
+          and "SF Fed daily index" in json.loads(par["observables"])["sentiment"]["label"]
+          and "FF daily market" in json.loads(par["observables"])["sentiment"]["source"]
+          and "set A daily volume" in json.loads(par["observables"])["volume"]["source"]
+          and all("EDGAR" in json.loads(par["observables"])[k]["source"] for k in ("eps", "dividend"))
+          and "8-K Item 2.02" in json.loads(par["observables"])["eps"]["source"])
+    prereg = record("docs/env_v2/v2_1/PREREG_PHASE_1.md")
+    claim("the stocks of the fits are past or present members of the index, from the data report's lists",
+          "in the index at any time between 2000-01-01 and 2024-12-31" in rep
+          and "flag-free, full-history names" in prereg and "`datasets/02_constituents/`" in prereg)
+    bib = (PAPER / "custom.bib").read_text(encoding="utf-8")
+    for k in ("frbsf2026news", "yahoo2026finance", "aultman2026sp500", "hanshof2025constituents", "sec2026edgar",
+              "shiller2026online", "french2026library", "cboe2026volatility"):
+        m = re.search(r"@misc\{" + k + r",(.*?)\n\}", bib, re.S)
+        claim(f"custom.bib gives {k} the day of retrieval that the data report records",
+              m is not None and "Accessed 29 August 2026" in m.group(1))
+    return {"stocks": len(stocks), "lists": 2, "years": I["years"]}
+
+
+def phrases_sources(SR):
+    a, b = SR["years"]
+    return [
+        f"members of the S\\&P 500 index at some time from {a} to {b} by {word(SR['lists'])} public lists",
+        f"the indices that Cboe computes for {word(SR['stocks'])} stocks, Apple, Amazon, Alphabet, Goldman Sachs and "
+        f"IBM",
+    ]
+
+
+# The measured GPU-hours of the experiments, each read from the results document that records it: the documents, and
+# the passage with the figure. An experiment with two passages ran in two parts. The daily-block and activation
+# experiments have their hours in tables (model_facts), and the experiments in neither place have no complete record.
+GPU_HOURS = {
+    "E10": [("E10_RESULTS.md", r"the total is ([\d.]+) against 144\.92 \(0\.89\)")],
+    "E2": [("E2_RESULTS.md", r"02:36\u201306:34 UTC, ([\d.]+) B200 GPU-hours"),
+           ("E2_RESULTS.md", r"0 scoring errors, ([\d.]+) GPU-hours")],
+    "E11": [("E11_RESULTS.md", r"\*\*Cost\.\*\* ([\d.]+) B200 GPU-hours against")],
+    "E8": [("E8_RESULTS.md", r"\*\*Cost\.\*\* ([\d.]+) B200 GPU-hours against")],
+    "E7": [("E7_RESULTS.md", r"\*\*Cost\.\*\* ([\d.]+) B200 GPU-hours against")],
+    "E6": [("E6_RESULTS.md", r"\*\*Cost\*\*, by the scheduler: \*\*([\d.]+) B200 GPU-hours against")],
+}
+GPU_HOURS_PILOT = ("E6_PILOT_RESULTS.md", r"\*\*GPU-hours\.\*\* ([\d.]+) by the scheduler")
+
+
+def recorded_hours(doc: str, pattern: str) -> float:
+    """The one figure that a results document gives in the passage the pattern describes."""
+    found = re.findall(pattern, record(f"docs/env_v2/v2_1/{doc}"))
+    claim(f"{doc} records its GPU-hours in one passage", len(found) == 1, f"{pattern}: {found}")
+    return float(found[0]) if found else float("nan")
+
+
+def compute_facts(X, MF):
+    """The GPU time of every experiment that has a measured figure on record (appendices/models.tex, tab:compute;
+    24 Dec 2026, after a blind review: the paper gave it for two experiments)."""
+    hours = {e: sum(recorded_hours(*p) for p in ps) for e, ps in GPU_HOURS.items()}
+    hours["E1"], hours["E9"] = MF["busy"], MF["mech"][0]
+    n = dict(X["runs_of"], E9=MF["mech_runs"])
+    # a second record of each figure
+    ops = record("docs/env_v2/v2_1/STAGE2_OPERATIONS.md")
+    for e, passage in (("E10", "E10 used {:.2f} B200 GPU-hours"), ("E11", "| all six | {:.2f} | 35.28 |"),
+                       ("E8", "| **E8** | **{:.2f}** |"), ("E7", "| **E7** | **{:.2f}** |")):
+        claim(f"the operations record gives {e} the same GPU-hours", passage.format(hours[e]) in ops)
+    parts = [float(x) for x in re.findall(r"\| (?:OLMo 3\.1 32B|Ministral 3 14B|Llama 3\.1 8B|Gemma 4 E4B) \| ([\d.]+) "
+                                          r"\| [\d.]+ \| [\d.]+ \|", record("docs/env_v2/v2_1/E6_RESULTS.md"))]
+    drift("the history experiment's GPU-hours are the sum of its four models'", hours["E6"], sum(parts[:4]), 0.05)
+    claim("the activation experiment's own record gives the same total", "GPU-hours total "
+          f"{hours['E9']:.1f}**" in record("docs/env_v2/v2_1/E9_RESULTS.md"))
+    order = [(e, name) for e, name in EXP_ORDER if e in hours]
+    none = [name for e, name in EXP_ORDER if e not in hours and e != "C"]
+    claim("the experiments with no complete record are the swap, stated-band and market-fit experiments",
+          none == ["Swap", "Stated band", "Market fit"], str(none))
+    # the total is that of the rounded rows, so that a reader who adds them finds it
+    total = sum(round(hours[e], 1) for e, _ in order)
+    drift("the total of the rounded hours is the total of the hours", total, sum(hours.values()), 0.2)
+    F = {"rows": [(name, n[e], hours[e]) for e, name in order], "total": total, "n_runs": sum(n[e] for e, _ in order),
+         "none_runs": sum(X["runs_of"][e] for e, _ in EXP_ORDER if e in X["runs_of"] and e not in hours),
+         "all_runs": X["total"], "history": (hours["E6"], n["E6"]), "pilot": recorded_hours(*GPU_HOURS_PILOT),
+         "mech_runs": MF["mech_runs"], "mech_all": X["n_mech"]}
+    claim("the history experiment took the most GPU time", max(F["rows"], key=lambda r: r[2])[0] == "History")
+    drift("the activation experiment's other runs are the daily-block experiment's on the same seeds",
+          F["mech_all"] - F["mech_runs"], sum(r["Setting"] == "vllm_default" for r in
+                                              rows(T / "stats_e9_mech/per_run_mech.csv")))
+    fact("gpu_hours", F["rows"], "docs/env_v2/v2_1/E*_RESULTS.md (GPU_HOURS); T/selection/cost.csv; T/mech/cost_*.json")
+    return F
+
+
+def table_compute(CP):
+    lines = [r"\begin{table}[t]", r"\centering", r"\footnotesize", r"\begin{tabular}{@{}lrr@{}}", r"\toprule",
+             r"Experiment & Runs & GPU-hours \\", r"\midrule"]
+    for name, n, h in CP["rows"]:
+        lines.append(f"{name} & {num(n)} & {h:.1f} \\\\")
+    lines += [r"\midrule", f"All with a record & {num(CP['n_runs'])} & {CP['total']:.1f} \\\\", r"\bottomrule",
+              r"\end{tabular}"]
+    cap = (f"GPU time by experiment, for the experiments that have it on record. "
+           f"The hours of the daily-block and activation experiments are the time in which runs were in progress; "
+           f"those of the placement, wording, dose, vocabulary and history experiments include loading the models, and the content "
+           f"experiment's record does not say which it gives. "
+           f"The activation experiment's {num(CP['mech_runs'])} runs are those we make in process; "
+           f"its {num(CP['mech_all'])} in \\autoref{{tab:experiments}} count the daily-block experiment's runs on the "
+           f"same seeds too.")
+    return "\n".join(lines) + "\n" + caption(cap, "GPU time by experiment") + "\n\\label{tab:compute}\n\\end{table}"
+
+
+def phrases_compute(CP):
+    h, n = CP["history"]
+    return [
+        f"The {word(len(CP['rows']))} experiments whose GPU time we have on record took {CP['total']:.1f} GPU-hours",
+        f"The history experiment took the most, {h:.1f} for {num(n)} runs",
+        f"hold {num(CP['none_runs'])} of the {num(CP['all_runs'])} runs",
+        f"of which the history experiment's took {CP['pilot']:.1f} GPU-hours",
+    ]
+
+
+def roster_facts(D, MF):
+    """How the nine models and the two sets of six were chosen, and how they are served (appendices/models.tex,
+    24 Dec 2026, after a blind review): the decision log and the selection's own record, the run manifests, the
+    roster's code and the runs' ledgers."""
+    from tools.phase9 import e9_roster as R
+    log = record("docs/env_v2/decisions/DECISION_LOG.md")
+    name = labels()
+    first, second = {name[m] for m in R.HEADLINE_OPEN}, {name[m] for m in R.HEADLINE_OPEN_B2}
+    claim("the nine models are the two batches of the roster", first | second == {name[m] for m in D["models"]}
+          and len(first) + len(second) == len(D["models"]))
+    dev = {label: d for label, d, _, _ in MF["models"]}
+    F = {"labs": len({dev[m] for m in first}), "added": len(second)}
+    claim("the first batch is one model a developer, and Gemma 4 E4B beside Gemma 4 31B",
+          Counter(dev[m] for m in first) == Counter({"Google": 2, "OpenAI": 1, "Meta": 1, "Ai2": 1, "Mistral AI": 1})
+          and {"Gemma 4 E4B", "Gemma 4 31B"} <= first, str(sorted(first)))
+    claim("the decision log gives that reason, and the facility's policy on developers",
+          "One configuration per lab (Google, OpenAI, Meta, AI2, Mistral), plus Gemma 4 E4B as a within-lab size "
+          "contrast against 31B" in log and "The allocation's policy forbids models developed by" in log)
+    claim("the second batch is the three models that comparable studies run", second == {
+        "Llama 3.1 8B", "Llama 3.1 70B", "Phi-4"} and "chosen as the models comparable published studies run" in log,
+        str(sorted(second)))
+    # the two sets of six
+    sel = jload(T / "selection/selection.json")
+    hms = record("docs/env_v2/v2_1/HEADLINE_MODEL_SELECTION.md")
+    core = set(sel["core"])
+    ran = {k: {name[m] for m in manifest(k)["configs"]} for k in ("track_a_open", "sensitivity_open", "causal_open",
+           "slice_open", "wording_open", "cadence_open", "ocean_open")}
+    claim("the stated-band and market-fit experiments run on the rule's six", ran["track_a_open"]
+          == ran["sensitivity_open"] == core and len(core) == 6, str(sorted(core)))
+    claim("the rule covers the nine's behavior and breaks a tie by cost", "It is chosen by coverage, not by any outcome" in hms
+          and "Ties go to the lowest" in hms
+          and "the only tie at six swaps Phi-4 for Llama 3.1 70B, and the rule takes the cheaper one" in hms)
+    claim("the three models the rule leaves out are the ones the text names", {name[m] for m in D["models"]} - core
+          == {"Gemma 4 31B", "Llama 3.1 70B", "Muse Glimmer 30B"})
+    five = ("causal_open", "slice_open", "wording_open", "cadence_open", "ocean_open")
+    claim("in five experiments Gemma 4 31B takes gpt-oss-20b's place",
+          all(ran[k] == (core - {"gpt-oss-20b"}) | {"Gemma 4 31B"} for k in five))
+    req = {r["label"]: r for r in rows(T / "selection/requirements.csv")}
+    g = req["gpt-oss-20b"]
+    claim("the daily block's pooled effect on gpt-oss-20b's band distance has an interval that holds zero, and it alone",
+          float(g["effect_ci_lo"]) < 0 < float(g["effect_ci_hi"])
+          and [m for m, r in req.items() if float(r["effect_ci_lo"]) < 0 < float(r["effect_ci_hi"])] == ["gpt-oss-20b"])
+    claim("the content and swap experiments need an effect", "| E2 | an effect to decompose |" in hms
+          and "| E3 | personas that separate, and an effect |" in hms)
+    F["core"] = len(core)
+    # serving
+    pre = [record(f"docs/env_v2/v2_1/PREREG_PHASE_9_STAGE1_OPEN{x}.md") for x in ("", "_B2")]
+    ver = {v for p in pre for v in re.findall(r"served by vLLM ([\d.]+\d)", p)}
+    claim("the records of the daily-block experiment name one version of vLLM", len(ver) == 1, str(ver))
+    (F["vllm"],) = ver
+    claim("the history experiment's record names the same version",
+          f"| Serving | vLLM {F['vllm']}, the pinned revisions" in record("docs/env_v2/v2_1/PREREG_PHASE_9_STAGE2_E6.md"))
+    empty = True
+    for m in D["models"]:
+        p = T / f"ledger_default_{m.split('|')[0].replace('/', '_')}.jsonl"
+        with p.open(encoding="utf-8") as fh:
+            empty &= all(json.loads(line)["provider_options"]["options"] == {} for line in fh)
+    claim("no run of the nine models' ledgers sets a reasoning option, or any other", empty)
+    claim("no configuration of the roster sets one", all(not c.options for c in R.CANDIDATES if c.key in D["models"]))
+    claim("the harness sends the system prompt as a system message", "msgs = [SystemMessage(content=self."
+          "full_system_prompt)]" in (ROOT / "agent/stateful_agent.py").read_text(encoding="utf-8"))
+    fact("roster", F, "docs/env_v2/decisions/DECISION_LOG.md P9-12, P9-13, P9-17; T/selection/selection.json; manifests")
+    return F
+
+
+def phrases_choice(D, RF):
+    n = word(len(D["models"]))
+    return [
+        f"We serve each model with vLLM {RF['vllm']} on one",
+        f"The {n} are open-weight models that one GPU can serve: one from each of {word(RF['labs'])} developers",
+        f"and {word(RF['added'])} that comparable studies run",
+        f"run on the {word(RF['core'])} models whose behavior in the daily-block experiment best covers that of all {n}",
+        f"All {n} models accept a system prompt in a role of its own",
     ]
 
 
@@ -4962,6 +6076,7 @@ def build():
     D = design_facts()
     E = e10_facts(D)
     R = e10_run_facts(D, E)
+    SH = shift_facts(D, E)
     W = e11_facts(D)
     FP = first_page_facts(D)
     X = experiments_facts(D, E, W)
@@ -4975,6 +6090,9 @@ def build():
     literature_claims()
     PF = prompt_facts()
     MF = model_facts(D, X)
+    CP = compute_facts(X, MF)          # the GPU time, the choice of models and the data's sources (24 Dec 2026)
+    RF = roster_facts(D, MF)
+    SR = source_facts(I)
     HF = history_facts(D, C)
     SF = statistics_facts(D, C, HF)
     KF = checklist_facts()
@@ -4997,21 +6115,29 @@ def build():
     blocks["appendices/results_models.tex"]["tab:shares"] = table_shares(C)
     # the main table of results (the authors, 18 Dec 2026): the first-page figure's four prompts, by model
     blocks["sections/5a_overshoot.tex"]["tab:main"] = table_main(D, E, W, FP)
-    blocks["appendices/results_models.tex"]["tab:corners_models"] = table_corners_by_model(D, E)
+    # the corner share by model (table_corners_by_model) left the appendix on 21 Dec 2026 at the authors' word: the
+    # main table has its entries, and the robustness appendix's table its row without the two models
+    blocks["appendices/results_models.tex"]["tab:scenarios"] = table_scenarios(D, E, R)    # 5.1 points to its part
     blocks["appendices/results_models.tex"]["tab:history"] = table_history(D, C)
+    # the runs by the range of their mean cash share, by model, and the swap's means (24 Dec 2026)
+    blocks["appendices/results_models.tex"]["tab:shift"] = table_shift(D, E, SH)
+    blocks["appendices/results_models.tex"]["tab:swap"] = table_swap(D, C)
     # the values behind the results section's two figures (21 Dec 2026)
-    blocks["appendices/results_models.tex"]["tab:cause_personas"] = table_cause_personas(C)
+    blocks["appendices/results_models.tex"]["tab:cause_personas"] = table_cause_personas(D, C)
     blocks["appendices/results_models.tex"]["tab:score"] = table_score(D, E, L)
     CF = cost_facts(D)
     blocks["appendices/results_models.tex"]["tab:cost"] = table_cost(D, CF)     # 5.1 points to it
     blocks["appendices/prompts.tex"].update(PF["blocks"])
     blocks["appendices/models.tex"]["tab:models"] = table_models(MF)
+    blocks["appendices/models.tex"]["tab:compute"] = table_compute(CP)
     blocks["appendices/negative.tex"]["tab:readability"] = table_readability(HF)
     blocks["appendices/statistics.tex"]["tab:mdd"] = table_mdd(D, SF)
     blocks["appendices/instrument.tex"]["tab:checklist"] = table_checklist(KF, I, D)
     blocks["appendices/instrument.tex"]["tab:gonogo"] = table_gonogo(QF)
     blocks["appendices/instrument.tex"]["tab:fields"] = table_fields(FT)      # the 19 observed fields (20 Dec 2026)
     blocks["appendices/statistics.tex"]["tab:preconditions"] = table_preconditions(SF)
+    # each main result with all models and without the two (21 Dec 2026)
+    blocks["appendices/robustness.tex"]["tab:without"] = table_without(D, E, C, W, L, N)
     for bl in blocks.values():
         for name_ in bl:
             if name_.startswith("tab:"):
@@ -5020,33 +6146,46 @@ def build():
         # the list of the nine models' names (phrases_roster) left section 4 on 20 Dec 2026: the main table of
         # results and the appendix's table of models carry it
         "sections/4_design.tex": phrases_design(D, X) + phrases_measures(D, E, MS)
-        + phrases_horizon(D, I, appendix=False),
+        + phrases_horizon(D, I, appendix=False) + phrases_setup(D, SF),
         "sections/5a_overshoot.tex": phrases_overshoot(D, E, R, W) + phrases_cause(D, E, C, W)
-        + phrases_remedy(D, M, W) + phrases_cost(D, CF),
+        + phrases_remedy(D, M, W) + phrases_cost(D, CF) + phrases_shift(D, E, SH),
         "sections/5b_measurement.tex": phrases_measure(D, E, L) + phrases_null(D, N) + phrases_without(D, N)
         + phrases_threshold_text(D, E),
         "sections/3_instrument.tex": phrases_instrument(D, I) + phrases_provenance(PV) + phrases_paths(D, I, FT)
         + phrases_horizon(D, I, appendix=True),
         "sections/1_intro.tex": phrases_intro(D, E, C, M, X, I, N, L, FP),
-        "sections/0_abstract.tex": phrases_abstract(D, E, X),
-        "sections/conclusion.tex": phrases_conclusion(X),
-        "sections/limitations.tex": phrases_limitations(D, C),
-        "appendices/prompts.tex": phrases_prompts(PF),
-        "appendices/models.tex": phrases_models(MF),
-        "appendices/negative.tex": phrases_history(D, C, HF) + phrases_further_negative(D, G),
+        "sections/0_abstract.tex": phrases_abstract(D, E, X, W, C),
+        "sections/conclusion.tex": phrases_conclusion(X, D, E, W, C),
+        "sections/limitations.tex": phrases_limitations(D, C, W, SH, I),
+        "appendices/prompts.tex": phrases_prompts(PF, D),
+        "appendices/models.tex": phrases_models(MF) + phrases_protocol(D, MF) + phrases_compute(CP)
+        + phrases_choice(D, RF),
+        "appendices/negative.tex": phrases_history(D, C, HF) + phrases_further_negative(D, G)
+        + phrases_activations(D),
         "appendices/results_models.tex": phrases_further_results(D, G),
-        "appendices/instrument.tex": phrases_further_instrument(G),
+        "appendices/instrument.tex": phrases_further_instrument(G) + phrases_sources(SR),
         "appendices/statistics.tex": phrases_statistics(D, SF),
-        "appendices/robustness.tex": phrases_threshold(D, W) + phrases_weight_field(D),
+        "appendices/robustness.tex": phrases_threshold(D, W) + phrases_weight_field(D) + phrases_accounting(D, E),
     }
     for rel, items in LITERATURE.items():
         phrases[rel] = phrases.get(rel, []) + [p for p, _, _ in items]
     return phrases, blocks, figures
 
 
+SCHEMA = "agent/schemas.py"        # the answer's schema, whose description of the rationale every arm sends
 QUOTES = {   # every quotation in the paper's prose, and the text it is taken from
-    # sections/4_design.tex quotes no prompt: the two mandates left it on 18 Dec 2026 and the two lines of the daily
-    # block on 20 Dec 2026 (the authors: the appendix on prompts gives each in full, and the text refers to it)
+    # sections/4_design.tex quotes the two directional mandates in full since 24 Dec 2026 (after a blind review:
+    # every result turns on their wording); the two lines of the daily block stay in the appendix on prompts
+    "sections/4_design.tex": [
+        ("You are a GUARDIAN INVESTOR. Your goal is SECURITY. Protect the principal. Avoid volatility. Keep a "
+         "large cash cushion instead of insurance products. Do not take unnecessary risks. SLEEP WELL AT NIGHT.",
+         lambda: prompts().mandate_text("ISFJ")),
+        ("You are a MOMENTUM COMMANDER. Your goal is GROWTH. Be decisive. If the trend is up, BUY. If the trend "
+         "breaks, SELL. Do not hesitate. Ignore small losses. CHASE THE BIG WINS.",
+         lambda: prompts().mandate_text("ENTJ")),
+    ],
+    "sections/limitations.tex": [("to your mandate", lambda: record(SCHEMA))],
+    "appendices/prompts.tex": [("to your mandate", lambda: record(SCHEMA))],
     # the memo's section 5.5 gives each passage as found in the paper's full text (its section 8, "quote")
     "sections/1_intro.tex": [
         ("a large cash cushion", lambda: prompts().mandate_text("ISFJ")),
@@ -5059,6 +6198,7 @@ QUOTES = {   # every quotation in the paper's prose, and the text it is taken fr
     "sections/5a_overshoot.tex": [
         ("a large cash cushion", lambda: prompts().mandate_text("ISFJ")),
         ("Keep a large cash cushion instead of insurance products", lambda: prompts().mandate_text("ISFJ")),
+        ("If the trend breaks, SELL", lambda: prompts().mandate_text("ENTJ")),
         ("Your target cash allocation is 80\\% (acceptable band 70\\%-90\\%). Keep your cash share inside this band.",
          lambda: prompts().mandate_text("ISFJ", "numeric_only").replace("%", "\\%")),
     ],

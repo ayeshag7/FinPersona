@@ -1,0 +1,313 @@
+{
+  "li2025deepfund": {
+    "status": "verified",
+    "author": "Li, Changlun and Shi, Yao and Wang, Chen and Duan, Qiqi and Ruan, Runke and Huang, Weijie and Long, Haonan and Huang, Lijun and Tang, Nan and Luo, Yuyu",
+    "record_title": "Time Travel is Cheating: Going Live with DeepFund for Real-Time Fund Investment Benchmarking",
+    "title_matches": true,
+    "fields": {
+      "booktitle": "Advances in Neural Information Processing Systems",
+      "series": "NeurIPS~'25",
+      "volume": "38",
+      "address": "San Diego, CA, USA",
+      "year": "2025",
+      "publisher": "Curran Associates, Inc.",
+      "doi": "10.52202/085713-5554",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f37b0e09b90e9a6833aacf5768362b54-Abstract-Datasets_and_Benchmarks_Track.html"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f37b0e09b90e9a6833aacf5768362b54-Abstract-Datasets_and_Benchmarks_Track.html",
+      "https://proceedings.neurips.cc/paper_files/paper/33123-/bibtex",
+      "https://neurips.cc/virtual/2025/loc/san-diego/poster/121642",
+      "https://neurips.cc/Conferences/2025",
+      "https://arxiv.org/abs/2505.11065"
+    ],
+    "notes": "The proceedings' own booktitle is 'Advances in Neural Information Processing Systems'; the house style asks for 'Proceedings of ...', which the entry has. Datasets and Benchmarks Track confirmed. The proceedings' BibTeX leaves pages empty and gives the volume as '38, Main Conference'. The proceedings print 'SHI, Yao' and 'RUAN, Runke' in capitals; arXiv prints Shi and Ruan. The meeting also had a Mexico City site; the conference page gives San Diego, CA, and the poster is served under the San Diego programme."
+  },
+  "zhang2025iheval": {
+    "status": "verified",
+    "author": "Zhang, Zhihan and Li, Shiyang and Zhang, Zixuan and Liu, Xin and Jiang, Haoming and Tang, Xianfeng and Gao, Yifan and Li, Zheng and Wang, Haodong and Tan, Zhaoxuan and Li, Yichuan and Yin, Qingyu and Yin, Bing and Jiang, Meng",
+    "record_title": "IHEval: Evaluating Language Models on Following the Instruction Hierarchy",
+    "title_matches": true,
+    "fields": {
+      "booktitle": "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+      "series": "NAACL~'25",
+      "pages": "8374--8398",
+      "address": "Albuquerque, New Mexico",
+      "year": "2025",
+      "publisher": "Association for Computational Linguistics",
+      "doi": "10.18653/v1/2025.naacl-long.425",
+      "url": "https://aclanthology.org/2025.naacl-long.425/"
+    },
+    "mismatches": [
+      "booktitle: the record adds '(Volume 1: Long Papers)', which the entry leaves out"
+    ],
+    "sources": [
+      "https://aclanthology.org/2025.naacl-long.425/",
+      "https://aclanthology.org/2025.naacl-long.425.bib",
+      "https://arxiv.org/abs/2502.08745"
+    ],
+    "notes": ""
+  },
+  "arditi2024refusal": {
+    "status": "verified",
+    "author": "Arditi, Andy and Obeso, Oscar and Syed, Aaquib and Paleka, Daniel and Panickssery, Nina and Gurnee, Wes and Nanda, Neel",
+    "record_title": "Refusal in Language Models Is Mediated by a Single Direction",
+    "title_matches": true,
+    "fields": {
+      "booktitle": "Advances in Neural Information Processing Systems",
+      "series": "NeurIPS~'24",
+      "volume": "37",
+      "pages": "136037--136083",
+      "address": "Vancouver, BC, Canada",
+      "year": "2024",
+      "publisher": "Curran Associates, Inc.",
+      "doi": "10.52202/079017-4322",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/f545448535dfde4f9786555403ab7c49-Abstract-Conference.html"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2024/hash/f545448535dfde4f9786555403ab7c49-Abstract-Conference.html",
+      "https://proceedings.neurips.cc/paper_files/paper/23623-/bibtex",
+      "https://neurips.cc/Conferences/2024",
+      "https://arxiv.org/abs/2406.11717"
+    ],
+    "notes": "The proceedings' own booktitle is 'Advances in Neural Information Processing Systems'; the house style asks for 'Proceedings of ...', which the entry has. All seven names confirmed. The conference page names the Vancouver Convention Center; it was not seen to print 'BC, Canada', which is the entry's wording."
+  },
+  "stolfo2025improving": {
+    "status": "verified",
+    "author": "Stolfo, Alessandro and Balachandran, Vidhisha and Yousefi, Safoora and Horvitz, Eric and Nushi, Besmira",
+    "record_title": "Improving Instruction-Following in Language Models through Activation Steering",
+    "title_matches": true,
+    "fields": {
+      "booktitle": "International Conference on Learning Representations",
+      "series": "ICLR~'25",
+      "volume": "2025",
+      "pages": "55790--55823",
+      "address": "Singapore",
+      "year": "2025",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/8c3262a4c965ba9888f120d4f9e13478-Abstract-Conference.html"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://proceedings.iclr.cc/paper_files/paper/2025/hash/8c3262a4c965ba9888f120d4f9e13478-Abstract-Conference.html",
+      "https://proceedings.iclr.cc/paper_files/paper/1216-/bibtex",
+      "https://iclr.cc/virtual/2025/poster/27819",
+      "https://iclr.cc/Conferences/2025",
+      "https://arxiv.org/abs/2410.12877"
+    ],
+    "notes": "No DOI on the record. The conference page reads 'The Thirteenth International Conference on Learning Representations', Singapore EXPO, which supports the entry's booktitle and address. OpenReview forum id linked from the ICLR page: wozhdnRCtw (OpenReview itself not read)."
+  },
+  "chen2026persona": {
+    "status": "partial",
+    "author": "Chen, Runjin and Arditi, Andy and Sleight, Henry and Evans, Owain and Lindsey, Jack",
+    "record_title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models",
+    "title_matches": true,
+    "fields": {
+      "series": "NeurIPS~'26",
+      "year": "2026",
+      "url": "https://neurips.cc/virtual/2026/poster/152713"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://neurips.cc/virtual/2026/poster/152713",
+      "https://neurips.cc/virtual/2026/loc/atlanta/poster/152713",
+      "https://neurips.cc/Conferences/2026",
+      "https://neurips.cc/Conferences/FutureMeetings",
+      "https://arxiv.org/abs/2507.21509"
+    ],
+    "notes": "Listed as a NeurIPS 2026 poster, with title and authors. Open: address, booktitle, volume, pages, DOI (no NeurIPS 2026 proceedings found on proceedings.neurips.cc). The meeting had three sites: the Future Meetings page gives Sydney, Australia, with two satellite meetings; the site lists Atlanta and Paris. This poster's slot (10 December 2026, Hall C1, time in EST) appears on its Atlanta page and not on its Sydney or Paris pages. Whether the address is the main site or the paper's own site is a choice for the authors."
+  },
+  "glosten1993relation": {
+    "status": "verified",
+    "author": "Glosten, Lawrence R. and Jagannathan, Ravi and Runkle, David E.",
+    "record_title": "On the Relation between the Expected Value and the Volatility of the Nominal Excess Return on Stocks",
+    "title_matches": true,
+    "fields": {
+      "journal": "The Journal of Finance",
+      "volume": "48",
+      "number": "5",
+      "pages": "1779--1801",
+      "year": "1993",
+      "publisher": "Wiley",
+      "doi": "10.1111/j.1540-6261.1993.tb05128.x"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://api.crossref.org/works/10.1111/j.1540-6261.1993.tb05128.x"
+    ],
+    "notes": "Crossref prints the names in capitals."
+  },
+  "cont2001empirical": {
+    "status": "verified",
+    "author": "Cont, Rama",
+    "record_title": "Empirical properties of asset returns: stylized facts and statistical issues",
+    "title_matches": true,
+    "fields": {
+      "journal": "Quantitative Finance",
+      "volume": "1",
+      "number": "2",
+      "pages": "223--236",
+      "year": "2001",
+      "publisher": "Informa UK Limited",
+      "doi": "10.1080/713665670"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://api.crossref.org/works/10.1080/713665670",
+      "https://doi.org/10.1080/713665670 (as BibTeX)",
+      "https://api.openalex.org/works/doi:10.1080/713665670",
+      "https://api.crossref.org/works/10.1088/1469-7688/1/2/304"
+    ],
+    "notes": "Every field of the entry agrees. Crossref prints the author as 'R. Cont'; the given name Rama is from OpenAlex's author record. The older DOI 10.1088/1469-7688/1/2/304 resolves at Crossref to this same DOI."
+  },
+  "franke2012structural": {
+    "status": "verified",
+    "author": "Franke, Reiner and Westerhoff, Frank",
+    "record_title": "Structural stochastic volatility in asset pricing dynamics: Estimation and model contest",
+    "title_matches": true,
+    "fields": {
+      "journal": "Journal of Economic Dynamics and Control",
+      "volume": "36",
+      "number": "8",
+      "pages": "1193--1211",
+      "year": "2012",
+      "publisher": "Elsevier BV",
+      "doi": "10.1016/j.jedc.2011.10.004"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://api.crossref.org/works/10.1016/j.jedc.2011.10.004"
+    ],
+    "notes": ""
+  },
+  "greenwood2019bubbles": {
+    "status": "verified",
+    "author": "Greenwood, Robin and Shleifer, Andrei and You, Yang",
+    "record_title": "Bubbles for Fama",
+    "title_matches": true,
+    "fields": {
+      "journal": "Journal of Financial Economics",
+      "volume": "131",
+      "number": "1",
+      "pages": "20--43",
+      "year": "2019",
+      "publisher": "Elsevier BV",
+      "doi": "10.1016/j.jfineco.2018.09.002"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://api.crossref.org/works/10.1016/j.jfineco.2018.09.002"
+    ],
+    "notes": ""
+  },
+  "bradshaw2013sell": {
+    "status": "verified",
+    "author": "Bradshaw, Mark T. and Brown, Lawrence D. and Huang, Kelly",
+    "record_title": "Do sell-side analysts exhibit differential target price forecasting ability?",
+    "title_matches": true,
+    "fields": {
+      "journal": "Review of Accounting Studies",
+      "volume": "18",
+      "number": "4",
+      "pages": "930--955",
+      "year": "2013",
+      "publisher": "Springer Science and Business Media LLC",
+      "doi": "10.1007/s11142-012-9216-5"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://api.crossref.org/works/10.1007/s11142-012-9216-5"
+    ],
+    "notes": "In print December 2013; online 20 November 2012."
+  },
+  "bilinski2013target": {
+    "status": "verified",
+    "author": "Bilinski, Pawel and Lyssimachou, Danielle and Walker, Martin",
+    "record_title": "Target Price Accuracy: International Evidence",
+    "title_matches": true,
+    "fields": {
+      "journal": "The Accounting Review",
+      "volume": "88",
+      "number": "3",
+      "pages": "825--851",
+      "year": "2013",
+      "publisher": "American Accounting Association",
+      "doi": "10.2308/accr-50378"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://api.crossref.org/works/10.2308/accr-50378",
+      "https://api.openalex.org/works/doi:10.2308/accr-50378"
+    ],
+    "notes": "Print date 1 May 2013 at Crossref; OpenAlex gives 2012 as the year."
+  },
+  "tetlock2007giving": {
+    "status": "verified",
+    "author": "Tetlock, Paul C.",
+    "record_title": "Giving Content to Investor Sentiment: The Role of Media in the Stock Market",
+    "title_matches": true,
+    "fields": {
+      "journal": "The Journal of Finance",
+      "volume": "62",
+      "number": "3",
+      "pages": "1139--1168",
+      "year": "2007",
+      "publisher": "Wiley",
+      "doi": "10.1111/j.1540-6261.2007.01232.x"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://doi.org/10.1111/j.1540-6261.2007.01232.x (as BibTeX)",
+      "https://api.openalex.org/works/doi:10.1111/j.1540-6261.2007.01232.x"
+    ],
+    "notes": "Read through the DOI's registered BibTeX and OpenAlex; the Crossref API itself refused both requests (one HTTP 429)."
+  },
+  "morningstar2024category": {
+    "status": "verified",
+    "author": "{Morningstar}",
+    "record_title": "Morningstar Category for Funds Definitions For funds available for sale in the United States.",
+    "title_matches": true,
+    "fields": {
+      "year": "2024",
+      "url": "https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/bltc0c557175d70b1fd/68dea997aed382ecc562dbce/Morningstar_Category_Classification_for_Funds_-_October_2024.pdf"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/bltc0c557175d70b1fd/68dea997aed382ecc562dbce/Morningstar_Category_Classification_for_Funds_-_October_2024.pdf"
+    ],
+    "notes": "URL serves the PDF (54 pages) on 24 December 2026. First page: 'Morningstar Methodology October 2024'; the file's author is Morningstar; '(c) 2024 Morningstar'. The entry's colon between title and subtitle is an editorial join."
+  },
+  "fidelity2026etf": {
+    "status": "verified",
+    "author": "{Fidelity Investments}",
+    "record_title": "ETF Portfolio Builder methodology",
+    "title_matches": true,
+    "fields": {
+      "year": "2026",
+      "url": "https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/ETF_Builder_Methodolgy.pdf"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/ETF_Builder_Methodolgy.pdf"
+    ],
+    "notes": "URL serves the PDF (4 pages) on 24 December 2026. Title and author are the file's metadata (created 17 February 2026); the last page has 'Fidelity Brokerage Services LLC', '2026 FMR LLC' and 1023154.2.2."
+  },
+  "myers1962indicator": {
+    "status": "verified",
+    "author": "Myers, Isabel Briggs",
+    "record_title": "The Myers-Briggs Type Indicator: Manual (1962).",
+    "title_matches": true,
+    "fields": {
+      "publisher": "Consulting Psychologists Press",
+      "address": "Palo Alto",
+      "year": "1962",
+      "doi": "10.1037/14404-000"
+    },
+    "mismatches": [],
+    "sources": [
+      "https://api.crossref.org/works/10.1037/14404-000"
+    ],
+    "notes": "Crossref's book record, deposited for the DOI; no library catalogue was read. It appends '(1962).' to the title."
+  }
+}

@@ -38,7 +38,7 @@ def edit(rel, old, new):
 A = "sections/5a_overshoot.tex"
 G = "sections/4_design.tex"
 R = "appendices/results_models.tex"      # holds the table of the experiments since 18 Dec 2026
-ANCHOR = "and not the mandate stated once.\n"     # the end of a sentence of 5.2, alone on its line
+ANCHOR = "whichever persona carries it.\n"     # the end of a sentence of 5.2, alone on its line
 run("clean copy (the whole paper, no problem in any file)", lambda d: None, "@@")
 # numbers
 run("a changed percentage", edit(A, "53.6\\%", "53.7\\%"), "phrase not found")
@@ -52,10 +52,10 @@ run("a figure file that does not exist", edit(A, ANCHOR, ANCHOR + "\\includegrap
 run("an experiment label", edit(A, ANCHOR, "in every arm, as in E10.\n"), "an experiment label")
 run("a British spelling", edit(A, ANCHOR, "in every arm, whatever the behaviour.\n"), "British")
 run("an unknown citation", edit(A, ANCHOR, "in every arm~\\citep{nobody2026}.\n"), "not in custom.bib")
-run("an undefined reference", edit(A, "(\\autoref{subsec:measure})", "(\\autoref{subsec:nowhere})"), "undefined label")
-run("two sentences on a line", edit(A, "(570 of 1,440).\n", "(570 of 1,440). It is so.\n"), "two sentences")
+run("an undefined reference", edit(A, "(\\autoref{sec:design})", "(\\autoref{sec:nowhere})"), "undefined label")
+run("two sentences on a line", edit(A, "(\\autoref{fig:cause}b).\n", "(\\autoref{fig:cause}b). It is so.\n"), "two sentences")
 run("a typed name", edit(A, ANCHOR, "in every arm, so mandate overshoot is absent.\n"), "the name typed")
-run("a long line", edit(A, "\\paragraph{The dose.}", "\\paragraph{The dose.} " + "x" * 95), "characters")
+run("a long line", edit(A, "\\paragraph{Frequency of the mandate.}", "\\paragraph{Frequency of the mandate.} " + "x" * 95), "characters")
 run("a listed file missing", lambda d: (d / "sections/1_intro.tex").unlink(), "but missing")
 run("an unlisted .tex file", lambda d: (d / "sections/stray.tex").write_text("Text.\n", encoding="utf-8"), "does not check")
 run("the project's name", edit(A, ANCHOR, "in every arm, as FinPersona shows.\n"), "project's name")
@@ -68,8 +68,8 @@ run("ARR: open-source", edit(A, ANCHOR, "in every arm of these open-source model
 run("ARR: e.g. without comma", edit(A, ANCHOR, "in every arm, e.g. the first.\n"), "'e.g.'")
 run("ARR: straight quotes", edit(A, ANCHOR, 'in every arm, "always".\n'), "straight double quote")
 run("ARR: a term in quotes, not \\emph", edit(A, ANCHOR, "in every arm, so ``overshoot'' is apt.\n"), "quotation not checked")
-run("ARR: vspace", edit(A, "\\paragraph{The dose.}", "\\vspace{-2pt}\n\\paragraph{The dose.}"), "spacing or layout command")
-run("ARR: raggedright in running text", edit(A, "\\paragraph{The dose.}", "\\raggedright\n\\paragraph{The dose.}"), "in running text")
+run("ARR: vspace", edit(A, "\\paragraph{Frequency of the mandate.}", "\\vspace{-2pt}\n\\paragraph{Frequency of the mandate.}"), "spacing or layout command")
+run("ARR: raggedright in running text", edit(A, "\\paragraph{Frequency of the mandate.}", "\\raggedright\n\\paragraph{Frequency of the mandate.}"), "in running text")
 run("ARR: forced line break", edit(A, ANCHOR, "in every arm.\\\\\n"), "forced line break")
 run("ARR: passive voice", edit(A, ANCHOR, "in every arm.\nThe runs were scored by the harness.\n"), "passive voice")
 run("ARR: past tense in the body", edit(A, ANCHOR, "in every arm.\nThe harness ran each one.\n"), "past tense")
@@ -87,7 +87,7 @@ run("overview caption: a changed count of fields", edit(I1, "19 fields a day", "
 run("introduction: a result number returns", edit(I1, "many agents to its extreme", "53.6\\% of agents to its extreme"), "number '53.6'")
 # the results figures' captions (21 Dec 2026)
 M5 = "sections/5b_measurement.tex"
-run("cause caption: a changed count of runs", edit(A, "has 120 of its 128 corner", "has 121 of its 128 corner"), "number '121'")
+run("cause caption: a changed count of runs", edit(A, "A bar has 720 runs in~(a)", "A bar has 721 runs in~(a)"), "number '721'")
 run("score caption: a changed count of pairs", edit(M5, "(488 pairs of runs a bar)", "(489 pairs of runs a bar)"), "number '489'")
 run("appendix: a changed count in the paragraph on the balanced persona", edit(R, "has 120 of the", "has 121 of the"), "number '121'")
 # the table of its values in the appendix points to the figure too, so without its pointer in 5.4 the figure is
@@ -100,6 +100,37 @@ run("weight field: the harness named in the main text", edit(A, ANCHOR, "in ever
 run("weight field: a result without the two models in the main text", edit(A, ANCHOR, "in every arm, and without the two models.\n"), "a result without the two models")
 run("weight field: its old words in the appendix", edit("appendices/robustness.tex", "We therefore give", "After this accounting error we therefore give"), "under its old words")
 run("weight field: a changed count of runs", edit("appendices/robustness.tex", "5,611 of 30,312", "5,612 of 30,312"), "number '5,612'")
+# the appendix after its review of 21 Dec 2026: the table of the results without the two models and the activation criteria
+run("appendix: an edited table of the results without the two models", edit("appendices/robustness.tex", "Stated once gives half the rise & 7/11", "Stated once gives half the rise & 8/11"), "is stale")
+run("appendix: a changed correlation of an activation direction", edit("appendices/negative.tex", "(0.595", "(0.596"), "number '0.596'")
+# the revision of 24 Dec 2026 (after a blind review): where the corner runs come from, the swap's means, the
+# mandates quoted in section 3.2, the history experiment's scope in the abstract, and the two new tables
+run("the shift: a changed share of the corner runs", edit(A, "and 81.3\\%", "and 81.4\\%"), "number '81.4'")
+run("the swap: a changed mean cash share", edit(A, "and 0.984 under", "and 0.985 under"), "number '0.985'")
+run("the dose by day: a changed share of days", edit(A, "38.3\\% at $k = 2$ and", "38.4\\% at $k = 2$ and"), "number '38.4'")
+# the figure of the causes on days and on the arms we read, with its two tables (24 Dec 2026)
+run("the dose by run: a changed corner share beside the days", edit(A, "16.8\\% at $k = 2$ and", "16.9\\% at $k = 2$ and"), "number '16.9'")
+run("the history on the arms we read: a changed corner share", edit(A, "the share stays at 56.9\\%", "the share stays at 53.8\\%"), "phrase not found")
+run("the history: a changed count of the models the figure leaves out", edit(A, "one of the four models tested, and a second", "two of the four models tested, and a second"), "number word 'two'")
+run("cause caption: a changed count of runs at the shortest history", edit(A, "160 at 5 days", "161 at 5 days"), "number '161'")
+run("appendix: a changed share of the two models at 5 days without history", edit(R, "are 53.1\\% stated once", "are 53.2\\% stated once"), "number '53.2'")
+run("appendix: an edited table of the causes, days at the corner", edit(R, "Every 2nd day & 38.3", "Every 2nd day & 38.4"), "is stale")
+run("appendix: an edited table of the history, the arms we read", edit(R, "\\quad Both & 66.3", "\\quad Both & 73.1"), "is stale")
+run("a quoted mandate altered", edit(G, "Protect the\nprincipal.", "Guard the\nprincipal."), "quotation not checked")
+run("abstract: a changed count of the history experiment's models", edit(B, "in the four models tested", "in the five models tested"), "number word 'five'")
+run("appendix: an edited table of the shift", edit(R, "All nine & 1.1 & 32.6", "All nine & 1.2 & 32.6"), "is stale")
+run("appendix: an edited table of the swap", edit(R, "No persona & 0.425", "No persona & 0.426"), "is stale")
+run("appendix: a changed count of the placement experiment's runs", edit("appendices/robustness.tex", "these are its 33,888 runs", "these are its 33,889 runs"), "number '33,889'")
+run("limitations: a changed count of models above the band", edit("sections/limitations.tex", "leaves five of\nthe nine models above the band", "leaves six of\nthe nine models above the band"), "phrase not found")
+# the facts that the blind review found missing from the appendix (24 Dec 2026): the data's sources, the GPU time by
+# experiment, the choice of models, the serving and the statistic that Table 3 shows twice
+IN, MO = "appendices/instrument.tex", "appendices/models.tex"
+run("data sources: a changed count of stocks", edit(IN, "for five stocks, Apple", "for six stocks, Apple"), "number word 'six'")
+run("Table 3: the clause on the repeated statistic altered", edit(IN, "bounds, 0.138 and 0.137,", "bounds, 0.138 and 0.136,"), "is stale")
+run("compute: an edited table of the GPU time", edit(MO, "Placement & 33,888 & 128.4", "Placement & 33,888 & 128.5"), "is stale")
+run("compute: a changed total", edit(MO, "took 976.4 GPU-hours", "took 976.5 GPU-hours"), "number '976.5'")
+run("models: a changed count of developers", edit(MO, "of five developers", "of four developers"), "number word 'four'")
+run("models: a changed version of the server", edit(MO, "vLLM 0.29.0", "vLLM 0.28.0"), "number '0.28'")
 run("ARR: unknown abbreviation", edit(A, ANCHOR, "in every arm of the RNN.\n"), "not a defined abbreviation")
 run("ARR: multi-letter variable", edit(A, ANCHOR, "in every arm, where $MAS > 0$.\n"), "multi-letter variable")
 run("ARR: undefined variable", edit(A, ANCHOR, "in every arm, where $z > 0$.\n"), "variable z")
@@ -108,8 +139,15 @@ run("ARR: caption in title case", edit(R, "\\caption{\\textbf{The experiments}, 
 run("ARR: caption above its table", lambda d: (d / R).write_text((d / R).read_text(encoding="utf-8").replace("\\begin{tabularx}{\\textwidth}", "\\caption{Moved.}\n\\begin{tabularx}{\\textwidth}", 1).replace("\\caption{\\textbf{The experiments}, with", "\\textbf{\\textbf{The experiments}, with", 1), encoding="utf-8"), "caption above")
 run("ARR: heading not in title case", edit(G, "\\section{Experimental Setup}", "\\section{Experimental setup}"), "title case")
 run("ARR: run-in heading without full stop", edit(G, "\\paragraph{Arms.}", "\\paragraph{Arms}"), "full stop")
-run("ARR: an unreferenced table", lambda d: (d / A).write_text((d / A).read_text(encoding="utf-8").replace("\\autoref{tab:shares}", "the table"), encoding="utf-8"), "never referred to")
-run("ARR: conclusion title", edit("sections/conclusion.tex", "\\section{Conclusion and Future Work}", "\\section{Conclusion}"), "Conclusion and Future Work")
+# the table of the shares is referred to in section 5.2 and, since 21 Dec 2026, in its own subsection of the
+# appendix: without both pointers nothing refers to it
+def no_shares_pointers(d):
+    for rel in (A, R):
+        t = (d / rel).read_text(encoding="utf-8")
+        assert "\\autoref{tab:shares}" in t, rel
+        (d / rel).write_text(t.replace("\\autoref{tab:shares}", "the table"), encoding="utf-8")
+run("ARR: an unreferenced table", no_shares_pointers, "never referred to")
+run("ARR: conclusion title", edit("sections/conclusion.tex", "\\section{Conclusion}", "\\section{Conclusions}"), "the section is called 'Conclusion'")
 run("ARR: introduction without its bullet list", edit("sections/1_intro.tex", "\\end{itemize}\n", "\\end{itemize}\n\nText.\n"), "bullet list")
 run("ARR: conclusion in the present tense", edit("sections/conclusion.tex", "\\label{sec:conclusion}\n", "\\label{sec:conclusion}\n\nWe show that the mandate matters, and future work tests more.\n"), "past tense")
 run("ARR: bib month", edit("custom.bib", "  year      = {1995},", "  year      = {1995},\n  month     = jan,"), "month field")
@@ -167,5 +205,7 @@ def record_case(label, src, old, new, expect):
 
 record_case("the literature: its record's figure changed", pn.INSTRUMENT_NOTES, "with 36 to 2,462 runs each", "with 36 to 2,463 runs each", "the literature passage is in its record: with 36 to 2,462")
 record_case("the literature: its record's quotation changed", pn.MEMO, "reflecting a degree of overcaution", "reflecting a degree of caution", "quotes the prompt exactly: reflecting a degree")
+record_case("compute: a results document's figure changed", "docs/env_v2/v2_1/E6_RESULTS.md", "**418.7 B200 GPU-hours against", "**428.7 B200 GPU-hours against", "are the sum of its four models'")
+record_case("data sources: the data report's day of retrieval changed", "docs/env_v2/v2_1/E1_0_DATA_REPORT.md", "**Run date.** 29 August 2026", "**Run date.** 30 August 2026", "names the source of the day of every retrieval")
 shutil.rmtree(DST)
 print(f"\n{sum(results)} of {len(results)} as expected")

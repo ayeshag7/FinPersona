@@ -364,6 +364,10 @@ def bib_report():
 
 
 def main():
+    # A printed line of the paper can hold a character that the console's code page lacks (the band's
+    # lower end, U+2113, in a line reported as standing alone): print a mark for it and do not fail.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", type=Path, default=Path(tempfile.gettempdir()) / "paper_build")
     a = ap.parse_args()

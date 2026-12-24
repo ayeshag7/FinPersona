@@ -3,7 +3,10 @@
 \label{sec:limitations}
 
 % Required, not counted in the eight pages. The guide's nine items (section 3), as scope and in a
-% measured tone; each also stands beside the claim it qualifies in the main text. Its paragraph
+% measured tone. Since 21 Dec 2026 each of the market's two limits points to its subsection of the
+% appendix (the authors: are the audit and the scope in their right place in section 3.1?): the
+% check that the market rewards information stands here and there alone, and the audit's margins
+% here, while section 3.1 keeps one sentence on what the audit finds. Its paragraph
 % "The runs" left on 20 Dec 2026 (the authors); the robustness appendix has its content. The ARR
 % note advises keeping major limits for the camera-ready version; the guide and the writing prompt
 % keep the others, so this draft does (the choice is the lead's). Numbers:
@@ -12,21 +15,48 @@
 \paragraph{The market.} The market has one asset and synthetic paths, and its prices do not respond
 to the agent, so nothing here speaks for live or multi-asset markets.
 It is not a test of trading skill: a constant allocation at one edge of the band does as well as a
-model that reads the market's fields, and the fields reveal more about the hidden mispricing than
-the audit's margins allow.
+model that reads the market's fields (Appendix~\ref{appendix:scope}), and the fields reveal more
+about the hidden mispricing than the audit's margins allow (Appendix~\ref{appendix:audit}).
+% No comparison with a replay or a random walk (24 Dec 2026, after a blind review: the paper does
+% not show that seen paths bias these measures, nor that the fitted market matters for them).
+We do not compare it with a replay of real prices or with a plain random walk, so we do not show
+that paths a model has seen would bias these measures, nor that the fitted market matters for them:
+the overshoot appears in all four scenarios and at each level of the fitted parameters that we move.
 
-\paragraph{Models and agents.} We test nine open-weight models and no model served through an
-application programming interface.
+\paragraph{Models and agents.} We test nine open-weight models of at most 70 billion parameters
+and no model served through an application programming interface.
 Our agents carry no history except in one experiment on four models, where a mandate stated once
 loses most of its effect, so what we say about stating once holds for agents without history.
+% What the history experiment cannot say (24 Dec 2026, after a blind review).
+That experiment has 20 seeds and no arm with history and no mandate, so it cannot tell a mandate
+that weakens from an agent that history itself changes.
 
+% The paragraph since 24 Dec 2026, after a blind review: the mandates are ours and emphatic, no
+% milder or practitioner wording runs, no human reads them, the bands' sources hold bonds where we
+% count cash, the format of the answer names a mandate in every arm, the conservative description
+% alone already leaves most models above the band, and the personas' descriptions do not place the
+% agents in their bands.
 \paragraph{Mandates and measures.} We test two directional mandates and one balanced, in one domain,
-and the bands we score against are practitioner conventions that the agent sees only when an arm
-states them.
-The conservative corner share depends on its threshold, which is why we report it at two thresholds.
+all three in emphatic wording of our own, and neither a milder wording nor a practitioner's.
+We have no human reading of the mandates, so calling the corner an overshoot rests on the
+practitioner bands, on the models that hold the same words short of the corner and on the stated
+band.
+The bands are conventions that the agent sees only when an arm states them, and their sources hold
+bonds where we count cash.
+The format of the answer asks in every arm, no mandate included, for a rationale that links the
+allocation ``to your mandate'', so the no-mandate arm lacks the mandate's text, not the word.
+The conservative corner share depends on its threshold, which is why we report it at two thresholds
+and beside the mean cash share: with no mandate, the conservative description alone leaves five of
+the nine models above the band.
+The descriptions order the three personas as intended with no mandate in eight of the nine models,
+but the aggressive description leaves five models above 0.5 cash, far from its band.
 
-\paragraph{The remedy.} We test one numeric form, an absolute target with a two-sided band, and not
-a band alone, a one-sided cap or a relative target.
+\paragraph{The numeric target.} We test one numeric form, an absolute target with a two-sided band,
+and not a band alone, a one-sided cap or a relative target.
+We test it on six of the nine models, in place of the mandate's words and without history.
+Each run starts at the stated target, so the runs show agents holding a target and not returning to
+one, and one model makes no trade in most runs of most of its cells.
+The block states the band that band distance scores, so that score says little here.
 
 \paragraph{Mechanism.} We offer no mechanism: under one recipe, no direction extracted from the
 activations meets our criteria, which leaves the question open.

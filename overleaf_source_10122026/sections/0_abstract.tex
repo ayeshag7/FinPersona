@@ -4,26 +4,30 @@
 % its main facts (personas, scenarios, models, experiments); the findings. The benchmark comes first
 % and the findings after it, there are no run counts and no technical terms for the market, and LLM
 % is not spelled out: the authors' decisions. Numbers: tools/paper/paper_numbers.py
-% (phrases_abstract). "At least one mandate": guide 2.4. "Do not forget": the intro's "does not lose
-% the mandate"; with history, a mandate stated once fades in one model of four
-% (sections/5b_measurement.tex). "Can worsen", not "worsens": without history, what the daily block
-% adds to a stated mandate goes its own way in only 27 of 48 cells, and it lowers the aggressive
-% corner share (sections/5a_overshoot.tex). "Prevents it": the intro's first contribution; "more
-% than the persona description": its second. The personas sit in parentheses because their list has
-% commas of its own.
-LLM trading agents act under a persona and a risk mandate, and one that strays from it takes risks,
-or forgoes returns, that the investor does not want.
+% (phrases_abstract). "At least one mandate": guide 2.4. The personas sit in parentheses because
+% their list has commas of its own.
+% The findings since 24 Dec 2026, after a blind review of the paper. The abstract no longer says
+% that agents "do not forget" a mandate: without history a mandate cannot fade, and with history
+% the mandate stated once does lose most of its effect (sections/5a_overshoot.tex, the paragraph on
+% history). It no longer says that reminders worsen the overshoot: without history the daily block
+% adds little to a mandate stated once, and with history it brings the conservative overshoot back
+% but not the aggressive one, so "a reminder can restore". "Follow the mandate's text, whichever
+% persona carries it" is the swap, where either mandate moves both personas past each other. "Hold
+% a numeric target": each run starts at its target, so the runs show agents holding one, not
+% reaching one (section 5.3). "From it" left the first sentence to keep the abstract at 200 words.
+LLM trading agents act under a persona and a risk mandate, and one that strays takes risks, or
+forgoes returns, that the investor does not want.
 Benchmarks such as \textsc{PortBench} and \textsc{THEATRON} score adherence to a risk profile or a
 persona on real markets that models may have seen, without isolating what makes agents stray.
 We therefore introduce \ourbench, which measures how faithfully agents keep their persona and risk
 mandate, and isolates what makes them stray.
 Agents with one of three personas (conservative, balanced or aggressive) trade under four synthetic
-market scenarios, from a flat market to a crash, on paths no model can have seen.
+market scenarios, on paths no model can have seen.
 Eleven experiments on nine open-weight models vary the mandate's content, placement, frequency and
-form, the persona description and the agent's history, and show that agents do not forget a
-qualitative mandate but overshoot it.
-In seven of nine models, at least one mandate pushes many runs to its extreme, almost all cash or
-almost fully invested.
-The mandate's content drives the overshoot more than the persona description does.
-Reminders, the usual remedy for drift, can worsen the overshoot, while a numeric target with a
-two-sided band prevents it.
+form, the persona description and the agent's history.
+In seven of nine models, at least one qualitative mandate takes many runs to its extreme, almost all
+cash or almost none.
+This overshoot appears to follow the mandate's text, whichever persona carries it.
+Without history, stating the mandate once does most of what repeating it daily does; with history,
+it weakens in the four models tested, and a reminder can restore the overshoot.
+Agents hold a numeric target with a two-sided band, in the six models tested.

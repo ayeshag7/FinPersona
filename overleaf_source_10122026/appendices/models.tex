@@ -6,12 +6,57 @@
 % phrases_models in tools/paper/paper_numbers.py. Revisions from tools/phase9/e9_roster.py. The GPU:
 % the activation experiment's environment files name it, and every batch script that the decision
 % log and the operations record name is a B200 one. The temperature is the design section's.
+%
+% 24 Dec 2026, after a blind review (no reason for the choice of models, no reasoning setting for
+% gpt-oss-20b, nothing on how a model without a system role gets the system prompt, GPU time for two
+% experiments only): the paragraphs "Choice of models." and "System prompt and reasoning." and
+% tab:compute are new, and "Compute." reads that table.
 
 This section supports the models of~\autoref{sec:design}: it gives the revision of each model and
 the compute we can account for.
 \autoref{tab:models} gives each model's repository and the revision that every run used.
-We serve each model with vLLM on one NVIDIA B200 graphics processing unit (GPU), and the model's own
-generation configuration sets every sampling parameter but the temperature.
+We serve each model with vLLM 0.29.0 on one NVIDIA B200 graphics processing unit (GPU), and the
+model's own generation configuration sets every sampling parameter but the temperature.
+
+% The record: docs/env_v2/decisions/DECISION_LOG.md, P9-12, P9-13 and P9-17 (the nine), and
+% docs/env_v2/v2_1/HEADLINE_MODEL_SELECTION.md, sections 0, 1 and 4 (the six); the sets of models
+% are checked against the run manifests (roster_facts, phrases_choice).
+% The sentence does not say why the five developers are these five (the authors' call: the record's
+% reason is a rule of the computing facility, which the paper does not describe).
+\paragraph{Choice of models.} The nine are open-weight models that one GPU can serve: one from each
+of five developers, \texttt{Gemma 4 E4B} as a smaller model of one of those families, and three
+that comparable studies run, \texttt{Llama 3.1 8B}, \texttt{Llama 3.1 70B} and \texttt{Phi-4}.
+The stated-band and market-fit experiments run on the six models whose behavior in the daily-block
+experiment best covers that of all nine, with a tie going to the cheaper model: all but
+\texttt{Gemma 4 31B}, \texttt{Llama 3.1 70B} and \texttt{Muse Glimmer 30B}.
+In the content, swap, wording, dose and vocabulary experiments \texttt{Gemma 4 31B} takes the place
+of \texttt{gpt-oss-20b}: the content and swap experiments need an effect to take apart, and the
+daily block's effect on that model's band distance, pooled over its cells, is not distinguishable
+from zero.
+
+% Verified on 24 Dec 2026, not by the script. No request sets a reasoning option: the options that
+% every run's ledger records are empty (roster_facts checks this). System role: each model's public
+% chat template at the revision of tab:models, rendered on a system and a user message
+% (google/gemma-4-31B-it, google/gemma-4-E4B-it, allenai/Olmo-3.1-32B-Instruct, microsoft/phi-4,
+% meta-models/Muse-Glimmer-30B). Llama 3.1: PREREG_PHASE_9_STAGE1_OPEN_B2.md, section 1, on Meta's
+% own template, which is gated. Ministral 3 14B: served in its developer's tokenizer mode, whose
+% format (tekken.json, version 13) has system-prompt tokens. gpt-oss-20b: vLLM 0.29.0 builds the
+% prompt in the model's Harmony format, not from the template (vllm/renderers/online_renderer.py
+% and vllm/entrypoints/openai/parser/harmony_utils.py at tag v0.29.0): our system prompt goes into
+% a developer message under a system message of the format's own, with reasoning effort medium when
+% the request names none, and the format's system message carries the day of the request (the same
+% file: the start date defaults to today's unless an environment variable pins it, and no serving
+% script sets that variable). Muse Glimmer 30B: its template writes "Reasoning strength: high."
+% when the request names none. Gemma 4: its template leaves thinking off unless the request asks
+% for it.
+\paragraph{System prompt and reasoning.} All nine models accept a system prompt in a role of its
+own, so none receives it inside the user's message.
+In \texttt{gpt-oss-20b} it goes into the developer message, the place that the model's prompt format
+gives to an application's instructions, below a short system message that the format fixes and
+that carries the day's date.
+We set no reasoning option, so each model reasons at its default: \texttt{gpt-oss-20b} at medium
+effort and \texttt{Muse Glimmer 30B} at high strength, while \texttt{Gemma 4 31B} and
+\texttt{Gemma 4 E4B} leave their thinking mode off.
 
 % BEGIN GENERATED tab:models (tools/paper/paper_numbers.py --write)
 \begin{table*}[t]
@@ -42,7 +87,62 @@ models use the developer's own tokenizer configuration.}
 \end{table*}
 % END GENERATED tab:models
 
-\paragraph{Compute.} The daily-block experiment's 26,352 runs took 127.2 GPU-hours of serving, from
-0.0009 per run for \texttt{Gemma 4 E4B} to 0.0172 for \texttt{Muse Glimmer 30B}.
-The activation experiment took 197.7 GPU-hours on its three models.
-We have no comparable measure of the other experiments' GPU time, so we give no total.
+% BEGIN GENERATED tab:compute (tools/paper/paper_numbers.py --write)
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Experiment} & \textbf{Runs} & \textbf{GPU-hours} \\
+\midrule
+Daily block & 26,352 & 127.2 \\
+Placement & 33,888 & 128.4 \\
+Content & 6,480 & 16.1 \\
+Wording & 12,960 & 29.6 \\
+Dose & 17,280 & 39.6 \\
+Vocabulary & 8,640 & 19.1 \\
+History & 7,653 & 418.7 \\
+Activations & 4,463 & 197.7 \\
+\midrule
+All with a record & 117,716 & 976.4 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{GPU time by experiment}, for the experiments that have it on record.
+The hours of the daily-block and activation experiments are the time in which runs were in progress;
+those of the placement, wording, dose, vocabulary and history experiments include loading the
+models, and the content experiment's record does not say which it gives.
+The activation experiment's 4,463 runs are those we make in process; its 5,903 in
+\autoref{tab:experiments} count the daily-block experiment's runs on the same seeds too.}
+\label{tab:compute}
+\end{table}
+% END GENERATED tab:compute
+
+% The measured hours of eight experiments (24 Dec 2026, after a blind review), each read from its
+% results document (compute_facts, GPU_HOURS). "We have no comparable measure of the other
+% experiments' GPU time, so we give no total" stood here.
+\paragraph{Compute.} The eight experiments whose GPU time we have on record took 976.4 GPU-hours
+(\autoref{tab:compute}).
+The history experiment took the most, 418.7 for 7,653 runs, since its calls carry earlier days.
+In the daily-block experiment a run took from 0.0009 GPU-hours for \texttt{Gemma 4 E4B} to 0.0172
+for \texttt{Muse Glimmer 30B}.
+We have no complete record for the swap, stated-band and market-fit experiments, which hold 126,720
+of the 239,973 runs, and the total leaves out pilot runs, of which the history experiment's took
+170.0 GPU-hours.
+
+% The protocol for a new model (24 Dec 2026, after a blind review: the paper gave no protocol and
+% no cost for a model that it does not test). Numbers: phrases_protocol in
+% tools/paper/paper_numbers.py: the main results' arms, cells and seeds, and the GPU time at the
+% daily-block experiment's time per run for its fastest and its slowest model.
+\subsection{Protocol for a New Model}
+\label{appendix:protocol}
+
+To evaluate a new model, we run the five arms of the main results in each of its 12 cells, on the
+122 seeds of the daily-block experiment: 7,320 runs of 200 days.
+For each persona and arm we report the mean cash share, the corner share at both thresholds and
+band distance, as~\autoref{tab:main} does, beside the validity checks
+of~\autoref{appendix:statistics}.
+At the daily-block experiment's time per run, these runs take from about 7 to about 126 GPU-hours
+on one GPU, by the model's size.
+% What is released (the authors, 24 Dec 2026: no link to a repository; the software and the data
+% go with the submission).
+We include the software and the scored runs of our experiments with this submission.

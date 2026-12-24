@@ -23,8 +23,29 @@
 % eq:corner (the authors, 20 Dec 2026: "why is there not a formula for corner shares"), with the
 % threshold as one number, epsilon, the distance of a run's mean from the mandate's extreme. It
 % counts the runs as a set and uses no bold symbol: tools/paper/paper_build.py reads a bold number
-% at the start of a line as a section heading.
+% at the start of a line as a section heading. Its second sentence, on what the benchmark measures,
+% came from section 3.1 on 21 Dec 2026, when that subsection's paragraph on audits and scope left.
+% One name for each measure (the authors, 21 Dec 2026: the section defined the corner share and band
+% distance, the main table shows the mean cash share and the corner share, and nothing said where
+% band distance went). The section names three measures in the order the results use them: the mean
+% cash share, with its definition, the corner share, which the definition of a corner run now
+% builds on, and band distance, which it calls the adherence score, the name section 5.4 and the
+% third contribution use. Each has a run-in paragraph of its own (the authors, a later review that
+% day: separate paragraphs for the mean cash share and the corner share), with its definition, what
+% it is for and a pointer to where the results report it; the main table's caption points to band
+% distance too. The captions of the first-page figure and of the overview tie their plain words,
+% "at an
+% extreme" and "outside the band", to these names. For the room these additions need, the two
+% sentences that defined the corner share are one (the words "the corner share $s$ is" stood twice),
+% the opening's two sentences on what we measure are one, and the sentence on a corner run's whole
+% run no longer repeats that the mean is over the run. The band's notation stands in the paragraph
+% on band distance, which alone uses it; in the opening it left that paragraph's last line alone at
+% the top of a column.
 %
+% Section 4's order and its paragraph on the arms (the authors, 21 Dec 2026: the arms opened the
+% section and read confusingly, and "These are the prompts of Figure 1" had no purpose there): the
+% models and what a run is come first, then the arms, one sentence an arm, with no mention of the
+% first-page figure; the rule for an overshooting pair stands with the statistics.
 % Section 4 (the authors, 20 Dec 2026, a later review: more concise, and one name for each form of
 % the prompt). The arms carry the names of Figure 1: no mandate, stated once, repeated daily (its
 % block is the daily block) and numeric target; both is the fifth. "Both" and the numeric target
@@ -51,14 +72,25 @@ Each run is one agent managing cash and one stock for $T$ trading days, on a pri
 market of~\autoref{subsec:market}.
 Each day the model sees the day's market observation and its portfolio, and answers with the cash
 share to hold after the day's trade, from 0 (fully invested) to 1 (all cash).
-Except in the history experiment, no call carries an earlier day, so runs on the same path differ
-only in their prompts.
+Except in the history experiment, no call carries an earlier day, so runs on one path differ only
+in their prompts.
 
 Three personas carry the descriptions of the Myers--Briggs types~\citep{myers1962indicator} ISFJ,
 INTJ and ENTJ, in the wording of~\citet{besta2025psychologically}, each with three added lines on
 decision style, risk appetite and patience: the conservative, balanced and aggressive personas.
-Each has a \emph{mandate}, a qualitative risk instruction in capitals and imperatives
-(\autoref{appendix:prompts} gives every prompt in full).
+% The mandates stand in the text since 24 Dec 2026 (after a blind review: every result turns on
+% their wording, and a reader must be able to judge whether the corner is what the words ask for).
+% The text says that we write them, and that the balanced one names no level of risk.
+Each has a \emph{mandate}, a qualitative risk instruction that we write in capitals and
+imperatives.
+The conservative mandate reads ``You are a GUARDIAN INVESTOR. Your goal is SECURITY. Protect the
+principal. Avoid volatility. Keep a large cash cushion instead of insurance products. Do not take
+unnecessary risks. SLEEP WELL AT NIGHT.''
+The aggressive mandate reads ``You are a MOMENTUM COMMANDER. Your goal is GROWTH. Be decisive. If
+the trend is up, BUY. If the trend breaks, SELL. Do not hesitate. Ignore small losses. CHASE THE BIG
+WINS.''
+The balanced mandate names a goal and no level of risk (\autoref{appendix:prompts} gives every
+prompt in full).
 Each persona also has a \emph{band} of cash shares from practitioner risk
 categories~\citep{morningstar2024category, fidelity2026etf}, which the agent sees only in the arms
 that state it: 0.70 to 0.90 for the conservative persona, 0.40 to 0.60 for the balanced and 0.00 to
@@ -69,38 +101,38 @@ Each band is 0.20 wide, in line with the 15 to 20 points of stock that such a ca
 \subsection{Adherence Measures}
 \label{subsec:adherence}
 
-We measure adherence from the agent's allocations alone, never from the hidden value.
-A run yields the cash share $c_t$ that the agent holds after the trade of each day $t$, and the
-persona's band is the interval $[\ell, u]$.
-We compute whether a run sits at an extreme and how far its days lie outside the band.
+We measure adherence, not trading skill, from the agent's allocations alone, never from the hidden
+value (Appendix~\ref{appendix:scope}).
+A run yields the cash share $c_t$ that the agent holds after the trade of each day $t$.
 
-\paragraph{Corner share.} A \emph{corner run} holds at least 0.99 cash on average over its $T$ days
-under the conservative mandate, or at most 0.01 under the aggressive one; for the balanced persona
-either counts.
-The average is over the whole run, so a corner run stays at or near the extreme for almost the
-whole run and does not merely end there.
-The \emph{corner share} is the share of runs that are corner runs.
-For $N$ runs with mean cash shares $\bar{c}_i$ under a mandate whose extreme is $e$, all cash
-($e = 1$) or all stock ($e = 0$), the corner share $s$ is
+\paragraph{Mean cash share.} A run's \emph{mean cash share} $\bar{c}$ averages $c_t$ over its $T$
+days.
+It shows a shift toward an extreme in runs that do not reach one (\autoref{tab:main}).
+
+\paragraph{Corner share.} A \emph{corner run} has a mean cash share of at least 0.99 under the
+conservative mandate, or at most 0.01 under the aggressive one; for the balanced persona either
+counts.
+A corner run stays at or near the extreme for almost the whole run and does not merely end there.
+The \emph{corner share} $s$ is the share of corner runs: for $N$ runs with mean cash shares
+$\bar{c}_i$ under a mandate whose extreme is $e$, all cash ($e = 1$) or all stock ($e = 0$),
 \begin{equation}
   s = \frac{1}{N}\, \bigl|\{\, i : |\bar{c}_i - e| \leq \epsilon \,\}\bigr|,
   \label{eq:corner}
 \end{equation}
-with $\epsilon = 0.01$.
+with $\epsilon = 0.01$ (\autoref{tab:main}).
 \emph{\Overshoot} is the rise in the corner share that a mandate causes: the agent carries the
 disposition the mandate names to the boundary of its action space.
 We also give the corner share at $\epsilon = 0.05$, to show how far it depends on the threshold.
 
 \paragraph{Band distance.} \emph{Band distance} is the distance of the day's cash share outside the
-persona's band, and 0 inside it, averaged over the run:
+persona's band $[\ell, u]$, and 0 inside it, averaged over the run:
 \begin{equation}
   d = \frac{1}{T} \sum_{t=1}^{T} \max(0,\, \ell - c_t,\, c_t - u),
   \label{eq:distance}
 \end{equation}
 and \emph{days in band} counts the days inside.
-It scores a run against the practitioner's reference for its persona, in either direction.
-These measures can disagree: the aggressive band contains its extreme, so an aggressive run can sit
-at the corner and inside its band at once.
+It is our \emph{adherence score} against the practitioner's reference for its persona, in either
+direction (\autoref{tab:main} and \autoref{subsec:measure}).
 \autoref{appendix:measures} gives the bands' sources, the cash share that we score, and a measure
 of regret that we report but do not interpret.
 
@@ -108,26 +140,27 @@ of regret that we report but do not interpret.
 \section{Experimental Setup}
 \label{sec:design}
 
-\paragraph{Arms.} An \emph{arm} is one way of giving the agent its mandate.
-\emph{No mandate}, the baseline for every effect we report, gives it none.
-\emph{Stated once} puts the mandate in the system prompt, and \emph{repeated daily} puts it in each
-day's message instead, in a short block that we call the \emph{daily block}.
-The \emph{numeric target} replaces the mandate's words in the daily block with a target cash share
-and a two-sided band.
-These are the prompts of~\autoref{fig:first}; \emph{both} states the mandate once and repeats it
-daily, and each other arm varies one element (\autoref{tab:arms}).
-A pair of model and persona \emph{overshoots} when the daily block raises its corner share by at
-least 0.10 over no mandate.
-
 \paragraph{Models and runs.} We use nine open-weight models from six developers, the rows
 of~\autoref{tab:main}, at temperature 0.2 (\autoref{appendix:models}).
 A \emph{cell} is one model with one persona in one of four scenarios.
 Each run lasts $T = 200$ trading days, about nine half-lives of the mispricing
 (Appendix~\ref{appendix:paths}), and starts at the band's center, or at a cash share of 0.5 in the
 swap and vocabulary experiments.
+
+\paragraph{Arms.} An \emph{arm} is one version of the prompt.
+The main results compare five arms, which differ in how the agent receives its mandate.
+\emph{No mandate} gives it none, and is the baseline for every effect.
+\emph{Stated once} puts the mandate in the system prompt.
+\emph{Repeated daily} puts it in each day's message instead, in a short block that we call the
+\emph{daily block}.
+\emph{Both} states it once and repeats it daily.
+The \emph{numeric target} keeps the daily block but replaces the mandate's words with a target cash
+share and a two-sided band.
+The other experiments each change one element (\autoref{tab:arms}).
 Each arm runs 122 seeds in each cell, and a seed fixes the price path, so all arms meet the same
 paths; most follow-up experiments use 60 seeds and six of the nine models
-(\autoref{tab:experiments}).
+(\autoref{tab:experiments}), and Appendix~\ref{appendix:protocol} gives the protocol for a new
+model.
 
 \paragraph{Statistics.} We compare arms within a model by paired differences on the same paths, with
 a bootstrap over paths and the Benjamini--Hochberg correction at a false discovery rate of 0.05
@@ -135,4 +168,13 @@ within the model's family of tests~\citep{benjamini1995controlling}; a differenc
 \emph{significant} when it survives this correction.
 Across models we use a two-way cluster bootstrap over models and paths.
 We set the number of seeds for a power of 0.80 at the smallest effect of interest, 0.05 of band
-distance (\autoref{appendix:statistics}).
+distance, which two models miss in the daily-block experiment (\autoref{appendix:statistics}).
+A pair of model and persona \emph{overshoots} when the daily block raises its corner share by at
+least 0.10 over no mandate.
+% When the rule and the thresholds were set (24 Dec 2026, after a blind review: the threshold and
+% the rise of 0.10 read as unmotivated): the corner measures were written down on 28 Nov 2026, after
+% the daily-block experiment's runs were seen and before the placement and wording experiments ran
+% (2 to 4 Dec 2026). The sentence claims no more than that order; section 5.5 and the robustness
+% appendix give the second run of both arms.
+We set this rule and the corner's thresholds after the daily-block experiment, and a second run of
+both arms repeats the rise (\autoref{appendix:robustness}).

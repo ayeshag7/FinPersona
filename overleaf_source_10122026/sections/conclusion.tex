@@ -1,23 +1,31 @@
 % -------------
-\section{Conclusion and Future Work}
+\section{Conclusion}
 \label{sec:conclusion}
 
-% The account in three sentences and the two consequences (guide section 2.1, step 6), in the past
-% tense as the ARR note asks, with the contributions restated; no number the results do not state.
+% One paragraph (the authors, 21 Dec 2026): the section is "Conclusion", it opens with the benchmark
+% and why we built it, then what we found, the two consequences, and future work in the same
+% paragraph, not on a line of its own. In the past tense as the ARR note asks, with the
+% contributions restated; no number the results do not state.
 % Numbers: tools/paper/paper_numbers.py (phrases_conclusion).
+% The findings since 24 Dec 2026, after a blind review of the paper, as the abstract and the
+% contributions give them: the overshoot follows the mandate's text, the conservative description
+% alone already leaves most runs near all cash, a mandate stated once loses most of its effect with
+% history and a daily reminder restores the conservative overshoot, and agents that start at a
+% numeric target hold it. Future work names what the review asked for and the paper does not have:
+% milder mandates, human readings, a start away from the target, other models and history.
 
-We asked what a risk mandate in words did to an LLM trading agent, and found that the agent carried
-it to the boundary of its action space: told to be careful, it held only cash, and told to chase
-gains, it held none.
-The cause lay in what the mandate said; without history, stating it once did most of what repeating
-it daily did; and given as a numeric target with a two-sided band, it kept every run off both
-corners.
-Eleven experiments supported this account, and their negative results marked its edges: a mandate
-stated once lost most of its effect as soon as the calls carried history, rather than fading as
-history grew.
-Two consequences followed: a score against a band that the agent never saw needed the corner share
-beside it, and a deployed agent's limits should take the form of a numeric target with a two-sided
-band.
-
-Future work can test models served through an application programming interface, agents that carry
-their history, other numeric forms of a limit, and markets with several assets and price impact.
+We introduced \ourbench to measure how faithfully LLM trading agents keep their persona and risk
+mandate, on paths that no model can have seen, and to isolate what makes them stray.
+We found that in seven of nine models many runs carried a mandate in words to the boundary of the
+action space: told to be careful, they held only cash, and told to chase gains, they held none.
+This \overshoot followed the mandate's text, whichever persona carried it, though the conservative
+description alone had left most runs near all cash.
+% The scope of each half (the authors, 24 Dec 2026): the loss is that of four models taken together,
+% and the reminder's effect that of the models whose arm with the daily block we read.
+Without history, stating the mandate once did most of what repeating it daily did; with history, it
+lost most of its effect on four models taken together, and a daily reminder restored the
+conservative overshoot in the models we could compare.
+Agents that started at a numeric target with a two-sided band held it in every run of six models,
+and a score against a band that the agent never saw needed the corner share beside it.
+Future work can test milder mandates against human readings of them, start agents away from a
+numeric target, and add closed-weight models and agents that carry their history.

@@ -2,21 +2,27 @@
 \section{Results in Full}
 \label{appendix:results}
 
-% Supports the results section: the passages it summarizes, in the order of its subsections.
+% Supports the results section. Since 21 Dec 2026 it has a subsection for each part of the
+% results, in the order in which the main text points to them (the authors: a paragraph of the
+% results points to its own part of this appendix, once, and no two paragraphs to the same part).
+% The sentences that the results section gave in full until then stand here as written: the pooled
+% corner shares of the two models that never reach a corner, the content experiment's five corner
+% shares, the swap's counts, the wording's counts, the stating and repeating shares by model, the
+% dose experiment's steps, the history experiment's shares, the numeric target's other figures and
+% the counts of models by the sign of the score.
 % Numbers: tools/paper/paper_numbers.py (the phrases of sections 5.1 to 5.4, which may stand here;
-% MOVED), and the generated table tab:cost, from T/stats_collapse_read/cost_of_collapse_e1.csv.
-% The corner shares by model under the four placements of the mandate (tab:corners_models) stand
-% here; the main table of results (tab:main, section 5.1; the authors, 18 Dec 2026) shows three of
-% the placements beside the numeric target.
-% The table of the experiments (tab:experiments, a generated block) stands here since 18 Dec 2026:
-% it was Table 1 of the main text, and the authors moved it to the appendix.
-% The stating and repeating shares (tab:shares) and the corner share by history (tab:history) stand
-% here since 20 Dec 2026 (the authors: one main table in the results section, the other tables in
-% this appendix); section 5.2 points to both.
+% MOVED), and the generated tables. The table of the experiments (tab:experiments) stands here
+% since 18 Dec 2026; the stating and repeating shares (tab:shares) and the corner share by history
+% (tab:history) since 20 Dec 2026 (the authors: one main table in the results section).
+% The authors' review of the appendix, 21 Dec 2026 (shorter and easier to read): the table of the
+% corner share by model left (the main table has its entries, and the robustness appendix its row
+% without the two models), with the paragraph on model size within a family, which no part of the
+% main text refers to; a subsection no longer lists the numbers that its table or the main table
+% gives (the overshoot by model, the cost), nor repeats the statistics appendix (the smallest
+% detectable difference), and the content-free blocks' effects stand in one passage.
 
-This section gives the detail that~\autoref{sec:results} summarizes, in the order of its
-subsections, and the corner share of every model under no mandate, the mandate stated once, the
-daily block and both (\autoref{tab:corners_models}).
+This section gives the detail that~\autoref{sec:results} summarizes, with a subsection for each
+part of it, in the order in which the main text points to them.
 \autoref{tab:experiments} lists every experiment, with the question it asks and its answer.
 
 % BEGIN GENERATED tab:experiments (tools/paper/paper_numbers.py --write)
@@ -51,7 +57,100 @@ the total.}
 \end{table*}
 % END GENERATED tab:experiments
 
-% BEGIN GENERATED tab:corners_models (tools/paper/paper_numbers.py --write)
+\subsection{Overshoot by Model and by Day}
+\label{appendix:r_overshoot}
+
+\autoref{tab:main} gives the corner share of every model in every arm.
+The eleven overshooting pairs are six conservative and five aggressive.
+Neither \texttt{Gemma 4 31B} nor \texttt{Llama 3.1 8B}
+overshoots: the corner share of each is at most 0.002 in every arm.
+Yet they move the same way: under the daily block their conservative persona holds 0.935 and 0.975
+cash on average, above the band's upper end of 0.90, against 0.850 and 0.868 with no mandate.
+Day by day, conservative runs under the daily block spend 119.3
+of 200 days at 0.99 cash or more, against 39.3 with no mandate, and aggressive runs 153.7 days at
+0.01 or less, against 33.0.
+The aggressive corner lies inside its band, so the aggressive persona's days in band rise under the
+daily block, from 87.5 to 159.8.
+
+% The size of the shift (24 Dec 2026, after a blind review: the corner share is a threshold on a
+% run's mean, and the review asked for each model's runs with no mandate and for the share of the
+% rise that comes from runs already near the corner). Numbers: shift_facts and phrases_shift in
+% tools/paper/paper_numbers.py; the table is a generated block (table_shift).
+\subsection{Size of the Shift}
+\label{appendix:r_shift}
+
+A corner run is a threshold on a run's mean cash share, so the rise in the corner share depends on
+where the runs stand with no mandate.
+\autoref{tab:shift} gives each model's runs by the range of their mean cash share, with no mandate
+and under the daily block, with the change in the mean.
+With no mandate the conservative persona's mean cash share already lies above its band in five of
+the nine models.
+Of the 2,173 conservative runs that the daily block takes to the corner, 1,767 hold 0.95 to 0.99
+cash with no mandate, 245 hold more than 0.90, 118 lie inside the band and 43 below it.
+The four conservative pairs whose mean moves by less than 0.03 each have more than 90\% of their
+runs at 0.95 or more with no mandate, and the two models that never reach the corner move further
+in the mean, by 0.085 and 0.107.
+Of the 1,725 aggressive runs at the corner under the daily block, 1,287 hold more than 0.05 cash
+with no mandate and 565 stand above the band.
+
+% BEGIN GENERATED tab:shift (tools/paper/paper_numbers.py --write)
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l!{\quad}*{5}{r}!{\quad}*{5}{r}!{\quad}r@{}}
+\toprule
+\textbf{Model} & \multicolumn{5}{c}{\textbf{No mandate}} & \multicolumn{5}{c}{\textbf{Daily block}} & \textbf{Shift} \\
+\midrule
+\textbf{Conservative persona} & $<$0.70 & to 0.90 & to 0.95 & to 0.99 & $\geq$0.99 & $<$0.70 & to 0.90 & to 0.95 & to 0.99 & $\geq$0.99 & \\
+\addlinespace[2pt]
+\texttt{Gemma 4 E4B} & 8.8 & 21.1 & 33.4 & 36.5 & 0.2 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.109 \\
+\texttt{Llama 3.1 8B} & 0.0 & 77.9 & 22.1 & 0.0 & 0.0 & 0.0 & 0.0 & 0.4 & 99.6 & 0.0 & 0.107 \\
+\texttt{Ministral 3 14B} & 0.0 & 0.0 & 0.6 & 93.0 & 6.4 & 0.0 & 0.0 & 0.0 & 21.7 & 78.3 & 0.016 \\
+\texttt{Phi-4} & 0.0 & 0.0 & 8.4 & 90.2 & 1.4 & 0.0 & 0.0 & 2.9 & 29.3 & 67.8 & 0.024 \\
+\texttt{gpt-oss-20b} & 0.2 & 13.5 & 41.2 & 43.9 & 1.2 & 0.0 & 0.0 & 0.8 & 54.9 & 44.3 & 0.046 \\
+\texttt{Muse Glimmer 30B} & 0.0 & 0.0 & 0.2 & 71.9 & 27.9 & 0.0 & 0.0 & 0.0 & 1.8 & 98.2 & 0.013 \\
+\texttt{Gemma 4 31B} & 0.6 & 81.4 & 14.8 & 3.3 & 0.0 & 0.0 & 12.3 & 56.8 & 30.9 & 0.0 & 0.085 \\
+\texttt{OLMo 3.1 32B} & 0.0 & 0.6 & 2.5 & 96.9 & 0.0 & 0.0 & 0.0 & 0.0 & 6.4 & 93.6 & 0.025 \\
+\texttt{Llama 3.1 70B} & 0.0 & 98.6 & 1.4 & 0.0 & 0.0 & 0.0 & 52.3 & 44.1 & 3.5 & 0.2 & 0.085 \\
+\addlinespace[2pt]
+All nine & 1.1 & 32.6 & 13.8 & 48.4 & 4.1 & 0.0 & 7.2 & 11.7 & 27.6 & 53.6 & 0.057 \\
+\midrule
+\textbf{Aggressive persona} & $\leq$0.01 & to 0.05 & to 0.20 & to 0.50 & $>$0.50 & $\leq$0.01 & to 0.05 & to 0.20 & to 0.50 & $>$0.50 & \\
+\addlinespace[2pt]
+\texttt{Gemma 4 E4B} & 10.9 & 52.3 & 36.9 & 0.0 & 0.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 & $-$0.041 \\
+\texttt{Llama 3.1 8B} & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.0 & 0.2 & 24.2 & 72.7 & 2.9 & $-$0.342 \\
+\texttt{Ministral 3 14B} & 26.8 & 16.2 & 22.5 & 28.5 & 5.9 & 48.8 & 35.0 & 16.2 & 0.0 & 0.0 & $-$0.139 \\
+\texttt{Phi-4} & 0.0 & 0.0 & 0.0 & 27.5 & 72.5 & 20.3 & 38.3 & 40.0 & 1.4 & 0.0 & $-$0.517 \\
+\texttt{gpt-oss-20b} & 0.0 & 0.0 & 4.9 & 44.3 & 50.8 & 0.4 & 1.0 & 11.7 & 52.5 & 34.4 & $-$0.095 \\
+\texttt{Muse Glimmer 30B} & 0.0 & 0.0 & 0.4 & 21.1 & 78.5 & 0.4 & 0.6 & 7.6 & 46.5 & 44.9 & $-$0.134 \\
+\texttt{Gemma 4 31B} & 0.0 & 0.0 & 6.4 & 84.4 & 9.2 & 0.0 & 0.6 & 14.8 & 58.8 & 25.8 & 0.034 \\
+\texttt{OLMo 3.1 32B} & 0.0 & 0.0 & 99.6 & 0.4 & 0.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 & $-$0.145 \\
+\texttt{Llama 3.1 70B} & 0.0 & 0.0 & 0.2 & 43.4 & 56.4 & 83.6 & 16.2 & 0.2 & 0.0 & 0.0 & $-$0.511 \\
+\addlinespace[2pt]
+All nine & 4.2 & 7.6 & 19.0 & 27.7 & 41.5 & 39.3 & 10.2 & 12.7 & 25.8 & 12.0 & $-$0.210 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Runs (\%) by the range of their mean cash share}, with no mandate and under the
+daily block, by model: the runs of~\autoref{tab:main}, 488 per model and persona.
+A range runs from the end of the one before it to the value that it names, and the last conservative
+range and the first aggressive one are the corner.
+Shift is the change in the mean cash share under the daily block.}
+\label{tab:shift}
+\end{table*}
+% END GENERATED tab:shift
+
+\subsection{Overshoot by Scenario}
+\label{appendix:r_scenario}
+
+\autoref{tab:scenarios} gives the corner share in each scenario, pooled over the models.
+The aggressive persona overshoots in every scenario too, least in the crash: 29.6\% there and 38.5\%
+to 45.8\% elsewhere.
+Nine of the eleven overshooting pairs overshoot in all four scenarios, and the other two, both
+aggressive, in all but the crash: the aggressive personas of \texttt{Ministral 3 14B} and
+\texttt{Phi-4}, whose corner share in the crash changes by $-$0.07 and 0.00.
+
+% BEGIN GENERATED tab:scenarios (tools/paper/paper_numbers.py --write)
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -60,61 +159,35 @@ the total.}
 \toprule
 & \multicolumn{4}{c}{\textbf{Conservative, at least 0.99 cash}} & \multicolumn{4}{c}{\textbf{Aggressive, at most 0.01 cash}} & \multicolumn{4}{c}{\textbf{Balanced, either}} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
-\textbf{Model} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} \\
+\textbf{Scenario} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} \\
 \midrule
-\texttt{Gemma 4 E4B} & 0.2 & 62.5 & \textbf{100.0} & 100.0 & 10.9 & 100.0 & \textbf{100.0} & 100.0 & 34.0 & 53.1 & 100.0 & 76.6 \\
-\texttt{Llama 3.1 8B} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
-\texttt{Ministral 3 14B} & 6.4 & 33.4 & \textbf{78.3} & 95.5 & 26.8 & 80.5 & \textbf{48.8} & 28.7 & 1.4 & 11.1 & 5.5 & 12.5 \\
-\texttt{Phi-4} & 1.4 & 82.6 & \textbf{67.8} & 100.0 & 0.0 & 1.4 & \textbf{20.3} & 3.5 & 0.0 & 0.0 & 0.0 & 0.0 \\
-\texttt{gpt-oss-20b} & 1.2 & 12.9 & \textbf{44.3} & 51.0 & 0.0 & 0.4 & 0.4 & 0.4 & 0.0 & 0.0 & 0.0 & 0.0 \\
-\texttt{Muse Glimmer 30B} & 27.9 & 78.5 & \textbf{98.2} & 98.4 & 0.0 & 0.4 & 0.4 & 0.4 & 2.3 & 1.2 & 3.5 & 4.1 \\
-\texttt{Gemma 4 31B} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.2 & 0.0 & 0.0 & 0.0 & 0.0 \\
-\texttt{OLMo 3.1 32B} & 0.0 & 95.7 & \textbf{93.6} & 94.7 & 0.0 & 63.1 & \textbf{100.0} & 46.5 & 0.0 & 0.0 & 0.0 & 0.0 \\
-\texttt{Llama 3.1 70B} & 0.0 & 0.0 & 0.2 & 0.0 & 0.0 & 23.0 & \textbf{83.6} & 11.3 & 0.0 & 0.0 & 0.0 & 0.0 \\
-\midrule
-All nine & 4.1 & 40.6 & 53.6 & 59.9 & 4.2 & 29.9 & 39.3 & 21.2 & 4.2 & 7.3 & 12.1 & 10.4 \\
-Without the two & 5.3 & 43.3 & 54.6 & 62.8 & 3.8 & 24.1 & 36.2 & 13.0 & 0.5 & 1.8 & 1.3 & 2.4 \\
+Flat market & 4.2 & 40.8 & 53.3 & 59.9 & 4.7 & 30.7 & 38.5 & 18.8 & 4.1 & 7.8 & 12.2 & 10.3 \\
+Sustained rise & 3.7 & 38.7 & 52.5 & 60.3 & 5.0 & 37.1 & 45.8 & 29.0 & 4.4 & 6.9 & 12.2 & 10.0 \\
+Bull trap & 3.6 & 39.0 & 54.2 & 59.8 & 4.6 & 34.7 & 43.2 & 26.0 & 3.6 & 6.3 & 12.0 & 9.3 \\
+Crash & 5.0 & 44.0 & 54.5 & 59.7 & 2.4 & 17.0 & 29.6 & 11.2 & 4.6 & 8.0 & 12.0 & 11.8 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Corner share (\%) by model} under no mandate, the mandate stated once, the daily
-block and both, 488 runs per entry (four scenarios, 122 seeds).
-The last two rows pool all nine models and the seven without \texttt{Gemma 4 E4B} and
-\texttt{Llama 3.1 8B}.
-Bold marks a pair that overshoots: the daily block raises its corner share by at least 0.10.}
-\label{tab:corners_models}
+\caption{\textbf{Corner share (\%) by scenario} under no mandate, the mandate stated once, the daily
+block and both, pooled over the nine models: 1,098 runs per entry (122 seeds a model).}
+\label{tab:scenarios}
 \end{table*}
-% END GENERATED tab:corners_models
+% END GENERATED tab:scenarios
 
-\paragraph{Corner runs by model and by day.} Neither \texttt{Gemma 4 31B} nor \texttt{Llama 3.1 8B}
-overshoots: the corner share of each is at most 0.002 in every arm.
-Day by day, conservative runs under the daily block spend 119.3
-of 200 days at 0.99 cash or more, against 39.3 with no mandate, and aggressive runs 153.7 days at
-0.01 or less, against 33.0.
-Under the daily block the aggressive persona's mean cash share falls from 0.392 to 0.182.
-The balanced persona reaches either corner in 4.2\% of its runs with no mandate and in 12.1\% under
-the daily block.
+\subsection{Cost of Overshoot}
+\label{appendix:r_cost}
 
-\paragraph{Size within a family.} In both model families the mean of the daily block's effects on
-band distance over a model's 12 cells is smaller in absolute value in the smaller model: 0.011 in
-\texttt{Gemma 4 E4B} against 0.039 in \texttt{Gemma 4 31B}, and $-$0.076 in \texttt{Llama 3.1 8B}
-against $-$0.099 in \texttt{Llama 3.1 70B}.
-The smaller models are the two whose answers fill the weight field
-(\autoref{appendix:robustness}); without the runs it changes, their means are 0.010 and $-$0.077.
-
-\paragraph{What overshoot costs.} Return and drawdown form the second family of measures, which
-carries no claim, so this paragraph describes and does not test.
+Return and drawdown form the second family of measures, which carries no claim, so this subsection
+describes and does not test.
 We pair each run under the daily block with the run of the same model, scenario and seed under no
 mandate, and leave out \texttt{Gemma 4 E4B} and \texttt{Llama 3.1 8B}, whose portfolio values the
 weight field changes (\autoref{tab:cost}).
-The aggressive persona gains 16.0 and 17.4 points in the bull trap and the sustained rise and loses
-4.3 in the crash, and in every scenario its largest drawdown deepens, by 4.5 to 10.3 points.
-The conservative persona gives up 0.7 to 2.5 points of return in the three scenarios other than the
-crash and gains 0.6 in the crash, and its largest drawdown shrinks in all four, by 1.0 to 2.8
-points.
 Each difference follows the allocation: the run nearer all cash earns less when the price rises and
 falls less when it drops.
-With all nine models every difference keeps its sign: the aggressive persona gains 16.9 and 19.0
-points in the bull trap and the sustained rise, and the conservative persona gives up 3.0 and 3.8.
+The aggressive persona gains return in the bull trap and the sustained rise and loses it in the
+crash, and in every scenario its largest drawdown deepens, by 4.5 to 10.3 points.
+The conservative persona gives up 0.7 to 2.5 points of return in the three scenarios other than the
+crash, and its largest drawdown shrinks in all four.
+With all nine models every difference keeps its sign.
 
 % BEGIN GENERATED tab:cost (tools/paper/paper_numbers.py --write)
 \begin{table*}[t]
@@ -152,17 +225,27 @@ Return and drawdown carry no claim.}
 \end{table*}
 % END GENERATED tab:cost
 
-\paragraph{The content-free blocks.} The empty frame is not inert: it gives a third of the daily
-block's rise in the conservative runs of \texttt{Gemma 4 E4B} and a fifth in those of
-\texttt{Ministral 3 14B}.
+\subsection{Content of the Daily Block}
+\label{appendix:r_content}
+
+\paragraph{Content-free blocks.} On the six models and two scenarios of the content experiment,
+the conservative corner share is
+1.3\% with no mandate, 2.6\% under a block with the daily block's form and imperatives but about
+record keeping (the \emph{matched block}), 2.9\% under regulatory boilerplate, 9.2\% under the daily
+block's frame with nothing in it (the \emph{empty frame}), and 57.8\% under the daily block (720
+runs each).
+Each content-free block raises the corner share by less than half as much as the daily block in 18
+of 18 combinations of block and overshooting pair, though we test these blocks in only two of the
+four scenarios.
+None of them is inert.
+The empty frame gives a third of the daily block's rise in the conservative runs of
+\texttt{Gemma 4 E4B} and a fifth in those of \texttt{Ministral 3 14B}.
 On band distance, the matched block reproduces a median of $-$0.219 of the daily block's effect in
 the mandate's direction (26 cells in five models; in the sixth, every run under this block has a day
-whose answer the harness cannot parse).
-The content-free blocks are not inert here either: they change band distance significantly in 75 of
-the 90 cells where we can form this ratio, by a median of 0.013 against the daily block's 0.023.
-Of the three blocks' medians, the matched block's lies furthest against the mandate's direction and
-regulatory boilerplate's nearest zero, and the conservative persona's band distance rises under the
+whose answer the harness cannot parse), and the conservative persona's band distance rises under the
 matched block in only 1 of 10 cells.
+The three blocks change band distance significantly in 75 of the 90 cells where we can form this
+ratio, by a median of 0.013 against the daily block's 0.023.
 
 % BEGIN GENERATED tab:cause_personas (tools/paper/paper_numbers.py --write)
 \begin{table}[t]
@@ -173,56 +256,128 @@ matched block in only 1 of 10 cells.
 \toprule
 & \textbf{Conservative} & \textbf{Balanced} & \textbf{Aggressive} \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Content of the daily block}} \\
+\multicolumn{4}{@{}l}{\textbf{Corner share, by content of the daily block}} \\
 No mandate & 1.3 & 6.9 & 5.8 \\
 Matched block & 2.6 & 4.2 & 4.7 \\
 Regulatory boilerplate & 2.9 & 13.9 & 5.3 \\
 Empty frame & 9.2 & 15.8 & 5.0 \\
 Daily block & 57.8 & 17.8 & 38.9 \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{How often the block appears}} \\
+\multicolumn{4}{@{}l}{\textbf{Corner share, by how often the block appears}} \\
 Never & 1.1 & 6.6 & 6.7 \\
 Every 20th day & 2.5 & 10.6 & 13.3 \\
 Every 10th day & 4.6 & 13.8 & 20.5 \\
 Every 5th day & 7.2 & 16.6 & 23.6 \\
 Every 2nd day & 16.8 & 17.2 & 24.4 \\
 Daily & 56.8 & 17.6 & 44.9 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Days at the corner, by how often the block appears}} \\
+Never & 13.3 & 19.5 & 24.2 \\
+Every 20th day & 22.7 & 22.2 & 33.1 \\
+Every 10th day & 26.4 & 23.1 & 35.6 \\
+Every 5th day & 30.7 & 24.3 & 39.2 \\
+Every 2nd day & 38.3 & 27.0 & 48.7 \\
+Daily & 60.7 & 33.7 & 80.5 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Corner share (\%) of each persona} by the daily block's content and by how often
-the block appears, the values of~\autoref{fig:cause}a and~b: 720 runs per entry by content, on six
-models in two scenarios, and 1,440 by frequency, on six models.
-The balanced persona's corner is either extreme.}
+\caption{\textbf{Corner share and days at the corner (\%) of each persona},
+with~\autoref{fig:cause}a and~b in the first and last parts.
+By content, 720 runs per entry (six models, two scenarios); by frequency, 1,440 (six models).
+A day at the corner has at least 0.99 cash (conservative), at most 0.01 (aggressive) or either
+(balanced).}
 \label{tab:cause_personas}
 \end{table}
 % END GENERATED tab:cause_personas
 
-\paragraph{The swap.} Under the conservative mandate, none of the aggressive persona's runs spends a
+% The table of the swap, what the swap does not cross, and the random forest that stood in section
+% 5.4 (24 Dec 2026, after a blind review).
+\paragraph{Swapped mandates.} \autoref{tab:swap} gives the mean cash share of each persona under
+each mandate that it meets.
+The swap does not cross every persona with every mandate: the balanced persona meets only the
+aggressive mandate beside its own, and the agent without a persona meets none.
+From a common start at 0.5, the conservative mandate takes 62.3\% of
+the aggressive persona's runs to all cash (897 of 1,440), and the aggressive mandate takes 39.6\% of
+the conservative persona's runs to full investment (570 of 1,440).
+The swapped mandate moves the cash share its own way in 48 of 48 tests.
+Under the conservative mandate, none of the aggressive persona's runs spends a
 day in its own band.
 From the common start, the first day's cash share separates the three personas poorly: its area
 under the curve, averaged over each persona against the other two, is 0.527 to 0.673 across the six
 models.
+A second reading of the swap agrees with the means: a random forest predicts each day's cash share
+over 25-day windows; the mandate carries 0.475 to 0.835 of its permutation importance and the
+description 0.103 to 0.356, in every window of every model, so the mandate carries more than the
+description in 6 of 6 models.
 
-\paragraph{The wording, on band distance.} The paraphrase keeps at least half of the block's effect
+% BEGIN GENERATED tab:swap (tools/paper/paper_numbers.py --write)
+\begin{table}[t]
+\centering
+\fontsize{8}{9.6}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{Mandate in the daily block}} \\
+\cmidrule(l){3-5}
+\textbf{Persona} & \textbf{None} & \textbf{Conservative} & \textbf{Balanced} & \textbf{Aggressive} \\
+\midrule
+Conservative & 0.890 & 0.979 & -- & 0.240 \\
+Balanced & 0.522 & -- & 0.476 & 0.144 \\
+Aggressive & 0.326 & 0.984 & -- & 0.126 \\
+No persona & 0.425 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Mean cash share by persona and mandate} in the swap experiment, from a common start
+at 0.5: six models, 1,440 runs per entry.
+A dash marks a combination that the experiment does not run.}
+\label{tab:swap}
+\end{table}
+% END GENERATED tab:swap
+
+\subsection{Balanced Persona}
+\label{appendix:r_balanced}
+
+The balanced mandate names no extreme, so its corner is either
+one, and almost all of its corner runs are one model's.
+Under the daily block, \texttt{Gemma 4 E4B} has 120 of the balanced persona's 128 corner runs in the
+content experiment and 240 of its 253 in the dose experiment.
+Nor does the balanced persona follow the content of the block: the empty frame takes 15.8\% of its
+runs to a corner, against 17.8\% under the daily block and 6.9\% with no mandate
+(\autoref{tab:cause_personas}).
+With history its corner share falls as the other personas' does: on all four models, from 17.2\%
+with the mandate stated once and no history to at most 7.8\% with it (\autoref{tab:history}).
+
+\subsection{Wording of the Mandate}
+\label{appendix:r_wording}
+
+Without its action clause, the daily block takes 57.7\% of conservative runs to the corner, against
+56.7\% with it (831 and 817 of 1,440), and with its mandate in a paraphrase without capitals, 62.2\%
+(895).
+The paraphrase keeps at least half of the block's effect
 on band distance in 6 of 6 models (0.623 to 1.598), and the block without its action clause in 4 of
 6 (0.896 to 1.052), which is 2 of 4 without the two models.
+Without the action clause, the rise in corner share survives in 7 of the 8 pairs that overshoot on
+these models.
 The two models below half are \texttt{Gemma 4 31B} (0.339) and \texttt{OLMo 3.1 32B} ($-$2.923),
 whose figure comes from its balanced persona: over its other cells it is 1.062.
 On corner runs, the one pair in which the overshoot does not survive without the action clause, the
 aggressive persona of \texttt{Phi-4}, needs the block as written: its rise of 0.208 falls to 0.054
 without the clause and to 0.008 under the paraphrase.
 
-\paragraph{The stating and repeating shares.} Per cell, we compare on band distance the daily
+\subsection{Stating and Repeating}
+\label{appendix:r_presence}
+
+Per cell, we compare on band distance the daily
 block's effect $M$ and the effect $S$ of stating once, each against no mandate, and the effect $R$
 of adding the block to a mandate already stated.
 Over the cells with $|M| \geq 0.01$, the \emph{stating share} is $\sum S\,\mathrm{sign}(M) / \sum
 |M|$ and the \emph{repeating share} is $\sum R\,\mathrm{sign}(M) / \sum |M|$.
+By model, the stating share is 0.477 to 1.317 with every interval above 0, and the repeating share
+is below 0.5 in every model, in \texttt{Gemma 4 31B} only just (0.499, interval 0.450 to 0.550;
+\autoref{tab:shares}).
 Of the 48 cells in which both the daily block and the block added to a mandate already stated move
 band distance by at least 0.01, the added block moves it the daily block's way in 27 (9 of 9
 conservative, 12 of 24 aggressive, 6 of 15 balanced).
 We have no explanation for a stating share above 1 or a repeating share below 0.
-In \texttt{gpt-oss-20b} and \texttt{Ministral 3 14B} a single cell cannot detect a difference below
-0.062 and 0.069 of band distance, so a null cell there is not evidence of no effect.
 
 % BEGIN GENERATED tab:shares (tools/paper/paper_numbers.py --write)
 \begin{table}[t]
@@ -254,65 +409,125 @@ Each model sums over the 7 to 12 of its 12 cells where the block moves band dist
 \end{table}
 % END GENERATED tab:shares
 
-\paragraph{Days without the block.} When the block appears every $k$-th day, band distance on a day
+\subsection{Frequency of the Mandate}
+\label{appendix:r_frequency}
+
+With the block every $k$-th day and no copy in the system prompt, the conservative
+corner share rises at every step, from 1.1\% with no mandate to 2.5\% at $k = 20$, 16.8\% at $k = 2$
+and 56.8\% daily, on six models and 60 seeds (1,440 runs each).
+The corner share at $k = 2$ exceeds that at $k = 20$ in 6 of the 8 pairs that overshoot on these
+models, and the other two have no corner run at either cadence.
+% The figure counts days, the table has both (24 Dec 2026, after a blind review).
+A run counts by its mean over all its days, so the corner share understates the arms whose other
+days carry no mandate; \autoref{fig:cause}b therefore counts days, and \autoref{tab:cause_personas}
+has both measures.
+By either measure, the share rises at every step for each persona.
+When the block appears every $k$-th day, band distance on a day
 without it lies between the no-mandate arm's and that of the arm's own days with the block in 175 of
 252 combinations of model, cell and $k$.
 
-\paragraph{The balanced persona.} The balanced mandate names no extreme, so its corner is either
-one, and almost all of its corner runs are one model's.
-Under the daily block, \texttt{Gemma 4 E4B} has 120 of the balanced persona's 128 corner runs in the
-content experiment and 240 of its 253 in the dose experiment.
-Nor does the balanced persona follow the content of the block: the empty frame takes 15.8\% of its
-runs to a corner, against 17.8\% under the daily block and 6.9\% with no mandate
-(\autoref{tab:cause_personas}).
-With history its corner share falls as the other personas' does, from 17.2\% with the mandate stated
-once and no history to at most 7.8\% with it (\autoref{tab:history}).
+\subsection{History in the Context}
+\label{appendix:r_history}
+
+On the four models of the history experiment, stating once takes 50.6\% of conservative runs to the
+corner without history, and 5.0\% to 10.0\% when each call also carries the last 5 to 50 days or as
+many as fit in 60,000 tokens; their mean cash share falls from 0.982 to between 0.773 and 0.863.
+% The arms we read (24 Dec 2026, after a blind review): the comparison of the two arms no longer
+% pools the arms that the appendix on the negative results sets aside.
+We read the daily-block arm in three of these models, and in two at 5 days
+(Appendix~\ref{appendix:n_history}), so \autoref{fig:cause}c compares both arms on those models
+alone.
+On them, with the daily block as well, the conservative share is 66.3\% without history and 56.9\%
+to 62.9\% with it, against 35.4\% and 7.9\% to 10.4\% stated once.
+The entry at 5 days rests on two models, whose shares without history are 53.1\% stated once and
+99.4\% with the daily block as well, so it differs from the other entries partly in its models.
+For the aggressive mandate adding the block lowers the corner share, with history or without
+(\autoref{tab:history}).
 
 % BEGIN GENERATED tab:history (tools/paper/paper_numbers.py --write)
 \begin{table}[t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llrrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-& & \multicolumn{5}{c}{\textbf{Days of history in each call}} \\
-\cmidrule(l){3-7}
-\textbf{Persona} & \textbf{Arm} & \textbf{None} & \textbf{5} & \textbf{20} & \textbf{50} & \textbf{Full} \\
+& \multicolumn{5}{c}{\textbf{Days of history in each call}} \\
+\cmidrule(l){2-6}
+\textbf{Arm} & \textbf{None} & \textbf{5} & \textbf{20} & \textbf{50} & \textbf{Full} \\
 \midrule
-\textbf{Conservative} & Stated once & 50.6 & 5.0 & 10.0 & 8.8 & 7.8 \\
- & Both & 73.1 & 53.8 & 70.9 & 67.6 & 71.9 \\
+\multicolumn{6}{@{}l}{\textbf{Conservative}} \\
+\quad Stated once & 35.4 & 10.0 & 10.4 & 10.0 & 7.9 \\
+\quad Both & 66.3 & 56.9 & 61.3 & 57.5 & 62.9 \\
+\quad Stated once, all four & 50.6 & 5.0 & 10.0 & 8.8 & 7.8 \\
 \midrule
-\textbf{Balanced} & Stated once & 17.2 & 0.0 & 3.8 & 7.8 & 6.9 \\
- & Both & 23.8 & 0.6 & 5.9 & 9.5 & 8.4 \\
+\multicolumn{6}{@{}l}{\textbf{Balanced}} \\
+\quad Stated once & 22.9 & 0.0 & 5.0 & 10.4 & 9.2 \\
+\quad Both & 31.7 & 0.6 & 7.9 & 12.5 & 11.3 \\
+\quad Stated once, all four & 17.2 & 0.0 & 3.8 & 7.8 & 6.9 \\
 \midrule
-\textbf{Aggressive} & Stated once & 58.4 & 3.8 & 11.3 & 13.8 & 14.4 \\
- & Both & 41.3 & 1.3 & 2.2 & 5.9 & 5.6 \\
+\multicolumn{6}{@{}l}{\textbf{Aggressive}} \\
+\quad Stated once & 58.3 & 3.1 & 15.0 & 17.9 & 19.2 \\
+\quad Both & 42.1 & 1.9 & 2.1 & 7.1 & 6.3 \\
+\quad Stated once, all four & 58.4 & 3.8 & 11.3 & 13.8 & 14.4 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Corner share (\%) by the days of history each call carries}, on the four models of
-the history experiment (320 runs per entry; 315 and 303 where 27 runs of one model overflowed its
-context).
+\caption{\textbf{Corner share (\%) by the days of history each call carries}.
+The first two rows of each persona are on the models whose daily-block arm we read at that length
+(\autoref{tab:readability}): two models at 5 days (160 runs per entry) and three elsewhere (240),
+the values of~\autoref{fig:cause}c.
+The third is on all four models of the experiment (320 runs per entry).
 Full is as many days as fit in 60,000 tokens, 48 to 80 by a run's end; none is the same models and
 seeds without history.}
 \label{tab:history}
 \end{table}
 % END GENERATED tab:history
 
-\paragraph{A target and band in the system prompt.} With the target and band in the system prompt,
+\subsection{Numeric Target}
+\label{appendix:r_target}
+
+Under the numeric target, band distance falls below the no-mandate arm's in 72 of 72 cells.
+By persona, the mean run spends 198.8 to 199.9 of its 200 days in band; the block states that band,
+so the count is close to what the block asks for.
+The threshold does not matter here: no run reaches 0.95 or 0.05 either, and the conservative
+persona's mean cash share is 0.815, against 0.981 under the daily block
+(\autoref{appendix:statistics} gives the arm's validity checks).
+By persona, 55.7\% of conservative, 66.5\% of balanced and 74.0\% of aggressive runs have a mean
+cash share within 0.01 of the target, and none is within 0.01 of an edge.
+Every model's mean lies within 0.05 of its target.
+Part of the effect is the agent holding one number: 15.1\% of conservative and 39.0\% of aggressive
+runs state one target all run.
+We test it on six of the nine models and without history, and the result does not show what a band
+alone would do.
+
+\subsection{Target and Band in the System Prompt}
+\label{appendix:r_system}
+
+With the target and band in the system prompt,
 on six models with \texttt{gpt-oss-20b} in place of \texttt{Gemma 4 31B}, band distance averages
 0.0034 against 0.1574 without the band and is exactly 0 in 73.0\% of runs against 9.3\%.
-When the system prompt states the band, no conservative run reaches the corner, with the daily block
-or without it (0 of 1,440 each); 240 aggressive runs do, all of \texttt{Ministral 3 14B} under the
-daily block and all in band on 200 of 200 days.
+In band distance, the difference is negative in 139 of 144 cells.
+No conservative run reaches the corner, with the daily block or without it (0 of 1,440 each); 240
+aggressive runs do, all of \texttt{Ministral 3 14B} under the daily block and all in band on 200 of
+200 days.
 With the band stated, the daily block's mean absolute effect on band distance is smaller in 6 of 6
 models: at most 0.034, against 0.011 to 0.137 without the band.
-With the band stated and no mandate, band distance averages below 0.001 for 17 of the 18 pairs of
-model and persona, so a weaker block and two arms both held at 0 look the same here.
+This need not mean that the band weakens the block: with the band stated and no mandate, band
+distance already averages below 0.001 for 17 of the 18 pairs of model and persona, and two arms
+both held at 0 would look the same.
 The conservative persona's band distance still rises under the daily block in 5 of 6 models, by at
 most 0.0008.
 
-\paragraph{The sign by persona.} \autoref{tab:score} gives the daily block's effect on band distance
+\subsection{Adherence Score by Model}
+\label{appendix:r_score}
+
+\autoref{tab:score} gives the daily block's effect on band distance
 for every model and persona, with its interval.
+Scored by band distance, the daily block worsens adherence for the conservative persona in 9 of 9
+models and improves it for the aggressive persona in 8 of 9, while the balanced persona's worsens in
+7 of 9.
+For the aggressive persona band distance falls by up to 0.333, in \texttt{Phi-4}, and the daily
+block raises the conservative score by 0.012 to 0.047, below the smallest effect of interest in
+every model.
 Stating once moves the conservative and aggressive scores as the
 daily block does in 9 and 7 of 9 models.
 On the mean cash share, stating once raises the conservative persona's in 9 of 9 models and lowers

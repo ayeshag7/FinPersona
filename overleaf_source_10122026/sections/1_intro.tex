@@ -33,7 +33,8 @@
 \includegraphics[width=\linewidth]{figs/first_page.pdf}
 \caption{\textbf{Share of each persona's runs at an extreme and inside its band} on six of the nine
 models (1,440 runs per persona and prompt).
-Runs at an extreme average at most 1\% or at least 99\% cash.
+Runs count by their mean cash share: those at an extreme, the corner runs, hold at most 1\% or
+at least 99\% cash.
 A qualitative mandate pushes many runs to an extreme; a numeric target with a two-sided band keeps
 all 4,320 in band.
 The aggressive band contains its extreme.
@@ -76,8 +77,11 @@ Its agents trade one stock in a synthetic market whose price paths no model can 
 model, persona and prompt meets the same paths (\autoref{subsec:market}).
 Each of three personas (conservative, balanced and aggressive) comes with a qualitative risk mandate
 and a band for the share of the portfolio held in cash (\autoref{subsec:agent}).
-Comparing an agent with its band, and with the same agent given no mandate, separates forgetting the
-mandate from following it too far.
+We compare each agent with the same agent given no mandate, and with its band.
+% Without history a mandate cannot fade (24 Dec 2026, after a blind review: the comparison with the
+% band and with no mandate does not by itself separate forgetting from following too far, since most
+% agents carry no history).
+Most agents carry no history, so their mandate cannot fade; one experiment adds history.
 Eleven controlled experiments on nine open-weight models vary one element at a time: the mandate's
 content, placement, frequency and form, the persona description and the agent's history
 (\autoref{tab:experiments}).
@@ -112,25 +116,31 @@ The synthetic market~(1) draws price paths in four scenarios (one example each) 
 for seven.
 The agent~(2), a model under one of three personas, answers each day with the cash share to hold,
 from 0 (all stock) to 1 (all cash).
-The measures~(3) are whether a run's mean cash share lies at an extreme, and how far a day's share
-lies outside the persona's shaded band, averaged over the run.
+The measures~(3) are whether a run's mean cash share lies at an extreme (a corner run), and how far
+a day's share lies outside the persona's shaded band, averaged over the run (band distance).
 Dashed orange marks what the experiments vary; the arrows in (3) show where a mandate pushes runs.}
 \label{fig:overview}
 \end{figure*}
 
 In summary, our contributions are as follows:
 \begin{itemize}
+% The contributions since 24 Dec 2026, after a blind review. The second no longer says that agents
+% "do not forget" a mandate nor that reminders worsen the overshoot (see the abstract's comment); it
+% says what the swap, the placement and the history experiments show, and that agents hold a numeric
+% target, not that the target avoids the overshoot. The negative result on the activations left the
+% list: section 5.5 and the appendix report it, and it is not a contribution. The first names the
+% protocol for a new model (appendices/models.tex).
 \item We present \ourbench, which measures how faithfully agents keep their persona and mandate, not
 how well they trade, on unseen price paths in four market scenarios, from a flat market to a crash,
-and release it with the scored runs of our experiments.
-\item We show that agents do not forget a qualitative mandate but follow it too far, a failure we
-call \emph{\overshoot} (\autoref{fig:first}): in seven of nine models, at least one mandate pushes
-many agents to its extreme, almost all cash or almost fully invested.
-The mandate's content drives the overshoot more than the persona description does, reminders can
-worsen it, and a numeric target with a two-sided band prevents it.
+and release it with a protocol for new models and the scored runs of our experiments.
+\item We show that the agents we test follow a qualitative mandate to the boundary of what they can
+hold, which we call \emph{\overshoot} (\autoref{fig:first}): in seven of nine models, at least one
+mandate pushes
+many agents to its extreme, almost all cash or almost none.
+The overshoot appears to follow the mandate's text, whichever persona carries it; with history, a
+mandate stated once weakens and a daily reminder can restore the overshoot; and agents hold a
+numeric target with a two-sided band, in the six models tested.
 \item We show that an adherence score against a band that the agent never sees counts the same
 overshoot as failure for the conservative persona and as success for the aggressive one, whose band
 contains its extreme.
-We also report a negative result: no direction extracted from the activations meets our validity
-criteria.
 \end{itemize}

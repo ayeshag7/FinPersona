@@ -41,8 +41,9 @@ Read its `.tex` files for worked examples of the form asked for here.
 - Tables use `booktabs` rules. Captions go below figures and tables, in sentence case, ending with a full stop.
   Every caption opens with a short phrase in bold that says what the table or figure shows, and the header row of
   every table is bold; `tools/paper/paper_numbers.py` sets both for the tables it writes (`caption(text, lead)`,
-  `bold_header`). A table that groups its rows sets each group's name in bold, in a column of its own (`tab:fields`,
-  `tab:history`) or on a line above the group's rows (`tab:checklist`, `tab:cost`, `tab:readability`), and separates
+  `bold_header`). A table that groups its rows sets each group's name in bold, in a column of its own
+  (`tab:fields`) or on a line above the group's rows (`tab:checklist`, `tab:cost`, `tab:history`,
+  `tab:readability`), and separates
   the groups by a thin rule (`\midrule`), never by a rule under every row.
   Figures must read in greyscale. Every figure and table is discussed in the text.
 
@@ -57,7 +58,9 @@ Read its `.tex` files for worked examples of the form asked for here.
 - The review version is anonymous: no names, affiliations, acknowledgements, or links to a repository that names
   the authors. The authors' own prior work is cited in the third person. The public preprint is not prior
   work: it is the team's own earlier release of this same project, which the paper continues with more work,
-  so the paper keeps its title and never cites it.
+  so the paper keeps the benchmark's name and never cites it. Its subtitle is "A Benchmark for Persona and
+  Mandate Adherence in LLM Trading Agents" since 24 December 2026 (the authors, after the blind review: the
+  first release's subtitle named a longitudinal psychometric stability that the paper does not measure).
 - References carry DOIs where they exist, or ACL Anthology links.
 - A Limitations section is required after the conclusion and is not counted. The Ethics Statement is not counted
   either.
@@ -90,8 +93,10 @@ goes through this list section by section.
   works cited are from this year or the last.
 - Method and design: every choice comes with its reason. Evaluation: each measure and each baseline is explained
   and motivated, and the results are discussed for what they teach.
-- Statistical tests are reported with the test named. The conclusion is one section, "Conclusion and Future Work"
-  **[script]**, which restates the contributions and names future work **[script]**.
+- Statistical tests are reported with the test named. The conclusion is one section, "Conclusion"
+  **[script]** (the authors, 21 December 2026; the ARR note's "Conclusion and Future Work" is not used), one
+  paragraph that opens with the benchmark and why we built it, restates the contributions and names future work
+  in the same paragraph **[script]**.
 
 **Style.**
 - Active voice **[script: "be" with a participle]**. A passive kept for a reason is listed in `PASSIVE_OK` with it.
@@ -104,16 +109,29 @@ goes through this list section by section.
   letter **[script]**; a name in math is set in `\mathrm{}`.
 - Every table and figure is referred to in the text **[script]** and the text says what it shows, never only
   "the results are in Table 2".
+- No claim beyond what the runs show (the authors, 21 December 2026, after a review of the whole paper for
+  overstatement). A finding is scoped to the models, scenarios and arms that support it ("in the six models we
+  test", "in all four scenarios"), and where the evidence allows another reading the text says "appears",
+  "suggests" or "mainly", not "is", "shows" or "decides". The numeric target is never "the remedy" and never
+  "removes", "prevents" or "solves" the overshoot: it is a mitigation in the setting we test, and the text states
+  the limits of its evidence (six of the nine models, one numeric form, in place of the mandate's words, without
+  history, runs that start at the stated target, one model that mostly does not trade, a band that the score
+  uses). "Remedy" stays only for the reminder, the usual remedy for drift.
 - In the results, every paragraph opens with its finding, supports it in a few sentences with numbers, and ends
   on what follows from it or what bounds it (the authors, 21 December 2026, after the results of their other
   paper): no paragraph opens by saying what a table holds or how a quantity is defined, a list of numbers that
   the main table or a figure shows is not given again, and a caveat is a paragraph's last sentence or stands in
-  the appendix, not a paragraph of its own. Run-in headings there are short noun phrases. Section 5.2 opens
-  with its answer in one sentence and runs content, wording, presence, dose, history; the corner's threshold
-  stands under Robustness in 5.5; the definitions of the stating and repeating shares stand in
-  `appendices/results_models.tex`.
-
-**Formatting.**
+  the appendix, not a paragraph of its own. Run-in headings there are short noun phrases. Section 5.2 has no opening
+  sentence (the authors, a second pass on 21 December 2026: it repeated the first paragraph's lead) and runs
+  "Mandate content and block form." (the content-free blocks and the swap), "The balanced mandate.",
+  "Robustness to rewording.", "Presence, not repetition.", "Frequency of the mandate." and "History in the
+  context."; section 5.1 runs "Corner runs.", "Size of the shift.", "Across market scenarios." and "Overshoot or
+  compliance." and section 5.5 "Negative results." and "Robustness." (since 24 December 2026). Section 5.3 is "A Numeric Target"
+  (it was "The Remedy"), with "Corner runs under a numeric target.", "Where runs settle." and "A mitigation, not a
+  solution." (no run-in heading of the main text says "limits" or "limitations": that section comes later). A heading there names the finding or its subject in plain words, and no two
+  headings name the same thing. The corner's threshold stands under Robustness in 5.5. In that second pass the
+  text lost every number that the main table or a figure already gives, and the sentences that carried them
+  stand in the appendix as written.
 - Quotation marks as ``` ``this'' ``` **[script]**; a term is set in `\emph{}`, not in quotes **[script: every
   quotation must be found in its source]**.
 - Captions in sentence case, ending with a full stop, below the table or figure **[script]**.
@@ -205,31 +223,61 @@ Defined by the stubs, so a reference to any of them compiles before its section 
 - Appendix: `appendix:instrument`, `appendix:prompts`, `appendix:measures`, `appendix:models`,
   `appendix:statistics`, `appendix:results`, `appendix:negative`, `appendix:robustness`. The related work in full
   (`appendix:related`) was removed on 20 December 2026: section 2 is the paper's whole account of related work.
-- Subsections of the appendix on the market (`appendices/instrument.tex`), one for each paragraph of section 3.1,
-  which points to each once (since 20 December 2026): `appendix:paths` (the price process, the fit of the
-  half-life, the scenarios), `appendix:fields` (the 19 observed fields), `appendix:provenance` (the data and the
-  basis of each parameter), `appendix:audit` (what the prompt reveals), `appendix:realism` (the comparison with
-  real windows), `appendix:scope` (the check that the market rewards information) and `appendix:sensitivity` (the
-  market-fit test). `appendix:measures` (`appendices/measures.tex`) supports section 3.3.
-- Equations: `eq:corner` (section 3.3, the corner share) and `eq:distance` (section 3.3, band distance);
-  `tools/paper/paper_numbers.py` holds the text of each as a phrase, so a change to an equation fails the check.
+- Subsections of the results' appendix (`appendices/results_models.tex`), one for each part of the results, in the
+  order in which the main text points to them (since 21 December 2026: a paragraph of the results points once to
+  its own part of the appendix, and no two paragraphs point to the same part): `appendix:r_overshoot` (corner runs
+  by model and by day), `appendix:r_shift` (since 24 December 2026: where the corner runs come from, with
+  `tab:shift`; `shift_facts` and `phrases_shift`), `appendix:r_scenario` (the corner share in each scenario, with `tab:scenarios`),
+  `appendix:r_cost` (return and drawdown), `appendix:r_content` (the content-free blocks and the swap),
+  `appendix:r_balanced` (the balanced persona, across the three experiments), `appendix:r_wording`,
+  `appendix:r_presence` (the stating and repeating shares), `appendix:r_frequency` (the block every k-th day),
+  `appendix:r_history`, `appendix:r_target` (the numeric target in the daily block), `appendix:r_system` (a
+  target and band in the system prompt, beside the mandate's words) and `appendix:r_score` (band distance by
+  model). The appendix on the negative results (`appendices/negative.tex`)
+  has a subsection for each paragraph of section 5.5 that points to it: `appendix:n_history`,
+  `appendix:n_vocabulary`, `appendix:n_activations`.
+- Subsections of the appendix on the market (`appendices/instrument.tex`), in the order in which sections 3.1 and
+  3.3 point to them (since 21 December 2026: the subsection the main text points to first has the earlier
+  number): `appendix:halflife` (the hidden value, the price and the mispricing; what a half-life is, its fit and
+  the model of the mispricing), `appendix:paths` (the shocks, the scenarios, the horizon), `appendix:fields` (the
+  19 observed fields), `appendix:audit` (what the prompt reveals), `appendix:provenance` (the data and the basis
+  of each parameter), `appendix:realism` (the comparison with real windows), `appendix:sensitivity` (the
+  market-fit test) and `appendix:scope` (the check that the market rewards information), which section 3.3 and
+  the Limitations point to: section 3.1 no longer carries a paragraph on audits and scope, and each of its
+  sentences stands beside what it is about. A subsection added or moved keeps this order.
+  `appendix:measures` (`appendices/measures.tex`) supports section 3.3.
+- `appendix:protocol` (a subsection of `appendices/models.tex`, since 24 December 2026): the protocol for a model
+  that the paper does not test, with its runs and its GPU time (`phrases_protocol`); section 4 and the first
+  contribution point to it.
+- Equations: `eq:corner` (section 3.3, the corner share), `eq:distance` (section 3.3, band distance) and
+  `eq:mispricing` (the appendix on the mispricing and its half-life, the autoregression); `tools/paper/paper_numbers.py`
+  holds the text of each as a phrase, so a change to an equation fails the check.
 - Add each new label here when it is defined, with the script that produces its numbers.
 - Figures, each drawn by a script of its own (`figs/README.md`); the first two are floats in
   `sections/1_intro.tex`, the other two in the results:
   - `fig:first` (`tools/paper/first_page_figure.py`): the share of each persona's runs at an extreme and inside
     its band, under four prompts.
+    Solid lines join the first three prompts, which stand in order of how often the agent meets the mandate.
+    The numeric target is another form of mandate and stands apart, past a break in the axis (after the blind
+    review, 24 December 2026); a dashed line runs on to it from each persona's point under the mandate repeated
+    daily, and the three meet at one green point with the value beside it (the authors' choice among three
+    prototypes, 25 December 2026: with nothing joined to it the column looked empty and its two rows of points
+    confusing; a filled cell behind each graph was tried and rejected).
   - `fig:overview` (`tools/paper/overview_figure.py`): the market, the agent and the measures; at the top of
     page 3, referred to at the opening of section 3.
-  - `fig:cause` (`tools/paper/results_figures.py`, in `sections/5a_overshoot.tex`, section 5.2): the corner
-    share of the three personas by the daily block's content (a), by how often the block appears (b) and by the
-    days of history (c); the paragraphs on the content, the dose and the history point to (a), (b) and (c). Its
-    caption's numbers are phrases of `phrases_cause`, from `cause_facts` (`dose_all`, `hist_all`,
-    `e2_balanced_top`), and the script draws from the same facts.
+  - `fig:cause` (`tools/paper/results_figures.py`, in `sections/5a_overshoot.tex`, section 5.2): for the three
+    personas, the corner share by the daily block's content (a), the share of days at the corner by how often the
+    block appears (b), and the corner share by the days of history (c); the paragraphs on the content, the dose
+    and the history point to (a), (b) and (c). Since 24 December 2026 (b) counts days, where (a) and (c) count
+    runs, and each vertical axis and the caption say which; (c) draws both arms on the models whose daily-block
+    arm we read at that length (three, two at 5 days). Its caption's numbers are phrases of `phrases_cause`, from
+    `cause_facts` (`e2`, `dose_days`, `hist_read`), and the script draws from the same facts.
   - `fig:score` (`tools/paper/results_figures.py`, in `sections/5b_measurement.tex`, section 5.4): the daily
     block's change in band distance by model and persona. It has no heading: its caption opens with what the
     axis measures (the authors, 21 December 2026). Its caption's numbers are phrases of `phrases_measure`.
   - `fig:threshold` (`tools/paper/results_figures.py`, a full-width float in `appendices/robustness.tex`): each
-    persona's runs by the range their mean cash share lies in, under the first-page figure's four prompts; the
+    persona's runs by the range their mean cash share lies in, under the main table's five arms (the first-page
+    figure's four prompts and, since 21 December 2026, the arm both, from `bins_both`); the
     counts of the paragraph on the corner's threshold (`e11_facts`: `bins`, and `bins_balanced` for the balanced
     persona). Its caption's number is a phrase of `phrases_threshold`.
 - Tables, all written by `tools/paper/paper_numbers.py --write` (figures, when the paper has them again, drawn by
@@ -242,10 +290,14 @@ Defined by the stubs, so a reference to any of them compiles before its section 
     section keeps one table, the main table of results; section 5.2 points to it): the stating share and the
     repeating share by model.
   - `tab:history` (in `appendices/results_models.tex`, moved with it; sections 5.2 and 5.5 point to it): corner
-    share by the history each call carries, for the three personas since 21 December 2026.
+    share by the history each call carries, for the three personas since 21 December 2026. Since 24 December
+    2026 each persona has the two arms on the models whose daily-block arm we read at that length (`hist_read`,
+    the values of `fig:cause`c) and the mandate stated once on all four models (`hist_all`), the arm that the
+    abstract's and the conclusion's "four models" rest on. No entry holds an arm we do not read.
   - `tab:cause_personas` and `tab:score` (in `appendices/results_models.tex`, 21 December 2026): the values
     behind the results section's two figures, which print whole percentages and six of 27 values. The first
-    gives the three personas' corner share by the daily block's content and by how often the block appears
+    gives the three personas' corner share by the daily block's content and by how often the block appears and,
+    since 24 December 2026, their share of days at the corner by how often it appears, which `fig:cause`b draws
     (`table_cause_personas`); the second the daily block's effect on band distance by model and persona with
     its interval (`table_score`). The two figures' captions point to them.
   - `tab:main` (in `sections/5a_overshoot.tex`, the main table of results and the results section's only table):
@@ -254,21 +306,37 @@ Defined by the stubs, so a reference to any of them compiles before its section 
     2026 it shows the mean cash share (two models have a corner share of 0 in every entry, and the table shows a
     value for every model) and the arm both (it is an arm of its own and stands beside the numeric target). The
     models stand in order of size (`by_size`), and the row "Six with target" holds the first-page figure's own
-    counts, which the script checks.
+    counts, which the script checks. Since 21 December 2026 a third part gives band distance, by model
+    and in the two pooled rows: section 3.3 names three measures (mean cash share, corner share, band distance,
+    which it calls the adherence score), and the main table shows all three. `fig:score` and `tab:score` give the
+    daily block's change by model, and the script holds the table's runs to that statistic. The table is 481 pt
+    tall with a six-line caption, just under the 492 pt that LaTeX places at the top of a page: a seventh caption
+    line or another row sends it to a page of the appendix, so check its page after any change to it.
     It is set in 8 pt, a point under the other tables, with a wider gap between the personas' groups of columns
     (the authors, 20 December 2026: five columns a persona were cramped at 9 pt, and the five columns stay).
-  - `tab:corners_models` (in `appendices/results_models.tex`): corner share by model, persona and arm, for the
-    four placements of the mandate, with the row without the two models; its models stand in the main table's
-    order.
+  - `tab:corners_models` was removed on 21 December 2026 (the authors' review of the appendix): the main table has
+    its entries, and `tab:without` its row without the two models.
+  - `tab:without` (in `appendices/robustness.tex`, 21 December 2026): each main result with all models and
+    without the two models of the weight field, in place of a paragraph of twelve results.
   - `tab:provenance` was removed on 20 December 2026 (a table only where one is needed): the appendix's paragraph on
     the basis of each parameter gives the count of each basis and names every parameter that is not a plain fit,
     from `tools/paper/paper_provenance.py`.
   - `tab:fields` (in `appendices/instrument.tex`, since 20 December 2026): the 19 fields of the day's message, in
     the overview figure's groups, with what each shows and how the market generates it; every row is checked
     against the code.
+  - `tab:shift` (in `appendices/results_models.tex`, 24 December 2026; `table_shift`): each model's runs by the
+    range of their mean cash share, with no mandate and under the daily block, for the conservative and the
+    aggressive persona, with the change in the mean. It answers what a corner share cannot show: where the
+    runs stood with no mandate.
+  - `tab:swap` (in `appendices/results_models.tex`, 24 December 2026; `table_swap`): the mean cash share of each
+    persona under each mandate that it meets in the swap experiment, with a dash where the experiment does not
+    cross them. Section 5.2 reads the swap on these means.
   - `tab:cost` (in `appendices/results_models.tex`; section 5.1 points to it): return and largest drawdown
     under the daily block against no mandate, paired, with and without the two models; no claim.
   - `tab:models` (in `appendices/models.tex`): each model's developer, repository and pinned revision.
+  - `tab:compute` (in `appendices/models.tex`, 24 December 2026; `table_compute`): the runs and the measured
+    GPU-hours of the eight experiments whose time is on record, each figure read from its results document
+    (`GPU_HOURS`), with their total.
   - `tab:checklist` (in `appendices/instrument.tex`): every statistic of the comparison with real windows,
     with both criteria.
   - `tab:gonogo` (in `appendices/instrument.tex`): the regrets behind the check that the market rewards
@@ -292,5 +360,58 @@ every value with its source and tier. Run `--check` before every commit of this 
 the paper, the abstract and the introduction included, and passes only when no file has a problem: since
 20 December 2026 the lists for those two files are current (`phrases_abstract`, `phrases_intro`, and
 `first_page_facts` for the first-page figure's caption), so "check passed" is the only acceptable result.
-`python tools/paper/test_check.py` plants 82 errors, each of which the check must catch, and requires the clean
+`python tools/paper/test_check.py` plants 108 errors, each of which the check must catch, and requires the clean
 copy to pass with none.
+
+**After the blind review of 24 December 2026.** Another model reviewed the compiled paper blind, as an ACL
+reviewer (`blind review 1/review.md` at the repository's top level). No new run was possible, so the revision is
+in the framing, in a second reading of the runs we have, and in what the paper discloses. Its rules:
+- The paper does not say that agents "do not forget" a mandate, nor that reminders worsen the overshoot. Without
+  history a mandate cannot fade; with history (four models) the mandate stated once loses most of its effect and
+  the daily block brings back the conservative overshoot, not the aggressive one. The text says "a reminder can
+  restore the overshoot" and scopes it to the four models.
+- The corner share is never the only evidence. Section 5.1 has a paragraph on the size of the shift
+  ("Size of the shift.": where the corner runs stood with no mandate, from `shift_facts`), the swap is read on
+  the mean cash share (`tab:swap`), the dose is read by day, in the figure too, beside the share of whole runs,
+  and the history experiment gives the mean cash share beside the corner share.
+- A comparison of the history experiment's two arms rests on the models whose daily-block arm we read, in the
+  figure, the table and the text; what the paper says of all four models rests on the mandate stated once alone.
+- Section 5.1 states the reading of the corner as compliance and what speaks against it ("Overshoot or
+  compliance.", which replaces "Overshoot, not compliance."), and says that we have no human reading of the
+  mandates.
+- The two directional mandates stand in section 3.2 in full, as quotations that the script checks against the
+  runs' text; the text says that we write them and that the balanced mandate names no level of risk.
+- The numeric target: "agents hold a numeric target", never "avoids" or "removes" the overshoot.
+- "The mandate moves the agent more than the persona description does" is not claimed. The text says that where
+  the two disagree the agent follows the mandate, on the swap's means; the random forest stands in the appendix.
+- The negative result on the activations is not a contribution. Section 5.5 has one paragraph, "Negative
+  results.", for the three negative results, with one pointer to their appendix, and "Robustness.", which gives
+  the second run's pooled intervals.
+- When the corner's thresholds and the rise of 0.10 were set is stated as an order of events only: after the
+  daily-block experiment and before the second run of both arms (section 4, section 5.5 and the robustness
+  appendix). The word "registered" stays out **[script: `FORBIDDEN`]**.
+- The robustness appendix says which runs the main table uses (for the two models of the weight field, the second
+  run, which ignores the field) and gives the placement experiment's runs as the sum of its parts.
+- The Limitations name what the review asked for and the paper does not have: a human reading of the mandates, a
+  milder or a practitioner's wording, a replay of real prices or a random walk, an arm with history and no
+  mandate, models served through an interface, and that the answer's format names a mandate in every arm.
+- The appendix names the sources of the data that a parameter in force rests on (`phrases_sources`), how the nine
+  models and the two sets of six were chosen (`phrases_choice`), how each model receives the system prompt and at
+  what reasoning setting it runs (checked by hand against the public templates; the record is the comment above
+  the paragraph), and the GPU time of every experiment that has one on record (`tab:compute`).
+- Room: the main text ends on page 8 with about four lines to spare. What left it for room stands in the appendix
+  as written (the aggressive persona's days in band, the scenario detail, the swap's corner shares, the count of
+  pairs without the action clause, the scope of the numeric target, the range of a mean cash share, the random
+  forest), and four sentences left the paper (the far end of a shift, the two placements for the aggressive
+  mandate, how the measures can disagree, the other placements of the band).
+
+**The appendix (the authors' review of 21 December 2026: shorter, easier to read, well written).**
+- An appendix subsection does not list numbers that its own table, the main table or a figure gives; it says what
+  they show and points to them. A run of results that share a form stands in a table, not in a paragraph.
+- A section's opening sentence names the passage it supports and does not list its subsections.
+- A term is defined before it is used, and a result is stated once.
+- Run-in headings carry no leading article ("Corner threshold.", not "The corner threshold.").
+- A prompt that differs from a printed one only in its numbers is not printed again: a sentence gives the numbers.
+- A full-width table too tall for the top of a page takes a page of its own (`[tp]`), and a section's last table
+  is declared early enough to be placed before the section ends: a float that waits for the `\FloatBarrier`
+  leaves the page before it half empty.

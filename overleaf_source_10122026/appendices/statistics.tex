@@ -21,7 +21,7 @@ Turnover, drawdown and return form a second family, which carries no claim.
 We also compute the Benjamini--Yekutieli correction across a model's families, and no claim rests
 on it.
 
-\paragraph{Tests of the procedure.} We test the procedure on simulated data.
+\paragraph{Tests of the procedure.} We test each part of the procedure on simulated data.
 Across models we use a two-way cluster bootstrap over models and paths, which in simulation rejects
 a true null in 2\% to 12\% of datasets, against 36\% to 58\% for a mixed model.
 With the measures correlated as in our cells (0.066 to 0.069 between band distance and the
@@ -30,8 +30,9 @@ false discovery rate reach 0.431 on 36 tests with no true effect, over 5,000 rep
 correction within the family holds it at 0.042, and the correction across families at 0.012.
 For a trend within a run, only a sign flip of paired differences between runs on the same path
 keeps its size: 4.3\% at a nominal 5\%, against 7.1\% to 12.0\% for three tests that shift or
-permute windows of a run, on 36 simulated runs with a lag-one autocorrelation of 0.92, the median
-over 36 runs of the agent, in 1,000 replications.
+permute windows of a run.
+We measure this on 36 simulated runs with a lag-one autocorrelation of 0.92, the median over 36
+runs of the agent, in 1,000 replications.
 
 % BEGIN GENERATED tab:mdd (tools/paper/paper_numbers.py --write)
 \begin{table}[t]
@@ -66,10 +67,10 @@ A dash marks a model that the experiment does not run.}
 \end{table}
 % END GENERATED tab:mdd
 
-\paragraph{The smallest detectable difference.} A null in one cell says little about a difference
-below the smallest one that the cell detects with power 0.80 at a Bonferroni level over the model's
-family, given the standard deviation of the paired differences in the model's noisiest cell and the
-number of seeds (\autoref{tab:mdd}).
+\paragraph{Smallest detectable difference.} \autoref{tab:mdd} gives the smallest difference that
+one cell detects with power 0.80 at a Bonferroni level over the model's family, given the standard
+deviation of the paired differences in the model's noisiest cell and the number of seeds.
+A null in one cell says little about a smaller difference.
 At 0.05 of band distance, a single cell cannot detect a difference in \texttt{gpt-oss-20b} and
 \texttt{Ministral 3 14B} for the daily block or for stating once, in \texttt{Gemma 4 31B} and
 \texttt{Ministral 3 14B} for the wordings, or in any model of the history experiment.
@@ -113,4 +114,4 @@ Only the content and wording experiments have a cell in which the harness cannot
 Under the numeric target of the wording experiment, the harness cannot parse the answer of
 \texttt{Llama 3.1 8B} on 0.031 to 0.036 of days in its aggressive cells, against a limit of 0.01,
 and \texttt{Gemma 4 31B} makes no trade in more than half the runs of 8 of its 12 cells;
-\autoref{appendix:results} gives the content experiment's cells.
+Appendix~\ref{appendix:r_content} gives the content experiment's cells.

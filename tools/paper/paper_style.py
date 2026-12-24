@@ -8,7 +8,7 @@ The note ("ARR: How to Write a Research Article") asks, among other things, for:
 - one capitalization for all headings;
 - every abbreviation and variable defined before use, and no multi-letter variables;
 - every table and figure discussed in the text;
-- a section called "Conclusion and Future Work", written in the past tense;
+- a section called "Conclusion", written in the past tense, which names future work;
 - the contributions as a bullet list at the end of the introduction;
 - active voice, and no switch of tense within a paragraph;
 - "significant" only for a statistical test;
@@ -89,7 +89,9 @@ NEVER_EXPANDED = {
 NAMES = {"ISFJ", "INTJ", "ENTJ", "H", "F", "N", "OpenAI", "NVIDIA",
          # the prompt's own names for four observed fields, which the table of fields prints as the prompt does and
          # defines beside each (appendices/instrument.tex, tab:fields; 20 Dec 2026)
-         "SMA20", "SMA50", "RSI", "MACD"}
+         "SMA20", "SMA50", "RSI", "MACD",
+         # two names in the paragraph on the data's sources (appendices/instrument.tex, 24 Dec 2026)
+         "EDGAR", "IBM"}
 # Company names that carry an upper-case token which is not an abbreviation of ours.
 NAME_PHRASES = re.compile(r"\bMistral AI\b")
 ABBR_TOKEN = re.compile(r"(?<![\w\\])([A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*)(?![\w])")
@@ -100,16 +102,22 @@ VARIABLES = {
     "c": "the cash share $c_t$",
     "t": "each day $t$",
     "T": "for $T$ trading days",
-    "u": "the interval $[\\ell, u]$",
+    "u": "the persona's band $[\\ell, u]$",
     # the corner share's equation (20 Dec 2026): a set of runs, a run in it, the mandate's extreme, the share
     "N": "$N$ runs",
     "i": "mean cash shares $\\bar{c}_i$",
     "e": "extreme is $e$",
-    "s": "the corner share $s$",
+    "s": "$s$ is the share of corner runs",
     "k": "every $k$-th day",
     "M": "the daily block's effect $M$",
     "S": "the effect $S$",
     "R": "the effect $R$",
+    # the appendix on price paths and on the half-life (21 Dec 2026): the hidden value, the price, the mispricing
+    # and the half-life in days
+    "V": "$V_t$ for the hidden value",
+    "P": "$P_t$ for the price",
+    "x": "$x_t$ for the mispricing",
+    "h": "a half-life of $h$ days",
 }
 MATH = re.compile(r"(?<!\\)\$(.+?)(?<!\\)\$", re.S)
 MATH_NAMES = re.compile(r"\\(mathrm|text|operatorname|textrm|textup)\{[^}]*\}")
@@ -155,7 +163,7 @@ BODY = ["sections/1_intro.tex", "sections/2_relatedwork.tex", "sections/3_instru
         "sections/5a_overshoot.tex", "sections/5b_measurement.tex", "sections/limitations.tex",
         "sections/ethics.tex"]
 CONCLUSION = "sections/conclusion.tex"
-CONCLUSION_TITLE = "Conclusion and Future Work"
+CONCLUSION_TITLE = "Conclusion"
 INTRO = "sections/1_intro.tex"
 
 MACROS = {r"\OvershootTitle": "Mandate Overshoot", r"\Overshoot": "Mandate overshoot",

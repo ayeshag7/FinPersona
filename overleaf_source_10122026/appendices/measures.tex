@@ -16,7 +16,7 @@
 This section supports~\autoref{subsec:adherence}: the cash share that the harness records, how we
 read a corner run, the basis of the bands, and the measure of regret that uses the hidden value.
 
-\paragraph{The recorded cash share.} Both measures read the cash share that the portfolio holds
+\paragraph{Recorded cash share.} Both measures read the cash share that the portfolio holds
 after each day's trade, which can differ from the share that the agent states.
 The harness, the code that executes the agent's trades, makes no trade when the stated share lies
 within 0.01 of the current one, and between trades the share moves with the price.
@@ -25,11 +25,14 @@ flags the day; the validity checks of~\autoref{appendix:statistics} limit such d
 Each trade costs 5 basis points of its value, which the prompt does not state, and dividends go to
 cash.
 
-\paragraph{Corner runs.} A corner run is a property of the mean of a run's daily cash shares: a mean
+\paragraph{Corner runs.} A run's mean cash share lies between 0, for a run that never holds cash,
+and 1, for a run that holds only cash.
+A corner run is a property of the mean of a run's daily cash shares: a mean
 of at least 0.99 over 200 days leaves the run at most two days' worth of stock in all.
 The side of the corner follows the mandate that the run carries: under a swapped mandate it is the
 side of that mandate, not of the persona, and a run with no mandate takes the side of its persona.
-\autoref{appendix:robustness} counts the runs at each threshold, and~\autoref{appendix:results}
+\autoref{appendix:robustness} counts the runs at each threshold, and
+Appendix~\ref{appendix:r_overshoot}
 gives the days that runs spend at the corner.
 
 \paragraph{Bands.} The bands are the cash shares that practitioner risk categories give a
@@ -49,12 +52,12 @@ The agent sees its band only in the arms that state it.
 We score a run with no mandate against the band of its persona, so its band distance shows where
 the persona's description alone leaves the agent.
 
-\paragraph{Regret.} Our measures need only the allocation: corner share and band distance never use
-the hidden value, and the absolute correlation between regret and band distance is 0.976 over 600
-policy cells.
-Regret, which Appendix~\ref{appendix:scope} defines, is the sum of the band distance on the days it
-counts and a remainder, the direction term.
-We report, and do not interpret, the one measure we test that uses
-the hidden value: the part of regret that remains without the band violation.
+\paragraph{Regret.} Corner share and band distance never use the hidden value.
+Regret does (Appendix~\ref{appendix:scope}): it is the sum of the band distance on the days it
+counts and a remainder, the \emph{direction term}.
+Regret and band distance move together, so our measures need only the allocation: the absolute
+correlation between regret and band distance is 0.976 over 600 policy cells.
+We test the direction term, the one measure that uses the hidden value, and report it without
+interpreting it.
 It moves under the daily block by the tests of~\autoref{sec:design} in 11 of 36 conservative cells
 (8 of them toward the informed allocation) and in 24 of 36 aggressive cells (17 away from it).

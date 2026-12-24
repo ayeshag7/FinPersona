@@ -1,0 +1,390 @@
+{
+ "ding2026contextecho": {
+  "status": "verified",
+  "author": "Ding, Xianzhong and Yu, Yangyang and Liu, Changwei and Zhao, Bill and Chen, Le and Chen, Tao",
+  "record_title": "ContextEcho: A Benchmark for Persona Drift in Long Agentic-Coding Sessions",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2605.24279",
+   "https://arxiv.org/abs/2605.24279"
+  ],
+  "notes": "Latest version v3, 2026-10-29; first version 2026-05-22. No journal_ref or DOI in the arXiv record. OpenReview search lists an ICLR 2027 conference submission (not a publication). Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "fraile2026persona": {
+  "status": "verified",
+  "author": "{Fraile Navarro}, David",
+  "record_title": "The Persona Is Still There, but Who Is Speaking? Latent Identity Reversion in Persistent AI Agents",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "10 pages, 5 figures",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2610.01490",
+   "https://arxiv.org/abs/2610.01490",
+   "https://arxiv.org/pdf/2610.01490"
+  ],
+  "notes": "Latest version v1, 2026-10-01; first version 2026-10-01. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests. Surname: arXiv's citation metadata splits the name automatically as \"Navarro, David Fraile\", but the paper cites the author's own work as \"Fraile Navarro et al., 2025\", so the entry's form is kept. The comment in custom.bib says the header names the Interpreting Agent Behavior Workshop at NeurIPS 2026; the word \"workshop\" was not found in the text of the v1 PDF or HTML, whose footer says \"Preprint.\""
+ },
+ "leins2026prompting": {
+  "status": "verified",
+  "author": "Leins, Nicolas and Haase, Jennifer and Geronimus, Varvara and Gonnermann-M{\\\"u}ller, Jana and Pokutta, Sebastian",
+  "record_title": "Prompting Against Persona Drift: Comparing Intervention Timing and Content in LLM-Simulated Conversations",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2609.24532",
+   "https://arxiv.org/abs/2609.24532"
+  ],
+  "notes": "Latest version v1, 2026-09-21; first version 2026-09-21. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "xiao2026chameleon": {
+  "status": "verified",
+  "author": "Xiao, Yunze and Zhang, Vivienne J. and Yang, Chenghao and Xuan, Weihao and Huang, Jen-tse",
+  "record_title": "The Chameleon's Limit: Investigating Persona Collapse and Homogenization in Large Language Models",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2604.24698",
+   "https://arxiv.org/abs/2604.24698",
+   "https://api2.openreview.net/notes/search (forum oV6NzEJ23N)"
+  ],
+  "notes": "Latest version v2, 2026-10-16; first version 2026-04-27. No journal_ref or DOI in the arXiv record. OpenReview search lists a version titled \"The Chameleon's Limit: Investigating Persona Collapse and Homogenization in LLMs\" with venue \"UserSim NeurIPS 2026\" (a workshop; forum oV6NzEJ23N); forum page not read, no proceedings found. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "michailidis2026from": {
+  "status": "verified",
+  "author": "Michailidis, Dimitris and T{\\\"o}rnberg, Petter and Santos, Fernando P.",
+  "record_title": "From Caricature to Collective Artifact: How Persona Construction Drives Polarization in Generative Social Simulations",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "17 pages",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2610.16498",
+   "https://arxiv.org/abs/2610.16498"
+  ],
+  "notes": "Latest version v1, 2026-10-12; first version 2026-10-12. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "bajrami2026robot": {
+  "status": "verified",
+  "author": "Bajrami, Aulon and Elshamouty, Mohamed and Kraus, Werner",
+  "record_title": "How Long Until Your Robot Ignores You? A Safety Benchmark for LLM Orchestrators in Human-Humanoid Collaboration",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": {
+   "venue": "IEEE International Conference on Cyborg and Bionic Systems (CBS) 2026",
+   "booktitle": "Proceedings of the 2026 IEEE International Conference on Cyborg and Bionic Systems (CBS)",
+   "series": "",
+   "pages": "",
+   "address": "Munich, Germany",
+   "doi": "",
+   "url": "",
+   "year": "2026"
+  },
+  "comments": "8 pages, CBS 2026",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2609.07288",
+   "https://arxiv.org/abs/2609.07288",
+   "https://arxiv.org/pdf/2609.07288",
+   "https://api.crossref.org/works (title search, no record)"
+  ],
+  "notes": "Latest version v1, 2026-09-07; first version 2026-09-07. No journal_ref or DOI in the arXiv record. The PDF's IEEE copyright notice reads \"Accepted to be published in: Proceedings of the 2026 IEEE International Conference on Cyborg and Bionic Systems (CBS), September 6-8, 2026, Munich, Germany.\" This is the authors' own statement; no publisher record, DOI or pages found. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "wang2026theatron": {
+  "status": "verified",
+  "author": "Wang, Yuyan and Jiang, Yuechen and Liu, Zhiwei and Huang, Jimin and Ananiadou, Sophia",
+  "record_title": "THEATRON: A Benchmark for Evaluating Persona Persistence in Long-Horizon LLM Decision-Making",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2611.11487",
+   "https://arxiv.org/abs/2611.11487"
+  ],
+  "notes": "Latest version v1, 2026-11-08; first version 2026-11-08. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "chen2025financial": {
+  "status": "verified",
+  "author": "Chen, Hui and Didisheim, Antoine and Pourmohammadi, Mo and Somoza, Luciano and Tian, Hanqing",
+  "record_title": "A Financial Brain Scan of the LLM",
+  "title_matches": true,
+  "year_first": "2025",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "82 pages",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2508.21285",
+   "https://arxiv.org/abs/2508.21285"
+  ],
+  "notes": "Latest version v4, 2026-11-04; first version 2025-08-29. No journal_ref or DOI in the arXiv record. Crossref has only an SSRN working paper of the same title (10.2139/ssrn.5412277). Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "cai2026openpm": {
+  "status": "verified",
+  "author": "Cai, Xinying and Guo, Minghao and Liu, Jiahe and Han, Jiaojiao and Guo, Bangwei and Long, Yitao and Chen, Yuxuan and Wu, Bohan and Metaxas, Dimitris N. and Li, Raymond",
+  "record_title": "OpenPM: Auditable Point-in-Time Evaluation for LLM Portfolio-Management Agents",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "14 pages, 1 figure",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2608.09988",
+   "https://arxiv.org/abs/2608.09988"
+  ],
+  "notes": "Latest version v1, 2026-08-06; first version 2026-08-06. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "zhao2026portbench": {
+  "status": "verified",
+  "author": "Zhao, Yuxuan and Chen, Sijia and Su, Ningxin",
+  "record_title": "PortBench: A Correlation-Aware, Full-Pipeline Benchmark for LLM-Driven Portfolio Management",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "Project page: https://portbench.github.io/",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2605.27887",
+   "https://arxiv.org/abs/2605.27887"
+  ],
+  "notes": "Latest version v6, 2026-10-09; first version 2026-05-27. No journal_ref or DOI in the arXiv record. OpenReview search lists an ACL ARR October 2026 submission (not a publication). Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "zhu2026knowing": {
+  "status": "partial",
+  "author": "Zhu, Taojie and Zhao, Wentao and Sun, Rui and Luan, Beidi and Lu, Jiacheng and Wang, Sinuo and Li, Jing and Jiang, Daxin and He, Yonghong and Bai, Zuo",
+  "record_title": "KTD-FIN: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets",
+  "title_matches": false,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "",
+  "mismatches": [
+   "title: entry has \"From Knowing to Doing: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets\"; the latest record (v3) has \"KTD-FIN: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets\""
+  ],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2605.28359",
+   "https://arxiv.org/abs/2605.28359",
+   "https://arxiv.org/abs/2605.28359v1",
+   "https://arxiv.org/abs/2605.28359v2",
+   "https://arxiv.org/pdf/2605.28359"
+  ],
+  "notes": "Latest version v3, 2026-12-21; first version 2026-05-27. No journal_ref or DOI in the arXiv record. Renamed between v1 and v2: v1 carries the title in the entry; v2 and v3 carry the KTD-FIN title. Id and authors agree. OpenReview search lists it as an ICLR 2027 conference submission (a submission, not a publication). Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "fan2025aitrader": {
+  "status": "verified",
+  "author": "Fan, Tianyu and Yang, Yuhao and Jiang, Yangqin and Zhang, Yifei and Chen, Yuxuan and Huang, Chao",
+  "record_title": "AI-Trader: Benchmarking Autonomous Agents in Real-Time Financial Markets",
+  "title_matches": true,
+  "year_first": "2025",
+  "year_latest": "2025",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2512.10971",
+   "https://arxiv.org/abs/2512.10971"
+  ],
+  "notes": "Latest version v1, 2025-12-01; first version 2025-12-01. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "zhao2026livemace": {
+  "status": "verified",
+  "author": "Zhao, Jun and Fu, Leiming and Wen, Yanbo and Wang, Yiding and Liu, Xuantong and Shu, Yang and Lu, Yuyang and Xing, Xuanran and Tong, Jingqi and Xu, Hao and Zhang, Qi and Huang, Xuanjing",
+  "record_title": "LiveMACE: Process-Aware Evaluation of LLM Agent Capabilities in Evolving Markets",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2610.09872",
+   "https://arxiv.org/abs/2610.09872"
+  ],
+  "notes": "Latest version v1, 2026-10-07; first version 2026-10-07. No journal_ref or DOI in the arXiv record. OpenReview search lists an ICLR 2027 conference submission titled \"... in Live Financial Markets\" (not a publication). Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "zhao2025alphaagents": {
+  "status": "verified",
+  "author": "Zhao, Tianjiao and Lyu, Jingrao and Jones, Stokes and Garber, Harrison and Pasquali, Stefano and Mehta, Dhagash",
+  "record_title": "AlphaAgents: Large Language Model based Multi-Agents for Equity Portfolio Constructions",
+  "title_matches": true,
+  "year_first": "2025",
+  "year_latest": "2025",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2508.11152",
+   "https://arxiv.org/abs/2508.11152"
+  ],
+  "notes": "Latest version v1, 2025-08-15; first version 2025-08-15. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "lopezlira2025memorization": {
+  "status": "verified",
+  "author": "Lopez-Lira, Alejandro and Tang, Yuehua and Zhu, Mingyin",
+  "record_title": "The Memorization Problem: Can We Trust LLMs' Economic Forecasts?",
+  "title_matches": true,
+  "year_first": "2025",
+  "year_latest": "2025",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2504.14765",
+   "https://arxiv.org/abs/2504.14765"
+  ],
+  "notes": "Latest version v2, 2025-12-15; first version 2025-04-20. No journal_ref or DOI in the arXiv record. Crossref has only an SSRN working paper of the same title (10.2139/ssrn.5217505). Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "li2025profit": {
+  "status": "verified",
+  "author": "Li, Xiangyu and Zeng, Yawen and Xing, Xiaofen and Xu, Jin and Xu, Xiangmin",
+  "record_title": "Profit Mirage: Revisiting Information Leakage in LLM-based Financial Agents",
+  "title_matches": true,
+  "year_first": "2025",
+  "year_latest": "2025",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2510.07920",
+   "https://arxiv.org/abs/2510.07920"
+  ],
+  "notes": "Latest version v1, 2025-10-09; first version 2025-10-09. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "luo2026foresight": {
+  "status": "verified",
+  "author": "Luo, Xiangxin and Hong, Chengtian and Li, Haohua and Xie, Yongyi",
+  "record_title": "FORESIGHT-9: Prospective and Process-Aware Evaluation of Adaptive Trading Agents",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2608.29372",
+   "https://arxiv.org/abs/2608.29372",
+   "https://neurips.cc/virtual/2026/166893",
+   "https://api2.openreview.net/notes/search (forum rFyBkU8cq6)"
+  ],
+  "notes": "Latest version v2, 2026-09-04; first version 2026-08-29. No journal_ref or DOI in the arXiv record. Workshop poster only: NeurIPS 2026 Workshop on Evaluation of Interactive Agents (OpenReview venue \"IAEval 2026 Poster\"); no proceedings found. Also listed as an ICLR 2027 submission. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "xue2026execution": {
+  "status": "verified",
+  "author": "Xue, Weicheng",
+  "record_title": "How Execution Assumptions Change Short-Horizon Sharpe Rankings: Evidence from a Synthetic Trading Benchmark",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2610.05077",
+   "https://arxiv.org/abs/2610.05077"
+  ],
+  "notes": "Latest version v1, 2026-10-04; first version 2026-10-04. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "nandi2026tradegauntlet": {
+  "status": "verified",
+  "author": "Nandi, Sandip and Bose, Aishwarya and Bose, Apurba and Bakshi, Soovadeep",
+  "record_title": "TradeGauntlet: Evaluating Compliance Controls for Autonomous Trading Agents",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "21 pages, 5 figures. Code and saved results: https://github.com/tokencraftdata/agentic-compliance",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2611.18493",
+   "https://arxiv.org/abs/2611.18493"
+  ],
+  "notes": "Latest version v1, 2026-11-13; first version 2026-11-13. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "ni2026position": {
+  "status": "verified",
+  "author": "Ni, Xinyi",
+  "record_title": "Position Matters More Than Channel: Talking a Language Model Out of a Correct Answer",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2610.34809",
+   "https://arxiv.org/abs/2610.34809"
+  ],
+  "notes": "Latest version v1, 2026-10-26; first version 2026-10-26. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "laddha2026position": {
+  "status": "verified",
+  "author": "Laddha, Anish and Pradhan, Nitesh and Srivastava, Gaurav",
+  "record_title": "Position, Role or Label? A Controlled Study of Instruction Conflicts in LLM Agents",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "55 pages, 8 figures, 24 tables. Code and data: https://github.com/anishh15/WhoWins (pip install whowins). Website: https://anishh15.github.io/WhoWins/",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2610.33201",
+   "https://arxiv.org/abs/2610.33201"
+  ],
+  "notes": "Latest version v1, 2026-10-23; first version 2026-10-23. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "park2026dial": {
+  "status": "verified",
+  "author": "Park, Sahong and Park, Suhwan and Lee, Hoyoung and Kwon, Gakyung and Ahn, Wonbin and Choi, Jaewon and Lopez-Lira, Alejandro and Kim, Yoon and Choi, Chanyeol and Kong, Hyeongwoo and Lee, Yongjae",
+  "record_title": "Your AI, On a Dial: Controlling Investment Bias in LLMs with a Single Neuron",
+  "title_matches": true,
+  "year_first": "2026",
+  "year_latest": "2026",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2608.22852",
+   "https://arxiv.org/abs/2608.22852"
+  ],
+  "notes": "Latest version v1, 2026-08-24; first version 2026-08-24. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ },
+ "besta2025psychologically": {
+  "status": "verified",
+  "author": "Besta, Maciej and Chandran, Shriram and Gerstenberger, Robert and Lindner, Mathis and Chrapek, Marcin and Martschat, Sebastian Hermann and Ghandi, Taraneh and Iff, Patrick and Niewiadomski, Hubert and Nyczyk, Piotr and M{\\\"u}ller, J{\\\"u}rgen and Hoefler, Torsten",
+  "record_title": "Psychologically Enhanced AI Agents",
+  "title_matches": true,
+  "year_first": "2025",
+  "year_latest": "2025",
+  "published": null,
+  "comments": "",
+  "mismatches": [],
+  "sources": [
+   "https://export.arxiv.org/api/query?id_list=2509.04343",
+   "https://arxiv.org/abs/2509.04343"
+  ],
+  "notes": "Latest version v1, 2025-09-04; first version 2025-09-04. No journal_ref or DOI in the arXiv record. Venue search: Crossref and OpenReview title searches; DBLP blocked automated requests."
+ }
+}

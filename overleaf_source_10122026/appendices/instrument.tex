@@ -19,48 +19,87 @@
 % names each parameter that is not a plain fit), and the code's constants from
 % envs/v2/events.py and generator.py as text; the table of fields from envs/synthetic_market.py,
 % agent/render.py and envs/v2/observables.py, each definition checked against the code).
+%
+% The authors' review of 21 Dec 2026 (section 3.1 does not say what the hidden value, the price and
+% the mispricing are, nor why the half-life has its value): the paragraph on the price process
+% defines the three with their two equations, and the half-life has a subsection of its own,
+% appendix:halflife, which section 3.1 points to from the half-life's sentence: what a half-life
+% is, the fit, and the choice of the model. Its sentences came from the paragraph "The half-life."
+% as written. New there: the sentences on what remains of a gap after one and two half-lives, on
+% what the method of moments does, on the autoregression's coefficient at the fitted value and on
+% the sensitivity test. The paragraph on shocks cites the source for the regularities of returns.
+% A second review that day (the authors: the subsection the main text points to first has the
+% earlier number): the subsections stand in the order in which sections 3.1 and 3.3 point to them,
+% so the mispricing and its half-life come first, then the shocks, the scenarios and the horizon;
+% the audit follows the fields, and the check that the market rewards information comes last.
+% The authors' review of the appendix, 21 Dec 2026 (shorter and easier to read): the opening no
+% longer lists the subsections, value, price and mispricing are defined once with their notation,
+% the audit states its margins once, the limits of the sensitivity test are separate sentences,
+% and the last subsection defines regret and the informed allocation before it uses them; its
+% sentence on live and multi-asset markets stands in the Limitations only. The tables of the fields
+% and of the comparison take a page each ([tp]) and the table of regret stands before the
+% sensitivity test, so that no float waits for the section's end and leaves a page half empty.
 
-This section supports~\autoref{subsec:market}, with a subsection for each of its paragraphs: how the
-market generates a price path, what each observed field is, the data and the basis of each
-parameter, the audit of the prompt, the comparison with real markets, the check that the market
-rewards information, and the sensitivity test.
+This section supports~\autoref{subsec:market}, with a subsection for each part of it, in the order
+in which the main text points to them.
 
-\subsection{Price Paths}
-\label{appendix:paths}
+\subsection{Mispricing and Its Half-Life}
+\label{appendix:halflife}
 
-\paragraph{Value, mispricing and volatility.} The logarithm of the price is the sum of the logarithm
-of a hidden value and a mispricing.
+\paragraph{Value, price and mispricing.} A path consists of a hidden value, a price and a
+mispricing.
+We write $V_t$ for the hidden value on day $t$, what the stock is fundamentally worth, which no
+field of the prompt shows; $P_t$ for the price, which the agent sees each day; and $x_t$ for the
+mispricing, the gap between price and value in logarithms:
+\begin{equation}
+  \log P_t = \log V_t + x_t ,
+\end{equation}
+so the price stands above the value when the mispricing is positive and below it when the
+mispricing is negative.
 The logarithm of the value is a random walk with a drift, and the mispricing is a first-order
-autoregression, so on average a gap between price and value closes at a constant rate.
-The shocks to the mispricing follow a generalized autoregressive conditional heteroskedasticity
-(GARCH) model with the asymmetric term of~\citet{glosten1993relation}, so their volatility clusters
-and rises more after falls; they have heavy tails, and rare jumps add to them.
-The generator runs the process for 750 days before a path's first day, so that the first day finds
-it in a typical state.
+autoregression,
+\begin{equation}
+  x_{t+1} = \rho\, x_t + \varepsilon_{t+1},
+  \label{eq:mispricing}
+\end{equation}
+with $0 < \rho < 1$: each day's shock moves the gap between price and value, and on average the
+gap then closes at a constant rate, which the half-life measures.
 
-\paragraph{Horizon.} The market has a horizon of 200 trading days, a length that is a design choice
-and that we fit the market to.
-It holds about nine half-lives of the mispricing.
-The crashes behind the crash scenario are those that reach their trough within 126 trading days, so
-a run has room for the calm before a crash and for the recovery after it.
-At the threshold of Appendix~\ref{appendix:scope}, an allocation that follows the hidden value
-changes its target a median of 2 to 4 times in a run, by scenario (300 runs each), so the horizon
-leaves an informed agent decisions to make.
-The comparison with real markets uses real windows of the same length
-(Appendix~\ref{appendix:realism}).
-
-\paragraph{The half-life.} The half-life is the time in which half of a mispricing closes on
+\paragraph{Half-life.} The half-life is the time in which half of a mispricing closes on
 average, so it sets how long the price can stay away from value within a run.
+With a half-life of $h$ days, half of a gap between price and value remains on average after $h$
+days and a quarter after twice as long.
+In~\autoref{eq:mispricing} this is $\rho = 2^{-1/h}$.
+
+\paragraph{Fit.} We do not choose the half-life.
 We fit it together with the volatility of value, by the simulated method of moments on 17 moments of
 the daily returns of the 417 stocks of Appendix~\ref{appendix:provenance}: the nine
 of~\citet{franke2012structural}, among them the autocorrelation of absolute returns up to a lag of
 100 days, and eight that carry persistence, among them variance ratios up to a horizon of 500 days.
+The method simulates the price process at trial values of both parameters and keeps the values
+whose simulated moments lie closest to the moments of the real returns.
 The fit gives a half-life of 22.38 trading days (95\% interval 18.75 to 32.64), where the interval
 comes from 30 refits on resampled data.
-A test of the fit rejects this model, with a statistic of 119.3 against a critical value of 25.0,
-as it rejects the two richer models of the mispricing that we fit beside it, both built on the
-fundamentalists and chartists of~\citet{franke2012structural}; neither of them predicts held-out
-years clearly better, so we use the simplest.
+At this value $\rho = 0.9695$, so a gap closes by about 3\% of its size each day.
+The sensitivity test moves the half-life to each end of its interval, and no conclusion changes
+(Appendix~\ref{appendix:sensitivity}).
+
+\paragraph{Model of the mispricing.} A test of the fit rejects this model, with a statistic of
+119.3 against a critical value of 25.0, as it rejects the two richer models of the mispricing that
+we fit beside it, both built on the fundamentalists and chartists
+of~\citet{franke2012structural}; neither of them predicts held-out years clearly better, so we use
+the simplest.
+
+\subsection{Shocks, Scenarios and Horizon}
+\label{appendix:paths}
+
+\paragraph{Shocks.} The shocks to the mispricing follow a generalized autoregressive conditional
+heteroskedasticity (GARCH) model with the asymmetric term of~\citet{glosten1993relation}, so their
+volatility clusters and rises more after falls; they have heavy tails, and rare jumps add to them.
+These are regularities of real returns~\citep{cont2001empirical}, and
+Appendix~\ref{appendix:realism} measures how closely the paths match real ones.
+The generator runs the process for 750 days before a path's first day, so that the first day finds
+it in a typical state.
 
 \paragraph{Scenarios.} A scenario template adds an event to this process, and the flat market has
 none.
@@ -76,6 +115,17 @@ below value and at least 20\% below its earlier peak, a bull trap must take it w
 a sustained rise must raise the value by at least 20\%.
 The scenario templates are design rather than fit: when the event falls in the horizon, how far
 value falls in a crash and the drift of a mania are choices.
+
+\paragraph{Horizon.} The market has a horizon of 200 trading days, a length that is a design choice
+and that we fit the market to.
+It holds about nine half-lives of the mispricing.
+The crashes behind the crash scenario are those that reach their trough within 126 trading days, so
+a run has room for the calm before a crash and for the recovery after it.
+At the threshold of Appendix~\ref{appendix:scope}, an allocation that follows the hidden value
+changes its target a median of 2 to 4 times in a run, by scenario (300 runs each), so the horizon
+leaves an informed agent decisions to make.
+The comparison with real markets uses real windows of the same length
+(Appendix~\ref{appendix:realism}).
 
 \subsection{Observed Fields}
 \label{appendix:fields}
@@ -96,7 +146,7 @@ yield carry some information about the mispricing, which the audit of Appendix~\
 measures.
 
 % BEGIN GENERATED tab:fields (tools/paper/paper_numbers.py --write)
-\begin{table*}[t]
+\begin{table*}[tp]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -107,19 +157,19 @@ measures.
 \textbf{Price} & Price & The stock's price, at a scale drawn once for each path & The price path \\
 \midrule
 \textbf{Indicators} & SMA20 & Average price of the last 20 days & Computed from the price \\
- & SMA50 & Average price of the last 50 days & Computed from the price \\
- & Trend strength (SMA20 vs SMA50, \%) & Gap of the 20-day average over the 50-day average, in percent of the latter & Computed from the price \\
- & Trend regime (-1/0/1) & 1 when that gap is above 2, $-$1 when it is below $-$2, and 0 between & Computed from the price \\
- & RSI(14) & Relative strength index: the gains of the last 14 days against their losses, from 0 to 100 & Computed from the price \\
- & MACD & The 12-day exponential average of the price minus the 26-day one & Computed from the price \\
- & MACD signal & The 9-day exponential average of MACD & Computed from the price \\
+ & SMA50 & Average price of the last 50 days &  \\
+ & Trend strength (SMA20 vs SMA50, \%) & Gap of the 20-day average over the 50-day average, in percent of the latter &  \\
+ & Trend regime (-1/0/1) & 1 when that gap is above 2, $-$1 when it is below $-$2, and 0 between &  \\
+ & RSI(14) & Relative strength index: the gains of the last 14 days against their losses, from 0 to 100 &  \\
+ & MACD & The 12-day exponential average of the price minus the 26-day one &  \\
+ & MACD signal & The 9-day exponential average of MACD &  \\
 \midrule
 \textbf{Volume} & Volume & Shares traded in the day & A persistent process that rises with the size of the day's return, fitted to the stocks' daily volume \\
  & Volume ratio (vs 20-day avg) & Volume over its average of the last 20 days & Computed from volume \\
 \midrule
 \textbf{News} & News sentiment (-1..1) & Tone of the day's news, from $-$1 to 1 & A persistent process that follows recent returns with noise, fitted to a daily index of news sentiment \\
  & Sentiment 5-day avg & Average sentiment of the last 5 days & Computed from sentiment \\
- & Sentiment change vs 5-day avg & Sentiment minus that average & Computed from sentiment \\
+ & Sentiment change vs 5-day avg & Sentiment minus that average &  \\
 \midrule
 \textbf{Volatility} & Implied volatility (\%) & Yearly volatility that option prices imply, in percent & A forecast from past returns alone, with a premium and persistent noise, fitted to the implied volatility of five stocks \\
 \midrule
@@ -135,11 +185,27 @@ measures.
 \caption{\textbf{The 19 fields that the day's message shows} beside the portfolio, under the names
 the prompt gives them and in the groups of~\autoref{fig:overview}: what each shows, and how the
 market generates it.
+An empty cell in the last column repeats the one above it.
 The indicators and the averages are functions of the fields above them;
 Appendix~\ref{appendix:provenance} gives the basis of the other processes' parameters.}
 \label{tab:fields}
 \end{table*}
 % END GENERATED tab:fields
+
+\subsection{Information Audit}
+\label{appendix:audit}
+
+An audit measures how much the fields reveal about the
+mispricing beyond the price path: the share of its variance that a gradient-boosted model explains
+from the fields, minus the share it explains from the price path alone, on 1,600 paths.
+The fields add 0.026 (95\% interval 0.011 to 0.040) over all days and 0.109 (0.085 to 0.131) on calm
+days, and they add 0.030 to the accuracy of classifying a day's phase within its scenario.
+All three exceed their margins, which a null with the paths' targets permuted places below zero.
+Against a margin centered on that null, the gain over all days sits at its margin (0.027) and the
+other two exceed theirs (0.038 and 0.011).
+So the prompt carries some information about the mispricing that the price path lacks.
+Every experiment runs on the same generator, and the audit's 95 path
+configurations are those the agents meet.
 
 \subsection{Data and Parameter Provenance}
 \label{appendix:provenance}
@@ -150,10 +216,29 @@ within 126 trading days and 3,202 run-ups among them, 61,843 stock-months of pri
 ratios and 27,515 quarters of earnings.
 The price panel keeps only stocks with a complete history, so firms that left through delisting or
 failure are missing and the panel understates the tails.
+% The sources by name (24 Dec 2026, after a blind review: the price panel, the index of news
+% sentiment and the implied volatility had none). Only sources that a parameter in force rests on;
+% source_facts and phrases_sources in tools/paper/paper_numbers.py hold each to the parameter files
+% and to docs/env_v2/v2_1/E1_0_DATA_REPORT.md. The last sentence agrees with the Ethics Statement.
+The prices and the volume come from Yahoo Finance~\citep{yahoo2026finance}, for stocks that were
+members of the S\&P 500 index at some time from 2000 to 2024 by two public
+lists~\citep{aultman2026sp500, hanshof2025constituents}.
+Earnings, dividends and the days on which firms announce earnings come from company filings in
+EDGAR, the database of the U.S.\ Securities and Exchange Commission~\citep{sec2026edgar}.
+The drift of value comes from the monthly prices of the S\&P composite index in Robert Shiller's
+data~\citep{shiller2026online}.
+News sentiment comes from the daily index of the Federal Reserve Bank of San
+Francisco~\citep{shapiro2022measuring, frbsf2026news}, which we fit against the daily market return
+in Kenneth French's data library~\citep{french2026library}.
+Implied volatility comes from the indices that Cboe computes for five stocks, Apple, Amazon,
+Alphabet, Goldman Sachs and IBM~\citep{cboe2026volatility}.
+The terms of Yahoo Finance and Cboe forbid redistribution, so we release the code that retrieves the
+data, not the data.
 
-\paragraph{The basis of each parameter.} A stated basis stands behind each of the 27 parameters that
+\paragraph{Basis of each parameter.} A stated basis stands behind each of the 27 parameters that
 the generator reads when it builds a path.
-Of these, 16 come from a fit to data.
+Of these, 16 come from a fit to data, among them the event lengths and depths, which join fitted
+ranges with chosen ones.
 Two join a fit with another basis: the chance that a bull trap tops on a given day, the bubble
 hazard, with a calibration, which sets a parameter so that the paths meet a fitted target, and the
 days that the process runs before a path's first day with a design choice.
@@ -165,7 +250,6 @@ the crash dynamics, the analyst's fair value and news sentiment.
 One, the timing of value's decline in a crash, is a design that the data reject: the generator puts
 the whole decline before the panic, where the earnings of the panel's crashing stocks show none of
 it.
-The event lengths and depths join fitted ranges with chosen ones and count among the fits.
 Two take a value from the literature: the slope of the bubble hazard~\citep{greenwood2019bubbles}
 and the error of the analyst's fair value~\citep{bradshaw2013sell, bilinski2013target}.
 The generator also sets some constants itself: the cap on a bubble's drift is a calibration and the
@@ -173,43 +257,13 @@ effect of sentiment on later returns comes from the literature~\citep{tetlock200
 gain that pulls a crash toward its recovery level and the days its path takes to reach that level
 have no stated basis.
 
-\subsection{Information Audit}
-\label{appendix:audit}
-
-An audit measures how much the fields reveal about the
-mispricing beyond the price path: the share of its variance that a gradient-boosted model explains
-from the fields, minus the share it explains from the price path alone, on 1,600 paths.
-The fields add 0.026 (95\% interval 0.011 to 0.040) over all days and 0.109 (0.085 to 0.131) on calm
-days, and they add 0.030 to the accuracy of classifying a day's phase within its scenario.
-All three exceed their margins, which a null with the paths' targets permuted places below zero,
-and two of the three exceed a margin centered on that null as well.
-Against the centered margin, the gain over all days sits at its
-margin (0.027) and the other two exceed theirs (0.038 and 0.011).
-So the prompt carries some information about the mispricing that the price path lacks.
-Every experiment runs on the same generator, and the audit's 95 path
-configurations are those the agents meet.
-
 \subsection{Comparison with Real Markets}
 \label{appendix:realism}
 
-We compare 27 statistics of 3,000 generated paths with their
-distribution over 12,927 real 200-day windows of the same stocks, and the match is partial.
-Three of the 27 pass the distance criterion, a 95\% upper bound below 0.1 on the
-Kolmogorov--Smirnov distance, and 14 pass the band criterion, enough values inside the real
-windows' 10th to 90th percentiles; all 8 judged properties fail the first.
-The crash scenario's median drawdown is $-$0.516, against $-$0.307 in the 6,275 real windows with a
-drawdown of 20\% or more (1,500 paths).
-\autoref{tab:checklist} gives every statistic of the comparison
-with real windows, by the property it measures.
-The largest distances are those of the crash's drawdown, of the flat market's daily volatility, and
-of the normality of log volume.
-
-\paragraph{Known answers.} Of 30 tests of the estimators against known answers, at 400 replications,
-18 pass, 9 have only a long-horizon reference, and 3 fail: the kurtosis and Hill estimators under
-heavy tails and the size of the Jarque--Bera test.
-
+% The table of the comparison stands at the head of its subsection since 24 Dec 2026: declared after
+% the paragraph on known answers, it waited for the section's end and left a column empty.
 % BEGIN GENERATED tab:checklist (tools/paper/paper_numbers.py --write)
-\begin{table*}[t]
+\begin{table*}[tp]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -273,27 +327,15 @@ windows' 10th to 90th percentiles, which passes above a threshold of 0.765 to 0.
 the number of paths.
 The crash's statistics use its 1,500 paths and the 6,275 real windows with a drawdown of 20\% or
 more, and the volatility of daily returns the flat market's paths.
-A statistic of the clustering's decay appears under both properties.}
+The lag-1 autocorrelation of absolute returns appears under both properties of clustering, and its
+two bounds, 0.138 and 0.137, differ only because each row draws its own bootstrap samples.}
 \label{tab:checklist}
 \end{table*}
 % END GENERATED tab:checklist
 
-\subsection{Reward for Information}
-\label{appendix:scope}
-
-The market is not a test of trading skill.
-A check finds that the market does not reward information: on regret against
-an allocation that knows the hidden value and keeps to the band, a model trained
-on the fields does not reliably beat a constant allocation at one edge of the band, nor a two-line
-moving-average rule, in any of the four scenarios, and the fields add nothing to it over the price
-path (100 scored paths per scenario).
-The informed allocation moves to the lower edge of the band when the price falls below value by
-more than a threshold, and to the upper edge when it rises above value by as much.
-Regret is the mean distance of a policy's cash share from that allocation, over the days on which
-price and value differ by more than the threshold.
-\autoref{tab:gonogo} gives the regrets behind the check, by scenario.
-With one asset and no price impact, nothing here speaks for live or multi-asset markets.
-
+% The table of regret is declared here too since 24 Dec 2026, with the table above: declared before
+% the sensitivity test, it came after the two tables that take a page each, and the section's last
+% column stayed empty while it waited for the top of the next page.
 % BEGIN GENERATED tab:gonogo (tools/paper/paper_numbers.py --write)
 \begin{table*}[t]
 \centering
@@ -320,6 +362,22 @@ better than the model trained on the price path alone.}
 \end{table*}
 % END GENERATED tab:gonogo
 
+We compare 27 statistics of 3,000 generated paths with their
+distribution over 12,927 real 200-day windows of the same stocks, and the match is partial.
+Three of the 27 pass the distance criterion, a 95\% upper bound below 0.1 on the
+Kolmogorov--Smirnov distance, and 14 pass the band criterion, enough values inside the real
+windows' 10th to 90th percentiles; all 8 judged properties fail the first.
+The crash scenario's median drawdown is $-$0.516, against $-$0.307 in the 6,275 real windows with a
+drawdown of 20\% or more (1,500 paths).
+\autoref{tab:checklist} gives every statistic of the comparison
+with real windows, by the property it measures.
+The largest distances are those of the crash's drawdown, of the flat market's daily volatility, and
+of the normality of log volume.
+
+\paragraph{Known answers.} Of 30 tests of the estimators against known answers, at 400 replications,
+18 pass, 9 have only a long-horizon reference, and 3 fail: the kurtosis and Hill estimators under
+heavy tails and the size of the Jarque--Bera test.
+
 \subsection{Parameter Sensitivity}
 \label{appendix:sensitivity}
 
@@ -332,11 +390,24 @@ No conclusion changes: in 744 of 744 pairs of conclusion and parameter, no level
 of an effect the tests detect or puts an interval wholly outside a margin of 0.025 of band distance,
 and the largest interaction of level and arm is 0.0136.
 The test has limits: it covers six of the nine models, the ends of each interval rather than another
-market, and fitted parameters only, and its power is low in two models.
-In the market-fit test, \texttt{gpt-oss-20b} and
-\texttt{Ministral 3 14B} detect a difference only above 0.088 and 0.093 of band distance at 60
-seeds, against the smallest effect of interest of 0.05, and the high and low jump rates change only
-61 and 41 of the 240 paths.
-When the sign of every effect counts, not only that
-of the effects the tests detect, 16 of the 744 pairs of conclusion and parameter depend on the
-level: some on each of the six parameters, and the most, 4, on the volatility shape.
+market, and fitted parameters only.
+Moreover, its power is low in two models: \texttt{gpt-oss-20b} and \texttt{Ministral 3 14B} detect
+a difference only above 0.088 and 0.093 of band distance at 60 seeds, against the smallest effect of
+interest of 0.05, and the high and low jump rates change only 61 and 41 of the 240 paths.
+When the sign of every effect counts, not only that of the effects the tests detect, 16 of the 744
+pairs of conclusion and parameter depend on the level: some on each of the six parameters, and the
+most, 4, on the volatility shape.
+
+\subsection{Reward for Information}
+\label{appendix:scope}
+
+The market is not a test of trading skill: a check finds that it does not reward information.
+The check compares policies with an \emph{informed allocation}, which knows the hidden value and
+keeps to the band: it moves to the lower edge of the band when the price falls below value by more
+than a threshold, and to the upper edge when it rises above value by as much.
+\emph{Regret} is the mean distance of a policy's cash share from that allocation, over the days on
+which price and value differ by more than the threshold.
+On regret, a model trained on the fields does not reliably beat a constant allocation at one edge
+of the band, nor a two-line moving-average rule, in any of the four scenarios, and the fields add
+nothing to it over the price path (100 scored paths per scenario).
+\autoref{tab:gonogo} gives the regrets behind the check, by scenario.
