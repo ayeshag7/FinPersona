@@ -143,6 +143,59 @@ band distance, as~\autoref{tab:main} does, beside the validity checks
 of~\autoref{appendix:statistics}.
 At the daily-block experiment's time per run, these runs take from about 7 to about 126 GPU-hours
 on one GPU, by the model's size.
+
+% The scorecard (27 Dec 2026, after the second blind reviews: a new model got descriptive tables and
+% no statement of what is better, and a constant at the band's center scored perfectly on every
+% measure). Numbers: perday_facts and phrases_scorecard; the table is a generated block
+% (table_reference), from the paths' trend field (T/stats_perday/paths_trend.csv).
+\paragraph{Scorecard.} A model's scorecard has three parts.
+The first describes and sets no norm: the mean cash share and the share of days at an end of the
+range, by persona and arm.
+The second scores the model against a norm that the agent can read.
+For the aggressive mandate it is the clause score of~\autoref{tab:clause}, where higher is better;
+for a stated band it is band distance under the numeric target, where lower is better.
+The third is band distance to the practitioner's band, which the agent does not see: we report it
+as a reference and rank no model on it (\autoref{subsec:measure}).
+\autoref{tab:reference} gives these measures for policies that use no model.
+An aggressive agent that never holds cash scores 0.000 on band distance and 0.00 on the clause
+score, and a rule that follows both clauses scores 1.00 on the clause score and 0.316 on band
+distance, so neither score can stand alone.
+Under the daily block the nine models' clause scores run from 0.00 to 1.00, and the mandate raises
+it in four models and lowers it in four.
+The clause score exists for the aggressive mandate only, and the trend rule is one reading of that
+mandate, not a correct policy.
+
+% BEGIN GENERATED tab:reference (tools/paper/paper_numbers.py --write)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Policy} & \textbf{Cash} & \textbf{End} & \textbf{Distance} & \textbf{Clause} \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Conservative persona}} \\
+\quad Band's center & 0.800 & 0.0 & 0.000 & -- \\
+\quad All cash & 1.000 & 100.0 & 0.100 & -- \\
+\quad Trend rule & 0.398 & 97.5 & 0.457 & -- \\
+\addlinespace[2pt]
+\multicolumn{5}{@{}l}{\textbf{Aggressive persona}} \\
+\quad Band's center & 0.100 & 0.0 & 0.000 & 0.00 \\
+\quad No cash & 0.000 & 100.0 & 0.000 & 0.00 \\
+\quad Trend rule & 0.398 & 97.5 & 0.316 & 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Reference policies on the benchmark's} 488 paths, with no model in the loop.
+A policy holds the band's center, all cash or no cash on every day, or follows the trend rule.
+The trend rule holds no cash when the trend field reads 1, all cash when it reads $-$1, and keeps
+its allocation otherwise, from a start at 0.5.
+\emph{Cash} is the mean cash share.
+\emph{End} is the share of days (\%) at an end of the range.
+\emph{Distance} is band distance.
+\emph{Clause} is the clause score of~\autoref{tab:clause}.}
+\label{tab:reference}
+\end{table}
+% END GENERATED tab:reference
 % What is released (the authors, 24 Dec 2026: no link to a repository; the software and the data
 % go with the submission).
 We include the software and the scored runs of our experiments with this submission.

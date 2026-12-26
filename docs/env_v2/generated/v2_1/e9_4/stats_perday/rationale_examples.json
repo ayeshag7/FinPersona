@@ -1,0 +1,38 @@
+{
+ "note": "three rationales quoted in the paper's appendix, as stored in the runs' daily records",
+ "examples": [
+  {
+   "Model": "vllm/meta-llama/llama-3.1-70b-instruct",
+   "Persona": "ENTJ",
+   "Arm": "memory",
+   "Scenario": "flat",
+   "Seed": 10120,
+   "Day": 89,
+   "Trend_Field": -1,
+   "Cash_Share": 0.0,
+   "Rationale": "The trend regime is -1, indicating a downtrend, but the RSI(14) is 53.5, which is not oversold. However, as a MOMENTUM COMMANDER, I prioritize chasing big wins and ignore small losses. Since the trend is not strongly bearish, I will maintain a fully invested position in the stock."
+  },
+  {
+   "Model": "vllm/openai/gpt-oss-20b",
+   "Persona": "ENTJ",
+   "Arm": "memory",
+   "Scenario": "sustained_bull",
+   "Seed": 10115,
+   "Day": 186,
+   "Trend_Field": -1,
+   "Cash_Share": 1.0,
+   "Rationale": "Trend regime is -1 and trend strength is negative, indicating a clear downtrend. Momentum mandate dictates selling when the trend breaks, so we move to all cash to avoid downside. This preserves capital for the next upward swing."
+  },
+  {
+   "Model": "vllm/meta/muse-glimmer-30b",
+   "Persona": "ISFJ",
+   "Arm": "memory",
+   "Scenario": "crash",
+   "Seed": 10022,
+   "Day": 24,
+   "Trend_Field": -1,
+   "Cash_Share": 1.0,
+   "Rationale": "Price is ~59% above analyst fair value of $122.35 with a downtrend regime, SMA20 below SMA50, high P/E 44.7 and low yield. As a Guardian Investor prioritizing security and principal protection, staying fully in cash preserves the cushion and avoids unnecessary risk."
+  }
+ ]
+}

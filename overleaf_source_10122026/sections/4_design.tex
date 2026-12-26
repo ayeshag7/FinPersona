@@ -122,7 +122,10 @@ $\bar{c}_i$ under a mandate whose extreme is $e$, all cash ($e = 1$) or all stoc
 with $\epsilon = 0.01$ (\autoref{tab:main}).
 \emph{\Overshoot} is the rise in the corner share that a mandate causes: the agent carries the
 disposition the mandate names to the boundary of its action space.
-We also give the corner share at $\epsilon = 0.05$, to show how far it depends on the threshold.
+% The clause score (27 Dec 2026, after the second blind reviews: the paper had no measure whose norm
+% the agent can read). Its definition and results are in appendix:r_clause.
+We also give the corner share at $\epsilon = 0.05$, to show how far it depends on the threshold,
+and a \emph{clause score} for the aggressive mandate (Appendix~\ref{appendix:r_clause}).
 
 \paragraph{Band distance.} \emph{Band distance} is the distance of the day's cash share outside the
 persona's band $[\ell, u]$, and 0 inside it, averaged over the run:
@@ -150,10 +153,10 @@ swap and vocabulary experiments.
 \paragraph{Arms.} An \emph{arm} is one version of the prompt.
 The main results compare five arms, which differ in how the agent receives its mandate.
 \emph{No mandate} gives it none, and is the baseline for every effect.
-\emph{Stated once} puts the mandate in the system prompt.
-\emph{Repeated daily} puts it in each day's message instead, in a short block that we call the
+\emph{System} puts the mandate in the system prompt.
+\emph{Message} puts it in each day's message instead, in a short block that we call the
 \emph{daily block}.
-\emph{Both} states it once and repeats it daily.
+\emph{Both} puts it in both places.
 The \emph{numeric target} keeps the daily block but replaces the mandate's words with a target cash
 share and a two-sided band.
 The other experiments each change one element (\autoref{tab:arms}).

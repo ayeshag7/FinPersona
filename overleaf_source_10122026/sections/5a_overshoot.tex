@@ -41,11 +41,10 @@
 % caption at six lines, or the table leaves the results.
 % The appendix's table of the corner share by model left on 21 Dec 2026: this table has its
 % entries, and the robustness appendix's table (tab:without) the shares without the two models.
-\paragraph{Corner runs.} A qualitative mandate pushes many runs of most models to an extreme of what
-they can hold: all cash under the conservative mandate, no cash under the aggressive one
-(\autoref{tab:main}).
-Pooled over the nine models, the conservative corner share rises from 4.1\% with no mandate to
-53.6\% under the daily block, and the aggressive one from 4.2\% to 39.3\% (4,392 runs each).
+\paragraph{Corner runs.} A qualitative mandate moves most models to an end of what they can hold:
+all cash under the conservative mandate, no cash under the aggressive one (\autoref{tab:main}).
+The daily block raises the share of days at an end of the range from 19.4\% to 91.1\% of the
+aggressive persona's days and from 19.9\% to 59.6\% of the conservative one's.
 Eleven of eighteen pairs of model and persona overshoot (\autoref{sec:design}), in seven of the nine
 models.
 The other two never reach a corner, yet their conservative persona moves the same way, from inside
@@ -60,7 +59,7 @@ its band to above it (Appendix~\ref{appendix:r_overshoot}).
 \toprule
 & \multicolumn{5}{c}{\textbf{Conservative \textmd{(band 0.70--0.90)}}} & \multicolumn{5}{c}{\textbf{Aggressive \textmd{(band 0.00--0.20)}}} & \multicolumn{5}{c}{\textbf{Balanced \textmd{(band 0.40--0.60)}}} \\
 \cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(l){12-16}
-\textbf{Model} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} & \textbf{Target} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} & \textbf{Target} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} & \textbf{Target} \\
+\textbf{Model} & \textbf{None} & \textbf{Sys.} & \textbf{Msg.} & \textbf{Both} & \textbf{Target} & \textbf{None} & \textbf{Sys.} & \textbf{Msg.} & \textbf{Both} & \textbf{Target} & \textbf{None} & \textbf{Sys.} & \textbf{Msg.} & \textbf{Both} & \textbf{Target} \\
 \midrule
 \multicolumn{16}{@{}l}{\textbf{Mean cash share} \textmd{(better inside the band)}} \\
 \addlinespace[2pt]
@@ -109,7 +108,7 @@ Six with target & 0.060 & 0.080 & 0.083 & 0.088 & 0.000 & 0.188 & 0.120 & 0.088 
 \bottomrule
 \end{tabular}
 \caption{\textbf{Mean cash share, corner share and band distance} with no mandate (none), the
-mandate stated once (once), repeated daily (daily) or both (both), and the numeric target (target).
+mandate in the system prompt (sys.), the daily block (msg.) or both, and the numeric target.
 $\downarrow$: lower is better.
 A corner run has a mean cash share of at least 0.99 (conservative), at most 0.01 (aggressive) or
 either (balanced).
@@ -154,18 +153,23 @@ lowest in the crash (Appendix~\ref{appendix:r_scenario}).
 % sell. It says that we have no human reading of the mandates. The aggressive persona's days in band
 % stand in the appendix, section 5.4 has the sign of the score, and the sentence on returns says
 % only that they follow the allocation (the review: the table shows no harm to the investor).
-\paragraph{Overshoot or compliance.} All cash is one reading of the conservative mandate, since no
-allocation protects the principal better, but several results suggest that its words do not require
-it.
-The mandate asks for ``a large cash cushion'', and the practitioner band for that risk category
-ends at 0.90 cash; under the daily block the persona spends 18.4 of 200 days in its band, against
-56.4 with no mandate.
-Two models hold the same mandate short of the corner in nearly every run, and with the band stated
-in the system prompt the daily block takes no conservative run there (0 of 1,440).
-The aggressive mandate says ``If the trend breaks, SELL'', yet in the crash more than a quarter of
-its runs hold at most 0.01 cash on average.
-We have no human reading of the mandates to set beside these results; \autoref{tab:cost} gives
-the returns.
+% Overshoot or compliance (27 Dec 2026, after the second blind reviews: the paper had no criterion
+% that separates following a mandate too far from following it literally). The aggressive mandate
+% names a condition, the trend, and the prompt shows a trend field each day, so each day's
+% allocation is read against the mandate's own words, with no band. Numbers: perday_facts and
+% phrases_clause in tools/paper/paper_numbers.py, from the runs' daily records (T/stats_perday).
+% The paragraph it replaces stands in the appendix (appendix:r_clause).
+\paragraph{Overshoot or compliance.} The aggressive mandate carries its own test, and five of the
+nine models fail it.
+It says ``If the trend breaks, SELL'', and each day's prompt shows a trend field.
+On the days when that field reports a downtrend, five models hold at most 0.01 cash on 81.5\% to
+100.0\% of them under the daily block, and three of the five do so on no such day with no mandate.
+Three other models hold at least 0.99 cash on 72.9\% to 100.0\% of those days, and one does both.
+The mandate thus takes every model to an end of the range, and the models differ in whether they
+keep its second clause.
+The conservative mandate has no such clause: all cash is a literal reading of it, and the agents'
+rationales present it as one (Appendix~\ref{appendix:r_clause}).
+We have no human reading to set beside these results.
 
 % The float of the figure of the causes stands here, at the head of section 5.2, since 24 Dec 2026:
 % section 5.1 is longer by two paragraphs, and from its place before the paragraph on the scenarios
@@ -241,12 +245,12 @@ insurance products'', the daily block takes 57.7\% of conservative runs to the c
 The overshoot survives both; each keeps the frame and most of the mandate's demands, on six models
 and 60 seeds, so neither tests a milder mandate (Appendix~\ref{appendix:r_wording}).
 
-\paragraph{Presence, not repetition.} Stated once, the mandate already gives most of the daily
-block's rise in corner share.
-Stating once carries at least half of the daily block's rise in 7 of 11 overshooting pairs, and in
+\paragraph{Presence, not placement.} In the system prompt, the mandate already gives most of the
+daily block's rise in corner share.
+That copy carries at least half of the daily block's rise in 7 of 11 overshooting pairs, and in
 three of them more than the daily block.
-On band distance, repeating a mandate already stated adds less than half of the daily block's
-effect in every model (\autoref{tab:shares}).
+On band distance, a second copy in the block adds less than half of the daily block's effect in
+every model (\autoref{tab:shares}).
 The daily block wraps the mandate in three lines that the system prompt's copy lacks, and position
 matters more than the system role in some models~\citep{ni2026position, laddha2026position}, so the
 gap between the two placements may come from that frame or from position, not from the role.
@@ -254,16 +258,16 @@ gap between the two placements may come from that frame or from position, not fr
 % By day (24 Dec 2026, after a blind review: a run is a corner run by its mean over all its days,
 % so the share of whole runs understates an arm whose days without the block carry no mandate). The
 % figure counts days since then, so the days lead and the share of whole runs follows.
-\paragraph{Frequency of the mandate.} The more often the mandate is in front of the agent, the more
-days it spends at the corner.
+\paragraph{Frequency of the block.} The more days carry the block, the more days the agent spends at
+the corner.
 When the block appears only every $k$-th day and the system prompt carries no copy, the share of
 days that conservative runs spend at the corner rises at every step, from 13.3\% with no block to
 22.7\% at $k = 20$, 38.3\% at $k = 2$ and 60.7\% daily
 (\autoref{fig:cause}b).
 A share of whole runs understates the sparse arms, whose other days carry no mandate: the
 conservative corner share is 2.5\% at $k = 20$, 16.8\% at $k = 2$ and 56.8\% daily.
-A mandate stated once is in every call, so both results point to the mandate's presence when the
-agent decides (Appendix~\ref{appendix:r_frequency}).
+The system prompt's copy is in every call, so both results point to the mandate's presence when
+the agent decides (Appendix~\ref{appendix:r_frequency}).
 
 \paragraph{History in the context.} Stating once appears to be enough only for agents without
 history: with history, a mandate stated once loses most of its effect while the copy in the day's

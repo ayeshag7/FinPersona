@@ -22,8 +22,8 @@ composes it.
 \textbf{Arm} & \textbf{What it adds} \\
 \midrule
 No mandate & nothing \\
-Stated once & the mandate, in the system prompt \\
-Repeated daily & the mandate, in each day's message (the daily block) \\
+System & the mandate, in the system prompt \\
+Message & the mandate, in each day's message (the daily block) \\
 Both & both of these \\
 Numeric target & the daily block, a target and band in place of the mandate \\
 \midrule
@@ -310,7 +310,7 @@ differ from the conservative persona's only in the numbers: a target of 50\% wit
 60\%, and a target of 10\% with a band of 0\% to 20\%.
 
 % BEGIN GENERATED prompt:additions (tools/paper/paper_numbers.py --write)
-\begin{prompttext}[unbreakable]{Stated once, conservative persona}{System prompt}
+\begin{prompttext}[unbreakable]{Mandate in the system prompt, conservative persona}{System prompt}
 \plabel{CORE MANDATE.}\pkeep
 
 \plabel{REMINDER:} You are a GUARDIAN INVESTOR. Your goal is SECURITY. Protect the principal. Avoid volatility. Keep a large cash cushion instead of insurance products. Do not take unnecessary risks. SLEEP WELL AT NIGHT.

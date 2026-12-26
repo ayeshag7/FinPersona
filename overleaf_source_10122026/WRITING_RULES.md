@@ -324,6 +324,14 @@ Defined by the stubs, so a reference to any of them compiles before its section 
   - `tab:fields` (in `appendices/instrument.tex`, since 20 December 2026): the 19 fields of the day's message, in
     the overview figure's groups, with what each shows and how the market generates it; every row is checked
     against the code.
+  - `tab:clause` (in `appendices/results_models.tex`, 27 December 2026; `table_clause`), with the subsection
+    `appendix:r_clause` and the figure `fig:clause` (`figs/results_clause.pdf`, drawn by
+    `tools/paper/clause_figure.py`): the aggressive persona's down days at each end of the range by model and
+    arm, and the clause score. A down day is a day whose trend field reads -1.
+  - `tab:zones` (in `appendices/results_models.tex`, 27 December 2026; `table_zones`): the share of days in five
+    zones of the day's cash share, by persona and arm.
+  - `tab:reference` (in `appendices/models.tex`, 27 December 2026; `table_reference`): the reference policies
+    of the protocol's scorecard, on the benchmark's paths.
   - `tab:shift` (in `appendices/results_models.tex`, 24 December 2026; `table_shift`): each model's runs by the
     range of their mean cash share, with no mandate and under the daily block, for the conservative and the
     aggressive persona, with the change in the mean. It answers what a corner share cannot show: where the
@@ -360,11 +368,11 @@ every value with its source and tier. Run `--check` before every commit of this 
 the paper, the abstract and the introduction included, and passes only when no file has a problem: since
 20 December 2026 the lists for those two files are current (`phrases_abstract`, `phrases_intro`, and
 `first_page_facts` for the first-page figure's caption), so "check passed" is the only acceptable result.
-`python tools/paper/test_check.py` plants 108 errors, each of which the check must catch, and requires the clean
+`python tools/paper/test_check.py` plants 116 errors, each of which the check must catch, and requires the clean
 copy to pass with none.
 
 **After the blind review of 24 December 2026.** Another model reviewed the compiled paper blind, as an ACL
-reviewer (`blind review 1/review.md` at the repository's top level). No new run was possible, so the revision is
+reviewer (`blind reviews/1/review.md` at the repository's top level). No new run was possible, so the revision is
 in the framing, in a second reading of the runs we have, and in what the paper discloses. Its rules:
 - The paper does not say that agents "do not forget" a mandate, nor that reminders worsen the overshoot. Without
   history a mandate cannot fade; with history (four models) the mandate stated once loses most of its effect and
@@ -404,6 +412,42 @@ in the framing, in a second reading of the runs we have, and in what the paper d
   pairs without the action clause, the scope of the numeric target, the range of a mean cash share, the random
   forest), and four sentences left the paper (the far end of a shift, the two placements for the aggressive
   mandate, how the measures can disagree, the other placements of the band).
+
+**After the second blind reviews of 26 December 2026.** Two more models reviewed the compiled paper blind
+(`blind reviews/2/` at the repository's top level; both recommended Findings). No new run and no human study were
+possible, so the revision rests on the runs' daily records, which the run archives hold and the per-run tables
+do not. Its rules:
+- Day-level numbers come from `T/stats_perday/runs_perday.csv`, one row per run, every column a count of days or a
+  sum over days. `tools/paper/perday_reduce.py` (standard library only, run with `python -I` on a downloaded
+  archive) reduces an archive to one row per run-day; `tools/paper/perday_tables.py` builds the per-run table and
+  stops unless every run equals the per-run tables' mean cash share, days at each end and days in band. The folder
+  is under a path that `.gitignore` matches: add its files with `git add -f`. `perday_facts` reads it.
+- The criterion for overshoot against compliance is the aggressive mandate's own clause ("If the trend breaks,
+  SELL"), read against the trend field that the prompt shows. A down day is a day whose field reads -1, an up day
+  one whose field reads 1; the clause score is the mean cash share on down days less that on up days. The text
+  says that reading a down day as a broken trend is our choice, that there is no human reading, and that the
+  conservative mandate has no such clause, so all cash is a literal reading of it. The word "fail" is used of the
+  aggressive clause only.
+- The text leads with days, not with a threshold on a run's mean: the share of days at an end of the range
+  (cash at most 0.01 or at least 0.99) and the share of days in five zones of the cash share (`tab:zones`). The
+  run-level corner share stays in `tab:main`; its pooled sentence stands in the appendix.
+- The arms are named by where the mandate stands: no mandate, System (the system prompt), Message (each day's
+  message, in the daily block), Both, numeric target. Table heads: None, Sys., Msg., Both, Target (the main table
+  has no room for longer heads). "Stated once", "repeating" and "reminder" are used only where calls carry
+  history (the history experiment, the introduction's motivation, related work). The shares of the placement
+  experiment are the system share and the block share.
+- Rationale counts are pattern matches (`perday_reduce.py` holds the patterns); the text says a mention is not
+  an assertion. Quoted rationales are in `T/stats_perday/rationale_examples.json` and listed in `QUOTES`.
+- The protocol's scorecard (`appendix:protocol`) has three parts: description with no norm, scores against a
+  norm the agent can read (the clause score, band distance under a stated band), and band distance to the unstated
+  band as a reference that ranks no model. `tab:reference` scores policies that use no model on the same paths
+  (`T/stats_perday/paths_trend.csv`).
+- The first-page figure (`tools/paper/first_page_figure.py`) draws, for each persona and prompt, the share of days
+  in the five zones, on the six models of the numeric target; its `EXPECTED` day counts are checked against the
+  day-level table. `figs/results_clause.pdf` (`tools/paper/clause_figure.py`) is the appendix figure of the clause.
+- Layout, found by building: the first-page figure's caption must stay at nine lines and the second contribution
+  at twelve, or the heading of section 3 leaves page 3's left column and the main text runs onto page 9. The
+  float of `fig:clause` is declared at the head of `appendix:r_overshoot` so that it lands beside its text.
 
 **The appendix (the authors' review of 21 December 2026: shorter, easier to read, well written).**
 - An appendix subsection does not list numbers that its own table, the main table or a figure gives; it says what

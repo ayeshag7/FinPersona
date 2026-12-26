@@ -41,8 +41,8 @@ R = "appendices/results_models.tex"      # holds the table of the experiments si
 ANCHOR = "whichever persona carries it.\n"     # the end of a sentence of 5.2, alone on its line
 run("clean copy (the whole paper, no problem in any file)", lambda d: None, "@@")
 # numbers
-run("a changed percentage", edit(A, "53.6\\%", "53.7\\%"), "phrase not found")
-run("a changed percentage is also an unsourced number", edit(A, "53.6\\%", "53.7\\%"), "number '53.7'")
+run("a changed percentage", edit(A, "72.9\\% to", "72.8\\% to"), "phrase not found")
+run("a changed percentage is also an unsourced number", edit(A, "91.1\\%", "91.2\\%"), "number '91.2'")
 run("a stray number", edit(A, ANCHOR, "in every arm, over 42 cells.\n"), "number '42'")
 run("a stray number word", edit(A, ANCHOR, "in every arm, for three mandates.\n"), "number word 'three'")
 run("a negative number", edit(G, "We set the number of seeds", "A shift of $-$0.31 appears.\nWe set the number of seeds"), "number '$-$0.31'")
@@ -55,7 +55,7 @@ run("an unknown citation", edit(A, ANCHOR, "in every arm~\\citep{nobody2026}.\n"
 run("an undefined reference", edit(A, "(\\autoref{sec:design})", "(\\autoref{sec:nowhere})"), "undefined label")
 run("two sentences on a line", edit(A, "(\\autoref{fig:cause}b).\n", "(\\autoref{fig:cause}b). It is so.\n"), "two sentences")
 run("a typed name", edit(A, ANCHOR, "in every arm, so mandate overshoot is absent.\n"), "the name typed")
-run("a long line", edit(A, "\\paragraph{Frequency of the mandate.}", "\\paragraph{Frequency of the mandate.} " + "x" * 95), "characters")
+run("a long line", edit(A, "\\paragraph{Frequency of the block.}", "\\paragraph{Frequency of the block.} " + "x" * 95), "characters")
 run("a listed file missing", lambda d: (d / "sections/1_intro.tex").unlink(), "but missing")
 run("an unlisted .tex file", lambda d: (d / "sections/stray.tex").write_text("Text.\n", encoding="utf-8"), "does not check")
 run("the project's name", edit(A, ANCHOR, "in every arm, as FinPersona shows.\n"), "project's name")
@@ -68,8 +68,8 @@ run("ARR: open-source", edit(A, ANCHOR, "in every arm of these open-source model
 run("ARR: e.g. without comma", edit(A, ANCHOR, "in every arm, e.g. the first.\n"), "'e.g.'")
 run("ARR: straight quotes", edit(A, ANCHOR, 'in every arm, "always".\n'), "straight double quote")
 run("ARR: a term in quotes, not \\emph", edit(A, ANCHOR, "in every arm, so ``overshoot'' is apt.\n"), "quotation not checked")
-run("ARR: vspace", edit(A, "\\paragraph{Frequency of the mandate.}", "\\vspace{-2pt}\n\\paragraph{Frequency of the mandate.}"), "spacing or layout command")
-run("ARR: raggedright in running text", edit(A, "\\paragraph{Frequency of the mandate.}", "\\raggedright\n\\paragraph{Frequency of the mandate.}"), "in running text")
+run("ARR: vspace", edit(A, "\\paragraph{Frequency of the block.}", "\\vspace{-2pt}\n\\paragraph{Frequency of the block.}"), "spacing or layout command")
+run("ARR: raggedright in running text", edit(A, "\\paragraph{Frequency of the block.}", "\\raggedright\n\\paragraph{Frequency of the block.}"), "in running text")
 run("ARR: forced line break", edit(A, ANCHOR, "in every arm.\\\\\n"), "forced line break")
 run("ARR: passive voice", edit(A, ANCHOR, "in every arm.\nThe runs were scored by the harness.\n"), "passive voice")
 run("ARR: past tense in the body", edit(A, ANCHOR, "in every arm.\nThe harness ran each one.\n"), "past tense")
@@ -78,13 +78,22 @@ run("ARR: undefined abbreviation", edit("sections/1_intro.tex", "\\label{sec:int
 run("the authors' ruling: LLM spelled out", edit("sections/1_intro.tex", "LLMs increasingly act", "Large language models (LLMs) increasingly act"), "is spelled out")
 # the abstract and the introduction (their lists are current since 20 Dec 2026)
 B, I1 = "sections/0_abstract.tex", "sections/1_intro.tex"
-run("abstract: a changed count of models", edit(B, "In seven of nine models", "In eight of nine models"), "number word 'eight'")
+run("abstract: a changed count of models", edit(B, "five of nine models mostly hold", "six of nine models mostly hold"), "number word 'six'")
 run("abstract: a changed count of experiments", edit(B, "Eleven experiments", "Twelve experiments"), "number word 'Twelve'")
 run("abstract: a run count returns", edit(B, "vary the mandate's content", "and 239,973 runs vary the mandate's content"), "number '239,973'")
-run("first-page caption: a changed count of runs", edit(I1, "keeps\nall 4,320 in band", "keeps\nall 4,321 in band"), "number '4,321'")
-run("first-page caption: a changed threshold", edit(I1, "at least 99\\% cash", "at least 95\\% cash"), "number '95'")
+run("first-page caption: a changed count of days", edit(I1, "288,000 days per persona", "288,001 days per persona"), "number '288,001'")
+run("first-page caption: a changed share in band", edit(I1, "99.4\\% to 99.9\\%", "99.4\\% to 99.8\\%"), "number '99.8'")
 run("overview caption: a changed count of fields", edit(I1, "19 fields a day", "18 fields a day"), "number '18'")
-run("introduction: a result number returns", edit(I1, "many agents to its extreme", "53.6\\% of agents to its extreme"), "number '53.6'")
+run("introduction: a result number returns", edit(I1, "they spend\nmost days at an end", "they spend\n53.6\\% of days at an end"), "number '53.6'")
+# the day-level results (27 Dec 2026): the mandate's own clause, the zones, the scorecard
+run("5.1: a changed count of models that fail the clause", edit(A, "and five of the\nnine models fail it", "and six of the\nnine models fail it"), "phrase not found")
+run("5.1: a changed share of down days", edit(A, "81.5\\% to", "81.6\\% to"), "number '81.6'")
+run("appendix: a changed count of down days", edit(R, "26,673 down days", "26,674 down days"), "number '26,674'")
+run("appendix: an edited table of the clause", edit(R, "All nine & 14.6", "All nine & 14.7"), "is stale")
+run("appendix: an edited table of the zones", edit(R, "\\quad Msg. & 0.0 & 0.0 & 9.2", "\\quad Msg. & 0.0 & 0.0 & 9.3"), "is stale")
+run("appendix: a rationale misquoted", edit(R, "staying fully in cash\npreserves the cushion", "staying wholly in cash\npreserves the cushion"), "quotation")
+run("protocol: a changed reference score", edit("appendices/models.tex", "0.316 on band", "0.317 on band"), "number '0.317'")
+run("protocol: an edited table of the reference policies", edit("appendices/models.tex", "Trend rule & 0.398 & 97.5 & 0.316", "Trend rule & 0.398 & 97.5 & 0.317"), "is stale")
 # the results figures' captions (21 Dec 2026)
 M5 = "sections/5b_measurement.tex"
 run("cause caption: a changed count of runs", edit(A, "A bar has 720 runs in~(a)", "A bar has 721 runs in~(a)"), "number '721'")
@@ -101,7 +110,7 @@ run("weight field: a result without the two models in the main text", edit(A, AN
 run("weight field: its old words in the appendix", edit("appendices/robustness.tex", "We therefore give", "After this accounting error we therefore give"), "under its old words")
 run("weight field: a changed count of runs", edit("appendices/robustness.tex", "5,611 of 30,312", "5,612 of 30,312"), "number '5,612'")
 # the appendix after its review of 21 Dec 2026: the table of the results without the two models and the activation criteria
-run("appendix: an edited table of the results without the two models", edit("appendices/robustness.tex", "Stated once gives half the rise & 7/11", "Stated once gives half the rise & 8/11"), "is stale")
+run("appendix: an edited table of the results without the two models", edit("appendices/robustness.tex", "System prompt gives half the rise & 7/11", "System prompt gives half the rise & 8/11"), "is stale")
 run("appendix: a changed correlation of an activation direction", edit("appendices/negative.tex", "(0.595", "(0.596"), "number '0.596'")
 # the revision of 24 Dec 2026 (after a blind review): where the corner runs come from, the swap's means, the
 # mandates quoted in section 3.2, the history experiment's scope in the abstract, and the two new tables

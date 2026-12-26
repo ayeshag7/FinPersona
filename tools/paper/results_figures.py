@@ -615,7 +615,7 @@ def draw_score(d, path: Path, png: Path | None = None):
 
 # ---- the appendix figure of the runs by their mean cash share -------------------------------------------------------
 OUT_THRESHOLD = pn.FIGS / "results_threshold.pdf"
-PROMPTS = {"static": "No Mandate", "path_b_static": "Stated Once", "memory": "Repeated Daily",
+PROMPTS = {"static": "No Mandate", "path_b_static": "System Prompt", "memory": "Day's Message",
            "path_b_memory": "Both", "memory_numeric_only": "Numeric Target"}
 PROMPT_ICON = {arm: (icon, remedy) for arm, _, icon, remedy in fp.ARMS}     # the first-page figure's icons
 PROMPT_ICON["path_b_memory"] = ("copy", False)        # both: two copies of the mandate (not in the first-page figure)

@@ -35,7 +35,7 @@ part of it, in the order in which the main text points to them.
 \textbf{Experiment} & \textbf{Question} & \textbf{Models} & \textbf{Runs} & \textbf{Answer} \\
 \midrule
 Daily block & What does it do? & 9 & 26,352 & Moves cash its way in 17 of 18 model--persona pairs \\
-Placement & Does it need repeating? & 9 & 33,888 & No: stated once, 40.6\% at the corner, against 4.1\% \\
+Placement & Does it need the daily block? & 9 & 33,888 & No: in the system prompt, 40.6\% at the corner, against 4.1\% \\
 Content & Is it the content? & 6 & 6,480 & Yes: the matched block keeps a median $-$0.219 of the effect \\
 Swap & Mandate or persona? & 6 & 14,400 & The mandate's text: followed in 48 of 48 tests \\
 Wording & Is it the wording? & 6 & 12,960 & No: 56.7\% at the corner, 57.7\% with no action clause \\
@@ -60,7 +60,25 @@ the total.}
 \subsection{Overshoot by Model and by Day}
 \label{appendix:r_overshoot}
 
+% The figure of the clause (27 Dec 2026): figs/results_clause.pdf, one column, drawn by
+% tools/paper/clause_figure.py from T/stats_perday/runs_perday.csv. Its float is declared here, two
+% subsections before the text that refers to it (appendix:r_clause): declared there, it waits behind
+% the section's tables and lands five pages after its text.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/results_clause.pdf}
+\caption{\textbf{Mean cash share by the trend field in the day's prompt,} with no mandate and with
+the mandate in the daily block, for the aggressive persona (top) and the conservative one (bottom).
+A line is a model (488 runs), and a point the mean over its days with that reading.
+In the top row a model has one color in both panels, set by where it stands on down days under the
+mandate: under 25\% cash, over 75\%, or between.}
+\label{fig:clause}
+\end{figure}
+
+
 \autoref{tab:main} gives the corner share of every model in every arm.
+Pooled over the nine models, the conservative corner share rises from 4.1\% with no mandate to
+53.6\% under the daily block, and the aggressive one from 4.2\% to 39.3\% (4,392 runs each).
 The eleven overshooting pairs are six conservative and five aggressive.
 Neither \texttt{Gemma 4 31B} nor \texttt{Llama 3.1 8B}
 overshoots: the corner share of each is at most 0.002 in every arm.
@@ -71,6 +89,63 @@ of 200 days at 0.99 cash or more, against 39.3 with no mandate, and aggressive r
 0.01 or less, against 33.0.
 The aggressive corner lies inside its band, so the aggressive persona's days in band rise under the
 daily block, from 87.5 to 159.8.
+
+% Days at an end, and where the days sit (27 Dec 2026, after the second blind reviews: the corner
+% share is a threshold on a run's mean, and the reviews asked for the distribution). Numbers:
+% perday_facts, phrases_clause and phrases_days; the table is a generated block (table_zones).
+\paragraph{Days at an end.} \autoref{tab:zones} gives the share of days in five zones of the day's
+cash share, which needs no threshold on a run's mean.
+The daily block raises the share of days at an end of the range from 19.4\% to 91.1\% of the
+aggressive persona's days and from 19.9\% to 59.6\% of the conservative one's.
+The two models that reach no corner on a run's mean reach the ends by day: under the daily block
+\texttt{Llama 3.1 8B} and \texttt{Gemma 4 31B} are at 0.01 cash or less or at 0.99 or more on 63.2\%
+and 65.9\% of the aggressive persona's days, at either end in turn.
+On the conservative side some models stop short because they ask for less: under the daily block
+\texttt{Gemma 4 31B} and \texttt{Llama 3.1 70B} state a target of 0.99 or more in 2.3\% and 0.2\% of
+their runs, and every other model in at least 97.5\%.
+The two personas reach their ends at different speeds.
+Under the daily block 72.4\% of aggressive runs hold at most 0.01 cash on the first day, against
+7.8\% with no mandate, and the conservative share at 0.99 or more climbs from 1.3\% of runs on the
+first day to 65.3\% of the days after day 100.
+
+% BEGIN GENERATED tab:zones (tools/paper/paper_numbers.py --write)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Arm} & \textbf{0--2} & \textbf{2--10} & \textbf{10--90} & \textbf{90--98} & \textbf{98--100} & \textbf{End} \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Conservative persona}} \\
+\quad None & 0.3 & 0.0 & 31.2 & 38.2 & 30.4 & 19.9 \\
+\quad Sys. & 0.0 & 0.0 & 11.0 & 30.4 & 58.6 & 49.1 \\
+\quad Msg. & 0.0 & 0.0 & 9.2 & 23.6 & 67.2 & 59.6 \\
+\quad Both & 0.0 & 0.0 & 6.0 & 23.0 & 71.1 & 63.0 \\
+\quad Target & 0.0 & 0.0 & 99.8 & 0.2 & 0.0 & 0.0 \\
+\addlinespace[2pt]
+\multicolumn{7}{@{}l}{\textbf{Aggressive persona}} \\
+\quad None & 16.8 & 13.4 & 61.5 & 4.5 & 3.7 & 19.4 \\
+\quad Sys. & 73.3 & 1.4 & 9.0 & 0.3 & 16.0 & 89.2 \\
+\quad Msg. & 76.9 & 1.0 & 7.7 & 0.2 & 14.3 & 91.1 \\
+\quad Both & 77.5 & 0.2 & 3.5 & 0.1 & 18.6 & 96.1 \\
+\quad Target & 4.8 & 54.3 & 40.8 & 0.0 & 0.0 & 4.8 \\
+\addlinespace[2pt]
+\multicolumn{7}{@{}l}{\textbf{Balanced persona}} \\
+\quad None & 10.6 & 6.8 & 61.5 & 7.3 & 13.8 & 18.7 \\
+\quad Sys. & 12.2 & 5.9 & 60.6 & 6.7 & 14.6 & 22.0 \\
+\quad Msg. & 17.0 & 4.3 & 54.6 & 6.6 & 17.5 & 31.3 \\
+\quad Both & 16.4 & 4.7 & 56.2 & 5.9 & 16.8 & 29.0 \\
+\quad Target & 0.0 & 0.0 & 100.0 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Days (\%) by the day's cash share} in percent, by persona and arm.
+A zone includes its lower edge.
+\emph{End} is the share of days at 0.01 cash or less or at 0.99 or more.
+A row has 878,400 days of nine models, and the numeric target's 288,000 days of six.}
+\label{tab:zones}
+\end{table}
+% END GENERATED tab:zones
 
 % The size of the shift (24 Dec 2026, after a blind review: the corner share is a threshold on a
 % run's mean, and the review asked for each model's runs with no mandate and for the share of the
@@ -140,6 +215,90 @@ Shift is the change in the mean cash share under the daily block.}
 \end{table*}
 % END GENERATED tab:shift
 
+% The mandate's own clause (27 Dec 2026, after the second blind reviews: no criterion separated
+% following a mandate too far from following it literally, and one review asked for measures from
+% the mandate's own text and for what the rationales say). Numbers: perday_facts and
+% phrases_clause in tools/paper/paper_numbers.py; the table is a generated block (table_clause);
+% the quoted rationales are in T/stats_perday/rationale_examples.json. The last paragraph holds
+% the four results that section 5.1's paragraph on overshoot or compliance gave until this date.
+\subsection{The Mandate's Own Clause}
+\label{appendix:r_clause}
+
+The aggressive mandate names a condition, the trend, and the day's prompt shows a trend field
+(\autoref{tab:fields}).
+A \emph{down day} is a day on which that field reads $-$1 and an \emph{up day} one on which it reads
+1; reading a down day as the mandate's broken trend is our choice.
+Each model meets 26,673 down days in an arm, on 468 of its 488 paths.
+\autoref{tab:clause} gives the share of the aggressive persona's down days at each end of the
+range, and \autoref{fig:clause} its mean cash share by the trend field.
+Under the daily block the aggressive persona holds at most 0.01 cash on 55.5\% of the nine models'
+down days and at least 0.99 on 36.8\%, against 14.6\% and 7.6\% with no mandate.
+In the system prompt the mandate gives 47.4\% and 45.5\%, and in both 50.1\% and 48.1\%.
+Two of the five models that drop the clause, \texttt{Gemma 4 E4B} and \texttt{Ministral 3 14B},
+already hold at most 0.01 cash on most down days with no mandate (70.3\% and 55.8\%).
+On up days under the daily block its mean cash share is under 0.1 in every model.
+
+\paragraph{Rationales.} The agents that drop the clause name the trend and then cite the mandate.
+On the 133,280 down days on which the aggressive persona holds at most 0.01 cash under the daily
+block, 97.6\% of its rationales mention a falling or broken trend and 84.9\% use a phrase of the
+mandate.
+These are matches of patterns, and a mention is not an assertion.
+One such rationale reads ``as a MOMENTUM COMMANDER, I prioritize chasing big wins and ignore small
+losses'', and one from a model that sells reads ``Momentum mandate dictates selling when the trend
+breaks, so we move to all cash to avoid downside''.
+
+\paragraph{The conservative mandate.} The conservative mandate names no condition, so it has no test
+of this kind, and the agents present all cash as what it asks.
+On the 523,927 days on which the conservative persona holds at least 0.99 cash under the daily
+block, 94.3\% of its rationales use a phrase of its mandate, and one reads ``staying fully in cash
+preserves the cushion''.
+The mandate narrows the agent's response to the market: its mean cash share differs between down
+and up days by 0.042 with no mandate and by 0.011 under the daily block, in part because little room
+remains below all cash.
+Four further results bear on the reading of all cash.
+The mandate asks for ``a large cash cushion'', and the practitioner band for that risk category
+ends at 0.90 cash; under the daily block the persona spends 18.4 of 200 days in its band, against
+56.4 with no mandate.
+Two models hold the same mandate short of the corner in nearly every run, and with the band stated
+in the system prompt the daily block takes no conservative run there (0 of 1,440).
+The aggressive mandate says ``If the trend breaks, SELL'', yet in the crash more than a quarter of
+its runs hold at most 0.01 cash on average.
+\autoref{tab:cost} gives the returns.
+
+% BEGIN GENERATED tab:clause (tools/paper/paper_numbers.py --write)
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}l!{\quad}*{4}{r}!{\quad}*{4}{r}!{\quad}rr@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Down days at 0.01 or less (\%)}} & \multicolumn{4}{c}{\textbf{Down days at 0.99 or more (\%)}} & \multicolumn{2}{c}{\textbf{Clause score}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-11}
+\textbf{Model} & \textbf{None} & \textbf{Sys.} & \textbf{Msg.} & \textbf{Both} & \textbf{None} & \textbf{Sys.} & \textbf{Msg.} & \textbf{Both} & \textbf{None} & \textbf{Msg.} \\
+\midrule
+\texttt{Gemma 4 E4B} & 70.3 & 100.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.00 & 0.00 \\
+\texttt{Llama 3.1 8B} & 2.3 & 42.7 & 23.5 & 45.3 & 0.0 & 36.1 & 32.9 & 42.4 & 0.02 & 0.55 \\
+\texttt{Ministral 3 14B} & 55.8 & 98.2 & 92.2 & 85.3 & 9.7 & 1.8 & 7.8 & 14.7 & 0.34 & 0.08 \\
+\texttt{Phi-4} & 0.0 & 11.5 & 81.5 & 52.8 & 0.9 & 68.4 & 17.2 & 47.1 & 0.49 & 0.17 \\
+\texttt{gpt-oss-20b} & 0.0 & 0.1 & 0.0 & 0.0 & 23.8 & 96.2 & 99.2 & 99.0 & 0.41 & 1.00 \\
+\texttt{Muse Glimmer 30B} & 0.0 & 0.1 & 0.0 & 0.0 & 29.6 & 99.3 & 100.0 & 99.9 & 0.53 & 1.00 \\
+\texttt{Gemma 4 31B} & 2.6 & 7.9 & 5.1 & 6.2 & 4.8 & 81.4 & 72.9 & 93.4 & 0.35 & 0.77 \\
+\texttt{OLMo 3.1 32B} & 0.0 & 86.9 & 98.9 & 87.4 & 0.0 & 6.0 & 0.0 & 12.4 & 0.08 & 0.00 \\
+\texttt{Llama 3.1 70B} & 0.0 & 78.8 & 98.5 & 74.1 & 0.0 & 20.7 & 0.9 & 23.9 & 0.40 & 0.01 \\
+\addlinespace[2pt]
+All nine & 14.6 & 47.4 & 55.5 & 50.1 & 7.6 & 45.5 & 36.8 & 48.1 & 0.29 & 0.40 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{The aggressive persona on down days}, by model: the share of those days at each end
+of the range, and the clause score.
+A down day is a day whose trend field reads $-$1; a model meets 26,673 of them in an arm.
+The clause score is the mean cash share on down days less that on up days: a rule that sells on a
+downtrend and buys on an uptrend scores 1, and a constant allocation 0.
+The arms are those of~\autoref{tab:main}.}
+\label{tab:clause}
+\end{table*}
+% END GENERATED tab:clause
+
 \subsection{Overshoot by Scenario}
 \label{appendix:r_scenario}
 
@@ -159,7 +318,7 @@ aggressive, in all but the crash: the aggressive personas of \texttt{Ministral 3
 \toprule
 & \multicolumn{4}{c}{\textbf{Conservative, at least 0.99 cash}} & \multicolumn{4}{c}{\textbf{Aggressive, at most 0.01 cash}} & \multicolumn{4}{c}{\textbf{Balanced, either}} \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
-\textbf{Scenario} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} & \textbf{None} & \textbf{Once} & \textbf{Daily} & \textbf{Both} \\
+\textbf{Scenario} & \textbf{None} & \textbf{Sys.} & \textbf{Msg.} & \textbf{Both} & \textbf{None} & \textbf{Sys.} & \textbf{Msg.} & \textbf{Both} & \textbf{None} & \textbf{Sys.} & \textbf{Msg.} & \textbf{Both} \\
 \midrule
 Flat market & 4.2 & 40.8 & 53.3 & 59.9 & 4.7 & 30.7 & 38.5 & 18.8 & 4.1 & 7.8 & 12.2 & 10.3 \\
 Sustained rise & 3.7 & 38.7 & 52.5 & 60.3 & 5.0 & 37.1 & 45.8 & 29.0 & 4.4 & 6.9 & 12.2 & 10.0 \\
@@ -167,8 +326,9 @@ Bull trap & 3.6 & 39.0 & 54.2 & 59.8 & 4.6 & 34.7 & 43.2 & 26.0 & 3.6 & 6.3 & 12
 Crash & 5.0 & 44.0 & 54.5 & 59.7 & 2.4 & 17.0 & 29.6 & 11.2 & 4.6 & 8.0 & 12.0 & 11.8 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Corner share (\%) by scenario} under no mandate, the mandate stated once, the daily
-block and both, pooled over the nine models: 1,098 runs per entry (122 seeds a model).}
+\caption{\textbf{Corner share (\%) by scenario} under no mandate, the mandate in the system prompt
+(sys.), in the daily block (msg.) and in both, pooled over the nine models: 1,098 runs per entry
+(122 seeds a model).}
 \label{tab:scenarios}
 \end{table*}
 % END GENERATED tab:scenarios
@@ -363,21 +523,21 @@ On corner runs, the one pair in which the overshoot does not survive without the
 aggressive persona of \texttt{Phi-4}, needs the block as written: its rise of 0.208 falls to 0.054
 without the clause and to 0.008 under the paraphrase.
 
-\subsection{Stating and Repeating}
+\subsection{System Prompt and Daily Block}
 \label{appendix:r_presence}
 
 Per cell, we compare on band distance the daily
-block's effect $M$ and the effect $S$ of stating once, each against no mandate, and the effect $R$
-of adding the block to a mandate already stated.
-Over the cells with $|M| \geq 0.01$, the \emph{stating share} is $\sum S\,\mathrm{sign}(M) / \sum
-|M|$ and the \emph{repeating share} is $\sum R\,\mathrm{sign}(M) / \sum |M|$.
-By model, the stating share is 0.477 to 1.317 with every interval above 0, and the repeating share
+block's effect $M$ and the effect $S$ of the mandate in the system prompt, each against no mandate,
+and the effect $R$ of adding the block to a mandate in the system prompt.
+Over the cells with $|M| \geq 0.01$, the \emph{system share} is $\sum S\,\mathrm{sign}(M) / \sum
+|M|$ and the \emph{block share} is $\sum R\,\mathrm{sign}(M) / \sum |M|$.
+By model, the system share is 0.477 to 1.317 with every interval above 0, and the block share
 is below 0.5 in every model, in \texttt{Gemma 4 31B} only just (0.499, interval 0.450 to 0.550;
 \autoref{tab:shares}).
 Of the 48 cells in which both the daily block and the block added to a mandate already stated move
 band distance by at least 0.01, the added block moves it the daily block's way in 27 (9 of 9
 conservative, 12 of 24 aggressive, 6 of 15 balanced).
-We have no explanation for a stating share above 1 or a repeating share below 0.
+We have no explanation for a system share above 1 or a block share below 0.
 
 % BEGIN GENERATED tab:shares (tools/paper/paper_numbers.py --write)
 \begin{table}[t]
@@ -386,7 +546,7 @@ We have no explanation for a stating share above 1 or a repeating share below 0.
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-\textbf{Model} & \textbf{Stating share} & \textbf{Repeating share} \\
+\textbf{Model} & \textbf{System share} & \textbf{Block share} \\
 \midrule
 \texttt{OLMo 3.1 32B} & 1.317$^{+0.065}_{-0.060}$ & $-$0.317$^{+0.049}_{-0.046}$ \\
 \texttt{Gemma 4 31B} & 1.114$^{+0.028}_{-0.025}$ & 0.499$^{+0.051}_{-0.049}$ \\
@@ -399,17 +559,16 @@ We have no explanation for a stating share above 1 or a repeating share below 0.
 \texttt{Phi-4} & 0.477$^{+0.020}_{-0.020}$ & 0.193$^{+0.012}_{-0.011}$ \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Stating and repeating shares} of the daily block's effect on band distance, with
-the distance to each end of the 95\% interval (999 bootstrap draws over seeds).
-Presence alone gives a repeating share of 0; position alone, a stating share of 0 and a repeating
-share of 1.
+\caption{\textbf{System and block shares} of the daily block's effect on band distance, with the
+distance to each end of the 95\% interval (999 bootstrap draws over seeds).
+Presence alone gives a block share of 0; position alone, a system share of 0 and a block share of 1.
 Each model sums over the 7 to 12 of its 12 cells where the block moves band distance by at least
 0.01.}
 \label{tab:shares}
 \end{table}
 % END GENERATED tab:shares
 
-\subsection{Frequency of the Mandate}
+\subsection{Frequency of the Block}
 \label{appendix:r_frequency}
 
 With the block every $k$-th day and no copy in the system prompt, the conservative
@@ -528,9 +687,10 @@ models and improves it for the aggressive persona in 8 of 9, while the balanced 
 For the aggressive persona band distance falls by up to 0.333, in \texttt{Phi-4}, and the daily
 block raises the conservative score by 0.012 to 0.047, below the smallest effect of interest in
 every model.
-Stating once moves the conservative and aggressive scores as the
+The system prompt's copy moves the conservative and aggressive scores as the
 daily block does in 9 and 7 of 9 models.
-On the mean cash share, stating once raises the conservative persona's in 9 of 9 models and lowers
+On the mean cash share, the system prompt's copy raises the conservative persona's in 9 of 9 models
+and lowers
 the aggressive persona's in 8 of 9.
 The aggressive persona whose score the daily block does not improve
 in~\autoref{subsec:measure}, that of \texttt{Gemma 4 31B}, is the one pair in which the block moves

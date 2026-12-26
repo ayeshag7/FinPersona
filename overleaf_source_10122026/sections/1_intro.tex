@@ -31,15 +31,13 @@
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/first_page.pdf}
-\caption{\textbf{Share of each persona's runs at an extreme and inside its band} on six of the nine
-models (1,440 runs per persona and prompt).
-Runs count by their mean cash share: those at an extreme, the corner runs, hold at most 1\% or
-at least 99\% cash.
-A qualitative mandate pushes many runs to an extreme; a numeric target with a two-sided band keeps
-all 4,320 in band.
-The aggressive band contains its extreme.
-With no mandate, the band is the one it would set.
-The key is not to scale.}
+\caption{\textbf{Where each persona's days sit, by the day's cash share,} on six of the nine models
+(1,440 runs and 288,000 days per persona and prompt).
+Each bar splits a persona's days into five zones of cash share.
+With a mandate in words, most days of the aggressive persona lie in the lowest zone and most days
+of the conservative persona in the highest.
+With a numeric target and a two-sided band, 99.4\% to 99.9\% of a persona's days lie inside its
+band.}
 \label{fig:first}
 \end{figure}
 
@@ -134,9 +132,8 @@ In summary, our contributions are as follows:
 how well they trade, on unseen price paths in four market scenarios, from a flat market to a crash,
 and release it with a protocol for new models and the scored runs of our experiments.
 \item We show that the agents we test follow a qualitative mandate to the boundary of what they can
-hold, which we call \emph{\overshoot} (\autoref{fig:first}): in seven of nine models, at least one
-mandate pushes
-many agents to its extreme, almost all cash or almost none.
+hold, which we call \emph{\overshoot} (\autoref{fig:first}): under a directional mandate they spend
+most days at an end of their range, and five of nine models drop the aggressive one's sell clause.
 The overshoot appears to follow the mandate's text, whichever persona carries it; with history, a
 mandate stated once weakens and a daily reminder can restore the overshoot; and agents hold a
 numeric target with a two-sided band, in the six models tested.
