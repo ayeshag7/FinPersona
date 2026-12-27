@@ -1,0 +1,248 @@
+[
+ {
+  "key": "belem2024perceptions",
+  "title": "Perceptions of Linguistic Uncertainty by Language Models and Humans",
+  "author": "Belém, Catarina G and Kelly, Markelle and Steyvers, Mark and Singh, Sameer and Smyth, Padhraic",
+  "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (Miami, Florida, USA)",
+  "year": "2024",
+  "pages": "8467-8502",
+  "doi": "10.18653/v1/2024.emnlp-main.483",
+  "url": "https://aclanthology.org/2024.emnlp-main.483/",
+  "arxiv": "2407.15814",
+  "sources": [
+   "https://aclanthology.org/2024.emnlp-main.483.bib",
+   "https://api.crossref.org/works/10.18653/v1/2024.emnlp-main.483",
+   "https://export.arxiv.org/api/query (record) and https://arxiv.org/pdf/2407.15814"
+  ],
+  "date_read": "2026-12-27",
+  "verified": {
+   "title": true,
+   "authors": true,
+   "venue": true,
+   "year": true,
+   "pages": true,
+   "doi_or_url": true
+  },
+  "already_in_custom_bib": false,
+  "notes": "Quote source: abstract, \"7 out of 10 models are able to map uncertainty expressions to probabilistic responses in a human-like manner\". It covers probability words, not quantity words such as \"large\"."
+ },
+ {
+  "key": "ross2024llm",
+  "title": "LLM economicus? Mapping the Behavioral Biases of LLMs via Utility Theory",
+  "author": "Ross, Jillian and Kim, Yoon and Lo, Andrew W.",
+  "venue": "First Conference on Language Modeling, COLM 2024 (Philadelphia, Pennsylvania, USA)",
+  "year": "2024",
+  "pages": "6652-6673",
+  "doi": "10.52202/087200-0272",
+  "url": null,
+  "arxiv": "2408.02784",
+  "sources": [
+   "https://api.crossref.org/works/10.52202/087200-0272",
+   "https://export.arxiv.org/api/query (record) and https://arxiv.org/pdf/2408.02784",
+   "https://api2.openreview.net/notes/search (forum Rx3wC8sCTJ, venue COLM)"
+  ],
+  "date_read": "2026-12-27",
+  "verified": {
+   "title": true,
+   "authors": true,
+   "venue": true,
+   "year": true,
+   "pages": true,
+   "doi_or_url": true
+  },
+  "already_in_custom_bib": false,
+  "notes": "Crossref and OpenReview give the third author as \"Andrew Lo\", arXiv as \"Andrew W. Lo\". Quote: \"GPT 4 does not exhibit reliable behavioral changes when prompted with these economic terms.\" One-shot examples did change it; the prompting study covers GPT-4 alone. Text read in the arXiv version."
+ },
+ {
+  "key": "gupta2024bias",
+  "title": "Bias Runs Deep: Implicit Reasoning Biases in Persona-Assigned LLMs",
+  "author": "Gupta, Shashank and Shrivastava, Vaishnavi and Deshpande, Ameet and Kalyan, Ashwin and Clark, Peter and Sabharwal, Ashish and Khot, Tushar",
+  "venue": "International Conference on Learning Representations, volume 2024 (ICLR 2024, Vienna)",
+  "year": "2024",
+  "pages": "21849-21874",
+  "doi": null,
+  "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/5e1a87dbb7e954b8d9d6c91f6db771eb-Abstract-Conference.html",
+  "arxiv": "2311.04892",
+  "sources": [
+   "https://proceedings.iclr.cc/paper_files/paper/2024/hash/5e1a87dbb7e954b8d9d6c91f6db771eb-Abstract-Conference.html",
+   "https://proceedings.iclr.cc/paper_files/paper/2024/file/5e1a87dbb7e954b8d9d6c91f6db771eb-Bibtex-Conference.bib",
+   "https://iclr.cc/Conferences/2024",
+   "https://export.arxiv.org/api/query (record) and https://arxiv.org/pdf/2311.04892"
+  ],
+  "date_read": "2026-12-27",
+  "verified": {
+   "title": true,
+   "authors": true,
+   "venue": true,
+   "year": true,
+   "pages": true,
+   "doi_or_url": true
+  },
+  "already_in_custom_bib": false,
+  "notes": "The proceedings give no DOI. Abstract read, not the full text."
+ },
+ {
+  "key": "hu2024quantifying",
+  "title": "Quantifying the Persona Effect in LLM Simulations",
+  "author": "Hu, Tiancheng and Collier, Nigel",
+  "venue": "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (Bangkok, Thailand)",
+  "year": "2024",
+  "pages": "10289-10307",
+  "doi": "10.18653/v1/2024.acl-long.554",
+  "url": "https://aclanthology.org/2024.acl-long.554/",
+  "arxiv": "2402.10811",
+  "sources": [
+   "https://aclanthology.org/2024.acl-long.554.bib",
+   "https://api.crossref.org/works/10.18653/v1/2024.acl-long.554",
+   "https://export.arxiv.org/api/query (record) and https://arxiv.org/pdf/2402.10811"
+  ],
+  "date_read": "2026-12-27",
+  "verified": {
+   "title": true,
+   "authors": true,
+   "venue": true,
+   "year": true,
+   "pages": true,
+   "doi_or_url": true
+  },
+  "already_in_custom_bib": false,
+  "notes": "Abstract read, not the full text. Personas here are annotators' demographic, social and behavioral variables."
+ },
+ {
+  "key": "xiao2024tradingagents",
+  "title": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
+  "author": "Xiao, Yijia and Sun, Edward and Luo, Di and Wang, Wei",
+  "venue": "arXiv preprint; workshop oral, Multi-Agent AI in the Real World at AAAI 2025",
+  "year": "2024",
+  "pages": null,
+  "doi": null,
+  "url": "https://arxiv.org/abs/2412.20138",
+  "arxiv": "2412.20138",
+  "sources": [
+   "https://export.arxiv.org/api/query (record) and https://arxiv.org/pdf/2412.20138",
+   "https://api2.openreview.net/notes/search (forum 4QPrXwMQt1, venue \"MARW at AAAI 2025\")",
+   "https://api.openalex.org/works (title search)"
+  ],
+  "date_read": "2026-12-27",
+  "verified": {
+   "title": true,
+   "authors": true,
+   "venue": true,
+   "year": true,
+   "pages": false,
+   "doi_or_url": true
+  },
+  "already_in_custom_bib": false,
+  "notes": "Version 1, 28 December 2024; version 7, 3 June 2025. No proceedings record found (Crossref, OpenAlex, Semantic Scholar); DBLP refused automated requests. The risk team \"deliberate from three perspectives--risk-seeking, neutral, and risk-conservative\". pages: not applicable."
+ },
+ {
+  "key": "yu2024fincon",
+  "title": "FinCon: A Synthesized LLM Multi-Agent System with Conceptual Verbal Reinforcement for Enhanced Financial Decision Making",
+  "author": "Yu, Yangyang and Yao, Zhiyuan and Li, Haohang and Deng, Zhiyang and Jiang, Yuechen and Cao, Yupeng and Chen, Zhi and Suchow, Jordan W. and Cui, Zhenyu and Liu, Rong and Xu, Zhaozhuo and Zhang, Denghui and Subbalakshmi, Koduvayur and Xiong, Guojun and He, Yueru and Huang, Jimin and Li, Dong and Xie, Qianqian",
+  "venue": "Advances in Neural Information Processing Systems 37 (NeurIPS 2024, Vancouver, BC, Canada)",
+  "year": "2024",
+  "pages": "137010-137045",
+  "doi": "10.52202/079017-4354",
+  "url": "https://papers.nips.cc/paper_files/paper/2024/hash/f7ae4fe91d96f50abc2211f09b6a7e49-Abstract-Conference.html",
+  "arxiv": "2407.06567",
+  "sources": [
+   "https://papers.nips.cc/paper_files/paper/2024/hash/f7ae4fe91d96f50abc2211f09b6a7e49-Abstract-Conference.html",
+   "https://api.crossref.org/works/10.52202/079017-4354",
+   "https://export.arxiv.org/api/query (record) and https://arxiv.org/pdf/2407.06567"
+  ],
+  "date_read": "2026-12-27",
+  "verified": {
+   "title": true,
+   "authors": true,
+   "venue": true,
+   "year": true,
+   "pages": true,
+   "doi_or_url": true
+  },
+  "already_in_custom_bib": false,
+  "notes": "Eighteen authors in the proceedings and on the v3 PDF's title page; arXiv's metadata lists seventeen (without Yuechen Jiang) in another order. After a drop in CVaR \"the manager agent adopts a risk-averse stance for that day's trading actions\". Several names also appear on works the paper already cites (yu2023finmem, li2025investorbench)."
+ },
+ {
+  "key": "filippas2024large",
+  "title": "Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?",
+  "author": "Filippas, Apostolos and Horton, John J. and Manning, Benjamin S.",
+  "venue": "Proceedings of the 25th ACM Conference on Economics and Computation (EC '24, New Haven, CT, USA)",
+  "year": "2024",
+  "pages": "614-615",
+  "doi": "10.1145/3670865.3673513",
+  "url": null,
+  "arxiv": "2301.07543",
+  "sources": [
+   "https://api.crossref.org/works/10.1145/3670865.3673513",
+   "https://api.openalex.org/works/doi:10.1145/3670865.3673513",
+   "https://export.arxiv.org/api/query (record) and https://arxiv.org/pdf/2301.07543",
+   "https://arxiv.org/abs/2301.07543v1",
+   "https://arxiv.org/abs/2301.07543"
+  ],
+  "date_read": "2026-12-27",
+  "verified": {
+   "title": true,
+   "authors": true,
+   "venue": true,
+   "year": true,
+   "pages": true,
+   "doi_or_url": true
+  },
+  "already_in_custom_bib": false,
+  "notes": "Read from Crossref and OpenAlex, not from ACM's own page. Two pages. The reviewer's \"Horton, 2023\" is arXiv version 1 (18 January 2023), by Horton alone; version 2 (26 February 2026) lists Horton, Filippas and Manning. Also NBER w31122 (10.3386/w31122, 2023), three authors at Crossref. If cited as a preprint, decide between version 1's and version 2's author list."
+ },
+ {
+  "key": "lopezlira2025can",
+  "title": "Can Large Language Models Trade? Testing Financial Theories with LLM Agents in Market Simulations",
+  "author": "Lopez-Lira, Alejandro",
+  "venue": "arXiv preprint; also SSRN 5217340",
+  "year": "2025",
+  "pages": null,
+  "doi": null,
+  "url": "https://arxiv.org/abs/2504.10789",
+  "arxiv": "2504.10789",
+  "sources": [
+   "https://export.arxiv.org/api/query (record) and https://arxiv.org/pdf/2504.10789",
+   "https://api.crossref.org/works/10.2139/ssrn.5217340",
+   "https://api.openalex.org/works (title search)"
+  ],
+  "date_read": "2026-12-27",
+  "verified": {
+   "title": true,
+   "authors": true,
+   "venue": true,
+   "year": true,
+   "pages": false,
+   "doi_or_url": true
+  },
+  "already_in_custom_bib": false,
+  "notes": "Version 1, 15 April 2025, the only version; no published version found (Crossref, OpenAlex, Semantic Scholar; DBLP refused). GPT-4o is the engine of every agent. Quote: \"following their instructions even if doing so results in financial losses\". Distinct from lopezlira2025memorization, already cited. pages: not applicable."
+ },
+ {
+  "key": "arike2025goal",
+  "title": "Evaluating Goal Drift in Language Model Agents",
+  "author": "Arike, Rauno and Donoway, Elizabeth and Bartsch, Henning and Hobbhahn, Marius",
+  "venue": "Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society, 8(1)",
+  "year": "2025",
+  "pages": "192-203",
+  "doi": "10.1609/aies.v8i1.36541",
+  "url": "https://ojs.aaai.org/index.php/AIES/article/view/36541",
+  "arxiv": "2505.02709",
+  "sources": [
+   "https://ojs.aaai.org/index.php/AIES/article/view/36541",
+   "https://ojs.aaai.org/index.php/AIES/article/download/36541/38679",
+   "https://export.arxiv.org/api/query (record) and https://arxiv.org/pdf/2505.02709"
+  ],
+  "date_read": "2026-12-27",
+  "verified": {
+   "title": true,
+   "authors": true,
+   "venue": true,
+   "year": true,
+   "pages": true,
+   "doi_or_url": true
+  },
+  "already_in_custom_bib": true,
+  "notes": "Published PDF read. \"All of our evaluations are performed in a single simulated stock trading environment.\" \"We constrain both metrics to measure only drift away from the system goal, representing drift toward the system goal with a score of 0.\" The city in the existing entry was not checked."
+ }
+]

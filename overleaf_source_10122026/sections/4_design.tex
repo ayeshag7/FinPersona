@@ -72,6 +72,7 @@ Each run is one agent managing cash and one stock for $T$ trading days, on a pri
 market of~\autoref{subsec:market}.
 Each day the model sees the day's market observation and its portfolio, and answers with the cash
 share to hold after the day's trade, from 0 (fully invested) to 1 (all cash).
+Each trade costs 5 basis points of its value, which the prompt does not state.
 Except in the history experiment, no call carries an earlier day, so runs on one path differ only
 in their prompts.
 
@@ -122,6 +123,8 @@ $\bar{c}_i$ under a mandate whose extreme is $e$, all cash ($e = 1$) or all stoc
 with $\epsilon = 0.01$ (\autoref{tab:main}).
 \emph{\Overshoot} is the rise in the corner share that a mandate causes: the agent carries the
 disposition the mandate names to the boundary of its action space.
+A pair of model and persona \emph{overshoots} when the daily block raises its corner share by at
+least 0.10 over no mandate.
 % The clause score (27 Dec 2026, after the second blind reviews: the paper had no measure whose norm
 % the agent can read). Its definition and results are in appendix:r_clause.
 We also give the corner share at $\epsilon = 0.05$, to show how far it depends on the threshold,
@@ -136,8 +139,7 @@ persona's band $[\ell, u]$, and 0 inside it, averaged over the run:
 and \emph{days in band} counts the days inside.
 It is our \emph{adherence score} against the practitioner's reference for its persona, in either
 direction (\autoref{tab:main} and \autoref{subsec:measure}).
-\autoref{appendix:measures} gives the bands' sources, the cash share that we score, and a measure
-of regret that we report but do not interpret.
+\autoref{appendix:measures} gives the bands' sources and the cash share that we score.
 
 % -------------
 \section{Experimental Setup}
@@ -172,12 +174,10 @@ within the model's family of tests~\citep{benjamini1995controlling}; a differenc
 Across models we use a two-way cluster bootstrap over models and paths.
 We set the number of seeds for a power of 0.80 at the smallest effect of interest, 0.05 of band
 distance, which two models miss in the daily-block experiment (\autoref{appendix:statistics}).
-A pair of model and persona \emph{overshoots} when the daily block raises its corner share by at
-least 0.10 over no mandate.
 % When the rule and the thresholds were set (24 Dec 2026, after a blind review: the threshold and
 % the rise of 0.10 read as unmotivated): the corner measures were written down on 28 Nov 2026, after
 % the daily-block experiment's runs were seen and before the placement and wording experiments ran
 % (2 to 4 Dec 2026). The sentence claims no more than that order; section 5.5 and the robustness
 % appendix give the second run of both arms.
-We set this rule and the corner's thresholds after the daily-block experiment, and a second run of
-both arms repeats the rise (\autoref{appendix:robustness}).
+We set the overshoot rule and the corner's thresholds after the daily-block experiment, and a
+second run of both arms on the same paths repeats the rise (\autoref{appendix:robustness}).

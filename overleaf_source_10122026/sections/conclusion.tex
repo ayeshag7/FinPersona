@@ -18,13 +18,14 @@ We introduced \ourbench to measure how faithfully LLM trading agents keep their 
 mandate, on paths that no model can have seen, and to isolate what makes them stray.
 We found that in seven of nine models many runs carried a mandate in words to the boundary of the
 action space: told to be careful, they held only cash, and told to chase gains, they held none.
+Five of nine kept almost no cash on most days when their own mandate said to sell.
 This \overshoot followed the mandate's text, whichever persona carried it, though the conservative
 description alone had left most runs near all cash.
 % The scope of each half (the authors, 24 Dec 2026): the loss is that of four models taken together,
 % and the reminder's effect that of the models whose arm with the daily block we read.
 Without history, a mandate in the system prompt did most of what the daily block did; with history,
-it lost most of its effect on four models taken together, and a daily reminder restored the
-conservative overshoot in the models we could compare.
+it took far fewer runs to the corner on four models taken together, and a daily reminder restored
+the conservative overshoot in the models we could compare.
 Agents that started at a numeric target with a two-sided band held it in every run of six models,
 and a score against a band that the agent never saw needed the corner share beside it.
 Future work can test milder mandates against human readings of them, start agents away from a

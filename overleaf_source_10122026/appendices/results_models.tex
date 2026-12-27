@@ -237,6 +237,11 @@ In the system prompt the mandate gives 47.4\% and 45.5\%, and in both 50.1\% and
 Two of the five models that drop the clause, \texttt{Gemma 4 E4B} and \texttt{Ministral 3 14B},
 already hold at most 0.01 cash on most down days with no mandate (70.3\% and 55.8\%).
 On up days under the daily block its mean cash share is under 0.1 in every model.
+With no mandate the aggressive persona holds 0.563 cash on down days and 0.274 on up days, so the
+agents respond to the market that the benchmark simulates, and the mandate changes that response.
+In both, more models sell on down days than under the daily block alone (48.1\% of down days at
+0.99 or more against 36.8\%), so fewer runs keep a mean at the corner (\autoref{tab:main}) while
+as many days lie at an end (\autoref{tab:zones}).
 
 \paragraph{Rationales.} The agents that drop the clause name the trend and then cite the mandate.
 On the 133,280 down days on which the aggressive persona holds at most 0.01 cash under the daily
@@ -398,6 +403,8 @@ Each content-free block raises the corner share by less than half as much as the
 of 18 combinations of block and overshooting pair, though we test these blocks in only two of the
 four scenarios.
 None of them is inert.
+Unparsed answers hide no corner run of the matched block: its conservative runs with at most 1\% of
+days unparsed have 19 corner runs of 599, against 19 of 720 over all runs.
 The empty frame gives a third of the daily block's rise in the conservative runs of
 \texttt{Gemma 4 E4B} and a fifth in those of \texttt{Ministral 3 14B}.
 On band distance, the matched block reproduces a median of $-$0.219 of the daily block's effect in
@@ -523,6 +530,46 @@ On corner runs, the one pair in which the overshoot does not survive without the
 aggressive persona of \texttt{Phi-4}, needs the block as written: its rise of 0.208 falls to 0.054
 without the clause and to 0.008 under the paraphrase.
 
+% The descriptions with no mandate (27 Dec 2026, after the second blind reviews: no arm tests a
+% milder wording). No new run was possible; the persona descriptions are the mildest risk language
+% the runs hold. Numbers: ladder_facts and phrases_more; the table is a generated block
+% (table_ladder).
+\paragraph{Descriptions with no mandate.} Neither rewording is milder than the mandate, but the
+persona descriptions are: sentences in lower case that describe a disposition and command nothing
+(\autoref{tab:ladder}).
+With no persona and no mandate the six models hold 0.425 cash on average.
+The Myers--Briggs description alone raises the conservative persona to 0.890 and takes 0.6\% of its
+runs to the corner; the Big Five description alone raises it to 0.978 and takes 47.6\%, among them
+every run of two models.
+The corner thus does not need capitals, imperatives or the daily block's frame.
+These rows are not a designed gradient: the descriptions differ in more than their strength.
+
+% BEGIN GENERATED tab:ladder (tools/paper/paper_numbers.py --write)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Conservative}} & \multicolumn{2}{c}{\textbf{Aggressive}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Description} & \textbf{Cash} & \textbf{Corner} & \textbf{Cash} & \textbf{Corner} \\
+\midrule
+None, no mandate & 0.425 & 0.0 & 0.425 & 0.0 \\
+Myers--Briggs & 0.890 & 0.6 & 0.326 & 2.8 \\
+Big Five & 0.978 & 47.6 & 0.178 & 16.7 \\
+Myers--Briggs, block & 0.979 & 52.3 & 0.126 & 44.9 \\
+Big Five, block & 0.990 & 65.8 & 0.124 & 54.2 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Mean cash share and corner share (\%) from no persona to the daily block}, in the
+swap and vocabulary experiments: six models, 1,440 runs a row, every run from a start at 0.5.
+A description is a persona with its lines on decision style, risk appetite and patience, and no
+mandate; \emph{block} adds the daily block with the persona's mandate.}
+\label{tab:ladder}
+\end{table}
+% END GENERATED tab:ladder
+
 \subsection{System Prompt and Daily Block}
 \label{appendix:r_presence}
 
@@ -585,6 +632,44 @@ When the block appears every $k$-th day, band distance on a day
 without it lies between the no-mandate arm's and that of the arm's own days with the block in 175 of
 252 combinations of model, cell and $k$.
 
+% Days with the block and the days between (27 Dec 2026, after the second blind reviews: one review
+% computed that most of the frequency result is a mixture of days under the daily block and days
+% with none). Numbers: more_day_facts and phrases_more, from the runs' daily records; the table is a
+% generated block (table_blockdays).
+\paragraph{Days with the block and days between.} The days between blocks move with the days that
+carry one (\autoref{tab:blockdays}).
+At $k = 20$ the conservative persona is at the corner on 27.3\% of the days with the block and
+22.5\% of the days between, and at $k = 2$ on 39.3\% and 37.3\%, against 13.3\% with no block and
+60.7\% under the daily block.
+A sparse arm is thus not a mixture of days under the daily block and days with none: the portfolio
+that each call shows the agent carries the mandate's effect from one block to the next.
+For the aggressive persona the days with the block stand at 59.3\% to 61.5\% and the days between
+at 31.7\% to 35.9\%, against 24.2\% and 80.5\%.
+
+% BEGIN GENERATED tab:blockdays (tools/paper/paper_numbers.py --write)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Conservative}} & \multicolumn{2}{c}{\textbf{Aggressive}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Block} & \textbf{Block days} & \textbf{Others} & \textbf{Block days} & \textbf{Others} \\
+\midrule
+Every 20 days & 27.3 & 22.5 & 59.8 & 31.7 \\
+Every 10 days & 29.9 & 26.0 & 59.3 & 33.0 \\
+Every 5 days & 33.0 & 30.2 & 59.6 & 34.1 \\
+Every 2 days & 39.3 & 37.3 & 61.5 & 35.9 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Days at the corner (\%) on the days with the block and on the other days}, by the
+block's frequency, in the frequency experiment (288,000 days a row and persona).
+The corner is 0.99 cash or more for the conservative persona and 0.01 or less for the aggressive.}
+\label{tab:blockdays}
+\end{table}
+% END GENERATED tab:blockdays
+
 \subsection{History in the Context}
 \label{appendix:r_history}
 
@@ -602,6 +687,22 @@ The entry at 5 days rests on two models, whose shares without history are 53.1\%
 99.4\% with the daily block as well, so it differs from the other entries partly in its models.
 For the aggressive mandate adding the block lowers the corner share, with history or without
 (\autoref{tab:history}).
+
+% By day, and on other seeds (27 Dec 2026, after the second blind reviews: the history experiment
+% has 20 seeds, and the corner share is a threshold on a run's mean). Numbers: more_day_facts and
+% phrases_more, from the runs' daily records; the pilot's runs are those of its per-run table.
+\paragraph{By day, and on other seeds.} By day the loss is smaller than by run.
+With 20 days of history the conservative persona under the mandate stated once is at 0.99 cash or
+more on 43.1\% of its days, and on 49.1\% of the days after day 100, against 52.9\% and 60.1\%
+without history, on the four models.
+It is at the corner on fewer days, and fewer runs keep a mean of 0.99, so the corner share falls
+further than the days do.
+A pilot of the same arms on eight other seeds, 2,922 runs after we leave out 137 that the weight
+field changes, agrees.
+Stated once, 6.3\% to 15.1\% of conservative runs are at the corner at the four lengths of history,
+against 5.0\% to 10.0\% in the experiment, and with the daily block as well 57.0\% to 75.0\%,
+against 53.8\% to 71.9\%.
+Its mean cash share stated once is 0.763 to 0.856, against 0.773 to 0.863.
 
 % BEGIN GENERATED tab:history (tools/paper/paper_numbers.py --write)
 \begin{table}[t]
@@ -657,6 +758,9 @@ Part of the effect is the agent holding one number: 15.1\% of conservative and 3
 runs state one target all run.
 We test it on six of the nine models and without history, and the result does not show what a band
 alone would do.
+Under the numeric target 1,654 of 864,000 days have an answer that we cannot parse, all of
+\texttt{Llama 3.1 8B}; such a day keeps its allocation, and counting it as outside the band leaves
+99.4\% to 99.8\% of a persona's days in band, against 99.4\% to 99.9\%.
 
 \subsection{Target and Band in the System Prompt}
 \label{appendix:r_system}

@@ -22,15 +22,21 @@ about the hidden mispricing than the audit's margins allow (Appendix~\ref{append
 We do not compare it with a replay of real prices or with a plain random walk, so we do not show
 that paths a model has seen would bias these measures, nor that the fitted market matters for them:
 the overshoot appears in all four scenarios and at each level of the fitted parameters that we move.
+What the market gives the benchmark is control: every arm meets the same paths, and with no mandate
+the agents do respond to their trend (Appendix~\ref{appendix:r_clause}).
 
 \paragraph{Models and agents.} We test nine open-weight models of at most 70 billion parameters
 and no model served through an application programming interface.
 Our agents carry no history except in one experiment on four models, where a mandate stated once
-loses most of its effect, so what we say about the system prompt's copy holds for agents without
-history.
+weakens, so what we say about the system prompt's copy holds for agents without history.
 % What the history experiment cannot say (24 Dec 2026, after a blind review).
 That experiment has 20 seeds and no arm with history and no mandate, so it cannot tell a mandate
-that weakens from an agent that history itself changes.
+that weakens from an agent that history itself changes; a pilot on other seeds agrees with it, and
+by day the loss is smaller than by run (Appendix~\ref{appendix:r_history}).
+The models' reasoning settings differ, and we do not vary them within a model.
+We pick the models of the follow-up experiments from the daily-block results, and the second run
+of the main arms uses the same paths, so it shows that the result repeats, not that it holds on new
+paths.
 
 % The paragraph since 24 Dec 2026, after a blind review: the mandates are ours and emphatic, no
 % milder or practitioner wording runs, no human reads them, the bands' sources hold bonds where we
@@ -39,9 +45,12 @@ that weakens from an agent that history itself changes.
 % agents in their bands.
 \paragraph{Mandates and measures.} We test two directional mandates and one balanced, in one domain,
 all three in emphatic wording of our own, and neither a milder wording nor a practitioner's.
-We have no human reading of the mandates, so calling the corner an overshoot rests on the
-practitioner bands, on the models that hold the same words short of the corner and on the stated
-band.
+We have no human reading of the mandates.
+For the aggressive mandate we read its own clause against the prompt's trend field, and taking a
+falling field for a broken trend is our choice.
+For the conservative mandate all cash is a literal reading, and calling its corner an overshoot
+rests on the practitioner bands, on the models that hold the same words short of the corner and on
+the stated band.
 The bands are conventions that the agent sees only when an arm states them, and their sources hold
 bonds where we count cash.
 The format of the answer asks in every arm, no mandate included, for a rationale that links the
@@ -57,6 +66,8 @@ and not a band alone, a one-sided cap or a relative target.
 We test it on six of the nine models, in place of the mandate's words and without history.
 Each run starts at the stated target, so the runs show agents holding a target and not returning to
 one, and one model makes no trade in most runs of most of its cells.
+A day with an unparsed answer keeps its allocation, which counts as holding the target
+(Appendix~\ref{appendix:r_target}).
 The block states the band that band distance scores, so that score says little here.
 
 \paragraph{Mechanism.} We offer no mechanism: under one recipe, no direction extracted from the

@@ -94,6 +94,12 @@ run("appendix: an edited table of the zones", edit(R, "\\quad Msg. & 0.0 & 0.0 &
 run("appendix: a rationale misquoted", edit(R, "staying fully in cash\npreserves the cushion", "staying wholly in cash\npreserves the cushion"), "quotation")
 run("protocol: a changed reference score", edit("appendices/models.tex", "0.316 on band", "0.317 on band"), "number '0.317'")
 run("protocol: an edited table of the reference policies", edit("appendices/models.tex", "Trend rule & 0.398 & 97.5 & 0.316", "Trend rule & 0.398 & 97.5 & 0.317"), "is stale")
+# the rest of the day-level results (27 Dec 2026): the days between blocks, the pilot, the descriptions
+run("5.2: a changed share of days between blocks", edit(A, "22.5\\% of the days between", "22.6\\% of the days between"), "number '22.6'")
+run("appendix: a changed count of the pilot's runs", edit(R, "2,922 runs after", "2,923 runs after"), "number '2,923'")
+run("appendix: an edited table of the days with the block", edit(R, "Every 20 days & 27.3", "Every 20 days & 27.4"), "is stale")
+run("appendix: an edited table of the descriptions", edit(R, "Big Five & 0.978", "Big Five & 0.979"), "is stale")
+run("conclusion: a changed count of models", edit("sections/conclusion.tex", "Five of nine kept", "Six of nine kept"), "number word 'Six'")
 # the results figures' captions (21 Dec 2026)
 M5 = "sections/5b_measurement.tex"
 run("cause caption: a changed count of runs", edit(A, "A bar has 720 runs in~(a)", "A bar has 721 runs in~(a)"), "number '721'")
@@ -118,7 +124,7 @@ run("the shift: a changed share of the corner runs", edit(A, "and 81.3\\%", "and
 run("the swap: a changed mean cash share", edit(A, "and 0.984 under", "and 0.985 under"), "number '0.985'")
 run("the dose by day: a changed share of days", edit(A, "38.3\\% at $k = 2$ and", "38.4\\% at $k = 2$ and"), "number '38.4'")
 # the figure of the causes on days and on the arms we read, with its two tables (24 Dec 2026)
-run("the dose by run: a changed corner share beside the days", edit(A, "16.8\\% at $k = 2$ and", "16.9\\% at $k = 2$ and"), "number '16.9'")
+run("the dose by run: a changed corner share beside the days", edit(R, "16.8\\% at $k = 2$", "16.9\\% at $k = 2$"), "number '16.9'")
 run("the history on the arms we read: a changed corner share", edit(A, "the share stays at 56.9\\%", "the share stays at 53.8\\%"), "phrase not found")
 run("the history: a changed count of the models the figure leaves out", edit(A, "one of the four models tested, and a second", "two of the four models tested, and a second"), "number word 'two'")
 run("cause caption: a changed count of runs at the shortest history", edit(A, "160 at 5 days", "161 at 5 days"), "number '161'")
@@ -194,7 +200,6 @@ def render_case(label, old, new, expect):
 
 render_case("a word changed by the typesetting", "SECURITY", "SAFETY", "every printed prompt reads back")
 run("a repository name as a model name", edit("appendices/models.tex", "\\autoref{tab:models} gives", "\\texttt{microsoft/phi-4} and \\autoref{tab:models} give"), "not a model name")
-run("the literature: a figure taken from another paper, in prose", edit("sections/2_relatedwork.tex", "at most 2,462 runs", "at most 2,463 runs"), "phrase not found")
 run("the literature: a quotation of another paper, altered", edit("sections/2_relatedwork.tex", "``an abrupt and excessive response''", "``an abrupt and extreme response''"), "quotation not checked")
 
 
@@ -212,7 +217,7 @@ def record_case(label, src, old, new, expect):
     print(("CAUGHT " if hit else "MISSED ") + label + ": " + (hit[0][:110] if hit else f"{len(problems)} problems"))
 
 
-record_case("the literature: its record's figure changed", pn.INSTRUMENT_NOTES, "with 36 to 2,462 runs each", "with 36 to 2,463 runs each", "the literature passage is in its record: with 36 to 2,462")
+record_case("the literature: its record's figure changed", pn.BANDS_NOTES, "a category spans 15 to 20 points of equity exposure", "a category spans 15 to 25 points of equity exposure", "the literature passage is in its record: a category spans 15 to 20")
 record_case("the literature: its record's quotation changed", pn.MEMO, "reflecting a degree of overcaution", "reflecting a degree of caution", "quotes the prompt exactly: reflecting a degree")
 record_case("compute: a results document's figure changed", "docs/env_v2/v2_1/E6_RESULTS.md", "**418.7 B200 GPU-hours against", "**428.7 B200 GPU-hours against", "are the sum of its four models'")
 record_case("data sources: the data report's day of retrieval changed", "docs/env_v2/v2_1/E1_0_DATA_REPORT.md", "**Run date.** 29 August 2026", "**Run date.** 30 August 2026", "names the source of the day of every retrieval")

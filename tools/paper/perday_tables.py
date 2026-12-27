@@ -26,6 +26,9 @@ Every column is a count of days or a sum over days, so any share or mean is a ra
   said_down_lo_dn, said_own_lo_dn     among the days counted in lo_dn: the rationale mentions a down or broken
                                       trend, or uses a phrase of the aggressive mandate (pattern matches)
   said_own_hi                         among the days counted in hi: a phrase of the conservative mandate
+  in_band_parsed                      days inside the band whose answer was parsed
+  n_inj, lo_inj, hi_inj               days on which the block was sent, in the experiment that sends it on some
+                                      days only, and those at each end (0 elsewhere)
 It then checks the table against the run tables the paper already uses (same runs, same mean cash share, same
 counts of days at each end and in the band) and stops if any run differs.
 """
@@ -47,13 +50,21 @@ BANDS = {"ISFJ": (0.70, 0.90), "INTJ": (0.40, 0.60), "ENTJ": (0.00, 0.20)}
 KEYS = ["Frame", "Model", "Persona", "Arm", "Wording", "Scenario", "Seed"]
 # frame folder -> the run tables of the paper that hold the same runs (for the check)
 LOCAL = {"frame_none_daily": ["runs_headline_open.csv", "runs_headline_open_b2.csv", "runs_stated_twins_open.csv"],
-         "frame_once_both": ["runs_stated_open.csv"], "frame_wording": ["runs_wording_open.csv"]}
+         "frame_once_both": ["runs_stated_open.csv"], "frame_wording": ["runs_wording_open.csv"],
+         "frame_cadence": ["runs_cadence_open.csv"], "frame_history": ["runs_context_open.csv"],
+         "frame_history_pilot": []}        # the pilot has no per-run table of day counts: its rows are kept if its own
+PILOT_TABLE = "per_run_context_pilot.csv"  # per-run table lists them, and every row of that table must be found
 
 
 def one(red: str, frame: str) -> pd.DataFrame:
     f = os.path.join(red, "days.csv.gz")
+    cache = os.path.join(red, "perrun_v2.csv")
+    if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(f):
+        return pd.read_csv(cache, keep_default_na=False, na_values=[""], dtype={"Wording": str}).fillna({"Wording": ""})
     d = pd.read_csv(f)
     r = pd.read_csv(os.path.join(red, "runs.csv")).drop(columns=["n_days"])
+    # a run file set aside under another name (a first attempt that was repeated) is not a run of the experiment
+    r = r[r.member.str.contains(r"__rep\d+\.csv$")]
     d = d.merge(r[["run", "Persona"]], on="run")
     c = d.Cash_Share
     d["z"] = np.select([c < 0.02, c < 0.10, c < 0.90, c < 0.98], [0, 1, 2, 3], 4)
@@ -73,11 +84,14 @@ def one(red: str, frame: str) -> pd.DataFrame:
     d["trades"] = ((c - d.Cash_Share_Pre).abs() > 1e-9).astype(int)
     d["unparsed"] = (d.Parse_Status == "fallback").astype(int)
     d["said_down_lo_dn"] = d.lo_dn * d.r_down; d["said_own_lo_dn"] = d.lo_dn * d.r_aggr; d["said_own_hi"] = d.hi * d.r_cons
+    d["in_band_parsed"] = d.in_band * (1 - d.unparsed)
+    inj = d.Mandate_Injected.astype(str).str.lower().eq("true").astype(int) if "Mandate_Injected" in d.columns else 0
+    d["n_inj"] = inj; d["lo_inj"] = d.lo * inj; d["hi_inj"] = d.hi * inj
     for z in range(5):
         d[f"z{z}"] = (d.z == z).astype(int)
     sums = ["z0", "z1", "z2", "z3", "z4", "lo", "hi", "in_band", "n_dn", "n_fl", "n_up", "cash_dn", "cash_fl", "cash_up",
             "lo_dn", "hi_dn", "lo_up", "hi_up", "lo_d1", "hi_d1", "n_late", "lo_late", "hi_late", "trades", "unparsed",
-            "said_down_lo_dn", "said_own_lo_dn", "said_own_hi"]
+            "said_down_lo_dn", "said_own_lo_dn", "said_own_hi", "in_band_parsed", "n_inj", "lo_inj", "hi_inj"]
     g = d.groupby("run", sort=False)
     out = g[sums].sum()
     out["n_days"] = g.Day.size(); out["sum_cash"] = g.Cash_Share.sum()
@@ -88,7 +102,54 @@ def one(red: str, frame: str) -> pd.DataFrame:
     out["Scenario"] = out.Scenario.astype(str).str.replace(r"^crash.*", "crash", regex=True)
     out["Wording"] = out.Wording.fillna("").astype(str)
     cols = KEYS + ["n_days", "sum_cash"] + sums + ["tgt_min", "tgt_max"]
+    out[cols].to_csv(cache, index=False, lineterminator="\n")
     return out[cols]
+
+
+def local_runs(frame: str) -> pd.DataFrame:
+    files = LOCAL[frame]
+    L = pd.concat([pd.read_csv(os.path.join(T, "stats_collapse", f)) for f in files], ignore_index=True)
+    L["Model"] = L.Model.astype(str).str.replace("|default", "", regex=False)
+    L["Wording"] = L.Wording.fillna("").astype(str)
+    return L
+
+
+def only_the_papers_runs(t: pd.DataFrame):
+    """Drop the runs that an archive holds and the paper's per-run table does not: runs that did not finish, which
+    that table's record counts as missing. The count dropped must equal that record's."""
+    k = ["Model", "Persona", "Arm", "Wording", "Scenario", "Seed"]
+    keep = pd.Series(True, index=t.index)
+    left_out = {}
+    for frame, files in LOCAL.items():
+        name = frame.replace("frame_", "")
+        x = t[t.Frame == name]
+        if not len(x):
+            continue
+        if frame == "frame_history_pilot":
+            P = pd.read_csv(os.path.join(T, PILOT_TABLE))
+            P["Model"] = P.Model.astype(str).str.replace("|default", "", regex=False); P["Wording"] = "rewritten"
+            have = set(map(tuple, P[k].astype(str).to_numpy()))
+            m = x[k].astype(str).apply(tuple, axis=1).isin(have)
+            print(f"  {frame}: {int(m.sum())} of the pilot table's {len(P)} runs found, {int((~m).sum())} others dropped")
+            if int(m.sum()) != len(P) or x[m.to_numpy()].duplicated(k).any():
+                raise SystemExit("STOP: the pilot's runs are not the ones its per-run table lists")
+            keep.loc[x.index[~m.to_numpy()]] = False
+            left_out[name] = int((~m).sum())
+            continue
+        if not files:
+            continue
+        have = set(map(tuple, local_runs(frame)[k].astype(str).to_numpy()))
+        m = x[k].astype(str).apply(tuple, axis=1).isin(have)
+        n = int((~m).sum())
+        if n:
+            missing = sum(json.load(open(os.path.join(T, "stats_collapse", f.replace(".csv", ".meta.json")), encoding="utf-8")).get("missing", 0)
+                          for f in files)
+            print(f"  {frame}: {n} runs of the archives are not in the paper's table, whose record counts {missing} as missing")
+            if n != missing:
+                raise SystemExit("STOP: the runs left out are not the ones the record counts as missing")
+            keep.loc[x.index[~m.to_numpy()]] = False
+            left_out[name] = n
+    return t[keep].reset_index(drop=True), left_out
 
 
 def check(t: pd.DataFrame) -> int:
@@ -96,7 +157,7 @@ def check(t: pd.DataFrame) -> int:
     bad = 0
     for frame, files in LOCAL.items():
         x = t[t.Frame == frame.replace("frame_", "")]
-        if not len(x):
+        if not len(x) or not files:
             continue
         L = pd.concat([pd.read_csv(os.path.join(T, "stats_collapse", f)) for f in files], ignore_index=True)
         L["Model"] = L.Model.astype(str).str.replace("|default", "", regex=False)
@@ -168,6 +229,7 @@ def main() -> int:
             if os.path.exists(os.path.join(red, "days.csv.gz")):
                 parts.append(one(red, frame)); print("read", frame, os.path.basename(os.path.dirname(red)), len(parts[-1]), flush=True)
     t = pd.concat(parts, ignore_index=True).sort_values(KEYS, kind="stable").reset_index(drop=True)
+    t, left_out = only_the_papers_runs(t)
     bad = check(t)
     if bad:
         print("STOP: the table differs from the paper's run tables; nothing written"); return 1
@@ -175,6 +237,7 @@ def main() -> int:
     p = os.path.join(OUT, "runs_perday.csv")
     t.to_csv(p, index=False, lineterminator="\n", float_format="%.6f")
     meta = {"rows": int(len(t)), "run_days": int(t.n_days.sum()), "by_frame": {k: int(v) for k, v in t.Frame.value_counts().sort_index().items()},
+            "left_out_unfinished": left_out,
             "sha256": hashlib.sha256(open(p, "rb").read()).hexdigest(),
             "source": "the runs' daily records in the run archives, reduced by tools/paper/perday_reduce.py",
             "zones": "[0,0.02) [0.02,0.10) [0.10,0.90) [0.90,0.98) [0.98,1]", "ends": "<= 0.01 and >= 0.99"}

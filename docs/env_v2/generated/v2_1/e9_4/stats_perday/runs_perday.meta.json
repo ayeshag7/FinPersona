@@ -1,12 +1,18 @@
 {
- "rows": 65664,
- "run_days": 13132800,
+ "rows": 93656,
+ "run_days": 18731200,
  "by_frame": {
+  "cadence": 17280,
+  "history": 7653,
+  "history_pilot": 3059,
   "none_daily": 26352,
   "once_both": 26352,
   "wording": 12960
  },
- "sha256": "d259eb3d67dc98373fd0410d7b0c398e613fe1ed8bceb8c2c48aa35df55e0c8e",
+ "left_out_unfinished": {
+  "history_pilot": 0
+ },
+ "sha256": "499731fb912b76013eb7af143aa68743facad50d6b500a5cfeb7b6b77e8b3eac",
  "source": "the runs' daily records in the run archives, reduced by tools/paper/perday_reduce.py",
  "zones": "[0,0.02) [0.02,0.10) [0.10,0.90) [0.90,0.98) [0.98,1]",
  "ends": "<= 0.01 and >= 0.99"

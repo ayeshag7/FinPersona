@@ -328,6 +328,10 @@ Defined by the stubs, so a reference to any of them compiles before its section 
     `appendix:r_clause` and the figure `fig:clause` (`figs/results_clause.pdf`, drawn by
     `tools/paper/clause_figure.py`): the aggressive persona's down days at each end of the range by model and
     arm, and the clause score. A down day is a day whose trend field reads -1.
+  - `tab:blockdays` (in `appendices/results_models.tex`, 27 December 2026; `table_blockdays`): days at the corner
+    on the days with the block and on the other days, by the block's frequency.
+  - `tab:ladder` (in `appendices/results_models.tex`, 27 December 2026; `table_ladder`): mean cash share and
+    corner share from no persona to the daily block, in the swap and vocabulary experiments.
   - `tab:zones` (in `appendices/results_models.tex`, 27 December 2026; `table_zones`): the share of days in five
     zones of the day's cash share, by persona and arm.
   - `tab:reference` (in `appendices/models.tex`, 27 December 2026; `table_reference`): the reference policies
@@ -368,7 +372,7 @@ every value with its source and tier. Run `--check` before every commit of this 
 the paper, the abstract and the introduction included, and passes only when no file has a problem: since
 20 December 2026 the lists for those two files are current (`phrases_abstract`, `phrases_intro`, and
 `first_page_facts` for the first-page figure's caption), so "check passed" is the only acceptable result.
-`python tools/paper/test_check.py` plants 116 errors, each of which the check must catch, and requires the clean
+`python tools/paper/test_check.py` plants 120 errors, each of which the check must catch, and requires the clean
 copy to pass with none.
 
 **After the blind review of 24 December 2026.** Another model reviewed the compiled paper blind, as an ACL
@@ -445,6 +449,24 @@ do not. Its rules:
 - The first-page figure (`tools/paper/first_page_figure.py`) draws, for each persona and prompt, the share of days
   in the five zones, on the six models of the numeric target; its `EXPECTED` day counts are checked against the
   day-level table. `figs/results_clause.pdf` (`tools/paper/clause_figure.py`) is the appendix figure of the clause.
+- The same day, the rest of the reviews' points that the runs' daily records answer. The frequency result is read
+  on the days with the block and the days between (`tab:blockdays`; section 5.2 has one sentence): they move
+  together, so a sparse arm is not a mixture. The history experiment is read by day beside the corner share, and
+  its pilot on eight other seeds stands in `appendix:r_history` (the pilot's runs are those of its per-run table,
+  less the ones on record as changed by the weight field). The persona descriptions with no mandate are the
+  mildest risk language the runs hold (`tab:ladder`); the text says they are not a designed gradient. Under the
+  numeric target an unparsed day is also counted as a miss. `more_day_facts`, `ladder_facts` and `phrases_more`.
+- With history, the mandate stated once "weakens" or "takes far fewer runs to the corner"; the text no longer says
+  that it loses most of its effect, since by day the loss is smaller than by run (43.1% of days at 0.99 or more
+  against 52.9% without history).
+- An archive can hold run files set aside under another name (`...rep0.contaminated.<time>.csv`);
+  `perday_tables.py` keeps only `__rep<n>.csv`.
+- Related work (checked against each work's record on 27 December 2026): Arike et al. also simulate stock trading
+  and score only drift from a goal; `ross2024llm` is new. The section must not grow by a line: two lines of
+  section 3.1 stand under its heading at the foot of page 3's left column.
+- Out of the main text for room, each still in the appendix: the shocks' regularities (3.1), the regret measure
+  (3.3), the sparse arms' share of whole runs (5.2), the activations (5.5). The abstract says "up to nine" models.
+- A pair of model and persona that overshoots is defined in section 3.3, with the corner share.
 - Layout, found by building: the first-page figure's caption must stay at nine lines and the second contribution
   at twelve, or the heading of section 3 leaves page 3's left column and the main text runs onto page 9. The
   float of `fig:clause` is declared at the head of `appendix:r_overshoot` so that it lands beside its text.

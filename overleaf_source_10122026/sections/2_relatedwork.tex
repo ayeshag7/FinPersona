@@ -23,8 +23,8 @@ A reminder acts through what it says~\citep{ding2026contextecho}, and one statem
 the benefit of repeating it~\citep{fraile2026persona, kirste2026what, leins2026prompting,
 robinette2026repeated}.
 % [AR] Kirste and Kropiunig: its abstract only. Robinette et al.: the agents' recomputation.
-We find the same for a trading agent's mandate when the agent carries no history.
-All of this work studies an instruction that fades as the history grows.
+All of this work studies an instruction that fades as the history grows;
+\citet{arike2025goal} also simulate stock trading but score only drift from a goal.
 \ourbench tests for the opposite failure too, and finds it even in calls that carry no history.
 
 \paragraph{Following an instruction too far.} The opposite failure has precedent.
@@ -35,8 +35,8 @@ trading to a single action~\citep{wang2026theatron}, and an instruction to be le
 ``an abrupt and excessive response''~\citep{chen2025financial}.
 These studies report the symptom; to our knowledge, none varies the prompt to locate its cause or
 tests a mitigation.
-\ourbench does both: it varies one prompt element at a time and tests one mitigation, a numeric
-target with a two-sided band.
+\ourbench does both: it varies one prompt element at a time and tests a numeric target as a
+mitigation.
 
 \paragraph{Personas and mandates.} Either the persona or the mandate could push an agent to its
 extreme.
@@ -44,6 +44,8 @@ Persona descriptions move behavior less than explicit directives~\citep{wang2026
 They change self-reports more than actions, and results change with the measurement, the cue and
 the vocabulary~\citep{han2026personality, kocielnik2026rethinking, tosato2026persistent,
 weeber2026one, guo2025personality}.
+Direct requests for risk aversion do not reliably change one model's
+gambles~\citep{ross2024llm}.
 \ourbench sets a persona against a mandate that conflicts with it, and describes the persona in
 both the Myers--Briggs and the Big Five vocabularies.
 % Where they disagree (24 Dec 2026, after a blind review): the swap, read on the mean cash share
@@ -60,10 +62,8 @@ fan2025aitrader}.
 % The other generators (24 Dec 2026, after a blind review): the sentence no longer faults them for
 % resting on design choices or partial fits, since our own fit to real markets is partial (section
 % 3.1 and its appendix say where it fails).
-The few with synthetic paths have at most 2,462 runs
-each~\citep{luo2026foresight, xue2026execution, nandi2026tradegauntlet}.
+A few use synthetic paths~\citep{luo2026foresight, xue2026execution, nandi2026tradegauntlet}.
 \ourbench gives every model, persona and prompt the same synthetic paths.
-It also states a basis for each parameter its generator reads and audits what the prompt reveals;
-we found no other benchmark that does both.
+It also states a basis for each parameter its generator reads and audits what the prompt reveals.
 % [AR] the landscape of 33 instruments: the agents' reading.
 It measures adherence to a persona and a mandate, not returns.
