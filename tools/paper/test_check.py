@@ -110,7 +110,7 @@ run("appendix: a changed count in the paragraph on the balanced persona", edit(R
 # the table of its values in the appendix points to the figure too, so without its pointer in 5.4 the figure is
 # referred to only from the appendix
 run("a main-text figure referred to only from the appendix", edit(M5, " (\\autoref{fig:score}).", "."), "referred to only from the appendix")
-run("an unreferenced figure", edit("appendices/robustness.tex", " (\\autoref{fig:threshold}).", "."), "never referred to")
+run("an unreferenced figure", edit("appendices/results_models.tex", "\\autoref{fig:clause} its mean cash share", "a figure its mean cash share"), "never referred to")
 run("introduction: a changed count of personas", edit(I1, "Each of three personas", "Each of four personas"), "phrase not found")
 # the optional weight field (the authors, 20 Dec 2026): nothing in the main text, old words nowhere
 run("weight field: the harness named in the main text", edit(A, ANCHOR, "in every arm of the harness.\n"), "does not speak of the harness")

@@ -67,11 +67,12 @@ the total.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/results_clause.pdf}
-\caption{\textbf{Mean cash share by the trend field in the day's prompt,} with no mandate and with
-the mandate in the daily block, for the aggressive persona (top) and the conservative one (bottom).
+\caption{\textbf{Mean cash share of the aggressive persona by the trend field in the day's prompt,}
+with no mandate and with the mandate in the daily block.
 A line is a model (488 runs), and a point the mean over its days with that reading.
-In the top row a model has one color in both panels, set by where it stands on down days under the
-mandate: under 25\% cash, over 75\%, or between.}
+A model has one color in both panels, set by its cash share on down days under the mandate: over
+75\% (sell), under 25\% (stay invested), or between (mixed).
+The shading spans a group's models.}
 \label{fig:clause}
 \end{figure}
 
@@ -223,7 +224,7 @@ A \emph{down day} is a day on which that field reads $-$1 and an \emph{up day} o
 1; reading a down day as the mandate's broken trend is our choice.
 Each model meets 26,673 down days in an arm, on 468 of its 488 paths.
 \autoref{tab:clause} gives the share of the aggressive persona's down days at each corner, and
-\autoref{fig:clause} its mean cash share by the trend field.
+\autoref{fig:clause} its mean cash share by the trend field, model by model.
 Two of the five models that drop the clause, \texttt{Gemma 4 E4B} and \texttt{Ministral 3 14B},
 already hold at most 0.01 cash on most down days with no mandate (70.3\% and 55.8\%).
 On up days under the daily block its mean cash share is under 0.1 in every model.

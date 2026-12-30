@@ -276,11 +276,12 @@ Defined by the stubs, so a reference to any of them compiles before its section 
   - `fig:score` (`tools/paper/results_figures.py`, in `sections/5b_measurement.tex`, section 5.4): the daily
     block's change in band distance by model and persona. It has no heading: its caption opens with what the
     axis measures (the authors, 21 December 2026). Its caption's numbers are phrases of `phrases_measure`.
-  - `fig:threshold` (`tools/paper/results_figures.py`, a full-width float in `appendices/robustness.tex`): each
-    persona's runs by the range their mean cash share lies in, under the main table's five arms (the first-page
-    figure's four prompts and, since 21 December 2026, the arm both, from `bins_both`); the
-    counts of the paragraph on the corner's threshold (`e11_facts`: `bins`, and `bins_balanced` for the balanced
-    persona). Its caption's number is a phrase of `phrases_threshold`.
+  - `fig:clause` (`tools/paper/clause_figure.py`, in `appendices/results_models.tex`): the appendix's one figure
+    (the aggressive persona's mean cash share by the trend field, a line a model in the color of its group, the
+    groups' ranges shaded and the models named on chips under the panels; the authors' choice of 30 December 2026
+    after several prototypes; the check ties the script's groups to the text's models),
+    since 30 December 2026, when the authors removed the figure of the runs by their mean cash share
+    (`fig:threshold`), which repeated the first-page figure and `tab:shift`.
 - Tables, all written by `tools/paper/paper_numbers.py --write` (figures, when the paper has them again, drawn by
   `tools/paper/paper_figures.py`):
   - `tab:arms` (in `appendices/prompts.tex`, moved for space; the design section points to it): what each arm

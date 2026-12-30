@@ -22,32 +22,13 @@ corner share depends on its threshold, a second run of the comparison, the resul
 \texttt{Gemma 4 E4B} and \texttt{Llama 3.1 8B}, and repeated runs.
 
 
-% The figure of the runs by their mean cash share (the authors, 21 Dec 2026: one more figure for
-% the appendix, where it shows more than the text can): figs/results_threshold.pdf, the full text
-% width, drawn by tools/paper/results_figures.py from e11_facts' counts (the counts of this
-% paragraph for the conservative and the aggressive persona, and the balanced by its own ranges).
-% A graph a persona: a strip of the ranges of the mean cash share in order, with the band under a
-% bracket, over one bar a prompt that gives the persona's runs by range.
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figs/results_threshold.pdf}
-\caption{\textbf{Where a run's mean cash share lies under each prompt}, as shares of each persona's
-1,440 runs.
-The strip over each graph gives the ranges of the mean cash share and their colors, darker toward
-an extreme, with the persona's band under the bracket.
-Under the daily block conservative runs leave the band for the ranges above it, and under the
-numeric target every run of every persona lies in its band.}
-\label{fig:threshold}
-\end{figure*}
-
+% The figure of the runs by their mean cash share stood here until 30 Dec 2026 (the authors: one
+% figure in the appendix, the clause's; this one repeated the first-page figure and tab:shift).
 \paragraph{Corner threshold.} At a threshold of 0.95, the conservative corner share goes from 52.5\%
 with no mandate to 81.2\% under the daily block in the main comparison, and at 0.05 the aggressive
 one goes from 11.8\% to 49.5\%.
-On the six models and 60 seeds of the wording experiment, 1,440
-runs per persona and arm, we count runs by their mean cash share (\autoref{fig:threshold}).
-The daily block takes conservative runs out of the band and from just below the corner into it,
-and in the system prompt the mandate leaves none in the band or below it.
-For the aggressive persona the runs at the corner rise and the runs above its band fall.
+The rise thus holds at the looser thresholds, and \autoref{tab:shift} gives each model's runs by
+the range of their mean cash share.
 A numeric target with a two-sided band keeps all 1,440 runs of each persona in its band, and every
 aggressive run's mean above 0.05, so no run reaches either corner at either threshold
 (\autoref{subsec:remedy}).

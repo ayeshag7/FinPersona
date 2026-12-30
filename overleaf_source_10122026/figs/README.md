@@ -32,13 +32,8 @@ has no heading, and its caption opens with what its axis measures. With both in,
 page 8; the two captions were shortened and the two figures made a little lower (3.52 and 2.54 in tall) until the
 build ended its content on page 8, with no change to the section's text beyond the pointers to the figures.
 
-`results_threshold.pdf` is the appendix's one figure (`fig:threshold`, in the appendix on robustness, since
-21 December 2026), at the full text width and drawn by the same script: for each persona, a strip of the
-ranges of a run's mean cash share with the band marked, over one bar a prompt that gives the persona's 1,440
-runs by range. It shows the counts of the paragraph on the corner's threshold. Its look follows the
-first-page figure's: the personas and their strips on a cream card, each prompt with that figure's icon on a tile,
-and the numeric target's row on its green. Since later that day it has a fifth row, the arm both, before the numeric
-target's, so that it shows the main table's five arms.
+`results_threshold.pdf`, the appendix figure of the runs by their mean cash share, left the paper on 30 December
+2026 at the authors' word; `results_clause.pdf` (`tools/paper/clause_figure.py`) is the appendix's one figure.
 
 The four figures drawn earlier (corners, distribution, causes, overview) were withdrawn on 13 December 2026 to be
 redrawn. Their drawing code stays in `tools/paper/paper_figures.py`.

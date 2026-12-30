@@ -1,5 +1,6 @@
-"""The results section's two figures, each one column wide, and one figure of the appendix at the full text
-width, in the first-page figure's colors and type.
+"""The results section's two figures, each one column wide, in the first-page figure's colors and type. (Until
+30 December 2026 it also drew a figure of the appendix, the runs by their mean cash share, which the authors
+removed: the appendix keeps one figure, the clause's.)
 
 In the paper since 21 December 2026 as fig:cause (section 5.2) and fig:score (section 5.4). The authors chose
 the two from prototypes (20 December) and asked for figures of one column in the main text, then for the
@@ -43,7 +44,7 @@ main table's order (by size), each with three upright bars, one for each persona
 the daily block makes against no mandate (488 pairs of runs a bar), on one vertical axis from -0.35 to 0.19. Since
 27 December 2026 it shows every second model in that order, five of the nine (SCORE_STEP); the appendix's table
 has all nine. The same day the authors chose larger bars with a value at every bar and the models on the horizontal
-axis, among prototypes (figs/prototypes/score_options_2026-12-27.png): the bars had been 3 pt thick.
+axis, among prototypes shown side by side: the bars had been 3 pt thick.
 A bar runs from zero to its value: below zero the score moves closer to the band, above zero farther from it. The
 grey band is the smallest effect of interest, 0.05 either way. Every bar has its value, to three decimals as in the
 text, turned a quarter and read upward: in white inside a bar long enough to hold it, else beyond the bar's end in
@@ -56,22 +57,6 @@ and its axis no title: what the axis measures, the change in band distance under
 figure's caption (the authors, 21 December 2026). The models' names are in bold (the same day). No rule or band
 marks a model: a model's three bars stand close, with room between models (until 21 December 2026 hairlines ran
 between the models' rows, and the authors found that they read as a table).
-
-results_threshold.pdf (appendix on robustness, fig:threshold, 21 December 2026): where a run's mean cash share
-lies under each of the main table's five arms: the first-page figure's four prompts and the arm both, which
-stands before the numeric target (the authors, 21 December 2026). A graph for each persona, side by side. On a card over
-the graphs, as the first-page figure's key, each persona has its name and a strip that gives the ranges of the mean cash share in order from all stock (0) to all cash (1), cut at the persona's
-band, at the corner's threshold and, for the conservative and the aggressive persona, at the looser threshold;
-the cells have one length each, so the strip is in order but not to scale, with the cash share printed under
-each border and the band under a bracket. A range's color is a tint of the persona's color, darker toward an
-extreme and full at a corner; a range on the far side of the band from the mandate's extreme is neutral. Under
-the strip one bar for each prompt gives the persona's 1,440 runs by range, as shares of them on an axis from 0
-to 100%, the segments in the strip's order and colors; a segment wide enough has its share printed in it, in
-whole percent, white on a dark fill. Each prompt has the first-page figure's icon on a tile before its name, and
-the numeric target's row lies on that figure's green, through the three graphs. The bars have rounded ends, and
-the three graphs share one axis title. The counts are the robustness appendix's own (e11_facts' bins) for the conservative and the
-aggressive persona, and e11_facts' bins_balanced for the balanced, whose corner is either extreme; the arm both
-comes from e11_facts' bins_both, and its icon (copy) is not one of the first-page figure's.
 
 Layout. A heading of the cause figure is set in 7.5 pt bold, a value in 7 pt bold in its persona's color, a
 category's name in 6.5 pt bold and a tick's number in 6.5 pt. The cause figure's graphs are placed from the bottom up from the
@@ -171,25 +156,7 @@ def data():
         bad.append("the marks of the score figure do not all have the same number of pairs")
     if bad:
         raise SystemExit("results_figures: the figures' data are not the text's:\n  " + "\n  ".join(bad))
-    # the runs by the range their mean cash share lies in, each persona's ranges in the order of the cash share: the
-    # robustness appendix's counts for the conservative and the aggressive persona, and the balanced by its own
-    hi, lo, shi, slo = D["corner_hi"], D["corner_lo"], D["sens_hi"], D["sens_lo"]
-    cb, ab, bb = list(Wf["bins"]["ISFJ"][1]), list(Wf["bins"]["ENTJ"][1]), list(Wf["bins_balanced"][1])
-    # the arm both stands before the numeric target, as in the main table's columns (21 Dec 2026)
-    t_arms = list(Wf["figarms"])
-    at = len(t_arms) - 1
-    t_arms.insert(at, Wf["both_arm"])
-    for cs, p in ((cb, "ISFJ"), (ab, "ENTJ"), (bb, "INTJ")):
-        cs.insert(at, Wf["bins_both"][p])
-    (n_runs,) = {n for cs in (cb, ab, bb) for _, n in cs}
-    threshold = dict(arms=t_arms, n=n_runs, personas={
-        "ISFJ": dict(cuts=[D["bands"]["ISFJ"][0], D["bands"]["ISFJ"][1], shi, hi], band=[1, 1],
-                     tints=[None, 0.22, 0.48, 0.74, 1.0], counts=[list(cnt) for cnt, _ in cb]),
-        "INTJ": dict(cuts=[lo, D["bands"]["INTJ"][0], D["bands"]["INTJ"][1], hi], band=[2, 2],
-                     tints=[1.0, 0.5, 0.2, 0.5, 1.0], counts=[list(cnt) for cnt, _ in bb]),
-        "ENTJ": dict(cuts=[lo, slo, D["bands"]["ENTJ"][1]], band=[0, 2],
-                     tints=[1.0, 0.7, 0.4, None], counts=[list(reversed(cnt)) for cnt, _ in ab])})
-    return dict(cause=cause, score=dict(models=models, effect=eff, delta=D["delta"]), threshold=threshold)
+    return dict(cause=cause, score=dict(models=models, effect=eff, delta=D["delta"]))
 
 
 def whole(k: int, n: int) -> str:
@@ -650,144 +617,6 @@ def draw_score(d, path: Path, png: Path | None = None):
     return H, n_text, n_things
 
 
-# ---- the appendix figure of the runs by their mean cash share -------------------------------------------------------
-OUT_THRESHOLD = pn.FIGS / "results_threshold.pdf"
-PROMPTS = {"static": "No Mandate", "path_b_static": "System Prompt", "memory": "Day's Message",
-           "path_b_memory": "Both", "memory_numeric_only": "Numeric Target"}
-PROMPT_ICON = {arm: (icon, remedy) for arm, _, icon, remedy in fp.ARMS}     # the first-page figure's icons
-PROMPT_ICON["path_b_memory"] = ("copy", False)        # both: two copies of the mandate (not in the first-page figure)
-NEUTRAL = fp.BAR_FC                                   # a range on the far side of the band from the mandate's extreme
-
-
-def tint(color: str, t: float) -> str:
-    """A color mixed with white: t of the color, 1 - t of white."""
-    from matplotlib.colors import to_hex, to_rgb
-    return to_hex([1 - t * (1 - ch) for ch in to_rgb(color)])
-
-
-def ink_on(fill: str) -> str:
-    """The ink for a number on a fill: white on a dark fill, the figure's dark ink on a light one."""
-    from matplotlib.colors import to_rgb
-    lin = [ch / 12.92 if ch <= 0.04045 else ((ch + 0.055) / 1.055) ** 2.4 for ch in to_rgb(fill)]
-    return "white" if 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] < 0.22 else INK
-
-
-def c_width(s, size, weight="normal"):
-    x0, _, x1, _, _ = ink(s, size, weight)
-    return x1 - x0
-
-
-def draw_threshold(d, path: Path, png: Path | None = None):
-    from matplotlib.patches import FancyBboxPatch, Rectangle
-    TW = pf.TEXT_IN
-    arms, n = d["arms"], d["n"]
-    tile, name_l = 0.135, M + 0.075                   # a prompt's icon tile; the row names' left end
-    label_x = name_l + tile + 0.055                   # a prompt's name, right of its tile
-    x0 = label_x + max(c_width(PROMPTS[a], FS_NAME, "bold") for a in arms) + 0.13    # the first graph's left end
-    x1 = TW - M - 0.085                               # the last graph's right end
-    between = 0.18
-    pw = (x1 - x0 - between * (len(PERS) - 1)) / len(PERS)
-    bar, pitch = 0.135, 0.205                         # a bar's thickness; from one prompt's bar to the next
-    extra = 0.03                                      # more room over the numeric target's row, for its green
-    cap_t = cap_of(FS_TICK)
-    title_y = M + FOOT                                # the baseline of the axis's title
-    ticks_y = title_y + cap_of(FS_AXIS) + 0.045       # the foot of the ticks' numbers
-    axis_y = ticks_y + cap_t + 0.05
-    bars_0 = axis_y + 0.075                           # under the last prompt's bar
-    bars_1 = bars_0 + pitch * (len(arms) - 1) + extra + bar       # over the first prompt's bar
-
-    def row_y(i):
-        """The middle of the i-th prompt's row, from the top; the last row is the numeric target's."""
-        return bars_1 - bar / 2 - pitch * i - (extra if i == len(arms) - 1 else 0.0)
-    card_0 = bars_1 + 0.085                           # the key's card: its foot
-    cuts_y = card_0 + 0.05                            # the foot of the strip's numbers
-    strip_0 = cuts_y + cap_t + 0.03
-    strip_h = 0.09
-    bracket_y = strip_0 + strip_h + 0.035
-    band_y = bracket_y + 0.03                         # the foot of the word over the bracket
-    pills_y = band_y + cap_t + 0.065 + PILL_H / 2
-    card_1 = pills_y + PILL_H / 2 + 0.055
-    H = card_1 + M
-    c = Canvas(TW, H)
-
-    # the key, on a card as the first-page figure's: for each persona its name, and the ranges of the mean cash
-    # share in order
-    c.rounded(M, card_0, TW - 2 * M, card_1 - card_0, fp.CARD_FC, fp.CARD_EC, 0.6, z=0.2, rad=0.06)
-    c.edges("the key's card", M, card_0, TW - 2 * M, card_1 - card_0)
-    c.put("Mean Cash Share", name_l, strip_0 + strip_h / 2, FS_NAME, INK, "bold", h="left")
-
-    # the numeric target's row, in the first-page figure's green, through the three graphs
-    ty = row_y(len(arms) - 1)
-    c.rounded(M, ty - bar / 2 - 0.04, TW - 2 * M, bar + 0.08, fp.REMEDY_FC, fp.REMEDY_EC, 0.8, z=0.3, rad=0.05)
-    c.edges("the green row", M, ty - bar / 2 - 0.04, TW - 2 * M, bar + 0.08)
-
-    # the prompts, each with the first-page figure's icon on a tile
-    for i, a in enumerate(arms):
-        y = row_y(i)
-        icon, remedy = PROMPT_ICON[a]
-        fc, ec, icol = fp.TILE[remedy]
-        c.rounded(name_l, y - tile / 2, tile, tile, fc, ec, 0.6, z=4, rad=0.035)
-        c.box(f"the tile of {PROMPTS[a]}", name_l, y - tile / 2, tile, tile)
-        pi.draw(c.ax, icon, name_l + tile / 2, y, 0.092, icol, z=6, weight=2.1)
-        c.put(PROMPTS[a], label_x, y, FS_NAME, fp.REMEDY_INK if remedy else INK, "bold", h="left")
-
-    for j, p in enumerate(PERS):
-        P = d["personas"][p]
-        cuts, band, counts, tints = P["cuts"], P["band"], P["counts"], P["tints"]
-        px = x0 + j * (pw + between)
-        fills = [NEUTRAL if t is None else tint(COL[p], t) for t in tints]
-        k = len(fills)
-        c.pill(p, px + pw / 2 - c.pill_width(p) / 2, pills_y)
-        # the strip: the ranges in order, each in its color, not to scale; the cash share at each border under it,
-        # and the persona's band under a bracket
-        gap = 0.014
-        cw = (pw - gap * (k - 1)) / k
-        for i in range(k):
-            cx = px + i * (cw + gap)
-            c.rounded(cx, strip_0, cw, strip_h, fills[i], fp.BAR_EC if tints[i] is None else "none",
-                      0.5 if tints[i] is None else 0.0, z=2, rad=0.014)
-            c.box("a cell of the strip", cx, strip_0, cw, strip_h)
-        for i, v in enumerate([0.0] + list(cuts) + [1.0]):
-            x = px if i == 0 else px + pw if i == k else px + i * (cw + gap) - gap / 2
-            s = "0" if i == 0 else "1" if i == k else f"{v:.2f}"
-            c.put(s, x, cuts_y, FS_TICK, SOFT, v="base")
-        b0, b1 = px + band[0] * (cw + gap), px + band[1] * (cw + gap) + cw
-        for a_, b_ in (((b0, bracket_y), (b1, bracket_y)), ((b0, bracket_y), (b0, bracket_y - 0.022)),
-                       ((b1, bracket_y), (b1, bracket_y - 0.022))):
-            c.line("the band's bracket", a_, b_, INK, 0.6, 3)
-        c.put("Band", (b0 + b1) / 2, band_y, FS_TICK, INK, v="base")
-        # a bar for each prompt: the persona's runs by range, as shares of them, with rounded ends
-        c.line("a horizontal axis", (px, axis_y), (px + pw, axis_y), AXIS, 0.6, 3)
-        for v in (0, 25, 50, 75, 100):
-            x = px + pw * v / 100
-            c.line("a tick", (x, axis_y - (0.028 if v % 50 == 0 else 0.016)), (x, axis_y), AXIS, 0.6, 3)
-            if v % 50 == 0:
-                c.put(str(v), x, ticks_y, FS_TICK, SOFT, v="base")
-        for i, a in enumerate(arms):
-            cnt = counts[i]
-            if sum(cnt) != n:
-                raise SystemExit(f"results_figures: the ranges of {NAME[p]} under {a} do not hold its {n} runs")
-            y, x = row_y(i) - bar / 2, px
-            clip = FancyBboxPatch((px, y), pw, bar, boxstyle="round,pad=0,rounding_size=0.028",
-                                  transform=c.ax.transData)
-            for q in range(k):
-                w = pw * cnt[q] / n
-                if cnt[q]:
-                    owner = f"{p}|{a}|{q}"
-                    seg = c.ax.add_patch(Rectangle((x, y), w, bar, fc=fills[q], ec="none", lw=0, zorder=2.5))
-                    seg.set_clip_path(clip)
-                    c.box("a bar's segment", x, y, w, bar, owner=owner)
-                    s = whole(cnt[q], n)
-                    if w >= c.width_of(s, FS_NUM, "bold") + 0.034:
-                        c.put(s, x + w / 2, y + bar / 2, FS_NUM, ink_on(fills[q]), "bold", owner=owner)
-                    if x > px + 1e-9:                 # a white joint between two segments
-                        c.ax.plot([x, x], [y, y + bar], color="white", lw=0.9, zorder=2.6, solid_capstyle="butt")
-                x += w
-    c.put("Share of Runs (%)", (x0 + x1) / 2, title_y, FS_AXIS, INK, v="base")
-    n_text, n_things = c.finish(path, d, png, "the figure of the runs by their mean cash share")
-    return H, n_text, n_things
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--png", type=Path, help="also write 300 dpi previews in this directory (outside the repository)")
@@ -800,8 +629,7 @@ def main():
         if args.cache:
             args.cache.write_text(json.dumps(d, indent=1), encoding="utf-8")
     for name, fn, part, out, width in (("cause", draw_cause, d["cause"], OUT_CAUSE, W),
-                                       ("score", draw_score, d["score"], OUT_SCORE, W),
-                                       ("threshold", draw_threshold, d["threshold"], OUT_THRESHOLD, pf.TEXT_IN)):
+                                       ("score", draw_score, d["score"], OUT_SCORE, W)):
         png = args.png / f"results_{name}.png" if args.png else None
         h, n_text, n_things = fn(part, out, png)
         print(f"wrote {out.relative_to(pn.ROOT)} ({width:.2f} x {h:.3f} in): checks passed, {n_text} texts against one "

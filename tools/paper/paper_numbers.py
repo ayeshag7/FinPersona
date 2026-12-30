@@ -4413,12 +4413,9 @@ def phrases_threshold(D, W):
     claim("under the numeric target every conservative run is in the band, and every aggressive run's mean lies "
           "between the sensitivity threshold and the band's upper end", s3[1] == n and a3[1] == n)
     return [
-        f"On the {word(len(W['models']))} models and {W['n_seeds']} seeds of the wording experiment, {num(n)} runs "
-        f"per persona and arm",
         # the counts by range stand in the figure of the runs by their mean cash share alone since 21 Dec 2026
         f"keeps all {num(n)} runs of each persona in its band, and every aggressive run's mean above {f2(slo)}",
         # the caption of the figure of the runs by their mean cash share (fig:threshold, tools/paper/results_figures.py)
-        f"as shares of each persona's {num(n)} runs",
     ]
 
 
@@ -6137,6 +6134,21 @@ def perday_facts(D, E, FP):
                   for m in models for x in ARMS_E10}
     F["score_up"] = [m for m in models if F["score"][(m, day)] - F["score"][(m, st)] > 0.05]
     F["score_down"] = [m for m in models if F["score"][(m, day)] - F["score"][(m, st)] < -0.05]
+    # the clause figure's groups (tools/paper/clause_figure.py, read here as text): a model's mean cash share on down
+    # days under the daily block, over 75%, under 25% or between; they are the text's models that sell, drop the
+    # clause and do both
+    cf_src = (ROOT / "tools/paper/clause_figure.py").read_text(encoding="utf-8")
+    cf_exp = re.search(r"^EXPECTED_GROUPS = \((\d+), (\d+), (\d+)\)", cf_src, re.M)
+    cf_lim = re.search(r"^LOW, HIGH = ([0-9.]+), ([0-9.]+)", cf_src, re.M)
+    down_cash = {m: cell[(m, a, day)]["cash_dn"] / cell[(m, a, day)]["n_dn"] for m in models}
+    fig_low = [m for m in models if down_cash[m] < 0.25]
+    fig_high = [m for m in models if down_cash[m] > 0.75]
+    claim("the clause figure's groups are the text's: the models that stay invested are those that drop the clause, "
+          "the models that sell are those that keep it, and the script expects as many of each",
+          bool(cf_exp) and bool(cf_lim) and (float(cf_lim.group(1)), float(cf_lim.group(2))) == (25.0, 75.0)
+          and fig_low == drop and fig_high == sell
+          and tuple(int(v) for v in cf_exp.groups()) == (len(drop), len(sell), len(mixed)),
+          f"{fig_low} {fig_high} {cf_exp.groups() if cf_exp else None}")
     # the conservative response to the trend field
     cons = {x: F["pool"][("ISFJ", x)] for x in (st, day)}
     F["cons_gap"] = {x: c["cash_dn"] / c["n_dn"] - c["cash_up"] / c["n_up"] for x, c in cons.items()}
@@ -6342,8 +6354,9 @@ def phrases_clause(D, E, PD):
         f"{pct(*rest_lo)}",
         f"{pct(*d1[day])} of aggressive runs hold at most {lo:.2f} cash on the first day, against {pct(*d1[st])} with "
         f"no mandate",
+        # the caption of the clause figure (fig:clause, tools/paper/clause_figure.py)
         f"A line is a model ({cell[(models[0], a, day)]['runs']} runs)",
-        "under 25\\% cash, over 75\\%, or between",
+        "over 75\\% (sell), under 25\\% (stay invested), or between (mixed)",
         f"the conservative share at {hi:.2f} or more climbs from {pct(*c1)} of runs on the first day to "
         f"{pd_share(cons, 'hi_late', 'n_late')} of the days after day 100",
         f"The {word(len(E['never']))} models that reach no corner on a run's mean",
