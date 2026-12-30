@@ -12,13 +12,16 @@
 
 \paragraph{The sign of the score.} A score against a band that the agent never sees reports the same
 overshoot as failure for one persona and as success for the other (\autoref{fig:score}).
-Scored by band distance, the daily block worsens adherence for the conservative persona in 9 of 9
-models and improves it for the aggressive persona in 8 of 9, in one of them by less than 0.001.
+Scored by band distance, the daily block worsens adherence for the conservative persona in every
+model and improves it for the aggressive persona in 8 of 9, in one of them by less than 0.001.
 The aggressive corner lies inside its band, so a score based on the band counts this overshoot as
 adherence.
+Policies that use no model show the same: an aggressive agent that never holds cash scores a
+perfect band distance while it ignores the sell clause, and a rule that follows both clauses scores
+worse (\autoref{tab:reference}).
 The conservative band ends at 0.90 cash, so a day at all cash adds only 0.10 to band distance: the
 daily block raises the conservative score by less than the smallest effect of interest in every
-model, while the corner share rises from 4.1\% to 53.6\%.
+model, while more than half of the conservative runs are then corner runs.
 We therefore report the corner share beside such a score.
 
 % The score figure's float stands after the paragraph that reads it: at the head of the
@@ -34,9 +37,11 @@ We therefore report the corner share beside such a score.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/results_score.pdf}
-\caption{\textbf{Change in band distance under the daily block}, against no mandate, by model and
-persona (488 pairs of runs a bar).
-\autoref{tab:score} adds the intervals.}
+\caption{\textbf{Change in band distance under the daily block}, against no mandate, for five of the
+nine models, every second one in order of size (488 pairs of runs a bar).
+A bar above zero is a score that worsens: the conservative bars all rise, inside the shaded zone,
+and most aggressive bars fall.
+\autoref{tab:score} gives all nine, with intervals.}
 \label{fig:score}
 \end{figure}
 
@@ -64,7 +69,8 @@ within the first days.
 From 5 days of history to full history, band distance rises in one model of four, and the other
 three exclude a rise of 0.05.
 We cannot show that Big Five and Myers--Briggs descriptions of a persona are interchangeable, though
-a Big Five description alone can also produce the corner (\autoref{appendix:negative}).
+a Big Five description alone can also produce the corner, and we find no direction in the
+activations of three models that tracks the mandate (\autoref{appendix:negative}).
 
 % The second run's intervals stand here since 24 Dec 2026 (after a blind review: the corner share,
 % the headline measure, carried no interval in the main text). They are the pooled intervals of
@@ -72,8 +78,7 @@ a Big Five description alone can also produce the corner (\autoref{appendix:nega
 % appendix gives.
 \paragraph{Robustness.} The rise in corner share does not depend on where the corner's threshold
 lies, though its level does.
-At a threshold of 0.95, the conservative corner share goes from 52.5\% with no mandate to 81.2\%
-under the daily block, and at 0.05 the aggressive one goes from 11.8\% to 49.5\%.
-A second run of both arms, made after we set the thresholds, gives pooled rises of 0.489 and 0.319,
-with 95\% intervals of 0.228 to 0.744 and 0.075 to 0.606 over models and paths
-(\autoref{appendix:robustness}).
+At looser thresholds of 0.95 and 0.05, more runs count as corner runs with no mandate, most of all
+conservative ones, and the daily block still raises both shares.
+A second run, made after we set the thresholds, repeats both rises, with 95\% intervals that
+exclude zero (\autoref{appendix:robustness}).

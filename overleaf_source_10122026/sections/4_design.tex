@@ -120,15 +120,22 @@ $\bar{c}_i$ under a mandate whose extreme is $e$, all cash ($e = 1$) or all stoc
   s = \frac{1}{N}\, \bigl|\{\, i : |\bar{c}_i - e| \leq \epsilon \,\}\bigr|,
   \label{eq:corner}
 \end{equation}
-with $\epsilon = 0.01$ (\autoref{tab:main}).
+with $\epsilon = 0.01$ (\autoref{tab:main}); a day is \emph{at a corner} when $c_t$ lies within
+$\epsilon$ of an extreme.
 \emph{\Overshoot} is the rise in the corner share that a mandate causes: the agent carries the
-disposition the mandate names to the boundary of its action space.
+disposition the mandate names to an extreme of what it can hold.
 A pair of model and persona \emph{overshoots} when the daily block raises its corner share by at
 least 0.10 over no mandate.
 % The clause score (27 Dec 2026, after the second blind reviews: the paper had no measure whose norm
 % the agent can read). Its definition and results are in appendix:r_clause.
-We also give the corner share at $\epsilon = 0.05$, to show how far it depends on the threshold,
-and a \emph{clause score} for the aggressive mandate (Appendix~\ref{appendix:r_clause}).
+We also give the corner share at $\epsilon = 0.05$, to show how far it depends on the threshold.
+
+\paragraph{Clause score.} The aggressive mandate says to buy when the trend is up and to sell when
+it breaks, and each day's prompt shows a trend field.
+The \emph{clause score} is the agent's mean cash share on the days when that field reports a
+downtrend, less its mean on the days when it reports an uptrend: it is high for an agent that keeps
+the sell clause, and zero for one whose cash share ignores the trend
+(Appendix~\ref{appendix:r_clause}).
 
 \paragraph{Band distance.} \emph{Band distance} is the distance of the day's cash share outside the
 persona's band $[\ell, u]$, and 0 inside it, averaged over the run:
@@ -159,6 +166,8 @@ The main results compare five arms, which differ in how the agent receives its m
 \emph{Message} puts it in each day's message instead, in a short block that we call the
 \emph{daily block}.
 \emph{Both} puts it in both places.
+Every call carries the system prompt, so these arms differ in where the mandate stands, not in how
+often the agent meets it.
 The \emph{numeric target} keeps the daily block but replaces the mandate's words with a target cash
 share and a two-sided band.
 The other experiments each change one element (\autoref{tab:arms}).

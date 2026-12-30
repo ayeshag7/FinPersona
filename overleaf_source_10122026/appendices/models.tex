@@ -29,10 +29,10 @@ that comparable studies run, \texttt{Llama 3.1 8B}, \texttt{Llama 3.1 70B} and \
 The stated-band and market-fit experiments run on the six models whose behavior in the daily-block
 experiment best covers that of all nine, with a tie going to the cheaper model: all but
 \texttt{Gemma 4 31B}, \texttt{Llama 3.1 70B} and \texttt{Muse Glimmer 30B}.
-In the content, swap, wording, dose and vocabulary experiments \texttt{Gemma 4 31B} takes the place
-of \texttt{gpt-oss-20b}: the content and swap experiments need an effect to take apart, and the
-daily block's effect on that model's band distance, pooled over its cells, is not distinguishable
-from zero.
+In the content, swap, wording, frequency and vocabulary experiments \texttt{Gemma 4 31B} takes the
+place of \texttt{gpt-oss-20b}: the content and swap experiments need an effect to take apart, and
+the daily block's effect on that model's band distance, pooled over its cells, is not
+distinguishable from zero.
 
 % Verified on 24 Dec 2026, not by the script. No request sets a reasoning option: the options that
 % every run's ledger records are empty (roster_facts checks this). System role: each model's public
@@ -99,7 +99,7 @@ Daily block & 26,352 & 127.2 \\
 Placement & 33,888 & 128.4 \\
 Content & 6,480 & 16.1 \\
 Wording & 12,960 & 29.6 \\
-Dose & 17,280 & 39.6 \\
+Frequency & 17,280 & 39.6 \\
 Vocabulary & 8,640 & 19.1 \\
 History & 7,653 & 418.7 \\
 Activations & 4,463 & 197.7 \\
@@ -122,7 +122,7 @@ The activation experiment's 4,463 runs are those we make in process; its 5,903 i
 % experiments' GPU time, so we give no total" stood here.
 \paragraph{Compute.} The eight experiments whose GPU time we have on record took 976.4 GPU-hours
 (\autoref{tab:compute}).
-The history experiment took the most, 418.7 for 7,653 runs, since its calls carry earlier days.
+The history experiment took the most, since its calls carry earlier days.
 In the daily-block experiment a run took from 0.0009 GPU-hours for \texttt{Gemma 4 E4B} to 0.0172
 for \texttt{Muse Glimmer 30B}.
 We have no complete record for the swap, stated-band and market-fit experiments, which hold 126,720
@@ -149,8 +149,8 @@ on one GPU, by the model's size.
 % measure). Numbers: perday_facts and phrases_scorecard; the table is a generated block
 % (table_reference), from the paths' trend field (T/stats_perday/paths_trend.csv).
 \paragraph{Scorecard.} A model's scorecard has three parts.
-The first describes and sets no norm: the mean cash share and the share of days at an end of the
-range, by persona and arm.
+The first describes and sets no norm: the mean cash share and the share of days at a corner, by
+persona and arm.
 The second scores the model against a norm that the agent can read.
 For the aggressive mandate it is the clause score of~\autoref{tab:clause}, where higher is better;
 for a stated band it is band distance under the numeric target, where lower is better.
@@ -172,7 +172,7 @@ mandate, not a correct policy.
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{Policy} & \textbf{Cash} & \textbf{End} & \textbf{Distance} & \textbf{Clause} \\
+\textbf{Policy} & \textbf{Cash} & \textbf{Corner} & \textbf{Distance} & \textbf{Clause} \\
 \midrule
 \multicolumn{5}{@{}l}{\textbf{Conservative persona}} \\
 \quad Band's center & 0.800 & 0.0 & 0.000 & -- \\
@@ -190,7 +190,7 @@ A policy holds the band's center, all cash or no cash on every day, or follows t
 The trend rule holds no cash when the trend field reads 1, all cash when it reads $-$1, and keeps
 its allocation otherwise, from a start at 0.5.
 \emph{Cash} is the mean cash share.
-\emph{End} is the share of days (\%) at an end of the range.
+\emph{Corner} is the share of days (\%) at a corner.
 \emph{Distance} is band distance.
 \emph{Clause} is the clause score of~\autoref{tab:clause}.}
 \label{tab:reference}

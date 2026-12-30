@@ -257,10 +257,11 @@ Defined by the stubs, so a reference to any of them compiles before its section 
   `sections/1_intro.tex`, the other two in the results:
   - `fig:first` (`tools/paper/first_page_figure.py`): the share of each persona's runs at an extreme and inside
     its band, under four prompts.
-    Solid lines join the first three prompts, which stand in order of how often the agent meets the mandate.
+    Solid lines join the first three prompts (no mandate, the mandate in the system prompt, the mandate in the
+    day's message).
     The numeric target is another form of mandate and stands apart, past a break in the axis (after the blind
-    review, 24 December 2026); a dashed line runs on to it from each persona's point under the mandate repeated
-    daily, and the three meet at one green point with the value beside it (the authors' choice among three
+    review, 24 December 2026); a dashed line runs on to it from each persona's point under the mandate in the
+    day's message, and the three meet at one green point with the value beside it (the authors' choice among three
     prototypes, 25 December 2026: with nothing joined to it the column looked empty and its two rows of points
     confusing; a filled cell behind each graph was tried and rejected).
   - `fig:overview` (`tools/paper/overview_figure.py`): the market, the agent and the measures; at the top of
@@ -372,7 +373,7 @@ every value with its source and tier. Run `--check` before every commit of this 
 the paper, the abstract and the introduction included, and passes only when no file has a problem: since
 20 December 2026 the lists for those two files are current (`phrases_abstract`, `phrases_intro`, and
 `first_page_facts` for the first-page figure's caption), so "check passed" is the only acceptable result.
-`python tools/paper/test_check.py` plants 120 errors, each of which the check must catch, and requires the clean
+`python tools/paper/test_check.py` plants 122 errors, each of which the check must catch, and requires the clean
 copy to pass with none.
 
 **After the blind review of 24 December 2026.** Another model reviewed the compiled paper blind, as an ACL
@@ -446,9 +447,15 @@ do not. Its rules:
   norm the agent can read (the clause score, band distance under a stated band), and band distance to the unstated
   band as a reference that ranks no model. `tab:reference` scores policies that use no model on the same paths
   (`T/stats_perday/paths_trend.csv`).
-- The first-page figure (`tools/paper/first_page_figure.py`) draws, for each persona and prompt, the share of days
-  in the five zones, on the six models of the numeric target; its `EXPECTED` day counts are checked against the
-  day-level table. `figs/results_clause.pdf` (`tools/paper/clause_figure.py`) is the appendix figure of the clause.
+- The first-page figure is the design of 25 December again (the share of runs at an extreme and inside the band;
+  `first_page_facts` checks its `EXPECTED` run counts against the per-run tables). For some hours on 27 December
+  it was bars of days by zone of the cash share; the authors asked for the settled design back, with small changes
+  for the reviews' points. In the drawing only the prompts' names changed, to the names of the arms. The caption
+  gained "from a start at the target", says what the agent sees ("Only the numeric target shows the agent its
+  band") in place of the sentence on the band with no mandate, and no longer says that the key is not to scale.
+  It stays at nine lines: a tenth moves the figure off page 1. The days by zone stand in `tab:zones`.
+  A change to this figure's design is a question of its own to the authors, never one part of a larger proposal.
+  `figs/results_clause.pdf` (`tools/paper/clause_figure.py`) is the appendix figure of the clause.
 - The same day, the rest of the reviews' points that the runs' daily records answer. The frequency result is read
   on the days with the block and the days between (`tab:blockdays`; section 5.2 has one sentence): they move
   together, so a sparse arm is not a mixture. The history experiment is read by day beside the corner share, and
@@ -481,3 +488,58 @@ do not. Its rules:
 - A full-width table too tall for the top of a page takes a page of its own (`[tp]`), and a section's last table
   is declared early enough to be placed before the section ends: a float that waits for the `\FloatBarrier`
   leaves the page before it half empty.
+
+## After the authors' review of 27 December 2026 (evening)
+
+- One term for one thing, through the whole paper (the check refuses the old ones in the main text):
+  - An agent *strays* from an instruction; an instruction *fades* over a long context. Not "drift" (kept only
+    for the drift of the value's random walk), "deviate" or "forget".
+  - An *extreme* is all cash or all stock. A *corner* is within 0.01 of an extreme: a corner run (by its mean),
+    the corner share, a day at a corner. Not "an end of the range", "the boundary" or "the limit".
+  - A *qualitative mandate*, not "a mandate in words". "A conservative or aggressive mandate", not "directional".
+    *Adherence*, not "compliance". The aggressive mandate's *sell clause*.
+- The synthetic market is described by what we do: we generate the paths, and every model, persona and prompt meets
+  the same ones. The abstract, introduction, contributions and conclusion make no claim about what models have
+  seen; related work reports the literature on recalled histories, and the limitations say what we do not show.
+- A work is cited once across the introduction and related work. A system that the introduction cites appears in
+  related work by name only (PortBench, THEATRON, FinMem); Arike et al. is cited in related work, where the
+  section contrasts it, and not in the introduction.
+- Related work: each paragraph opens on a link to the one before and ends on the contrast with the benchmark.
+- Results: a paragraph leads with its finding and carries at most two or three numbers, none that the main table
+  or a figure gives. A figure that leaves the main text stays in the appendix, in the appendix's own words or as
+  the sentence moved there (the swap's distance, the history's mean cash share, the looser thresholds).
+- `fig:score` shows every second model in order of size, five of nine (`SCORE_STEP` in
+  `tools/paper/results_figures.py`, which the check reads); `tab:score` has all nine.
+  The models stand along the horizontal axis with three upright bars each and a value at every bar, turned a
+  quarter (the authors' choice the same day, among prototypes: the bars had been 3 pt thick and hard to tell apart).
+- The Limitations are short since 27 December 2026 (the authors): limits of scope, each named with the work that
+  would lift it, in one paragraph. The long version is in the repository's history (commit `cf54d43`). No fact of
+  method left the paper with it: each stands where its claim is made, in sections 3 to 5 or the appendix, and
+  three that stood only in the Limitations moved to the appendix (the descriptions' order with no mandate, what
+  the history experiment cannot tell apart, no comparison with a replay or a random walk). Keep it so: a caveat
+  may leave the Limitations, not the paper.
+- The main text fills page 8 to its last line but one (the authors, 27 December 2026: no line left unused). Added
+  that day: the clause score's definition in section 3.3, its change against no mandate and the scenarios by pair
+  in section 5.1, policies without a model in section 5.4, the activations in section 5.5, and a sentence in the
+  captions of `fig:cause` and `fig:score` on what each shows. Any further line needs one taken out.
+
+## The appendix, made concise (28 December 2026, at the authors' word)
+
+- Text does not repeat a table: a subsection points to its table, states the finding, and gives a number only
+  where no table has it. About thirty sentences that restated tables left "Results in Full" and the robustness
+  appendix; their statements stand in words, each behind a claim in the check.
+- The subsection on the cost of overshoot and its table are gone: nothing referred to them and the subsection
+  carried no claim. Their facts and code are in the repository's history (commit `cf54d43`).
+- The swap's two secondary analyses (a random forest and an area under the curve) are gone from the appendix.
+- Prompts: the conservative persona's system prompt is printed in full; the balanced and aggressive personas'
+  boxes give the three lines that we add, with [...] for the cited source's description. One Big Five box, one
+  matched block and one box per rewording (the conservative persona's). The day's message leaves out the observed
+  fields after the second (the fields table has them), the format's standard example and the answer's schema,
+  which the text describes. `OMISSIONS` in `tools/paper/paper_numbers.py` declares each passage, and the check
+  still reads every box back as the text the runs used, less those passages.
+- The appendix uses the main text's terms: the *frequency* experiment (not dose, not cadence), *blocks without a
+  mandate* (not content-free blocks), and "stated once" only where calls carry history.
+- Two merges of small tables were considered and not made: each saved about six lines and made a long table
+  longer, and the tables' float placement is delicate.
+- The paper is 33 pages (37 before).
+

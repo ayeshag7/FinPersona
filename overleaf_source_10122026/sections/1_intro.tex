@@ -18,26 +18,35 @@
 % key, the cash share as a strip of six cells with the three bands and the two extremes, over two
 % line graphs on the four prompts: the share of each persona's 1,440 runs at an extreme, and the
 % share inside its band. The key's cells have one length each, so it is in order but not to scale
-% (the authors' ruling, 16 Dec 2026: the bands evenly spaced); the caption does not say so. The key
-% is in percent, so the caption gives the extreme as 1% and 99% where the text says 0.01 and 0.99.
+% (the authors' ruling, 16 Dec 2026: the bands evenly spaced). The key is in percent, so the
+% caption gives the extreme as 1% and 99% where the text says 0.01 and 0.99.
 % No aggressive run is at all cash and no conservative run at all stock under these prompts (the
 % script checks it), so "an extreme" needs no rule by persona. Under the numeric target all 4,320
-% runs lie in their bands (1,440 of 1,440 per persona). The caption is eight lines, its opening in
-% bold (the authors, 17 Dec 2026), and says that the key is not to scale. The average of "average at
-% most 1%" is over the run's 200 days, which the design section states. The figure, 3.60 in tall, is
-% referred to in the second contribution, beside the phenomenon's name: as a sentence of its own
-% there, "Figure 1 shows ..." broke as "Fig-ure" over a column. It stays at the top of page 1's
-% right column (build of 17 Dec 2026).
+% runs lie in their bands (1,440 of 1,440 per persona). The figure, 3.60 in tall, is referred to in
+% the second contribution, beside the phenomenon's name, and stays at the top of page 1's right
+% column.
+% 27 Dec 2026: for some hours the figure was bars of days by zone of the cash share (after the
+% second blind reviews); the authors asked for this design back, with small changes to settle the
+% reviews' points. In the drawing only the prompts' names changed, to the paper's names for the
+% arms. In the caption, three changes: "from a start at the target" (the numeric target's runs
+% begin there, and a review found the green column stronger than the design allows); the sentence
+% "With no mandate, the band is the one it would set", which both reviews found hard to parse,
+% gave way to one on what the agent sees (the numeric target's prompt states the band, the other
+% three prompts state none, and all four are scored against it); and "The key is not to scale"
+% left, as in the authors' ruling of 16 Dec (the key prints the cash share at every border of its
+% cells). A pointer to the main table, which gives each model, did not fit: the caption must stay
+% at nine lines, since a tenth moves the figure off page 1.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/first_page.pdf}
-\caption{\textbf{Where each persona's days sit, by the day's cash share,} on six of the nine models
-(1,440 runs and 288,000 days per persona and prompt).
-Each bar splits a persona's days into five zones of cash share.
-With a mandate in words, most days of the aggressive persona lie in the lowest zone and most days
-of the conservative persona in the highest.
-With a numeric target and a two-sided band, 99.4\% to 99.9\% of a persona's days lie inside its
-band, from a start at the target.}
+\caption{\textbf{Share of each persona's runs at an extreme and inside its band} on six of the nine
+models (1,440 runs per persona and prompt).
+Runs count by their mean cash share: those at an extreme, the corner runs, hold at most 1\% or
+at least 99\% cash.
+A qualitative mandate pushes many runs to an extreme; a numeric target with a two-sided band keeps
+all 4,320 in band, from a start at the target.
+The aggressive band contains its extreme.
+Only the numeric target shows the agent its band.}
 \label{fig:first}
 \end{figure}
 
@@ -48,31 +57,30 @@ character it should play, and a risk mandate that states how much risk it should
 An agent that strays from its mandate harms the investor in either direction: more risk exposes them
 to losses they did not accept, and less forgoes returns they wanted.
 LLMs can stray from an instruction in two opposite ways.
-Over long interactions, they drift from it: goals, constraints and personas fade as the conversation
-grows~\citep{arike2025goal, laban2026lost, luzdearaujo2026persistent}.
-The usual remedy is to remind them of the instruction~\citep{li2024measuring, leins2026prompting}.
+Over long interactions, the instruction fades: models keep to it less as the conversation
+grows~\citep{laban2026lost, luzdearaujo2026persistent}.
+The usual remedy is to remind them of the instruction~\citep{li2024measuring}.
 Instructions can also push a model too far: safety prompts make models refuse harmless
 requests~\citep{rottger2024xstest}, and a risk-averse trading agent in \textsc{FinMem} shows ``a
 degree of overcaution''~\citep{yu2023finmem}.
-The two failures call for opposite remedies: a reminder can bring back an agent that has drifted
-from its mandate, but may push further an agent that already follows it too far.
+The two failures call for opposite remedies: a reminder can bring back an agent whose mandate has
+faded, but may push further an agent that already follows it too far.
 
 Recent benchmarks test whether trading agents keep a risk mandate, as in
 \textsc{PortBench}~\citep{zhao2026portbench}, or a persona, as in \textsc{THEATRON}, where persona
 prompts can reduce an agent's trading to a single action~\citep{wang2026theatron}.
-But both replay real price histories, which models may have seen in
-training~\citep{lopezlira2025memorization, li2025profit}, and both score whether an agent adheres
-without isolating what makes it stray.
-What these benchmarks cannot show is therefore whether an agent strays because it forgets its
-mandate or because it follows the mandate too far, which part of its prompt is responsible, and
-whether a reminder corrects it or makes it worse.
+But both score whether an agent adheres, on replays of real price histories, without isolating
+what makes it stray.
+What these benchmarks cannot show is therefore whether an agent strays because its mandate fades
+or because it follows the mandate too far, which part of its prompt is responsible, and whether a
+reminder corrects it or makes it worse.
 % [AR] That THEATRON does not isolate the cause: its remedies (one-shot examples, chain of thought,
 % fine-tuning) leave its extreme, in the agents' reading (memo sections 5.5 and 6.4).
 
 To address these gaps, we introduce \ourbench, a benchmark that measures how faithfully agents keep
 their persona and risk mandate, and isolates what makes them stray.
-Its agents trade one stock in a synthetic market whose price paths no model can have seen, and every
-model, persona and prompt meets the same paths (\autoref{subsec:market}).
+Its agents trade one stock in a synthetic market, so that every model, persona and prompt meets the
+same generated price paths (\autoref{subsec:market}).
 Each of three personas (conservative, balanced and aggressive) comes with a qualitative risk mandate
 and a band for the share of the portfolio held in cash (\autoref{subsec:agent}).
 We compare each agent with the same agent given no mandate, and with its band.
@@ -129,11 +137,11 @@ In summary, our contributions are as follows:
 % list: section 5.5 and the appendix report it, and it is not a contribution. The first names the
 % protocol for a new model (appendices/models.tex).
 \item We present \ourbench, which measures how faithfully agents keep their persona and mandate, not
-how well they trade, on unseen price paths in four market scenarios, from a flat market to a crash,
-and release it with a protocol for new models and the scored runs of our experiments.
-\item We show that the agents we test follow a qualitative mandate to the boundary of what they can
-hold, which we call \emph{\overshoot} (\autoref{fig:first}): under a directional mandate they spend
-most days at an end of their range, and five of nine models drop the aggressive one's sell clause.
+how well they trade, on generated price paths in four market scenarios, from a flat market to a
+crash, and release it with a protocol for new models and the scored runs of our experiments.
+\item We show that the agents we test follow a qualitative mandate to an extreme of what they can
+hold, which we call \emph{\overshoot} (\autoref{fig:first}): under a conservative or aggressive
+mandate they spend most days there, and five of nine models drop the aggressive one's sell clause.
 The overshoot appears to follow the mandate's text, whichever persona carries it; with history, a
 mandate stated once weakens and a daily reminder can restore the overshoot; and agents hold a
 numeric target with a two-sided band, in the six models tested.

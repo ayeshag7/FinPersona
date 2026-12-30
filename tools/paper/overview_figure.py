@@ -132,8 +132,8 @@ def facts():
             or "The harness trades the difference at today's price" not in P.IO_CONTRACT_TARGET:
         bad.append("the task no longer states the answer's two ends and the harness's trade")
     intro = (pn.PAPER / "sections/1_intro.tex").read_text(encoding="utf-8")
-    if "the mandate's\ncontent, placement, frequency and form, the persona description and the agent's history" \
-            not in intro:
+    if "the mandate's content, placement, frequency and form, the persona description and the agent's history" \
+            not in " ".join(intro.split()):       # whatever line the sentence breaks on
         bad.append("the introduction no longer lists the varied elements as the strip does")
     m = re.search(r"\\newcommand\{\\OvershootTitle\}\{(.+?)\\xspace\}", (pn.PAPER / "main.tex").read_text(encoding="utf-8"))
     if not m:

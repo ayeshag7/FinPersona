@@ -40,21 +40,21 @@ numeric target every run of every persona lies in its band.}
 \label{fig:threshold}
 \end{figure*}
 
-\paragraph{Corner threshold.} On the six models and 60 seeds of the wording experiment, 1,440
+\paragraph{Corner threshold.} At a threshold of 0.95, the conservative corner share goes from 52.5\%
+with no mandate to 81.2\% under the daily block in the main comparison, and at 0.05 the aggressive
+one goes from 11.8\% to 49.5\%.
+On the six models and 60 seeds of the wording experiment, 1,440
 runs per persona and arm, we count runs by their mean cash share (\autoref{fig:threshold}).
-The daily block takes conservative runs out of the band and from just below the corner into it:
-runs at 0.99 or more go from 15 to 817, and runs at 0.95 or more from 804 to 1,264, while the runs
-inside the band of 0.70 to 0.90 go from 436 to 29.
-In the system prompt, the mandate leaves none in the band or below it.
-Runs of the aggressive persona at 0.01 cash or less go from 85 with no mandate to 592 with the
-mandate in the system prompt and 647 under the daily block, and runs above its band, which ends at
-0.20, go from 787 to 576 and 396.
+The daily block takes conservative runs out of the band and from just below the corner into it,
+and in the system prompt the mandate leaves none in the band or below it.
+For the aggressive persona the runs at the corner rise and the runs above its band fall.
 A numeric target with a two-sided band keeps all 1,440 runs of each persona in its band, and every
 aggressive run's mean above 0.05, so no run reaches either corner at either threshold
 (\autoref{subsec:remedy}).
 
 \paragraph{Second run.} A second run of the comparison reproduces the rise: it is at least
-0.10 in 6 of 9 models for the conservative persona and in 4 of 9 for the aggressive, and pooled over
+0.10 in 6 of 9 models for the conservative persona and in 4 of 9 for the aggressive.
+Pooled over
 the nine models on 40 shared paths it is 0.489 (95\% interval 0.228 to 0.744) and 0.319 (0.075 to
 0.606), 360 pairs each.
 % What the second run is, and when the thresholds were set (24 Dec 2026, after a blind review: the
@@ -96,7 +96,7 @@ Conservative, no mandate & 4.1 & 5.3 \\
 Conservative, daily block & 53.6 & 54.6 \\
 Aggressive, no mandate & 4.2 & 3.8 \\
 Aggressive, daily block & 39.3 & 36.2 \\
-Content-free block, at most & 9.2 & 5.4 \\
+Block without a mandate, at most & 9.2 & 5.4 \\
 Daily block, content experiment & 57.8 & 61.7 \\
 Swap: aggressive persona at all cash & 62.3 & 68.4 \\
 Swap: conservative fully invested & 39.6 & 58.2 \\
@@ -105,7 +105,7 @@ Daily block, wording experiment & 56.7 & 60.1 \\
 \quad paraphrased & 62.2 & 68.2 \\
 \midrule
 \multicolumn{3}{@{}l}{\textbf{Corner share, pairs for which it holds}} \\
-Content-free block under half the rise & 18/18 & 12/12 \\
+Block without a mandate under half the rise & 18/18 & 12/12 \\
 System prompt gives half the rise & 7/11 & 5/9 \\
 More corner runs at $k = 2$ than at 20 & 6/8 & 4/6 \\
 \midrule

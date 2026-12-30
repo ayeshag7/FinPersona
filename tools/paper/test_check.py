@@ -41,7 +41,7 @@ R = "appendices/results_models.tex"      # holds the table of the experiments si
 ANCHOR = "whichever persona carries it.\n"     # the end of a sentence of 5.2, alone on its line
 run("clean copy (the whole paper, no problem in any file)", lambda d: None, "@@")
 # numbers
-run("a changed percentage", edit(A, "72.9\\% to", "72.8\\% to"), "phrase not found")
+run("a changed percentage", edit(A, "52.5\\% to", "52.4\\% to"), "phrase not found")
 run("a changed percentage is also an unsourced number", edit(A, "91.1\\%", "91.2\\%"), "number '91.2'")
 run("a stray number", edit(A, ANCHOR, "in every arm, over 42 cells.\n"), "number '42'")
 run("a stray number word", edit(A, ANCHOR, "in every arm, for three mandates.\n"), "number word 'three'")
@@ -75,19 +75,21 @@ run("ARR: passive voice", edit(A, ANCHOR, "in every arm.\nThe runs were scored b
 run("ARR: past tense in the body", edit(A, ANCHOR, "in every arm.\nThe harness ran each one.\n"), "past tense")
 run("ARR: significant before its definition", edit("sections/1_intro.tex", "\\label{sec:intro}\n", "\\label{sec:intro}\n\nThe effect is significant.\n"), "before the design section defines it")
 run("ARR: undefined abbreviation", edit("sections/1_intro.tex", "\\label{sec:intro}\n", "\\label{sec:intro}\n\nThe GPU decides.\n"), "first use of GPU")
+run("the authors' ruling: a claim about what models have seen", edit(A, ANCHOR, "in every arm, on paths no model can have seen.\n"), "what models have seen")
+run("the authors' ruling: a second name for an extreme", edit(A, ANCHOR, "in every arm, to an end of the range.\n"), "under another name")
 run("the authors' ruling: LLM spelled out", edit("sections/1_intro.tex", "LLMs increasingly act", "Large language models (LLMs) increasingly act"), "is spelled out")
 # the abstract and the introduction (their lists are current since 20 Dec 2026)
 B, I1 = "sections/0_abstract.tex", "sections/1_intro.tex"
 run("abstract: a changed count of models", edit(B, "five of nine models mostly hold", "six of nine models mostly hold"), "number word 'six'")
 run("abstract: a changed count of experiments", edit(B, "Eleven experiments", "Twelve experiments"), "number word 'Twelve'")
 run("abstract: a run count returns", edit(B, "vary the mandate's content", "and 239,973 runs vary the mandate's content"), "number '239,973'")
-run("first-page caption: a changed count of days", edit(I1, "288,000 days per persona", "288,001 days per persona"), "number '288,001'")
-run("first-page caption: a changed share in band", edit(I1, "99.4\\% to 99.9\\%", "99.4\\% to 99.8\\%"), "number '99.8'")
+run("first-page caption: a changed count of runs in band", edit(I1, "keeps\nall 4,320 in band", "keeps\nall 4,321 in band"), "number '4,321'")
+run("first-page caption: a changed count of runs a persona and prompt", edit(I1, "(1,440 runs per persona and prompt)", "(1,441 runs per persona and prompt)"), "number '1,441'")
 run("overview caption: a changed count of fields", edit(I1, "19 fields a day", "18 fields a day"), "number '18'")
-run("introduction: a result number returns", edit(I1, "they spend\nmost days at an end", "they spend\n53.6\\% of days at an end"), "number '53.6'")
+run("introduction: a result number returns", edit(I1, "mandate they spend most days there", "mandate they spend 53.6\\% of days there"), "number '53.6'")
 # the day-level results (27 Dec 2026): the mandate's own clause, the zones, the scorecard
-run("5.1: a changed count of models that fail the clause", edit(A, "and five of the\nnine models fail it", "and six of the\nnine models fail it"), "phrase not found")
-run("5.1: a changed share of down days", edit(A, "81.5\\% to", "81.6\\% to"), "number '81.6'")
+run("5.1: a changed count of models that fail the clause", edit(A, "and five of\nthe nine models fail it", "and six of\nthe nine models fail it"), "phrase not found")
+run("5.1: a changed share of days at a corner", edit(A, "spends 91.1\\% of its days", "spends 91.2\\% of its days"), "number '91.2'")
 run("appendix: a changed count of down days", edit(R, "26,673 down days", "26,674 down days"), "number '26,674'")
 run("appendix: an edited table of the clause", edit(R, "All nine & 14.6", "All nine & 14.7"), "is stale")
 run("appendix: an edited table of the zones", edit(R, "\\quad Msg. & 0.0 & 0.0 & 9.2", "\\quad Msg. & 0.0 & 0.0 & 9.3"), "is stale")
@@ -95,7 +97,7 @@ run("appendix: a rationale misquoted", edit(R, "staying fully in cash\npreserves
 run("protocol: a changed reference score", edit("appendices/models.tex", "0.316 on band", "0.317 on band"), "number '0.317'")
 run("protocol: an edited table of the reference policies", edit("appendices/models.tex", "Trend rule & 0.398 & 97.5 & 0.316", "Trend rule & 0.398 & 97.5 & 0.317"), "is stale")
 # the rest of the day-level results (27 Dec 2026): the days between blocks, the pilot, the descriptions
-run("5.2: a changed share of days between blocks", edit(A, "22.5\\% of the days between", "22.6\\% of the days between"), "number '22.6'")
+run("5.2: a changed share of days between blocks", edit(A, "On the days between two blocks", "On the days between three blocks"), "number word 'three'")
 run("appendix: a changed count of the pilot's runs", edit(R, "2,922 runs after", "2,923 runs after"), "number '2,923'")
 run("appendix: an edited table of the days with the block", edit(R, "Every 20 days & 27.3", "Every 20 days & 27.4"), "is stale")
 run("appendix: an edited table of the descriptions", edit(R, "Big Five & 0.978", "Big Five & 0.979"), "is stale")
@@ -120,12 +122,12 @@ run("appendix: an edited table of the results without the two models", edit("app
 run("appendix: a changed correlation of an activation direction", edit("appendices/negative.tex", "(0.595", "(0.596"), "number '0.596'")
 # the revision of 24 Dec 2026 (after a blind review): where the corner runs come from, the swap's means, the
 # mandates quoted in section 3.2, the history experiment's scope in the abstract, and the two new tables
-run("the shift: a changed share of the corner runs", edit(A, "and 81.3\\%", "and 81.4\\%"), "number '81.4'")
-run("the swap: a changed mean cash share", edit(A, "and 0.984 under", "and 0.985 under"), "number '0.985'")
-run("the dose by day: a changed share of days", edit(A, "38.3\\% at $k = 2$ and", "38.4\\% at $k = 2$ and"), "number '38.4'")
+run("the shift: a changed share of the corner runs", edit(A, "48.4\\% of conservative runs", "48.5\\% of conservative runs"), "number '48.5'")
+run("the swap: a changed mean cash share", edit(A, "start at 0.5, the aggressive", "start at 0.6, the aggressive"), "number '0.6'")
+run("the dose by day: a changed share of days", edit(A, "and $k = 2$ to the daily block", "and $k = 3$ to the daily block"), "number '3'")
 # the figure of the causes on days and on the arms we read, with its two tables (24 Dec 2026)
-run("the dose by run: a changed corner share beside the days", edit(R, "16.8\\% at $k = 2$", "16.9\\% at $k = 2$"), "number '16.9'")
-run("the history on the arms we read: a changed corner share", edit(A, "the share stays at 56.9\\%", "the share stays at 53.8\\%"), "phrase not found")
+run("the frequency by run: a changed count of pairs", edit(R, "in 6 of the 8 pairs", "in 7 of the 8 pairs"), "phrase not found")
+run("the history on the arms we read: a changed corner share", edit(A, "56.9\\% or more", "53.8\\% or more"), "phrase not found")
 run("the history: a changed count of the models the figure leaves out", edit(A, "one of the four models tested, and a second", "two of the four models tested, and a second"), "number word 'two'")
 run("cause caption: a changed count of runs at the shortest history", edit(A, "160 at 5 days", "161 at 5 days"), "number '161'")
 run("appendix: a changed share of the two models at 5 days without history", edit(R, "are 53.1\\% stated once", "are 53.2\\% stated once"), "number '53.2'")
@@ -136,7 +138,7 @@ run("abstract: a changed count of the history experiment's models", edit(B, "in 
 run("appendix: an edited table of the shift", edit(R, "All nine & 1.1 & 32.6", "All nine & 1.2 & 32.6"), "is stale")
 run("appendix: an edited table of the swap", edit(R, "No persona & 0.425", "No persona & 0.426"), "is stale")
 run("appendix: a changed count of the placement experiment's runs", edit("appendices/robustness.tex", "these are its 33,888 runs", "these are its 33,889 runs"), "number '33,889'")
-run("limitations: a changed count of models above the band", edit("sections/limitations.tex", "leaves five of\nthe nine models above the band", "leaves six of\nthe nine models above the band"), "phrase not found")
+run("limitations: a changed size of the largest model", edit("sections/limitations.tex", "at most 70 billion", "at most 80 billion"), "phrase not found")
 # the facts that the blind review found missing from the appendix (24 Dec 2026): the data's sources, the GPU time by
 # experiment, the choice of models, the serving and the statistic that Table 3 shows twice
 IN, MO = "appendices/instrument.tex", "appendices/models.tex"
@@ -174,13 +176,13 @@ run("ARR: template change in main.tex", edit("main.tex", "\\usepackage{tabularx}
 run("a prompt outside a generated block", edit(A, ANCHOR, ANCHOR + "\\begin{prompttext}{X}\nHi.\n\\end{prompttext}\n"), "outside a generated block")
 run("an edited prompt", edit("appendices/prompts.tex", "\\begin{prompttext}[unbreakable]{Empty frame, every persona}{Daily block}\n", "\\begin{prompttext}[unbreakable]{Empty frame, every persona}{Daily block}\nX\n"), "is stale")
 run("a word of a printed prompt changed", edit("appendices/prompts.tex", "If the trend is up, BUY.", "If the trend is up, SELL."), "'Aggressive persona' (Mandate) does not read back as the text the runs used")
-run("a printed prompt given markup no box holds", edit("appendices/prompts.tex", "You value logic", "You value \\textbf{logic}"), "does not read back: markup that no prompt box holds")
-# the one declared omission: the schema's internal note, left out and marked
+run("a printed prompt given markup no box holds", edit("appendices/prompts.tex", "You value stability", "You value \\textbf{stability}"), "does not read back: markup that no prompt box holds")
+# the declared omissions of the day's message: the fields after the second, the format's example and the schema
 DAY = "'Conservative persona, daily block' (Day's message) does not read back as the text the runs used"
-run("the left-out note printed again", edit("appendices/prompts.tex", "\\textquotedbl{}[...] the agent states", "\\textquotedbl{}v2 action (plan 2.1 block 9; decision 5): the agent states"), DAY)
-run("the omission's mark dropped", edit("appendices/prompts.tex", "\\textquotedbl{}[...] the agent states", "\\textquotedbl{}the agent states"), DAY)
-run("a second passage left out, marked", edit("appendices/prompts.tex", "the cash share it\\textbackslash{}nwants", "[...] it\\textbackslash{}nwants"), DAY)
-run("the omission unsaid in the prose", edit("appendices/prompts.tex", "The description opens with a short version tag, which we leave out; [\\dots] marks its place.\n", ""), "phrase not found")
+run("a left-out passage printed again in other words", edit("appendices/prompts.tex", "[...] Here is the output schema:", "As an example, see below. Here is the output schema:"), DAY)
+run("the omission's mark dropped", edit("appendices/prompts.tex", "[...] Here is the output schema:", "Here is the output schema:"), DAY)
+run("a further passage left out, marked", edit("appendices/prompts.tex", "The output should be formatted as a JSON instance that conforms to the JSON schema below.", "[...]"), DAY)
+run("the omission unsaid in the prose", edit("appendices/prompts.tex", "the observed fields after the second, which", "some observed fields, which"), "phrase not found")
 
 
 def render_case(label, old, new, expect):
@@ -200,7 +202,7 @@ def render_case(label, old, new, expect):
 
 render_case("a word changed by the typesetting", "SECURITY", "SAFETY", "every printed prompt reads back")
 run("a repository name as a model name", edit("appendices/models.tex", "\\autoref{tab:models} gives", "\\texttt{microsoft/phi-4} and \\autoref{tab:models} give"), "not a model name")
-run("the literature: a quotation of another paper, altered", edit("sections/2_relatedwork.tex", "``an abrupt and excessive response''", "``an abrupt and extreme response''"), "quotation not checked")
+run("the literature: a quotation of another paper, altered", edit("sections/2_relatedwork.tex", "excessive response''", "extreme response''"), "quotation not checked")
 
 
 def record_case(label, src, old, new, expect):

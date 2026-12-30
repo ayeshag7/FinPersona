@@ -38,20 +38,24 @@ December 2026: a row of values between an axis and its names put the names out o
 What carries no value: in (c) the shading under a solid line fades from the line's highest point down to the
 axis, and a line's white edge only keeps crossing lines apart.
 
-results_score.pdf: how band distance scores the same shift. A group of three bars for each model, in the main
-table's order (by size), one bar for each persona: the change in band distance that the daily block makes against no
-mandate (nine models, 488 pairs of runs a bar), on one horizontal axis from -0.4 to 0.2. A bar runs from zero to its
-value: left of zero the score moves closer to the band, right of zero farther from it. The grey column is the
-smallest effect of interest, 0.05 either way. A bar that ends outside the column has its value printed beyond its
-end, to three decimals as in the text. A bar is drawn at least 0.02 in long, about 0.007 of band distance and less
-than the zero line's own width would hide, so that a value near zero still shows on its side of the line; the
-script prints which bars that touches.
-The column is named in a key under the models' names, and the two directions under the axis. The figure has no
-heading and its axis no title: what the axis measures, the change in band distance under the daily block, opens
-the figure's caption (the authors, 21 December 2026). The models' names are in bold (the same day). No rule or band
-marks a model's row: until 21 December 2026 hairlines ran between the rows, and the authors found that the ruled
-rows read as a table; a model's three bars now stand close, with room between models. (The marks were points on
-stems until then.)
+results_score.pdf: how band distance scores the same shift. The models shown stand along the horizontal axis, in the
+main table's order (by size), each with three upright bars, one for each persona: the change in band distance that
+the daily block makes against no mandate (488 pairs of runs a bar), on one vertical axis from -0.35 to 0.19. Since
+27 December 2026 it shows every second model in that order, five of the nine (SCORE_STEP); the appendix's table
+has all nine. The same day the authors chose larger bars with a value at every bar and the models on the horizontal
+axis, among prototypes (figs/prototypes/score_options_2026-12-27.png): the bars had been 3 pt thick.
+A bar runs from zero to its value: below zero the score moves closer to the band, above zero farther from it. The
+grey band is the smallest effect of interest, 0.05 either way. Every bar has its value, to three decimals as in the
+text, turned a quarter and read upward: in white inside a bar long enough to hold it, else beyond the bar's end in
+the persona's color. A bar is drawn at least 0.02 in long, about 0.006 of band distance and less than the zero
+line's own width would hide, so that a value near zero still shows on its side of the line; the script prints which
+bars that touches.
+A model's name stands under the axis in two lines, centred on its three bars; the band is named in a key under the
+names, and the two directions along the vertical axis, turned, on either side of zero. The figure has no heading
+and its axis no title: what the axis measures, the change in band distance under the daily block, opens the
+figure's caption (the authors, 21 December 2026). The models' names are in bold (the same day). No rule or band
+marks a model: a model's three bars stand close, with room between models (until 21 December 2026 hairlines ran
+between the models' rows, and the authors found that they read as a table).
 
 results_threshold.pdf (appendix on robustness, fig:threshold, 21 December 2026): where a run's mean cash share
 lies under each of the main table's five arms: the first-page figure's four prompts and the arm both, which
@@ -232,6 +236,16 @@ class Canvas:
         self.fig.canvas.draw()
         e = t.get_window_extent().transformed(self.ax.transData.inverted())
         self.texts.append((s, (e.x0, e.y0, e.x1, e.y1), None))
+
+    def turned(self, s, x, y, size, color, weight, anchor, owner=None):
+        """A line of text turned a quarter and read upward, centred on x; anchor says which end of it stands at y
+        (bottom, top or center). Its box for the checks: the capitals' height across, its length along."""
+        t = self.ax.text(x, y, s, rotation=90, ha="center", va=anchor, fontsize=size, color=color, fontweight=weight,
+                         zorder=8)
+        self.fig.canvas.draw()
+        e = t.get_window_extent().transformed(self.ax.transData.inverted())
+        cap = cap_of(size, weight)
+        self.texts.append((s, (x - cap / 2, e.y0 + 0.012, x + cap / 2, e.y1 - 0.012), owner))
 
     def rounded(self, x, y, w, h, fc, ec="none", lw=0.0, z=0.0, rad=0.04):
         from matplotlib.patches import FancyBboxPatch
@@ -535,8 +549,18 @@ def draw_cause(d, path: Path, png: Path | None = None):
 
 # ---- the score figure -----------------------------------------------------------------------------------------------
 ZONE_EC = fp.BAR_EC                                   # the edge of the zone's sample in its key
-SCORE_BAR, SCORE_GAP, SCORE_BETWEEN = 0.046, 0.010, 0.068     # a bar's thickness; between a model's bars; models
+SCORE_BAR, SCORE_GAP = 0.115, 0.016                   # a bar's width; between two bars of a model
+SCORE_PLOT_H = 1.9                                    # the graph's height
+SCORE_LO, SCORE_HI = -0.35, 0.19                      # the vertical axis: every value, and room for the values printed
+SCORE_TICKS = (-0.3, -0.2, -0.1, 0.0, 0.1)
 SCORE_MIN = 0.02                                      # the least length a bar is drawn with, so that none vanishes
+# The models the figure shows: every second one in order of size, the smallest and the largest among them (the
+# authors, 27 Dec 2026: four or five representative models, to give the text the room). The step is a rule on the
+# models' order, not on their results; tab:score in the appendix has all nine, and paper_numbers.py reads the step.
+SCORE_STEP = 2
+# A model's name under the axis, in two lines: at the last space, or as given here
+SCORE_NAME = {"gpt-oss-20b": ("gpt-oss-", "20b"), "Ministral 3 14B": ("Ministral", "3 14B")}
+SCORE_NAMES_APART = 0.08                              # the least room between two neighbours' names
 
 
 def signed(v: float) -> str:
@@ -545,71 +569,84 @@ def signed(v: float) -> str:
 
 
 def draw_score(d, path: Path, png: Path | None = None):
-    models, eff, delta = d["models"], d["effect"], d["delta"]
-    x_lo, x_hi, ticks = -0.4, 0.2, (-0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2)
-    name_l = M + 0.045                                # the names' left end
-    px0, px1 = 1.10, W - M - 0.07                     # the axis's ends
-    off = SCORE_BAR + SCORE_GAP                       # from one of a model's bars to the next
-    row = 2 * off + SCORE_BAR + SCORE_BETWEEN         # from one model to the next
-    cap_t = cap_of(FS_TICK)
-    notes_y = M + FOOT + 0.02                         # the baseline of the two directions' names
-    ticks_y = notes_y + cap_t + 0.05                  # the foot of the ticks' numbers
-    axis_y = ticks_y + cap_t + 0.05                   # the axis
-    rows_0 = axis_y + 0.035                           # under the last model's bars
-    rows_1 = rows_0 + row * len(models)
-    pills_y = rows_1 + G_PILLS - 0.02 + PILL_H / 2    # no heading: the caption says what the axis measures
+    """The models along the horizontal axis, three upright bars each, every bar with its value (the authors,
+    27 Dec 2026: larger bars, a value at every bar, and the models on the horizontal axis)."""
+    models, eff, delta = d["models"][::SCORE_STEP], d["effect"], d["delta"]
+    cap_t, cap_c = cap_of(FS_TICK), cap_of(FS_CAT, CAT_WEIGHT)
+    step = cap_c + 0.035                              # from one line of a model's name to the next
+    key_y = M + FOOT + 0.02                           # the baseline of the zone's key
+    names_y = key_y + cap_t + 0.085 + step            # the baseline of the names' first line
+    base_y = names_y + cap_c + 0.05                   # the bottom axis
+    top_y = base_y + SCORE_PLOT_H
+    pills_y = top_y + G_PILLS - 0.02 + PILL_H / 2     # no heading: the caption says what the axis measures
     H = pills_y + PILL_H / 2 + M
     c = Canvas(W, H)
+    ax_l, ax_r = 0.52, W - M - 0.05                   # the vertical axis, and the graph's right end
+    title_x = M + 0.07                                # the middle of the two directions' names, turned
 
-    def X(v):
-        return px0 + (v - x_lo) / (x_hi - x_lo) * (px1 - px0)
+    def Y(v):
+        return base_y + (v - SCORE_LO) / (SCORE_HI - SCORE_LO) * SCORE_PLOT_H
 
     c.pills(PERS, M, W - M, pills_y, 0.085)
 
-    # the zone of the smallest effect of interest, a column behind the bars, and the zero line. No rule or band
-    # marks a model's row (the authors, 21 Dec 2026: the ruled rows read as a table): its three bars stand close,
-    # with room between models.
-    c.rounded(X(-delta), axis_y, X(delta) - X(-delta), rows_1 + 0.02 - axis_y, ZONE_FC, z=0.5, rad=0.03)
-    c.line("the zero line", (X(0), axis_y), (X(0), rows_1 + 0.02), AXIS, 0.8, 2)
+    # the zone of the smallest effect of interest, a band behind the bars, and the zero line. No rule or band marks
+    # a model (the authors, 21 Dec 2026: ruled rows read as a table): its three bars stand close, with room between
+    # models.
+    c.rounded(ax_l, Y(-delta), ax_r - ax_l, Y(delta) - Y(-delta), ZONE_FC, z=0.5, rad=0.03)
+    c.line("the zero line", (ax_l, Y(0)), (ax_r, Y(0)), AXIS, 0.8, 2)
+    c.line("the vertical axis", (ax_l, base_y), (ax_l, top_y), AXIS, 0.6, 3)
+    c.line("the bottom axis", (ax_l, base_y), (ax_r, base_y), AXIS, 0.6, 3)
+    for v in SCORE_TICKS:
+        c.line("a tick", (ax_l - 0.028, Y(v)), (ax_l, Y(v)), AXIS, 0.6, 3)
+        s = "0" if v == 0 else ("\u2212" if v < 0 else "") + f"{abs(v):.1f}"
+        c.put(s, ax_l - 0.048, Y(v), FS_TICK, SOFT, h="right")
+    # the two directions, turned and read upward, on either side of zero: the arrows point down and up
+    c.turned("\u2190  Closer to the Band", title_x, Y(0) - 0.08, FS_TICK, INK, "normal", "top")
+    c.turned("Farther  \u2192", title_x, Y(0) + 0.08, FS_TICK, INK, "normal", "bottom")
 
+    pitch = (ax_r - ax_l) / len(models)
+    group = 3 * SCORE_BAR + 2 * SCORE_GAP
+    blocks, short = [], []
     for i, m in enumerate(models):
-        y = rows_1 - row * (i + 0.5)
-        c.put(m, name_l, y, FS_NAME, INK, "bold", h="left")
+        cx = ax_l + pitch * (i + 0.5)
         for j, p in enumerate(PERS):
             v = eff[f"{m}|{p}"][0]
-            yy = y + off * (1 - j)
-            end = X(v)
-            if abs(end - X(0)) < SCORE_MIN:           # a value near zero: a stub on its own side of the line
-                end = X(0) + (SCORE_MIN if v >= 0 else -SCORE_MIN)
-            x0, x1 = sorted((X(0), end))
-            c.rect(f"a {NAME[p].lower()} bar", x0, yy - SCORE_BAR / 2, x1 - x0, SCORE_BAR, COL[p], z=3)
-            if abs(v) > delta:                        # outside the zone: the value, beyond the bar's end
-                if v < 0:
-                    c.put(signed(v), end - 0.03, yy, FS_NUM, TXT[p], "bold", h="right")
-                else:
-                    c.put(signed(v), end + 0.03, yy, FS_NUM, TXT[p], "bold", h="left")
+            x = cx - group / 2 + j * (SCORE_BAR + SCORE_GAP)
+            end = Y(v)
+            if abs(end - Y(0)) < SCORE_MIN:           # a value near zero: a stub on its own side of the line
+                end = Y(0) + (SCORE_MIN if v >= 0 else -SCORE_MIN)
+                short.append(f"{m} {NAME[p]}")
+            y0, y1 = sorted((Y(0), end))
+            s, owner = signed(v), f"{m}|{p}"
+            inside = (y1 - y0) >= c.width_of(s, FS_NUM, "bold") + 0.11     # the value fits in its bar, in white
+            c.rect(f"a {NAME[p].lower()} bar", x, y0, SCORE_BAR, y1 - y0, COL[p], z=3, owner=owner if inside else None)
+            xm = x + SCORE_BAR / 2
+            if inside:
+                c.turned(s, xm, (y0 + 0.05) if v < 0 else (y1 - 0.05), FS_NUM, "white", "bold",
+                         "bottom" if v < 0 else "top", owner=owner)
+            elif v < 0:                               # beyond the bar's end, on its own side of zero
+                c.turned(s, xm, end - 0.03, FS_NUM, TXT[p], "bold", "top")
+            else:
+                c.turned(s, xm, end + 0.03, FS_NUM, TXT[p], "bold", "bottom")
+        start = len(c.texts)
+        for k, part in enumerate(SCORE_NAME.get(m) or tuple(m.rsplit(" ", 1))):
+            c.put(part, cx, names_y - step * k, FS_CAT, INK, CAT_WEIGHT, v="base")
+        blocks.append((min(t[1][0] for t in c.texts[start:]), max(t[1][2] for t in c.texts[start:])))
+    apart = [b[0] - a[1] for a, b in zip(blocks, blocks[1:])]
+    if min(apart) < SCORE_NAMES_APART:
+        raise SystemExit("results_figures: the models' names under the score figure stand too close: "
+                         + ", ".join(f"{g:.3f}" for g in apart) + " in")
 
-    # the axis, its ticks, and the two directions named under it on either side of zero
-    c.line("the horizontal axis", (X(x_lo), axis_y), (X(x_hi), axis_y), AXIS, 0.6, 3)
-    for v in ticks:
-        c.line("a tick", (X(v), axis_y - 0.028), (X(v), axis_y), AXIS, 0.6, 3)
-        s = "0" if v == 0 else ("\u2212" if v < 0 else "") + f"{abs(v):.1f}"
-        c.put(s, X(v), ticks_y, FS_TICK, SOFT, v="base")
-    c.put("\u2190  Closer to the Band", X(0) - 0.07, notes_y, FS_TICK, INK, h="right", v="base")
-    c.put("Farther  \u2192", X(0) + 0.07, notes_y, FS_TICK, INK, h="left", v="base")
-
-    # the zone's key, in the corner under the names: a sample of its tint and its name in two lines, on the lines of
-    # the ticks' numbers and of the directions
-    sw = 0.10
-    sy = (notes_y + ticks_y + cap_t) / 2
-    c.rounded(name_l, sy - sw / 2, sw, sw, ZONE_FC, ZONE_EC, 0.5, z=4, rad=0.015)
-    c.box("the zone's sample", name_l, sy - sw / 2, sw, sw)
-    c.put("Smallest Effect", name_l + sw + 0.045, ticks_y, FS_TICK, INK, h="left", v="base")
-    c.put("of Interest (\u00b10.05)", name_l + sw + 0.045, notes_y, FS_TICK, INK, h="left", v="base")
-    short = [f"{m} {NAME[p]}" for m in models for p in PERS if abs(X(eff[f'{m}|{p}'][0]) - X(0)) < SCORE_MIN]
+    # the zone's key, on a line of its own under the names, centred on the graph
+    text, sw = "Smallest Effect of Interest (\u00b10.05)", 0.10
+    kx = (ax_l + ax_r) / 2 - (sw + 0.045 + c.width_of(text, FS_TICK)) / 2
+    c.rounded(kx, key_y + cap_t / 2 - sw / 2, sw, sw, ZONE_FC, ZONE_EC, 0.5, z=4, rad=0.015)
+    c.box("the zone's sample", kx, key_y + cap_t / 2 - sw / 2, sw, sw)
+    c.put(text, kx + sw + 0.045, key_y, FS_TICK, INK, h="left", v="base")
     n_text, n_things = c.finish(path, d, png, "the score figure")
-    print(f"  bars drawn at the least length ({SCORE_MIN} in, {SCORE_MIN / (px1 - px0) * (x_hi - x_lo):.4f} of band "
-          f"distance): {', '.join(short) or 'none'}")
+    print(f"  bars drawn at the least length ({SCORE_MIN} in, "
+          f"{SCORE_MIN / SCORE_PLOT_H * (SCORE_HI - SCORE_LO):.4f} of band distance): {', '.join(short) or 'none'}")
+    print("  the models' names, room between neighbours: " + ", ".join(f"{g:.3f}" for g in apart) + " in")
     return H, n_text, n_things
 
 

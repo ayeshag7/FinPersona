@@ -52,10 +52,8 @@ We write $V_t$ for the hidden value on day $t$, what the stock is fundamentally 
 field of the prompt shows; $P_t$ for the price, which the agent sees each day; and $x_t$ for the
 mispricing, the gap between price and value in logarithms:
 \begin{equation}
-  \log P_t = \log V_t + x_t ,
+  \log P_t = \log V_t + x_t .
 \end{equation}
-so the price stands above the value when the mispricing is positive and below it when the
-mispricing is negative.
 The logarithm of the value is a random walk with a drift, and the mispricing is a first-order
 autoregression,
 \begin{equation}
@@ -67,9 +65,7 @@ gap then closes at a constant rate, which the half-life measures.
 
 \paragraph{Half-life.} The half-life is the time in which half of a mispricing closes on
 average, so it sets how long the price can stay away from value within a run.
-With a half-life of $h$ days, half of a gap between price and value remains on average after $h$
-days and a quarter after twice as long.
-In~\autoref{eq:mispricing} this is $\rho = 2^{-1/h}$.
+With a half-life of $h$ days, the coefficient of~\autoref{eq:mispricing} is $\rho = 2^{-1/h}$.
 
 \paragraph{Fit.} We do not choose the half-life.
 We fit it together with the volatility of value, by the simulated method of moments on 17 moments of
@@ -124,16 +120,12 @@ a run has room for the calm before a crash and for the recovery after it.
 At the threshold of Appendix~\ref{appendix:scope}, an allocation that follows the hidden value
 changes its target a median of 2 to 4 times in a run, by scenario (300 runs each), so the horizon
 leaves an informed agent decisions to make.
-The comparison with real markets uses real windows of the same length
-(Appendix~\ref{appendix:realism}).
 
 \subsection{Observed Fields}
 \label{appendix:fields}
 
 \autoref{tab:fields} defines the 19 fields that the day's message shows beside the portfolio,
 grouped as in~\autoref{fig:overview}; \autoref{appendix:prompts} prints the message itself.
-Together the fields cover the price with its trend and momentum, trading volume, the tone of the
-news, the volatility that options imply, valuation, and the calendar.
 The seven indicators are functions of the price alone, so they hold nothing that the price path
 lacks.
 Volume, news sentiment, implied volatility, earnings and dividends each follow a process of their
@@ -411,3 +403,5 @@ On regret, a model trained on the fields does not reliably beat a constant alloc
 of the band, nor a two-line moving-average rule, in any of the four scenarios, and the fields add
 nothing to it over the price path (100 scored paths per scenario).
 \autoref{tab:gonogo} gives the regrets behind the check, by scenario.
+We do not compare the market with a replay of real prices or with a plain random walk, so we do not
+show that the fitted market matters for the measures of adherence.

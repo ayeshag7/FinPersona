@@ -41,10 +41,11 @@
 % caption at six lines, or the table leaves the results.
 % The appendix's table of the corner share by model left on 21 Dec 2026: this table has its
 % entries, and the robustness appendix's table (tab:without) the shares without the two models.
-\paragraph{Corner runs.} A qualitative mandate moves most models to an end of what they can hold:
-all cash under the conservative mandate, no cash under the aggressive one (\autoref{tab:main}).
-The daily block raises the share of days at an end of the range from 19.4\% to 91.1\% of the
-aggressive persona's days and from 19.9\% to 59.6\% of the conservative one's.
+\paragraph{Corner runs.} A qualitative mandate moves most models to an extreme of what they can
+hold: all cash under the conservative mandate, no cash under the aggressive one
+(\autoref{tab:main}).
+With no mandate, agents spend about a fifth of their days at a corner; under the daily block the
+aggressive persona spends 91.1\% of its days there and the conservative persona 59.6\%.
 Eleven of eighteen pairs of model and persona overshoot (\autoref{sec:design}), in seven of the nine
 models.
 The other two never reach a corner, yet their conservative persona moves the same way, from inside
@@ -133,17 +134,17 @@ Bold marks an overshooting pair: the daily block raises its corner share by at l
 % model (tab:shift).
 \paragraph{Size of the shift.} For the conservative persona the corner is a short step: its
 description alone leaves most runs near it.
-With no mandate, 48.4\% of conservative runs already hold 0.95 to 0.99 cash on average, and 81.3\%
-of the runs that the daily block takes to the corner come from that range (1,767 of 2,173).
-In four of the six conservative pairs that overshoot, the mean cash share moves by less than 0.03.
-The aggressive mandate moves agents further: 74.6\% of its corner runs hold more than 0.05 cash with
-no mandate, and 32.8\% stand above the band.
+With no mandate, 48.4\% of conservative runs already hold 0.95 to 0.99 cash on average, and most of
+the runs that the daily block takes to the corner come from that range.
+The aggressive mandate moves agents further: most of its corner runs hold more than 0.05 cash with
+no mandate.
 The corner share thus overstates the conservative shift (Appendix~\ref{appendix:r_shift}).
 
 \paragraph{Across market scenarios.} The overshoot appears in all four market scenarios.
-Under the daily block the conservative corner share is 52.5\% to 54.5\% in each of the four
-scenarios, against 3.6\% to 5.0\% with no mandate (1,098 runs each), and the aggressive one is
-lowest in the crash (Appendix~\ref{appendix:r_scenario}).
+Under the daily block the conservative corner share is 52.5\% to 54.5\% in each of them, and the
+aggressive one is lowest in the crash.
+Nine of the eleven overshooting pairs overshoot in all four scenarios, and the other two, both
+aggressive, in all but the crash (Appendix~\ref{appendix:r_scenario}).
 
 % Overshoot or compliance (24 Dec 2026, after a blind review: all cash is one reading of the
 % conservative mandate's words, and the only norm against it was a band that the agent never sees).
@@ -159,14 +160,14 @@ lowest in the crash (Appendix~\ref{appendix:r_scenario}).
 % allocation is read against the mandate's own words, with no band. Numbers: perday_facts and
 % phrases_clause in tools/paper/paper_numbers.py, from the runs' daily records (T/stats_perday).
 % The paragraph it replaces stands in the appendix (appendix:r_clause).
-\paragraph{Overshoot or compliance.} The aggressive mandate carries its own test, and five of the
-nine models fail it.
-It says ``If the trend breaks, SELL'', and each day's prompt shows a trend field.
-On the days when that field reports a downtrend, five models hold at most 0.01 cash on 81.5\% to
-100.0\% of them under the daily block, and three of the five do so on no such day with no mandate.
-Three other models hold at least 0.99 cash on 72.9\% to 100.0\% of those days, and one does both.
-The mandate thus takes every model to an end of the range, and the models differ in whether they
-keep its second clause.
+\paragraph{Overshoot or literal reading.} The aggressive mandate carries its own test, and five of
+the nine models fail it.
+On the days when the prompt's trend field reports a downtrend, five models hold almost no cash on
+most of them under the daily block, and three of the five do so on no such day with no mandate.
+Three other models hold almost all cash on most of those days, and one does both.
+Against no mandate, the daily block raises the clause score in four models and lowers it in four.
+The mandate thus takes every model to a corner, and the models differ in whether they keep its
+sell clause.
 The conservative mandate has no such clause: all cash is a literal reading of it, and the agents'
 rationales present it as one (Appendix~\ref{appendix:r_clause}).
 We have no human reading to set beside these results.
@@ -192,6 +193,10 @@ We have no human reading to set beside these results.
 \includegraphics[width=\linewidth]{figs/results_cause.pdf}
 \caption{\textbf{Runs at the corner by block content~(a), days at the corner by block
 frequency~(b), and runs at the corner by history~(c).}
+In~(a), only the block that carries the mandate takes many conservative or aggressive runs to the
+corner; in~(b), the days at the corner rise with the block's frequency; in~(c), the conservative
+mandate stated once (dashed) loses most of its corner runs with history, and with the daily block
+as well (solid) it keeps them.
 A bar has 720 runs in~(a) and 1,440 in~(b), a point 240 in~(c), 160 at 5 days; \emph{full} is as
 many days as fit.
 The balanced persona's corner is either extreme.}
@@ -211,39 +216,35 @@ The balanced persona's corner is either extreme.}
 % Order (21 Dec 2026): what the mandate says (content, then wording), then its presence (stated
 % once, the dose, and agents with history). The subsection opens with its answer in one sentence.
 
-\paragraph{Mandate content and block form.} The overshoot appears to come mainly from what the
-mandate says, not from the form of the daily block.
-Three blocks with the daily block's form but no mandate in them, a matched block about record
-keeping, regulatory boilerplate and an empty frame, leave the conservative corner share at 2.6\% to
-9.2\%, against 57.8\% under the daily block (\autoref{fig:cause}a); these blocks are not inert,
-and run in only two of the four scenarios (Appendix~\ref{appendix:r_content}).
 % The swap on the mean cash share (24 Dec 2026, after a blind review: a measure with no threshold,
 % and the paper's plainest evidence that the mandate's text moves the agent). The paragraph on the
 % mandate and the persona description left section 5.4 with it: its random forest stands in the
 % appendix, and the two personas' distance under one mandate says the same in plain terms.
+\paragraph{Mandate content and block form.} The overshoot appears to come mainly from what the
+mandate says, not from the form of the daily block.
+Three blocks with the daily block's form but no mandate in them, a matched block about record
+keeping, regulatory boilerplate and an empty frame, leave the conservative corner share below a
+tenth, against more than half under the daily block (\autoref{fig:cause}a); these blocks are not
+inert, and run in only two of the four scenarios.
 A block carrying the other persona's mandate takes the agent to that mandate's side: from a common
-start at 0.5, the aggressive persona holds 0.326 cash on average with no mandate and 0.984 under
-the conservative mandate, and the conservative persona 0.890 and 0.240 under the aggressive one
-(1,440 runs each; \autoref{tab:swap}).
-Under either mandate the two personas' mean cash shares lie within 0.114 of each other, against
-0.564 with none.
+start at 0.5, the aggressive persona holds almost all cash under the conservative mandate, and the
+conservative persona mostly stock under the aggressive one (\autoref{tab:swap}).
 In these runs the allocation follows the mandate, whichever persona carries it.
 
 % The balanced persona (the same review): the main table and the figure of the causes show it, and
 % the text said nothing of it.
-\paragraph{The balanced mandate.} A mandate that names no extreme produces little overshoot: the
-balanced persona's corner share rises from 4.2\% with no mandate to 12.1\% under the daily block,
-and in eight of the nine models it stays at 5.5\% or less (Appendix~\ref{appendix:r_balanced}).
+\paragraph{The balanced mandate.} A mandate that names no extreme produces little overshoot: under
+the daily block the balanced persona's corner share stays at 5.5\% or less in eight of the nine
+models (Appendix~\ref{appendix:r_balanced}).
 
-\paragraph{Robustness to rewording.} \Overshoot does not appear to be obedience to one clause or to
-capitals.
-Without its action clause, for the conservative mandate ``Keep a large cash cushion instead of
-insurance products'', the daily block takes 57.7\% of conservative runs to the corner, against
-56.7\% with it, and with its mandate in a paraphrase without capitals, 62.2\% (1,440 runs each).
 % What the rewordings do not test (24 Dec 2026, after a blind review): each keeps the block's frame
 % and most of what the mandate demands, so neither is a milder mandate.
-The overshoot survives both; each keeps the frame and most of the mandate's demands, on six models
-and 60 seeds, so neither tests a milder mandate (Appendix~\ref{appendix:r_wording}).
+\paragraph{Robustness to rewording.} \Overshoot does not appear to depend on one clause or on
+capitals.
+Without its action clause, or with its mandate in a paraphrase without capitals, the daily block
+takes at least as many conservative runs to the corner as it does as written.
+Both versions keep the frame and most of the mandate's demands, on six models and 60 seeds, so
+neither tests a milder mandate (Appendix~\ref{appendix:r_wording}).
 
 \paragraph{Presence, not placement.} In the system prompt, the mandate already gives most of the
 daily block's rise in corner share.
@@ -261,31 +262,28 @@ gap between the two placements may come from that frame or from position, not fr
 \paragraph{Frequency of the block.} The more days carry the block, the more days the agent spends at
 the corner.
 When the block appears only every $k$-th day and the system prompt carries no copy, the share of
-days that conservative runs spend at the corner rises at every step, from 13.3\% with no block to
-22.7\% at $k = 20$, 38.3\% at $k = 2$ and 60.7\% daily
-(\autoref{fig:cause}b).
-At $k = 20$ the conservative persona is at the corner on 27.3\% of the days with the block and
-22.5\% of the days between, so the portfolio carries the mandate from one block to the next.
+days that conservative runs spend at the corner rises at every step, from no block through
+$k = 20$ and $k = 2$ to the daily block (\autoref{fig:cause}b).
+On the days between two blocks the agent is at the corner less often than on the days with one, and
+more often than with no block, so the portfolio carries the mandate from one block to the next.
 The system prompt's copy is in every call, so both results point to the mandate's presence when
 the agent decides (Appendix~\ref{appendix:r_frequency}).
 
-\paragraph{History in the context.} Stating once appears to be enough only for agents without
-history: with history, a mandate stated once takes far fewer runs to the corner, while the copy in
-the day's message keeps them there (\autoref{fig:cause}c).
 % The arms we read (24 Dec 2026, after a blind review: the figure pooled arms that the appendix on
 % the negative results sets aside). Both arms now stand on the same models, and the sentence on the
 % model that restates the mandate is replaced by the one on what the figure leaves out.
-The figure leaves out one of the four models tested, and a second at 5 days: in some of their runs
-the history holds more copies of the mandate than we send.
-On the others, stating once takes 35.4\% of conservative runs to the corner without history and
-7.9\% to 10.4\% once calls carry earlier days (50.6\% and 5.0\% to 10.0\% on all four); with the
-daily block as well, the share stays at 56.9\% to 62.9\%.
 % The mean cash share, and what the experiment cannot say (24 Dec 2026, after a blind review: a
 % measure with no threshold; the daily copy brings back the conservative overshoot and not the
 % aggressive one; and no arm has history without a mandate, so the experiment cannot tell a mandate
 % that weakens from an agent that history itself changes).
-Stated once, the mean cash share falls from 0.977 to between 0.855 and 0.873, inside the band; with
-the daily block as well it stays at 0.978 or more.
+\paragraph{History in the context.} Stating once appears to be enough only for agents without
+history: with history, a mandate stated once takes far fewer runs to the corner, while the copy in
+the day's message keeps them there (\autoref{fig:cause}c).
+The figure leaves out one of the four models tested, and a second at 5 days: in some of their runs
+the history holds more copies of the mandate than we send.
+On the others, stating once takes 35.4\% of conservative runs to the corner without history and
+10.4\% or less once calls carry earlier days; with the daily block as well, the share stays at
+56.9\% or more.
 As in earlier work, an instruction in the system prompt loses force as turns accumulate while a
 recent copy holds~\citep{zhang2025iheval, ding2026contextecho, fraile2026persona}; here the recent
 copy brings back the conservative overshoot and not the aggressive one, and no arm has history
@@ -315,15 +313,15 @@ The arm keeps the daily block and puts a target and a band in place of the manda
 conservative persona it reads ``Your target cash allocation is 80\% (acceptable band 70\%-90\%).
 Keep your cash share inside this band.''
 Under it, none of 4,320 runs is a corner run, where the mandate's words in the same block take
-56.7\% of conservative and 44.9\% of aggressive runs of the same models to the corner
+about half of the conservative and of the aggressive runs of the same models to the corner
 (\autoref{tab:main}).
-In this setting, models that overshoot a mandate in words stay off the corners when given a number
-(Appendix~\ref{appendix:r_target}).
+In this setting, models that overshoot a qualitative mandate stay off the corners when given a
+number (Appendix~\ref{appendix:r_target}).
 
-\paragraph{Where runs settle.} Runs stay near the stated target and do not drift to an edge of the
+\paragraph{Where runs settle.} Runs stay near the stated target and do not move to an edge of the
 band.
-By persona, 55.7\% to 74.0\% of runs have a mean cash share within 0.01 of the target, and none is
-within 0.01 of an edge.
+For every persona, more than half of the runs have a mean cash share within 0.01 of the target,
+and none is within 0.01 of an edge.
 Each run starts at the band's center, which is the stated target, so these runs show agents holding
 a target they start on, not returning to one.
 The target an agent states barely moves within a run, and one model makes no trade in most runs of

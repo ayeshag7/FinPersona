@@ -14,8 +14,8 @@ arms in every cell of persona and scenario, on band distance and on the directio
 thresholds of the mispricing (\autoref{appendix:measures}); the history experiment tests band
 distance alone, and the activation experiment the cash share and band distance.
 These tests form the model's family for the experiment, which holds from 32 tests in the activation
-experiment to 144 in the dose experiment, and the Benjamini--Hochberg correction acts within it at
-a false discovery rate of 0.05.
+experiment to 144 in the frequency experiment, and the Benjamini--Hochberg correction acts within it
+at a false discovery rate of 0.05.
 Each test takes its significance from the bootstrap over paths, with 1,999 resamples.
 Turnover, drawdown and return form a second family, which carries no claim.
 We also compute the Benjamini--Yekutieli correction across a model's families, and no claim rests
@@ -26,8 +26,8 @@ Across models we use a two-way cluster bootstrap over models and paths, which in
 a true null in 2\% to 12\% of datasets, against 36\% to 58\% for a mixed model.
 With the measures correlated as in our cells (0.066 to 0.069 between band distance and the
 direction terms, 0.992 between the two direction terms), correcting only within a cell lets the
-false discovery rate reach 0.431 on 36 tests with no true effect, over 5,000 replications; the
-correction within the family holds it at 0.042, and the correction across families at 0.012.
+false discovery rate reach 0.431 on 36 tests with no true effect, over 5,000 replications.
+The correction within the family holds it at 0.042, and the correction across families at 0.012.
 For a trend within a run, only a sign flip of paired differences between runs on the same path
 keeps its size: 4.3\% at a nominal 5\%, against 7.1\% to 12.0\% for three tests that shift or
 permute windows of a run.
@@ -93,7 +93,7 @@ Placement & 1.0 & 0.04 & 44.3 & 0 \\
 Content & 64.5 & 49.95 & 8.3 & 0 \\
 Swap & 7.5 & 0.68 & 0.0 & 0 \\
 Wording & 10.5 & 3.57 & 90.0 & 0 \\
-Dose & 1.0 & 0.05 & 0.0 & 0 \\
+Frequency & 1.0 & 0.05 & 0.0 & 0 \\
 Stated band & 0.5 & 0.01 & 0.0 & 0 \\
 Vocabulary & 7.5 & 0.68 & 0.0 & 0 \\
 History & 3.0 & 0.18 & 8.8 & 0 \\

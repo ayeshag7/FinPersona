@@ -15,9 +15,9 @@
 % milder mandates, human readings, a start away from the target, other models and history.
 
 We introduced \ourbench to measure how faithfully LLM trading agents keep their persona and risk
-mandate, on paths that no model can have seen, and to isolate what makes them stray.
-We found that in seven of nine models many runs carried a mandate in words to the boundary of the
-action space: told to be careful, they held only cash, and told to chase gains, they held none.
+mandate, on the same generated price paths, and to isolate what makes them stray.
+We found that in seven of nine models many runs carried a qualitative mandate to an extreme of what
+they could hold: told to be careful, they held only cash, and told to chase gains, they held none.
 Five of nine kept almost no cash on most days when their own mandate said to sell.
 This \overshoot followed the mandate's text, whichever persona carried it, though the conservative
 description alone had left most runs near all cash.
@@ -29,4 +29,4 @@ the conservative overshoot in the models we could compare.
 Agents that started at a numeric target with a two-sided band held it in every run of six models,
 and a score against a band that the agent never saw needed the corner share beside it.
 Future work can test milder mandates against human readings of them, start agents away from a
-numeric target, and add closed-weight models and agents that carry their history.
+numeric target, and add closed-weight models, more assets and agents that carry their history.
